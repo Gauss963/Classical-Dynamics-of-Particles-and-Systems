@@ -1,0 +1,434 @@
+% Source PDF 615
+\chapter[Ordinary Differential Equations of Second Order]{Ordinary Differential Equations of Second Order\fn{A standard treatise on differential equations is that of Ince (In27). A listing of many types of equations and their solutions is given by Murphy (Mu60). A modern viewpoint is contained in the book by Hochstadt (Ho64).}}
+\origpage{599}%
+
+\section{Linear Homogeneous Equations}
+
+By far, the most important type of ordinary differential equation encountered in problems in mathematical physics is the second-order linear equation with constant coefficients. Equations of this type have the form
+\begin{equation}
+\frac{d^2y}{dx^2} + a\frac{dy}{dx} + by = f(x)
+\tag{C.1a}
+\end{equation}
+or, denoting derivatives by primes,
+\begin{equation}
+y'' + ay' + by = f(x)
+\tag{C.1b}
+\end{equation}
+A particularly important class of such equations are those for which $f(x) = 0$. These equations (called \textbf{homogeneous equations}) are important not only in themselves but also as \emph{reduced} equations in the solution of the more general type of equation (Equation~C.1).
+
+We consider the linear homogeneous second-order equation with constant coefficients first.\fn{The first published solution of an equation of this type was by Euler in 1743, but the solution appears to have been known to Daniel and Johann Bernoulli in 1739.}
+\begin{equation}
+y'' + ay' + by = 0
+\tag{C.2}
+\end{equation}
+
+% Source PDF 616
+\origpage{600}%
+These equations have the following important properties:
+\begin{enumerate}[label=\alph*.]
+\item If $y_1(x)$ is a solution of Equation~C.2, then $c_1y_1(x)$ is also a solution.
+\item If $y_1(x)$ and $y_2(x)$ are solutions, then $y_1(x) + y_2(x)$ is also a solution (principle of \emph{superposition}).
+\item If $y_1(x)$ and $y_2(x)$ are \emph{linearly} independent solutions, then the \emph{general} solution to the equation is given by $c_1y_1(x) + c_2y_2(x)$. (The general solution always contains two arbitrary constants.)
+\end{enumerate}
+
+The functions $y_1(x)$ and $y_2(x)$ are \textbf{linearly independent} if and only if the equation
+\begin{equation}
+\lambda y_1(x) + \mu y_2(x) \equiv 0
+\tag{C.3}
+\end{equation}
+is satisfied only by $\lambda = \mu = 0$. If Equation~C.3 can be satisfied with $\lambda$ and $\mu$ different from zero, then $y_1(x)$ and $y_2(x)$ are said to be \textbf{linearly dependent.}
+
+The general condition (i.e., the necessary and sufficient condition) that a set of functions $y_1, y_2, y_3, \ldots$ be linearly dependent is that the \textbf{Wronskian determinant} of these functions vanish identically:
+\begin{equation}
+W = \begin{vmatrix}
+y_1 & y_2 & y_3 & \cdots & y_n\\
+y_1' & y_2' & y_3' & \cdots & y_n'\\
+y_1'' & y_2'' & y_3'' & \cdots & y_n''\\
+\vdots & & & & \\
+y_1^{(n-1)} & y_2^{(n-1)} & y_3^{(n-1)} & \cdots & y_n^{(n-1)}
+\end{vmatrix} = 0
+\tag{C.4}
+\end{equation}
+where $y^{(n)}$ is the $n$th derivative of $y$ with respect to $x$.
+
+The properties (a) and (b) above can be verified by direction substitution,\ednote{``direction substitution'' as printed; read ``direct substitution.''} but (c) is only asserted here to yield the general solution. These properties apply \emph{only} to the homogeneous equation (Equation~C.2) and \emph{not} to the general equation (Equation~C.1).
+
+Equations of the type C.2 are reducible through the substitution
+\begin{equation}
+y = e^{rx}
+\tag{C.5}
+\end{equation}
+Now
+\begin{equation}
+y' = re^{rx}, \quad y^n = r^2e^{rx}
+\tag{C.6}
+\end{equation}
+Using these expressions for $y'$ and $y''$ in Equation~C.2, we find an algebraic equation called the \textbf{auxiliary equation:}\ednote{In Equation~C.6 the second derivative is printed as $y^n$; read $y''$.}
+\begin{equation}
+r^2 + ar + b = 0
+\tag{C.7}
+\end{equation}
+The solution of this quadratic in $r$ is
+\begin{equation}
+r = -\frac{a}{2} \pm \frac{1}{2}\sqrt{a^2 - 4b}
+\tag{C.8}
+\end{equation}
+We first assume that the two roots, denoted by $r_1$ and $r_2$, are not identical and write the solution as
+\begin{equation}
+y = e^{r_1x} + e^{r_2x}
+\tag{C.9}
+\end{equation}
+
+% Source PDF 617
+\origpage{601}%
+Because the Wronskian determinant of $\exp(r_1x)$ and $\exp(r_2x)$ does not vanish, these functions are linearly independent. Thus, the general solution is
+\begin{equation}
+\boxed{y = c_1e^{r_1x} + c_2e^{r_2x}, \quad r_1 \neq r_2}
+\tag{C.10}
+\end{equation}
+
+If it happens that $r_1 = r_2 = r$, then it can be verified by direct substitution that $x\exp(rx)$ is also a solution, and because $\exp(rx)$ and $x\exp(rx)$ are linearly independent, the general solution for identical roots is given by
+\begin{equation}
+\boxed{y = c_1e^{rx} + c_2xe^{rx}, \quad r_1 = r_2 \equiv r}
+\tag{C.11}
+\end{equation}
+
+\begin{example}{C.1}
+Solve the equation
+\begin{equation}
+y'' - 2y' - 3y = 0
+\tag{C.12}
+\end{equation}
+\solution
+The auxiliary equation is
+\begin{equation}
+r^2 - 2r - 3 = (r - 3)(r + 1) = 0
+\tag{C.13}
+\end{equation}
+The roots are
+\begin{equation}
+r_1 = 3, \quad r_2 = -1
+\tag{C.14}
+\end{equation}
+The general solution is therefore
+\begin{equation}
+y = c_1e^{3x} + c_2e^{-x}
+\tag{C.15}
+\end{equation}
+\end{example}
+
+\begin{example}{C.2}
+Solve the equation
+\begin{equation}
+y'' + 4y' + 4y = 0
+\tag{C.16}
+\end{equation}
+\solution
+The auxiliary equation is
+\begin{equation}
+r^2 + 4r + 4 = (r + 2)^2 = 0
+\tag{C.17}
+\end{equation}
+The roots are equal, are $r = -2$. The general solution is therefore
+\begin{equation}
+y = c_1e^{-2x} + c_2xe^{-2x}
+\tag{C.18}
+\end{equation}
+\end{example}
+
+If the roots $r_1$ and $r_2$ of the auxiliary equation are imaginary, the solutions given by $c_1\exp(r_1x)$ and $c_2\exp(r_2x)$ are still correct.
+% Source PDF 618
+\origpage{602}%
+To give the solutions entirely in terms of real quantities, we use the Euler relations to express the exponentials. Then,
+\begin{equation}
+\left.\begin{aligned}
+e^{r_1x} &= e^{\alpha x}e^{i\beta x} = e^{\alpha x}(\cos\beta x + i\sin\beta x)\\
+e^{r_2x} &= e^{\alpha x}e^{-i\beta x} = e^{\alpha x}(\cos\beta x - i\sin\beta x)
+\end{aligned}\right\}
+\tag{C.19}
+\end{equation}
+and the general solution is
+\begin{align}
+y &= c_1e^{r_1x} + c_2e^{r_2x} \notag\\
+&= e^{\alpha x}[(c_1 + c_2)\cos\beta x + i(c_1 - c_2)\sin\beta x]
+\tag{C.20}
+\end{align}
+Now $c_1$ and $c_2$ are arbitrary, but these constants may be complex. However, not all four elements can be independent (because there would be \emph{four} arbitrary constants rather than \emph{two}). The number of independent elements can be reduced to the required \emph{two} by making $c_1$ and $c_2$ complex conjugates. Then the combinations $A \equiv c_1 + c_2$ and $B \equiv i(c_1 - c_2)$ become a pair of arbitrary, real constants. Using these quantities in the solution, we have
+\begin{equation}
+y = e^{\alpha x}(A\cos\beta x + B\sin\beta x)
+\tag{C.21}
+\end{equation}
+
+Equation~C.21 may be put into a form that is sometimes more convenient by multiplying and dividing by $\mu = \sqrt{A^2 + B^2}$:
+\begin{equation}
+y = \mu e^{\alpha x}[(A/\mu)\cos\beta x + (B/\mu)\sin\beta x]
+\tag{C.22}
+\end{equation}
+Next, we define an angle $\delta$ (see Figure~C-1) such that
+\begin{equation}
+\sin\delta = A/\mu, \quad \cos\delta = B/\mu, \quad \tan\delta = A/B
+\tag{C.23}
+\end{equation}
+Then, the solution becomes
+\begin{align*}
+y &= \mu e^{\alpha x}(\sin\delta\cos\beta x + \cos\delta\sin\beta x)\\
+&= \mu e^{\alpha x}\sin(\beta x + \delta)
+\end{align*}
+Depending on the exact definition of the phase $\delta$, we may write the solution alternatively as
+\begin{equation*}
+\boxed{\begin{aligned}
+y &= \mu e^{\alpha x}\sin(\beta x + \delta)\\
+y &= \mu e^{\alpha x}\cos(\beta x + \delta)
+\end{aligned}}
+\tag*{$\begin{aligned}&\vphantom{\mu e^{\alpha x}\sin(\beta x + \delta)}\text{(C.24a)}\\
+&\vphantom{\mu e^{\alpha x}\cos(\beta x + \delta)}\text{(C.24b)}\end{aligned}$}
+\end{equation*}
+
+\begin{figure}[htbp]
+  \centering\input{figures/figC-01}
+  \figcaption{C-1}{}
+\end{figure}
+
+% Source PDF 619
+\origpage{603}%
+\begin{example}{C.3}
+Solve the equation
+\begin{equation}
+y'' + 2y' + 4y = 0
+\tag{C.25}
+\end{equation}
+\solution
+The auxiliary equation is
+\begin{equation}
+r^2 + 2r + 4 = 0
+\tag{C.26}
+\end{equation}
+with
+\begin{equation}
+r = \frac{-2 \pm \sqrt{4 - 16}}{2} = -1 \pm i\sqrt{3}
+\tag{C.27}
+\end{equation}
+Hence,
+\begin{equation}
+\alpha = -1, \quad \beta = \sqrt{3}
+\tag{C.28}
+\end{equation}
+and the general solution is
+\begin{equation}
+y = e^{-x}(c_1\cos\sqrt{3}x + c_2\sin\sqrt{3}x)
+\tag{C.29}
+\end{equation}
+or
+\begin{equation}
+y = \mu e^{-x}\sin[(\sqrt{3}x + \delta)]
+\tag{C.30}
+\end{equation}
+\end{example}
+
+Summarizing, then, there are three possible types of general solutions to homogeneous second-order linear differential equations, as indicated in Table~C-1.
+
+\begin{table}[htbp]
+  \renewcommand{\tablename}{Table}\renewcommand{\thetable}{C-1}%
+  \caption{}\label{tab:C-1}
+  \centering\small
+  \begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+    \toprule
+    \textbf{Roots of the auxiliary equations} & \textbf{General solution}\\
+    \midrule
+    Real, unequal ($r_1 \neq r_2$) & $c_1e^{r_1x} + c_2e^{r_2x}$\\
+    Real, equal ($r_1 = r_2 \equiv r$) & $c_1e^{rx} + c_2xe^{rx}$\\
+    Imaginary ($\alpha \pm i\beta$) & $e^{\alpha x}(c_1\cos\beta x + c_2\sin\beta x)$\\
+     & or\\
+     & $\mu e^{\alpha x}\sin(\beta x + \delta)$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Linear Inhomogeneous Equations}
+
+To solve the general (i.e., inhomogeneous) second-order linear differential equation, consider the following. Let $y = u$ be the \emph{general solution} of
+\begin{equation}
+y'' + ay' + by = 0
+\tag{C.31}
+\end{equation}
+and let $y = v$ be \emph{any} solution of
+\begin{equation}
+y'' + ay' + by = f(x)
+\tag{C.32}
+\end{equation}
+
+% Source PDF 620
+\origpage{604}%
+Then, $y = u + v$ is a solution of Equation~C.32, because
+\begin{align*}
+y'' + ay' + by &= (u'' + au' + bu) + (v'' + av' + bv)\\
+&= 0 + f(x)
+\end{align*}
+Because $u$ contains the two arbitrary constants $c_1$ and $c_2$, the combinations $u + v$ satisfies all the requirements of the general solution to Equation~C.32. The function $u$ is the \textbf{complementary function} and $v$ is the \textbf{particular integral} of the equation. Because a general method of finding $u$ has been given above, it only remains to find, by inspection or by trial, some function $v$ that satisfies
+\begin{equation}
+v'' + av' + bv = f(x)
+\tag{C.33}
+\end{equation}
+
+\begin{example}{C.4}
+Solve the equation
+\begin{equation}
+y'' + 5y' + 6y = x^2 + 2x
+\tag{C.34}
+\end{equation}
+\solution
+The auxiliary equation is
+\begin{gather}
+r^2 + 5r + 6 = (r + 3)(r + 2) = 0 \tag{C.35}\\
+r_1 = -3, \quad r_2 = -2 \tag{C.36}
+\end{gather}
+so the complementary function is
+\begin{equation}
+u = c_1e^{-3x} + c_2e^{-2x}
+\tag{C.37}
+\end{equation}
+Because the right-hand side of the original equation is a second-degree polynomial, we guess a particular integral of the form
+\begin{equation}
+v = Ax^2 + Bx + C
+\tag{C.38}
+\end{equation}
+Then,
+\begin{align}
+v' &= 2Ax + B \tag{C.39}\\
+v'' &= 2A \tag{C.40}
+\end{align}
+Substituting into the differential equation, we have
+\begin{equation}
+2A + 5(2Ax + B) + 6(Ax^2 + Bx + C) = x^2 + 2x
+\tag{C.41}
+\end{equation}
+or
+\begin{equation}
+(6A)x^2 + (10A + 6B)x + (2A + 5B + 6C) = x^2 + 2x
+\tag{C.42}
+\end{equation}
+Equation coefficients of like powers of $x$:
+\begin{equation}
+\left.\begin{aligned}
+6A &= 1\\
+10A + 6B &= 2\\
+2A + 5B + 6C &= 0
+\end{aligned}\right\}
+\tag{C.43}
+\end{equation}
+% Source PDF 621
+\origpage{605}%
+Solving,
+\begin{equation}
+A = \frac{1}{6}, \quad B = \frac{1}{18}, \quad C = -\frac{11}{108}
+\tag{C.44}
+\end{equation}
+Hence,
+\begin{align}
+v &= \frac{1}{6}x^2 + \frac{1}{18}x - \frac{11}{108} \notag\\
+&= \frac{18x^2 + 6x - 11}{108}
+\tag{C.45}
+\end{align}
+The general solution is therefore
+\begin{equation}
+y = u + v = c_1e^{-3x} + c_2e^{-2x} + \frac{18x^2 + 6x - 11}{108}
+\tag{C.46}
+\end{equation}
+
+The type of solution illustrated in this example is called the \textbf{method of undetermined coefficients.}
+\end{example}
+
+\begin{example}{C.5}
+Solve the equation
+\begin{equation}
+y'' + 4y = 3x\cos x
+\tag{C.47}
+\end{equation}
+\solution
+The auxiliary equation is
+\begin{equation}
+r^2 + 4 = (r + 2i)(r - 2i) = 0
+\tag{C.48}
+\end{equation}
+with roots
+\begin{equation}
+\left.\begin{aligned}
+r_1 &= \alpha + i\beta = 0 + 2i\\
+r_2 &= \alpha - i\beta = 0 - 2i
+\end{aligned}\right\}
+\tag{C.49}
+\end{equation}
+so
+\begin{equation}
+\alpha = 0, \quad \beta = 2
+\tag{C.50}
+\end{equation}
+and the complementary function is
+\begin{align}
+u &= e^{\alpha x}(c_1\cos\beta x + c_2\sin\beta x) \notag\\
+&= c_1\cos 2x + c_2\sin 2x
+\tag{C.51}
+\end{align}
+To find a particular integral, we note that from $x\cos x$ and its derivatives it is possible to generate only terms involving the following functions:
+\[
+x\cos x, \quad x\sin x, \quad \cos x, \quad \sin x
+\]
+% Source PDF 622
+\origpage{606}%
+Therefore, because these functions are linearly independent, the trial particular integral is
+\begin{equation}
+v = Ax\cos x + Bx\sin x + C\cos x + D\sin x
+\tag{C.52}
+\end{equation}
+\begin{align}
+v' &= A(\cos x - x\sin x) + B(\sin x + x\cos x) \notag\\
+&\quad - C\sin x + D\cos x \tag{C.53}\\
+v'' &= -A(2\sin x + x\cos x) + B(2\cos x - x\sin x) \notag\\
+&\quad - C\cos x - D\sin x \tag{C.54}
+\end{align}
+Substituting into the original differential equation,
+\begin{equation}
+(3D - 2A)\sin x + (2B + 3C)\cos x + 3(A - 1)x\cos x + (3B)x\sin x = 0
+\tag{C.55}
+\end{equation}
+The coefficient of each term must vanish (because of the linear independence of the terms):
+\begin{equation}
+3D = 2A, \quad 2B = -3C, \quad A = 1, \quad 3B = 0
+\tag{C.56}
+\end{equation}
+from which
+\begin{equation}
+A = 1, \quad B = 0, \quad C = 0, \quad D = \frac{2}{3}
+\tag{C.57}
+\end{equation}
+The general solution is therefore
+\begin{equation}
+y = c_1\sin 2x + c_2\cos 2x + x\cos x + \frac{2}{3}\sin x
+\tag{C.58}
+\end{equation}
+\end{example}
+
+If the right-hand side, $f(x)$, of the general equation (Equation~C.1 or C.32) is such that $f(x)$ and its first two derivatives (only second-order equations are being considered) contain only linearly independent functions, then a linear combination of these functions constitutes the trial particular integral. In the event that the trial function contains a term that already appears in the complementary function, use the term multiplied by $x$; if this combination also appears in the complementary function, use the term multiplied by $x^2$. No higher powers are needed because only second-order equations are being considered and only $\exp(rx)$ or $x\exp(rx)$ occur as solutions to the reduced equation; $(x^2)\exp(rx)$ never occurs.
+
+\problems
+
+\problem{C-1} Solve the following homogeneous second-order equations:\\
+\begin{tabular}{@{}l@{\hspace{2em}}l@{}}
+\textbf{(a)} $y'' + 2y' - 3y = 0$ & \textbf{(b)} $y'' + y = 0$\\
+\textbf{(c)} $y'' - 2y' + 2y = 0$ & \textbf{(d)} $y'' - 2y' + 5y = 0$
+\end{tabular}
+
+% Source PDF 623
+\origpage{607}%
+\problem{C-2} Solve the following inhomogeneous equations by the method of undetermined coefficients:\\
+\begin{tabular}{@{}l@{\hspace{4em}}l@{}}
+\textbf{(a)} $y'' + 2y' - 8y = 16x$ & \textbf{(b)} $y'' - 2y' + y = 2e^{2x}$\\
+\textbf{(c)} $y'' + y = \sin x$ & \textbf{(d)} $y'' - 2y' + y = 3xe^x$\\
+\textbf{(e)} $y'' - 4y' + 5y = e^{2x} + 4\sin x$ &
+\end{tabular}
+
+\problem{C-3} Use a Taylor series expansion to obtain the solution of
+\[
+y'' + y^2 = x^2
+\]
+that obeys the conditions $y(0) = 1$ and $y'(0) = 0$. (Differentiate the equation successively to obtain the derivatives that occur in the Taylor series.)

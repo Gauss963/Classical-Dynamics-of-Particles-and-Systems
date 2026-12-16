@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % beats: carrier modulated by a slowly varying envelope (three groups)
+  \draw[construction,black,domain=0:12,samples=200] plot (\x,{1.15*sin(45*\x)});
+  \draw[construction,black,domain=0:12,samples=200] plot (\x,{-1.15*sin(45*\x)});
+  \draw[thin,black,domain=0:12,samples=1400] plot (\x,{1.15*sin(45*\x)*cos(900*\x)});
+\end{tikzpicture}

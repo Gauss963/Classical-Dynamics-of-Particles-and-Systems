@@ -1,0 +1,1406 @@
+% Thornton & Marion, Classical Dynamics of Particles and Systems, 5th ed.
+% Chapter 14 (book pages 546--588, source PDF 562--604)
+% Source PDF 562
+\chapter{Special Theory of Relativity}
+\origpage{546}%
+
+\section{Introduction}
+
+In Section 2.7, it was pointed out that the Newtonian idea of the complete separability of space and time and the concept of the absoluteness of time break down when they are subjected to critical analysis. The final overthrow of the Newtonian system as the ultimate description of dynamics was the result of several crucial experiments, culminating with the work of Michelson and Morley in 1881--1887. The results of these experiments indicated that the speed of light is independent of any relative uniform motion between source and observer. This fact, coupled with the finite speed of light, required a fundamental reorganization of the structure of dynamics. This was provided during the period 1904--1905 by H. Poincar\'e, H. A. Lorentz, and A. Einstein,\fn{Although Albert Einstein (1879--1955) is usually accorded the credit for the formulation of relativity theory (see, however, Wh53, Chapter 2), the basic \emph{formalism} had been discovered by Poincar\'e and Lorentz by 1904. Einstein was unaware of some of this previous work at the time (1905) of the publication of his first paper on relativity. (Einstein's friends often remarked that ``he read little, but thought much.'') The important contribution of Einstein to special relativity theory was the replacement of the many \emph{ad hoc} assumptions made by Lorentz and others with but two basic postulates from which all the results could be derived. [The question of precedence in relativity theory is discussed by G. Holton, \emph{Am. J. Phys.} \textbf{28,} 627 (1960); see also Am63.] In addition, Einstein later provided the fundamental contribution to the formulation of the \emph{general} theory of relativity in 1916. His first publication on a topic of importance in general relativity---speculations on the influence of gravity on light---was in 1907. It is interesting to note that Einstein's 1921 Nobel Prize was awarded, not for contributions to relativity theory, but for his work on the photoelectric effect.} who formulated the \textbf{theory of relativity} in order to provide a consistent description of the experimental facts. The basis of relativity theory is contained in two postulates:
+
+% Source PDF 563
+\origpage{547}%
+\begin{enumerate}[label=\textbf{\Roman*.},leftmargin=3em,itemsep=.5ex]
+\item \emph{The laws of physical phenomena are the same in all inertial reference frames (that is, only the relative motion of inertial frames can be measured; the concept of motion relative to ``absolute rest'' is meaningless).}
+\item \emph{The velocity of light (in free space) is a universal constant, independent of any relative motion of the source and the observer.}
+\end{enumerate}
+
+Using these postulates as a foundation, Einstein was able to construct a beautiful, logically precise theory. A wide variety of phenomena that take place at high velocity and cannot be interpreted in the Newtonian scheme are accurately described by relativity theory.
+
+Postulate I, which Einstein called the \emph{principle of relativity,} is the fundamental basis for the theory of relativity. Postulate II, the law of propagation of light, follows from Postulate I if we accept, as Einstein did, that Maxwell's equations are fundamental laws of physics. Maxwell's equations predict the speed of light in vacuum to be $c$, and Einstein believed this to be the case in all inertial reference frames.
+
+We do not attempt here to give the experimental background for the theory of relativity; such information can be found in essentially every textbook on modern physics and in many others concerned with electrodynamics.\fn{A particularly good discussion of the experimental necessity for relativity theory can be found in Panofsky and Phillips (Pa62, Chapter 15).} Rather, we simply accept as correct the above two postulates and work out some of their consequences for the area of mechanics.\fn{Relativistic effects in electrodynamics are discussed in Heald and Marion (He95, Chapter 14).} The discussion here is limited to the case of \textbf{special relativity,} in which we consider only inertial reference frames, that is, frames that are in uniform motion with respect to one another. The more general treatment of accelerated reference frames is the subject of the \textbf{general theory of relativity.}
+
+\section{Galilean Invariance}
+
+In Newtonian mechanics, the concepts of space and time are completely separable; furthermore, time is assumed to be an absolute quantity susceptible of precise definition independent of the reference frame. These assumptions lead to the invariance of the laws of mechanics under coordinate transformations of the following type. Consider two inertial reference frames $K$ and $K'$, which move along their $x_1$- and $x_1'$-axes with a uniform relative velocity $v$ (Figure~14-1). The transformation of the coordinates of a point from one system to the other is clearly of the form
+\begin{equation}
+\left.\begin{aligned}
+x_1' &= x_1 - vt\\
+x_2' &= x_2\\
+x_3' &= x_3
+\end{aligned}\right\}
+\tag{14.1a}
+\end{equation}
+Also, we have
+\begin{equation}
+t' = t
+\tag{14.1b}
+\end{equation}
+
+% Source PDF 564
+\origpage{548}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-01}
+  \figcaption{14-1}{Two inertial reference frames $K$ and $K'$ move along their $x_1$- and $x_1'$-axes with a uniform relative velocity $v$.}
+\end{figure}
+
+Equations 14.1 define a \textbf{Galilean transformation.} Furthermore, the element of length in the two systems is the same and is given by
+\begin{align}
+ds^2 &= \sum_j dx_j^2 \notag\\
+&= \sum_j dx_j'^2 = ds'^2
+\tag{14.2}
+\end{align}
+The fact that Newton's laws are invariant with respect to Galilean transformations is termed \textbf{the principle of Newtonian relativity} or \textbf{Galilean invariance.} Newton's equations of motion in the two systems are
+\begin{align}
+F_j &= m\ddot{x}_j \notag\\
+&= m\ddot{x}_j' = F_j'
+\tag{14.3}
+\end{align}
+The form of the law of motion is then \emph{invariant} to a Galilean transformation. The individual terms are not invariant, however, but they transform according to the same scheme and are said to be \emph{covariant.}
+
+We can easily show that the Galilean transformation is inconsistent with Postulate II. Consider a light pulse emanating from a flashbulb positioned in frame $K'$. The velocity transformation is found from Equation 14.1a, where we consider the light pulse only along $x_1$:
+\begin{equation}
+\dot{x}_1' = \dot{x}_1 - v
+\tag{14.4}
+\end{equation}
+In system $K'$, the velocity is measured as $\dot{x}_1' = c$; Equation 14.4 therefore indicates the speed of the light pulse to be $\dot{x}_1 = c + v$, clearly in violation of Postulate II.
+
+\section{Lorentz Transformation}
+
+The principle of Galilean invariance predicts that the velocity of light is different in two inertial reference frames that are in relative motion. This result is in contradiction to the second postulate of relativity. Therefore, a new transformation law that renders physical laws \emph{relativistically} covariant must be found. Such a transformation law is the \textbf{Lorentz transformation.} The original use of the
+% Source PDF 565
+\origpage{549}%
+Lorentz transformation preceded the development of Einsteinian relativity theory,\fn{The transformation was originally postulated by Hendrik Anton Lorentz (1853--1928) in 1904 to explain certain electromagnetic phenomena, but the formulas had been set up as early as 1900 by J. J. Larmor. The complete generality of the transformation was not realized until Einstein \emph{derived} the result. W. Voigt was actually the first to use the equations in a discussion of oscillatory phenomena in 1887.} but it also follows from the basic postulates of relativity; we derive it on this basis in the following discussion.
+
+If a light pulse from a flashbulb is emitted from the common origin of the systems $K$ and $K'$ (see Figure~14-1) when they are coincident, then according to Postulate II, the wavefronts observed in the two systems must be described\fn{See Appendix G.} by
+\begin{equation}
+\left.\begin{aligned}
+\sum_{j=1}^{3} x_j^2 - c^2t^2 &= 0\\
+\sum_{j=1}^{3} x_j'^2 - c^2t'^2 &= 0
+\end{aligned}\right\}
+\tag{14.5}
+\end{equation}
+
+We can already see that Equations 14.5, which are consistent with the two postulates of the theory of relativity, cannot be reconciled with the Galilean transformations of Equations 14.1. The Galilean transformation allows a spherical light wavefront in one system but requires the center of the spherical wavefront in the second system to move at velocity $v$ with respect to the first system. The interpretation of Equations 14.5, according to Postulate II, is that each observer believes that his spherical wavefront has its center fixed at his own coordinate origin as the wavefront expands.
+
+We are faced with a quandary. We must abandon either the two relativity postulates or the Galilean transformation. Much experimental evidence, including the Michelson-Morley experiment and the aberration of starlight, requires the two postulates. However, the belief in the Galilean transformation is entrenched in our minds by our everyday experience. The Galilean transformation had produced satisfactory results, including those of the preceding chapters of this book, for centuries. Einstein's great contribution was to realize that the Galilean transformation was \emph{approximately} correct, but that we needed to reexamine our concepts of space and time.
+
+Notice that we do not assume $t=t'$ in Equations 14.5. Each system, $K$ and $K'$, has its own clocks, and we assume that a clock may be located at any point in space. These clocks are all identical, run the same way, and are synchronized. Because the flashbulb goes off when the origins are coincident and the systems move only in the $x_1$-direction with respect to each other, by direct observation we have
+\begin{equation}
+\left.\begin{aligned}
+x_2' &= x_2\\
+x_3' &= x_3
+\end{aligned}\right\}
+\tag{14.6}
+\end{equation}
+At time $t=t'=0$, when the flashbulb goes off, the motion of the origin $O'$ of $K'$ is measured in $K$ to be
+\begin{equation}
+x_1 - vt = 0
+\tag{14.7}
+\end{equation}
+% Source PDF 566
+\origpage{550}%
+and in system $K'$, the motion of $O'$ is
+\begin{equation}
+x_1' = 0
+\tag{14.8}
+\end{equation}
+At time $t=t'=0$ we have $x_1' = x_1 - vt$, but we know that Equation 14.1a is incorrect. Let us assume the next simplest transformation, namely,
+\begin{equation}
+x_1' = \gamma(x_1 - vt)
+\tag{14.9}
+\end{equation}
+where $\gamma$ is some constant that may depend on $v$ and some constants, but not on the coordinates $x_1$, $x_1'$, $t$, or $t'$. Equation 14.9 is a linear equation and assures us that each event in $K$ corresponds to one and only one event in $K'$. This additional assumption in our derivation will be vindicated if we can produce a transformation that is consistent with \emph{all} the experimental results. Notice that $\gamma$ must normally be very close to 1 to be consistent with the classical results discussed in earlier chapters.
+
+We can use the preceding arguments to describe the motion of the origin $O$ of system $K$ in both $K$ and $K'$ to also determine
+\begin{equation}
+x_1 = \gamma'(x_1' + vt')
+\tag{14.10}
+\end{equation}
+where we only have to change the relative velocities of the two systems.
+
+Postulate I demands that the laws of physics be the same in both reference systems such that $\gamma=\gamma'$. By substituting $x_1'$ from Equation 14.9 into Equation 14.10, we can solve the remaining equation for $t'$:
+\begin{equation}
+t' = \gamma t + \frac{x_1}{\gamma v}(1-\gamma^2)
+\tag{14.11}
+\end{equation}
+
+Postulate II demands that the speed of light be measured to be the same in both systems. Therefore, in both systems we have similar equations for the position of the flashbulb light pulse:
+\begin{equation}
+\left.\begin{aligned}
+x_1 &= ct\\
+x_1' &= ct'
+\end{aligned}\right\}
+\tag{14.12}
+\end{equation}
+Algebraic manipulation of Equations 14.9--14.12 gives (see Problem 14-1)
+\begin{equation}
+\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}
+\tag{14.13}
+\end{equation}
+The complete transformation equations can now be written as
+\begin{equation}
+\left.\begin{aligned}
+x_1' &= \frac{x_1 - vt}{\sqrt{1 - v^2/c^2}}\\
+x_2' &= x_2\\
+x_3' &= x_3\\
+t' &= \frac{t - \dfrac{vx_1}{c^2}}{\sqrt{1 - v^2/c^2}}
+\end{aligned}\right\}
+\tag{14.14}
+\end{equation}
+These equations are known as the Lorentz (or Lorentz-Einstein) transformation in honor of the Dutch physicist H. A. Lorentz, who first showed that the
+% Source PDF 567
+\origpage{551}%
+equations are necessary so that the laws of electromagnetism have the same form in all inertial reference frames. Einstein showed that these equations are required for all the laws of physics.
+
+The inverse transformation can easily be obtained by replacing $v$ by $-v$ and exchanging primed and unprimed quantities in Equations 14.14.
+\begin{equation}
+\left.\begin{aligned}
+x_1 &= \frac{x_1' + vt'}{\sqrt{1 - v^2/c^2}}\\
+x_2 &= x_2'\\
+x_3 &= x_3'\\
+t &= \frac{t' + \dfrac{vx_1'}{c^2}}{\sqrt{1 - v^2/c^2}}
+\end{aligned}\right\}
+\tag{14.15}
+\end{equation}
+As required, these equations reduce to the Galilean equations (Equations 14.1) when $v\to0$ (or when $c\to\infty$).
+
+In electrodynamics, the fields propagate with the speed of light, so Galilean transformations are never allowed. Indeed, the fact that the electrodynamic field equations (\textbf{Maxwell's equations}) are not covariant to Galilean transformations was a main factor in the realization of the need for a new theory. It seems rather extraordinary that Maxwell's equations, which are a complete set of equations for the electromagnetic field and are \emph{covariant to Lorentz transformations,} were deduced from experiment long before the advent of relativity theory.
+
+The velocities measured in each of the systems are denoted by $u$.
+\begin{equation}
+\left.\begin{aligned}
+u_i &= \frac{dx_i}{dt}\\
+u_i' &= \frac{dx_i'}{dt'}
+\end{aligned}\right\}
+\tag{14.16}
+\end{equation}
+Using Equations 14.14, we determine
+\begin{align}
+u_1' &= \frac{dx_1'}{dt'} = \frac{dx_1 - v\,dt}{dt - \dfrac{v}{c^2}dx_1} \notag\\
+u_1' &= \frac{u_1 - v}{1 - \dfrac{u_1v}{c^2}}
+\tag{14.17a}
+\end{align}
+Similarly, we determine
+\begin{align}
+u_2' &= \frac{u_2}{\gamma\left(1 - \dfrac{u_1v}{c^2}\right)}
+\tag{14.17b}\\
+u_3' &= \frac{u_3}{\gamma\left(1 - \dfrac{u_1v}{c^2}\right)}
+\tag{14.17c}
+\end{align}
+% Source PDF 568
+\origpage{552}%
+Now we can determine whether Postulate II is satisfied directly. An observer in system $K$ measures the speed of the light pulse from the flashbulb to be $u_1=c$ in the $x_1$-direction. From Equation 14.17a, an observer in $K'$ measures
+\[
+u_1' = \frac{c-v}{1-\dfrac{v}{c}} = c\left(\frac{c-v}{c-v}\right) = c
+\]
+as required by Postulate II, independent of the relative system speed $v$.
+
+\begin{example}{14.1}
+Determine the relativistic length contraction\fn{The contraction of length in the direction of motion was proposed by G. F. FitzGerald (1851--1901) in 1892 as a possible explanation of the Michelson-Morley ether-drift experiment. This hypothesis was adopted almost immediately by Lorentz, who proceeded to apply it in his theory of electrodynamics.} using the Lorentz transformation.
+\solution
+Consider a rod of length $l$ lying along the $x_1$-axis of an inertial frame $K$. An observer in system $K'$ moving with uniform speed $v$ along the $x_1$-axis (as in Figure~14-1) measures the length of the rod in the observer's own coordinate system by determining \emph{at a given instant of time $t'$} the difference in the coordinates of the ends of the rod, $x_1'(2)-x_1'(1)$. According to the transformation equations (Equations 14.14),
+\begin{equation}
+x_1'(2) - x_1'(1) = \frac{[x_1(2)-x_1(1)] - v[t(2)-t(1)]}{\sqrt{1-v^2/c^2}}
+\tag{14.18}
+\end{equation}
+where $x_1(2)-x_1(1)=l$. Note that times $t(2)$ and $t(1)$ are the times in the $K$ system at which the observations are made; they do not correspond to the instants in $K'$ at which the observer measures the rod. In fact, because $t'(2)=t'(1)$, Equations 14.14 give
+\[
+t(2) - t(1) = [x_1(2)-x_1(1)]\frac{v}{c^2}
+\]
+The length $l'$ as measured in the $K'$ system is therefore
+\[
+l' = x_1'(2) - x_1'(1)
+\]
+Equation 14.18 now becomes
+\begin{equation}
+\text{length contraction}\qquad\boxed{l' = l\sqrt{1-v^2/c^2}}
+\tag{14.19}
+\end{equation}
+and, to a stationary observer in $K$, objects in $K'$ also appear contracted. Thus, to an observer in motion relative to an object, the dimensions of objects are contracted by a factor $\sqrt{1-\beta^2}$ in the direction of motion, in which $\beta\equiv v/c$.
+\end{example}
+
+An interesting consequence of the FitzGerald-Lorentz contraction of length was reported in 1959 by James Terrell.\fn{J. Terrell, \emph{Phys. Rev.} \textbf{116,} 1041 (1959).} Consider a cube of side $l$ moving with uniform velocity $\vect{v}$ with respect to an observer some distance away. Figure~14-2a
+% Source PDF 569
+\origpage{553}%
+shows the projection of the cube on the plane containing the velocity vector $\vect{v}$ and the observer. The cube moves with its side $AB$ perpendicular to the observer's line of sight. We wish to determine what the observer ``sees''; that is, at a given instant of time in the observer's rest frame, we wish to determine the relative orientation of the corners $A$, $B$, $C$, and $D$. The traditional view (which went unquestioned for more than 50 years!) was that the only effect is a foreshortening of the sides $AB$ and $CD$ such that the observer sees a distorted tube of height $l$ but of length $l\sqrt{1-\beta^2}$. Terrell pointed out that this interpretation overlooks certain facts: For light from corners $A$ and $D$ to reach the observer at the same instant, the light from $D$, which must travel a distance $l$ farther than that from $A$, must have been emitted when corner $D$ was at position $E$. The length $DE$ is equal to $(l/c)v = l\beta$. Therefore, the observer sees not only face $AB$, which is perpendicular to the line of sight, but also face $AD$, which is \emph{parallel} to the line of sight. Also, the length of the side $AB$ is foreshortened in the normal way to $l\sqrt{1-\beta^2}$. The net result (Figure~14-2b) corresponds exactly to the view the observer would have if the cube were rotated through an angle $\sin^{-1}\beta$. Therefore, the cube is not distorted; it undergoes an \emph{apparent} rotation. Similarly, the customary statement\fn{See, for example, Joos and Freeman (Jo50, p.~242).} that a moving sphere appears as an ellipsoid is incorrect; it appears still as a sphere.\fn{An interesting discussion of apparent rotations at high velocity is given by V. F. Weisskopf, \emph{Phys. Today} \textbf{13,} no.~9, 24 (1960), reprinted in Am63.} Computers can be used to show extremely interesting results of the type\fn{See also an interesting website at the Australian National University, \url{www.anu.edu.au/Physics/Searle/index.html}, Antony C. Searle (2003) and an article by M. C. Chang, F. Lai, and W. C. Chen, \emph{ACM Transactions on Graphics} \textbf{15,} No.~4, 265 (1996).} we have been discussing (Figure~14-3).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-02}
+  \figcaption{14-2}{(a) An observer far away sees a cube of sides $l$ at rest in system $K$. (b) Terrell pointed out that surprisingly, the same cube appears to be rotated if it is moving to the right with velocity $\mathbf{v}$ relative to system $K$.}
+\end{figure}
+
+% Source PDF 570
+\origpage{554}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-03}
+  \figcaption{14-3}{An array of rectangular bars is seen from above at rest in the figure on the left. In the right figure the bars are moving to the right with $v = 0.9c$. The bars appear to contract and rotate. Quoted from P.-K. Hsiung and R.H.P. Dunn, see \emph{Science News} \textbf{137,} 232 (1990).}
+\end{figure}
+
+\begin{example}{14.2}
+Use the Lorentz transformation to determine the time dilation effect.
+\solution
+Consider a clock fixed at a certain position $(x_1)$ in the $K$ system that produces signal indications with the interval
+\[
+\Delta t = t(2) - t(1)
+\]
+According to the Lorentz transformation (Equations 14.14), an observer in the moving system $K'$ measures a time interval $\Delta t'$ (on the same clock) of
+\begin{align*}
+\Delta t' &= t'(2) - t'(1)\\
+&= \frac{\left[t(2) - \dfrac{vx_1(2)}{c^2}\right] - \left[t(1) - \dfrac{vx_1(1)}{c^2}\right]}{\sqrt{1-v^2/c^2}}
+\end{align*}
+Because $x_1(2)=x_1(1)$ and because the clock is fixed in the $K$ system, we have
+\begin{gather}
+\Delta t' = \frac{t(2)-t(1)}{\sqrt{1-v^2/c^2}} \notag\\[1ex]
+\boxed{\Delta t' = \frac{\Delta t}{\sqrt{1-v^2/c^2}}}
+\tag{14.20}
+\end{gather}
+Thus, to an observer in motion relative to the clock, the time intervals appear to be lengthened. This is the origin of the phrase ``moving clocks run more slowly.'' Because the measured time interval on the moving clock is lengthened, the clock actually ticks slower. Notice that the clock is fixed in the $K$ system, $x_1(1)=x_1(2)$, but not in the $K'$ system, $x_1'(1)\neq x_1'(2)$.
+\end{example}
+
+% Source PDF 571
+\origpage{555}%
+The argument in the previous example can be reversed and the clock fixed in the $K'$ system. The same result occurs; moving clocks run slower. The effect is called \textbf{time dilation.} It is important to note that the physical system is unimportant. The same effect occurs for a tuning fork, an hourglass, a quartz crystal, and a heartbeat. The problem is one of simultaneity. Events simultaneous in one system may not be simultaneous in another one moving with respect to the first. The same clock may be viewed from $n$ different reference frames and found to be running at $n$ different rates, simultaneously. Space and time are intricately interwoven. We shall return to this point later.
+
+The time measured on a clock fixed in a system present at two events is called the \textbf{proper time} and given the symbol $\tau$. For example, $\Delta t=\Delta\tau$ when a clock fixed in system $K$ is present for both events, $x_i(1)$ and $x_i(2)$. Equation 14.20 becomes
+\begin{equation}
+\Delta t' = \gamma\,\Delta\tau
+\tag{14.21}
+\end{equation}
+Notice that the proper time is always the minimum measurable time difference between two events. Moving observers always measure a longer time period.
+
+\section{Experimental Verification of the Special Theory}
+
+The special theory of relativity explains the difficulties existing before 1900 with optics and electromagnetism. For example, the problems with stellar aberration and the Michelson-Morley experiment are solved by assuming no ether but requiring the Lorentz transformation.
+
+But what about the new startling predictions of the special theory---length contraction and time dilation? These topics are addressed every day in the accelerator laboratories of nuclear and particle physics, where particles are accelerated to speeds close to that of light, and relativity must be considered. Other experiments can be performed with natural phenomena. We examine two of these.
+
+\par\bigskip\noindent{\large\bfseries Muon Decay}\par\nobreak\smallskip\noindent
+When cosmic rays enter the earth's outer atmosphere, they interact with particles and create cosmic showers. Many of the particles in these showers are $\pi$-mesons, which decay to other particles called muons. Muons are also unstable and decay according to the radioactive decay law, $N=N_0\exp(-0.693\,t/t_{1/2})$, where $N_0$ and $N$ are the number of muons at time $t=0$ and $t$, respectively, and $t_{1/2}$ is the half-life. However, enough muons reach the earth's surface that we can detect them easily.
+
+Let us assume that we mount a detector on top of a 2,000-m mountain and count the number of muons traveling at a speed near $v=0.98c$. Over a given period of time, we count $10^3$ muons. The half-life of muons is known to be $1.52\times10^{-6}$~s in their own rest frame (system $K'$). We move our detector to sea level and measure the number of muons (having $v=0.98c$) detected during an equal period of time. What do we expect?
+
+% Source PDF 572
+\origpage{556}%
+Determined classically, muons traveling at a speed of $0.98c$ cover the 2,000~m in $6.8\times10^{-6}$~s, and 45 muons should survive the flight from 2,000~m to sea level according to the radioactive decay law. But experimental measurement indicates that 542 muons survive, a factor of 12 more.
+
+This phenomenon must be treated relativistically. The decaying muons are moving at a high speed relative to the experimenters fixed on the earth. We therefore observe the muons' clock to be running slower. In the muons' rest frame, the time period of the muons' flight is not $\Delta t=6.8\times10^{-6}$~s but rather $\Delta t/\gamma$. For $v=0.98c$, $\gamma=5$, so we measure the flight time on a clock at rest in the muons' system to be $1.36\times10^{-6}$~s. The radioactive decay law predicts that 538 muons survive, much closer to our measurement and within the experimental uncertainties. An experiment similar to this has verified the time dilation prediction.\fn{The experiment was reported by B. Rossi and D. B. Hall in the \emph{Phys. Rev.}, \textbf{59,} 223 (1941). A film entitled ``Time Dilation---An Experiment with $\mu$-Mesons'' by D. H. Frisch and J. H. Smith is available from the Education Development Center; Newton, Mass. See also D. H. Frisch and J. H. Smith, \emph{Am. J. Phys.}, \textbf{31,} 342 (1963).}
+
+\begin{example}{14.3}
+Examine the muon decay just discussed from the perspective of an observer moving with the muon.
+\solution
+The half-life of the muon according to its own clock is $1.52\times10^{-6}$~s. But an observer moving with the muon would not measure the distance from the top of the mountain to sea level to be 2,000~m. According to that observer, the distance would be only 400~m. At a speed of $0.98c$, it takes the muon only $1.36\times10^{-6}$~s to travel the 400~m. An observer in the muon system would predict 538 muons to survive, in agreement with an observer on the earth.
+\end{example}
+
+Muon decay is an excellent example of a natural phenomenon that can be described in two systems moving with respect to each other. One observer sees time dilated and the other observer sees length contracted. Each, however, predicts a result in agreement with experiment.
+
+\par\bigskip\noindent{\large\bfseries Atomic Clock Time Measurements}\par\nobreak\smallskip\noindent
+An even more direct confirmation of special relativity was reported by two American physicists, J. C. Hafele and Richard E. Keating, in 1972.\fn{See J. C. Hafele and Richard E. Keating, \emph{Science}, \textbf{177,} 166--170 (1972).} They used four extremely accurate cesium atomic clocks. Two clocks were flown on regularly scheduled commercial jet airplanes around the world, one eastward and one westward; the other two reference clocks stayed fixed on the earth at the U.S. Naval Observatory. A well-defined, hyperfine transition in the ground state of the $^{133}$Cs atom has a frequency of 9,192,631,770~Hz and can be used as an accurate measurement of a time period.
+
+% Source PDF 573
+\origpage{557}%
+The time measured on the two moving clocks was compared with that of the two reference clocks. The eastward trip lasted 65.4 hours with 41.2 flight hours. The westward trip, a week later, took 80.3 hours with 48.6 flight hours. The predictions are complicated by the rapid rotation of the earth and by a gravitational effect from the general theory of relativity.
+
+We can gain some insight to the expected effect by neglecting the corrections and calculating the time difference as if the earth were not rotating. The circumference of the earth is about $4\times10^7$~m, and a typical jet airplane speed is almost 300~m/s. A clock fixed on the ground measures a flight time $T_0$ of
+\begin{equation}
+T_0 = \frac{4\times10^7\,\text{m}}{300\ \text{m/s}} = 1.33\times10^5\,\text{s}\,({\approx}\ 37\ \text{hr})
+\tag{14.22}
+\end{equation}
+Because the moving clock runs more slowly, the observer on the earth would say that the moving clock measures only $T = T_0\sqrt{1-\beta^2}$. The time difference is
+\begin{equation}
+\left.\begin{aligned}
+\Delta T &= T_0 - T = T_0\bigl(1-\sqrt{1-\beta^2}\bigr)\\
+&\approx \frac{1}{2}\,\beta^2 T_0
+\end{aligned}\right.
+\tag{14.23}
+\end{equation}
+where only the first and second terms of the power series expansion for $\sqrt{1-\beta^2}$ are kept because $\beta^2$ is so small.
+\begin{equation}
+\left.\begin{aligned}
+\Delta T &= \frac{1}{2}\left(\frac{300\ \text{m/s}}{3\times10^8\ \text{m/s}}\right)^{2}(1.33\times10^5\ \text{s})\\
+&= 6.65\times10^{-8}\,\text{s} = 66.5\ \text{ns}
+\end{aligned}\right.
+\tag{14.24}
+\end{equation}
+This time difference is greater than the uncertainty of the measurement. Notice that in this case, the clock left on the earth actually measures more time in seconds than the moving clock. This seems at variance with our earlier comments (see Equation~14.21 and discussion). But the time period referred to in Equation~14.21 is the time between two ticks, in this case, a transition in $^{133}$Cs, which we measure in seconds. It is easy to remember that moving clocks run more slowly, so that in seconds the measured time difference involves fewer ticks and, according to the definition of a second, fewer seconds.
+
+The actual predictions and observations for the time difference are
+\begin{center}
+\small
+\begin{tabular}{@{}l@{\hspace{3em}}c@{\hspace{3em}}c@{}}
+\toprule
+\textbf{Travel} & \textbf{Predicted} & \textbf{Observed}\\
+\midrule
+Eastward & $-40\pm23$ ns & $-59\pm10$ ns\\
+Westward & $275\pm21$ ns & $273\pm7$ ns\\
+\bottomrule
+\end{tabular}
+\end{center}
+Again, the special theory of relativity is verified within the experimental uncertainties. A negative sign indicates that the time on the moving clock is less than the earth reference clock. The moving clocks lost time (ran slower) during the eastward trip and gained time (ran faster) during the westward trip. This difference is caused by the rotation of the earth, indicating that the flying clocks actually ticked faster or slower than the reference clocks on the earth. The overall posi-
+% Source PDF 574
+\origpage{558}%
+tive time difference is a result of the gravitational potential effect (which we do not discuss here).
+
+We have only briefly described two of the many experiments that have verified the special theory of relativity. There are no known experimental measurements that are inconsistent with the special theory of relativity. Einstein's work in this regard has so far withstood the test of time.
+
+\section{Relativistic Doppler Effect}
+
+The Doppler effect in sound is represented by an increased pitch of sound as a source approaches a receiver and a decrease of pitch as the source recedes. The change in frequency of the sound depends on whether the source or receiver is moving. This effect seems to violate Postulate~I of the theory of relativity until we realize that there is a special frame for sound waves because there is a medium (e.g., air or water) in which the waves travel. In the case of light, however, there is no such medium. Only relative motion of source and receiver is meaningful in this context, and we should therefore expect some differences in the relativistic Doppler effect for light from the normal Doppler effect of sound.
+
+Consider a source of light (e.g., a star) and a receiver approaching one another with relative speed $v$ (Figure~14-4a). First, consider the receiver fixed in system $K$ and the light source in system $K'$ moving toward the receiver with speed $v$. During time $\Delta t$ as measured by the receiver, the source emits $n$ waves. During that time $\Delta t$, the total distance between the front and rear of the waves is
+\begin{equation}
+\text{length of wave train} = c\Delta t - v\Delta t
+\tag{14.25}
+\end{equation}
+The wavelength is then
+\begin{equation}
+\lambda = \frac{c\Delta t - v\Delta t}{n}
+\tag{14.26}
+\end{equation}
+and the frequency is
+\begin{equation}
+\nu = \frac{c}{\lambda} = \frac{cn}{c\Delta t - v\Delta t}
+\tag{14.27}
+\end{equation}
+According to the source, it emits $n$ waves of frequency $\nu_0$ during the proper time $\Delta t'$:
+\begin{equation}
+n = \nu_0\Delta t'
+\tag{14.28}
+\end{equation}
+This proper time $\Delta t'$ measured on a clock in the source system is related to the time $\Delta t$ measured on a clock fixed in system $K$ of the receiver by
+\begin{equation}
+\Delta t' = \frac{\Delta t}{\gamma}
+\tag{14.29}
+\end{equation}
+The clock moving with the source measures the proper time, because it is present at both the beginning and end of the waves.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-04}
+  \figcaption{14-4}{(a) An observer in system $K$ sees light coming from a source fixed in system $K'$. System $K'$ is moving toward the observer with speed $v$. The frequency of the light is observed in $K$ to be increased over the value observed in $K'$. (b) When system $K'$ is moving away from the observer, the frequency of the light decreases (the wavelength increases). This is the source of the term \emph{redshifted.}}
+\end{figure}
+
+% Source PDF 575
+\origpage{559}%
+Substituting Equation~14.29 into Equation~14.28, which in turn is substituted for $n$ in Equation~14.27, gives
+\begin{equation}
+\left.\begin{aligned}
+\nu &= \frac{1}{(1-v/c)}\,\frac{\nu_0}{\gamma}\\
+&= \frac{\sqrt{1-v^2/c^2}}{1-v/c}\,\nu_0
+\end{aligned}\right.
+\tag{14.30}
+\end{equation}
+which can be written as
+\begin{equation}
+\nu = \frac{\sqrt{1+\beta}}{\sqrt{1-\beta}}\,\nu_0\quad\text{source and receiver approaching}
+\tag{14.31}
+\end{equation}
+It is left for the reader (Problem~14-14) to show that Equation~14.31 is also valid when the source is fixed and the receiver approaches it with speed $v$.
+
+Next, we consider the case in which the source and receiver recede from each other with velocity $v$ (Figure~14-4b). The derivation is similar to the one
+% Source PDF 576
+\origpage{560}%
+just presented---with one small exception. In Equation~14.25, the distance between the beginning and end of the waves becomes
+\begin{equation}
+\text{length of wave train} = c\Delta t + v\Delta t
+\tag{14.32}
+\end{equation}
+This change in sign is propagated through Equations~14.30 and 14.31, giving
+\begin{align}
+\nu &= \frac{\sqrt{1-v^2/c^2}}{1+v/c}\,\nu_0 \notag\\
+\nu &= \frac{\sqrt{1-\beta}}{\sqrt{1+\beta}}\,\nu_0\quad\text{source and receiver receding}
+\tag{14.33}
+\end{align}
+Equations~14.31 and 14.33 can be combined into one equation,
+\begin{equation}
+\nu = \frac{\sqrt{1+\beta}}{\sqrt{1-\beta}}\,\nu_0\quad\text{relativistic Doppler effect}
+\tag{14.34}
+\end{equation}
+if we agree to use a $+$ sign for $\beta\,(+v/c)$ when the source and receiver are approaching each other and a $-$ sign for $\beta$ when they are receding.
+
+The relativistic Doppler effect is important in astronomy. Equation~14.34 indicates that, if the source is receding at high speed from an observer, then a lower frequency (or longer wavelength) is observed for certain spectral lines or characteristic frequencies. This is the origin of the term \emph{red shift;} the wavelengths of visible light are shifted toward longer wavelengths (red) if the source is receding from us. Astronomical observations indicate that the universe is expanding. The farther away a star is, the faster it appears to be moving away (or the greater its red shift). These data are consistent with the ``big bang'' origin of the universe, which is estimated to have occurred some 13 billion years ago.
+
+\begin{example}{14.4}
+During a spaceflight to a distant star, an astronaut and her twin brother on the earth send radio signals to each other at annual intervals. What is the frequency of the radio signals each twin receives from the other during the flight to the star if the astronaut is moving at $v = 0.8c$? What is the frequency during the return flight at the same speed?
+\solution
+We use Equation~14.34 to determine the frequency of radio signals that each receives from the other. The frequency $\nu_0 = 1$ signal/year. On the leg of the trip away from the earth, $\beta = -0.8$ and Equation~14.34 gives
+\begin{align*}
+\nu &= \frac{\sqrt{1-0.8}}{\sqrt{1+0.8}}\,\nu_0\\
+&= \frac{\nu_0}{3}
+\end{align*}
+The radio signals are received once every 3 years.
+% Source PDF 577
+\origpage{561}%
+
+On the return trip, however, $\beta = +0.8$ and Equation~14.34 gives $\nu = 3\nu_0$, so the radio signals are received every 4 months. In this way, the twin on the earth can monitor the progress of his astronaut twin.
+\end{example}
+
+\section{Twin Paradox}
+
+Consider twins who choose different career paths. Mary becomes an astronaut, and Frank decides to be a stockbroker. At age 30, Mary leaves on a mission to a planet in a nearby star's system. Mary will have to travel at a high speed to reach the planet and return. According to Frank, Mary's biological clock will tick more slowly during her trip, so she will age more slowly. He expects Mary to look and appear younger than he does when she returns. According to Mary, however, Frank will appear to be moving rapidly with respect to her system, and she thinks Frank will be younger when she returns. This is the paradox. Which twin, if either, is younger when \underline{M}ary (the \underline{m}oving twin) returns to the earth where \underline{F}rank (the \underline{f}ixed twin) has remained? Because the two expectations are so contradictory, doesn't Nature have a way to prove they will be the same age?
+
+This paradox has existed almost since Einstein first published his special theory of relativity. Variations of the argument have been presented many times. The correct answer is that Mary, the astronaut, will return younger than her twin brother, Frank, who remains busy on Wall Street. The correct analysis is as follows. According to Frank, Mary's spaceship blasts off and quickly reaches a coasting speed of $v = 0.8c$, travels a distance of 8~ly (ly $=$ a light year, the distance light travels in 1~year) to the planet, and quickly decelerates for a short visit to the planet. The acceleration and deceleration times are negligible compared with the total travel time of 10~years to the planet. The return trip also takes 10~years, so on Mary's return to Earth, Frank will be $30+10+10 = 50$ years old. Frank calculates that Mary's clock is ticking slower and that each leg of the trip takes only $10\sqrt{1-0.8^2} = 6$ years. Mary therefore is only $30+6+6 = 42$ years old when she returns. Frank's clock is (almost) in an inertial system.
+
+When Mary performs the time measurements on her clock, they may be invalid according to the special theory because her system is not in an inertial frame of reference moving at a constant speed with respect to the earth. She accelerates and decelerates at both the earth and the planet, and to make valid time measurements to compare with Frank's clock, she must account for this acceleration and deceleration. The instantaneous rate of Mary's clock is still given by Equation~14.20, because the instantaneous rate is determined by the instantaneous speed $v$.\fn{See the clock hypothesis of W. Rindler (Ri82, p.~31).} Thus, there is no paradox if we obey the two postulates of the
+% Source PDF 578
+\origpage{562}%
+special theory. It is also clear which twin is in the inertial frame of reference. Mary will actually feel the forces of acceleration and deceleration. Frank feels no such forces. When Mary returns home, her twin brother has invested her 20~years of salary, making her a rich woman at the young age of 42. She was paid a 20-year salary for a job that took her only 12~years!
+
+\begin{example}{14.5}
+Mary and Frank send radio signals to each other at 1-year intervals after she leaves Earth. Analyze the times of receipt of the radio messages.
+\solution
+In Example~14.4, we calculated that such radio signals are received every 3~years on the trip out and every $\frac{1}{3}$~year on the trip back. First, we examine the signals Mary receives from Frank. During the 6-year trip to the planet, Mary receives only two radio messages, but on the 6-year return trip, she receives eighteen signals, so she correctly concludes that her twin brother Frank has aged 20~years and is now 50~years old.
+
+In Frank's system, Mary's trip to the planet takes 10~years. By the time Mary reaches the planet, Frank receives $10/3$ signals (i.e., three signals plus one-third of the time to the next one). However, Frank continues to receive a signal every 3~years for the 8~years it takes the last signal Mary sends when she reaches the planet to travel to Frank. Thus, Frank receives signals every 3~years for 8~more years (total of 18~years) for a total of six radio signals from the period of travel to the planet. Frank has no way of knowing that Mary has stopped and turned around until the radio message, which takes 8~years, is received. Of the remaining 2~years of Mary's journey according to Frank ($20-18 = 2$), Frank receives signals every $\frac{1}{3}$~year, or six more signals. Frank correctly determines that Mary has aged $6+6 = 12$ years during her journey because he receives a total of 12 signals.
+
+Thus, both twins agree about their own ages and about each other's. Mary is 42 and Frank is 50~years old.
+\end{example}
+
+\section{Relativistic Momentum}
+
+Newton's Second Law, $\vect{F} = d\vect{p}/dt$, is covariant under a Galilean transformation. Therefore, we do not expect it to keep its form under a Lorentz transformation. We can foresee difficulties with Newton's laws and the conservation laws unless we make some necessary changes. According to Newton's Second Law, for example, an acceleration at high speeds might cause a particle's velocity to exceed $c$, an impossible condition according to the special theory of relativity.
+
+We begin by examining the conservation of linear momentum in a force-free (no external forces) collision. There are no accelerations. Observer A at rest in system $K$ holds a ball of mass $m$, as does observer $B$ in system $K'$ moving to
+% Source PDF 579
+\origpage{563}%
+the right with relative speed $v$ with respect to system $K$, as in Figure~14-1. The two observers throw their (identical) balls along their respective $x_2$-axes, which results in a perfectly elastic collision. The collision, according to observers in the two systems, is shown in Figure~14-5. Each observer measures the speed of his or her ball to be $u_0$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-05}
+  \figcaption{14-5}{Observer A, at rest in fixed system $K$, throws a ball straight up in system $K$. Observer B, at rest in system $K'$, which is moving to the right with velocity $\vect{v}$, throws a ball straight down so that the two balls collide. (a)~The collision according to observer A in system $K$. (b)~The collision according to observer B in system $K'$. Each observer measures the speed of his or her ball to be $u_0$. We examine the linear momentum of the ball.}
+\end{figure}
+
+We first examine the conservation of momentum according to system $K$. The velocity of the ball thrown by observer A has components
+\begin{equation}
+\left.\begin{aligned}
+u_{A1} &= 0\\
+u_{A2} &= u_0
+\end{aligned}\right\}
+\tag{14.35}
+\end{equation}
+The momentum of ball A is in the $x_2$-direction:
+\begin{equation}
+p_{A2} = mu_0
+\tag{14.36}
+\end{equation}
+The collision is perfectly elastic, so the ball returns down with speed $u_0$. The change in momentum observed in system $K$ is
+\begin{equation}
+\Delta p_{A2} = -2mu_0
+\tag{14.37}
+\end{equation}
+Does Equation~14.37 also represent the change in momentum of the ball thrown by observer B in the moving system $K'$? We use the inverse velocity transformation of Equations~14.17 (i.e., we interchange primes and unprimes and let $v\to -v$) to determine
+\begin{equation}
+\left.\begin{aligned}
+u_{\mathrm{B}1} &= v\\
+u_{\mathrm{B}2} &= -u_0\sqrt{1-v^2/c^2}
+\end{aligned}\right\}
+\tag{14.38}
+\end{equation}
+% Source PDF 580
+\origpage{564}%
+where $u'_{\mathrm{B}1} = 0$ and $u'_{\mathrm{B}2} = -u_0$. The momentum of ball B and its change in momentum during the collision become
+\begin{align}
+p_{\mathrm{B}2} &= -mu_0\sqrt{1-v^2/c^2} \tag{14.39}\\
+\Delta p_{\mathrm{B}2} &= +2mu_0\sqrt{1-v^2/c^2} \tag{14.40}
+\end{align}
+Equations~14.37 and 14.40 do not add to zero: \emph{Linear momentum is not conserved according to the special theory if we use the conventions for momentum of classical physics.} Rather than abandoning the law of conservation of momentum, we look for a solution that allows us to retain both it and Newton's Second Law.
+
+As we did for the Lorentz transformation, we assume the simplest possible change. We assume that the classical form of momentum $m\vect{u}$ is multiplied by a constant that may depend on speed $k(u)$:
+\begin{equation}
+\vect{p} = k(u)\,m\vect{u}
+\tag{14.41}
+\end{equation}
+In Example~14.6, we show that the value
+\begin{equation}
+k(u) = \frac{1}{\sqrt{1-u^2/c^2}}
+\tag{14.42}
+\end{equation}
+allows us to retain the conservation of linear momentum. Notice that the \emph{form} of Equation~14.42 is the same as that found for the Lorentz transformation. In fact, the constant $k(u)$ is given the same label: $\gamma$. However, this $\gamma$ contains the speed of the particle $u$, whereas the Lorentz transformation contains the relative speed $v$ between the two inertial reference frames. This distinction must be kept in mind; it often causes confusion.
+
+We can make a plausible calculation for the relativistic momentum if we use the proper time $\tau$ (see Equation~14.21) rather than the normal time $t$. In this case.
+\begin{align}
+\vect{p} &= m\frac{d\vect{x}}{d\tau} = m\frac{d\vect{x}}{dt}\,\frac{dt}{d\tau} \tag{14.43}\\
+&= m\,\frac{d\vect{x}}{dt}\,\frac{1}{\sqrt{1-u^2/c^2}} \tag{14.44}
+\end{align}
+\begin{equation}
+\boxed{\vect{p} = \frac{m\vect{u}}{\sqrt{1-u^2/c^2}} = \gamma m\vect{u}}\quad\text{relativistic momentum}
+\tag{14.45}
+\end{equation}
+where we retain $\vect{u} = d\vect{x}/dt$ as used classically. Although all observers do not agree as to $d\vect{x}/dt$, they do agree as to $d\vect{x}/d\tau$, where the proper time $d\tau$ is measured by the moving object itself. The relation $dt/d\tau$ is obtained from Equation~14.21, where the speed $u$ has been used in $\gamma$ to represent the speed of a reference frame fixed in the object that is moving with respect to a fixed frame.
+
+Equation~14.45 is our new definition of momentum, called \textbf{relativistic momentum.} Notice that it reduces to the classical result for small values of $u/c$. It was fashionable in past years to call the mass in Equation~14.45 the \textbf{rest mass} $m_0$ and to call the term
+\begin{equation}
+m = \frac{m_0}{\sqrt{1-u^2/c^2}}\quad\textbf{(old-fashioned notation)}
+\tag{14.46}
+\end{equation}
+% Source PDF 581
+\origpage{565}%
+the \textbf{relativistic mass.} The term \emph{rest mass} resulted from Equation~14.46 when $u = 0$, and the classical form of momentum was thus retained: $\vect{p} = m\vect{u}$. Scientists spoke of the mass increasing at high speeds. We prefer to keep the concept of mass as an invariant, intrinsic property of an object. The use of the two terms \emph{relativistic} and \emph{rest mass} is now considered old-fashioned, although the terms are still sometimes used. \emph{We always refer to the mass $m$, which is the same as the rest mass.} The use of relativistic mass often leads to mistakes when using classical expressions.
+
+\begin{example}{14.6}
+Show that linear momentum is conserved in the $x_2$-direction for the collision shown in Figure~14-5 if relativistic momentum is used.
+\solution
+We can modify the classical expressions for momentum already obtained for the two balls. The momentum for ball A becomes (from Equation~14.36)
+\begin{equation}
+p_{\mathrm{A}2} = \frac{mu_0}{\sqrt{1-u_0^2/c^2}}
+\tag{14.47}
+\end{equation}
+and
+\begin{equation}
+\Delta p_{\mathrm{A}2} = \frac{-2mu_0}{\sqrt{1-u_0^2/c^2}}
+\tag{14.48}
+\end{equation}
+Before modifying Equation~14.39 for the momentum of ball B, we must first find the speed of ball B as measured in system $K$. We use Equation~14.38 to determine
+\begin{equation}
+\left.\begin{aligned}
+u_{\mathrm{B}} &= \sqrt{u_{\mathrm{B}1}^2 + u_{\mathrm{B}2}^2}\\
+&= \sqrt{v^2 + u_0^2(1-v^2/c^2)}
+\end{aligned}\right.
+\tag{14.49}
+\end{equation}
+The momentum $p_{\mathrm{B}2}$ is found by modifying Equation~14.39:
+\[
+p_{\mathrm{B}2} = -mu_0\gamma\sqrt{1-v^2/c^2}
+\]
+where
+\begin{align}
+\gamma &= \frac{1}{\sqrt{1-u_{\mathrm{B}}^2/c^2}} \notag\\
+p_{\mathrm{B}2} &= \frac{-mu_0\sqrt{1-v^2/c^2}}{\sqrt{1-u_{\mathrm{B}}^2/c^2}} \tag{14.50}
+\end{align}
+Using $u_{\mathrm{B}}$ from Equation~14.49 gives
+\begin{align}
+p_{\mathrm{B}2} &= \frac{-mu_0\sqrt{1-v^2/c^2}}{\sqrt{(1-u_0^2/c^2)(1-v^2/c^2)}} \notag\\
+&= \frac{-mu_0}{\sqrt{1-u_0^2/c^2}} \tag{14.51}\\
+\Delta p_{\mathrm{B}2} &= \frac{+2mu_0}{\sqrt{1-u_0^2/c^2}} \tag{14.52}
+\end{align}
+% Source PDF 582
+\origpage{566}%
+Equations~14.48 and 14.52 add to zero, as required for the conservation of linear momentum.
+\end{example}
+
+\section{Energy}
+
+With a new definition of linear momentum (Equation~14.45) in hand, we turn our attention to energy and force. We keep our former definition (Equation~2.86) of kinetic energy as being the work done on a particle. The work done is defined in Equation~2.84 to be
+\begin{equation}
+W_{12} = \int_1^2 \vect{F}\cdot d\vect{r} = T_2 - T_1
+\tag{14.53}
+\end{equation}
+Equation~2.2 for Newton's Second Law is modified to account for the new definition of linear momentum:
+\begin{equation}
+\vect{F} = \frac{d\vect{p}}{dt} = \frac{d}{dt}(\gamma m\vect{u})
+\tag{14.54}
+\end{equation}
+If we start from rest, $T_1 = 0$, and the velocity $\vect{u}$ is initially along the direction of the force.
+\begin{align}
+W = T &= \int\frac{d}{dt}(\gamma m\vect{u})\cdot\vect{u}\,dt \tag{14.55}\\[1ex]
+&= m\int_0^u u\,d(\gamma u) \tag{14.56}
+\end{align}
+Equation~14.56 is integrated by parts to obtain
+\begin{align}
+T &= \gamma mu^2 - m\int_0^u \frac{u\,du}{\sqrt{1-u^2/c^2}} \notag\\
+&= \gamma mu^2 + mc^2\sqrt{1-u^2/c^2}\,\Big|_0^u \notag\\
+&= \gamma mu^2 + mc^2\sqrt{1-u^2/c^2} - mc^2 \tag{14.57}
+\end{align}
+With algebraic manipulation, Equation~14.57 becomes
+\begin{equation}
+\boxed{T = \gamma mc^2 - mc^2}\quad\text{relativistic kinetic energy}
+\tag{14.58}
+\end{equation}
+Equation~14.58 seems to resemble in no way our former result for kinetic energy, $T = \frac{1}{2}mu^2$. However, Equation~14.58 must reduce to $\frac{1}{2}mu^2$ for small values of velocity.
+
+% Source PDF 583
+\origpage{567}%
+\begin{example}{14.7}
+Show that Equation~14.58 reduces to the classical result for small speeds, $u \ll c$.
+\solution
+The first term of Equation~14.58 can be expanded in a power series:
+\begin{align}
+T &= mc^2(1-u^2/c^2)^{-1/2} - mc^2 \notag\\
+&= mc^2\left(1 + \frac{1}{2}\,\frac{u^2}{c^2} + \cdots\right) - mc^2 \tag{14.59}
+\end{align}
+where all terms of power $(u/c)^4$ or greater are neglected because $u \ll c$.
+\begin{align}
+T &= mc^2 + \frac{1}{2}mu^2 - mc^2 \notag\\
+&= \frac{1}{2}mu^2 \tag{14.60}
+\end{align}
+which is the classical result.
+\end{example}
+
+It is important to note that neither $\frac{1}{2}mu^2$ nor $\frac{1}{2}\gamma mu^2$ gives the correct relativistic value for the kinetic energy.
+
+The term $mc^2$ in Equation~14.58 is called the \textbf{rest energy} and is denoted by $E_0$.
+\begin{equation}
+\boxed{E_0 \equiv mc^2}\quad\text{rest energy}
+\tag{14.61}
+\end{equation}
+Equation~14.58 is rewritten
+\[
+\gamma mc^2 = T + mc^2
+\]
+Thus,
+\begin{equation}
+E = T + E_0
+\tag{14.62}
+\end{equation}
+where
+\begin{equation}
+\boxed{E \equiv \gamma mc^2 = T + E_0}\quad\text{total energy}
+\tag{14.63}
+\end{equation}
+The total energy, $E = \gamma mc^2$, is defined as the sum of kinetic energy and the rest energy. Equations~14.58--14.63 are the origin of Einstein's famous relativistic result of the equivalence of mass and energy (energy $= mc^2$). These equations are consistent with this interpretation. Note that when a body is not in motion ($u = 0 = T$), Equation~14.63 indicates that the total energy is equal to the rest energy.
+
+If mass is simply another form of energy, then we must combine the classical conservation laws of mass and energy into one conservation law of mass-energy represented by Equation~14.63. This law is easily demonstrated in the atomic nucleus, where the mass of constituent particles is converted to the energy that binds the individual particles together.
+
+% Source PDF 584
+\origpage{568}%
+\begin{example}{14.8}
+Use the atomic masses of the particles involved to calculate the binding energy of a deuteron.
+\solution
+A deuteron is composed of a neutron and a proton. We use atomic masses, because the electron masses cancel.
+\begin{align*}
+\text{mass of neutron} &= 1.008665\ \text{u}\\
+\text{mass of proton (${}^1$H)} &= \underline{1.007825\ \text{u}}\\
+\text{sum} &= 2.016490\ \text{u}\\
+\text{mass of deuteron (${}^2$H)} &= 2.014102\ \text{u}\\
+\text{difference} &= 0.002388\ \text{u}
+\end{align*}
+This difference in mass-energy is equal to the binding energy holding the neutron and proton together as a deuteron. The mass units are atomic mass units (u), which can be converted to kilograms if necessary. However, the conversion of mass to energy is facilitated by the well-known relation between mass and energy:
+\begin{equation}
+1\ \text{u}c^2 = 931.5\ \text{MeV}
+\tag{14.64}
+\end{equation}
+The binding energy of the deuteron is therefore
+\[
+0.002388\ \text{u}c^2\times 931.5\,\frac{\text{MeV}}{\text{u}c^2} = 2.22\ \text{MeV}
+\]
+Nuclear experiments of the form $\gamma + {}^2\text{H}\longrightarrow \text{n}+\text{p}$ indicate that gamma rays of energy just greater than 2.22~MeV are required to break the deuteron apart into a neutron and a proton. Conversely, when a neutron and proton join at rest to form a deuteron, 2.22~MeV of energy is released in the form of kinetic energy of the deuteron and gamma ray.
+\end{example}
+
+Because physicists believe that momentum is a more fundamental concept than kinetic energy (for example, there is no general law of conservation of kinetic energy), we would like a relation for mass-energy that includes momentum rather than kinetic energy. We begin with Equation 14.45 for momentum:
+\begin{align}
+p &= \gamma m u \notag\\
+p^2c^2 &= \gamma^2m^2u^2c^2 \notag\\
+&= \gamma^2m^2c^4\left(\frac{u^2}{c^2}\right)
+\tag{14.65}
+\end{align}
+It is easy to show that
+\begin{equation}
+\frac{u^2}{c^2} = 1-\frac{1}{\gamma^2}
+\tag{14.66}
+\end{equation}
+% Source PDF 585
+\origpage{569}%
+so Equation 14.65 becomes
+\begin{align*}
+p^2c^2 &= \gamma^2m^2c^4\left(1-\frac{1}{\gamma^2}\right)\\
+&= \gamma^2m^2c^4 - m^2c^4\\
+&= E^2 - E_0^2
+\end{align*}
+\begin{equation}
+\boxed{E^2 = p^2c^2 + E_0^2}
+\tag{14.67}
+\end{equation}
+Equation 14.67 is a very useful kinematic relationship. It relates the total energy of a particle to its momentum and rest energy.
+
+Notice that a photon has no mass, so that Equation 14.67 gives
+\begin{equation}
+E = pc \qquad \text{photon}
+\tag{14.68}
+\end{equation}
+There is no such thing as a photon at rest.
+
+\section{Spacetime and Four-Vectors}
+
+In Section 14.3 (Equation 14.5), we noticed that the quantities
+\[
+\left.\begin{aligned}
+\sum_{j=1}^{3} x_j^2 - c^2t^2 &= 0\\
+\sum_{j=1}^{3} x_j'^2 - c^2t'^2 &= 0
+\end{aligned}\right\}
+\]
+are invariant because the speed of light is the same in all inertial systems in relative motion. Consider two events separated by space and time. In system $K$,
+\begin{align*}
+\Delta x_i &= x_i(\text{event 2}) - x_i(\text{event 1})\\
+\Delta t &= t(\text{event 2}) - t(\text{event 1})
+\end{align*}
+The interval $\Delta s^2$ is invariant in all inertial systems in relative motion (see Problem 14-34):
+\begin{gather}
+\Delta s^2 = \sum_{j=1}^{3}(\Delta x_j)^2 - c^2\Delta t^2
+\tag{14.69}\\[1ex]
+\Delta s^2 = \Delta s'^2 = \sum_{j=1}^{3}(\Delta x_j')^2 - c^2\Delta t'^2
+\tag{14.70}
+\end{gather}
+Equation 14.69 can be written as a differential equation:
+\begin{equation}
+ds^2 = dx_1^2 + dx_2^2 + dx_3^2 - c^2dt^2
+\tag{14.71}
+\end{equation}
+Consider the system $K'$, where the particle is instantaneously at rest. Because $dx_1' = dx_2' = dx_3' = 0$ in this case, $dt' = d\tau$, the proper time interval discussed
+% Source PDF 586
+\origpage{570}%
+above (Equation 14.21). Equation 14.70 becomes
+\begin{equation}
+-c^2d\tau^2 = dx_1^2 + dx_2^2 + dx_3^2 - c^2dt^2
+\tag{14.72}
+\end{equation}
+Using the Lorentz transformation, Equation 14.72 gives a similar result to Equation 14.21:
+\begin{equation}
+d\tau = \frac{dt}{\gamma}
+\tag{14.73}
+\end{equation}
+The proper time $\tau$ is, along with the length quantity $\Delta s^2$, another Lorentz invariant quantity.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-06}
+  \figcaption{14-6}{The variable $ct$ is plotted versus $x$ with the origin being the present. The heavy solid lines indicate the past and future paths of light and form a \emph{light cone}. To the right and left of these lines is considered ``elsewhere,'' because we cannot reach this region from the present. The path from $A$ to $B$ represents a \emph{worldline}, a path that we can take traveling at speeds less than or equal to light.}
+\end{figure}
+
+A useful concept in special relativity is that of the \textbf{light cone.} The invariant length $\Delta s^2$ suggests adding $ct$ as a fourth dimension to the three space dimensions $x_1$, $x_2$, and $x_3$. In Figure~14-6, we plot $ct$ versus one of the Euclidean space coordinates. The origin of $(x, ct)$ is the present $(0, 0)$. The solid lines represent the paths taken in the past and in the future by light. A particle traveling the path from $A$ to $B$ is said to be moving along its \textbf{worldline.} For time $t<0$, the particle has been in the lower cone, the past. Similarly, for $t>0$ the particle will move in the upper cone, the future. It is not possible for us to know about events outside the light cone; this region, called ``elsewhere,'' requires $v>c$.
+
+There are two possibilities concerning the value of $\Delta s^2$. If $\Delta s^2>0$, the two events have a \textbf{spacelike interval.} One can always find an inertial frame traveling with $v<c$ such that the two events occur at different space coordinates but at the
+% Source PDF 587
+\origpage{571}%
+same time. When $\Delta s^2<0$, the two events are said to have a \textbf{timelike interval.} One can always find a suitable inertial frame in which the events occur at the same point in space but at different times. In the case $\Delta s^2 = 0$, the two events are separated by a light ray.
+
+Only events separated by a timelike interval can be causally connected. The present event in the light cone can be causally related only to events in the past region of the light cone. Events with a spacelike interval cannot be causally connected. Space and time, although distinct, are nonetheless intricately related.
+
+The previous discussion of space and time suggests using $ct$ as a fourth dimensional parameter. We continue this line of thought by defining $x_4\equiv ict$ and $x_4'\equiv ict'$. The use of the imaginary number $i\,(\sqrt{-1})$ does not indicate that this component is imaginary. The imaginary number simply allows us to represent the relations in concise, mathematical form. The rest of this section could just as well be carried out without the use of $i$ (e.g., $x_4 = ct$), but the mathematics would be more cumbersome. The useful results are in terms of real, physical quantities.
+
+Using $x_4 = ict$ and $x_4' = ict'$, we can write Equations 14.5 as\fn{In accordance with standard convention, we use Greek indices (usually $\mu$ or $\nu$) to indicate summations that run from 1 to 4; in relativity theory, Latin indices are usually reserved for summations that run from 1 to 3.}
+\begin{equation}
+\left.\begin{aligned}
+\sum_{\mu=1}^{4} x_\mu^2 &= 0\\
+\sum_{\mu=1}^{4} x_\mu'^2 &= 0
+\end{aligned}\right\}
+\tag{14.74}
+\end{equation}
+From these equations, it is clear that the two sums must be proportional, and because the motion is symmetrical between the systems, the proportionality constant is unity.\fn{A ``proof'' is given in Appendix G.} Thus,
+\begin{equation}
+\sum_\mu x_\mu^2 = \sum_\mu x_\mu'^2
+\tag{14.75}
+\end{equation}
+This relation is analogous to the three-dimensional, distance-preserving, orthogonal rotations we have studied previously (see Section 1.4) and indicates that the Lorentz transformation corresponds to a rotation in a \emph{four-dimensional} space (called \textbf{world space} or \textbf{Minkowski space}\fn{Herman Minkowski (1864--1909) made important contributions to the mathematical theory of relativity and introduced \emph{ict} as a fourth component.}). The Lorentz transformations are then orthogonal transformations in Minkowski space:
+\begin{equation}
+x_\mu' = \sum_\nu \lambda_{\mu\nu}x_\nu
+\tag{14.76}
+\end{equation}
+% Source PDF 588
+\origpage{572}%
+where the $\lambda_{\mu\nu}$ are the elements of the Lorentz transformation matrix. From Equations 14.14, the transformation $\bvec{\lambda}$ is
+\begin{equation}
+\bvec{\lambda} = \begin{pmatrix}
+\gamma & 0 & 0 & i\beta\gamma\\
+0 & 1 & 0 & 0\\
+0 & 0 & 1 & 0\\
+-i\beta\gamma & 0 & 0 & \gamma
+\end{pmatrix}
+\tag{14.77}
+\end{equation}
+A quantity is called a \textbf{four-vector} if it consists of four components, each of which transforms according to the relation\fn{We do not distinguish here between \emph{covariant} and \emph{contravariant} vector components; see, for example, Bergmann (Be46, Chapter 5).}
+\begin{equation}
+A_\mu' = \sum_\nu \lambda_{\mu\nu}A_\nu
+\tag{14.78}
+\end{equation}
+where the $\lambda_{\mu\nu}$ define a Lorentz transformation. Such a four-vector\fn{Four-vectors are denoted exclusively by openface capital letters.} is
+\begin{equation}
+\mathbb{X} = (x_1, x_2, x_3, ict)
+\tag{14.79a}
+\end{equation}
+or
+\begin{equation}
+\boxed{\mathbb{X} = (\vect{x}, ict)}
+\tag{14.79b}
+\end{equation}
+where the notation of the last line means that the first three (space) components of $\mathbb{X}$ define the ordinary three-dimensional position vector $\vect{x}$ and that the fourth component is $ict$. Similarly, the differential of $\mathbb{X}$ is a four-vector:
+\begin{equation}
+d\mathbb{X} = (d\vect{x}, ic\,dt)
+\tag{14.80}
+\end{equation}
+
+In Minkowski space, the four-dimensional element of length is invariant. Its magnitude is unaffected by a Lorentz transformation, and such a quantity is called a \textbf{four-scalar} or \textbf{world scalar.} Equation 14.71 can be written as
+\begin{equation}
+ds = \sqrt{\sum_\mu dx_\mu^2}
+\tag{14.81}
+\end{equation}
+and Equation 14.72 as
+\begin{equation}
+d\tau = \frac{i}{c}\sqrt{\sum_\mu dx_\mu^2} = \frac{i}{c}\,ds
+\tag{14.82}
+\end{equation}
+The proper time $d\tau$ is invariant because it is simply $i/c$ times the element of length $ds$. The ratio of the four-vector $d\mathbb{X}$ to the invariant $d\tau$ is therefore also a four-vector, called the four-vector velocity $\mathbb{V}$:
+\begin{equation}
+\boxed{\mathbb{V} = \frac{d\mathbb{X}}{d\tau} = \left(\frac{d\vect{x}}{d\tau}, ic\frac{dt}{d\tau}\right)}
+\tag{14.83}
+\end{equation}
+The components of the ordinary velocity $\vect{u}$ are
+\[
+u_j = \frac{dx_j}{dt}
+\]
+% Source PDF 589
+\origpage{573}%
+so, using Equations 14.71 and 14.82, $d\tau$ can be expressed as
+\[
+d\tau = dt\sqrt{1-\frac{1}{c^2}\sum_j\frac{dx_j^2}{dt^2}}
+\]
+or
+\begin{equation}
+d\tau = dt\sqrt{1-\beta^2}
+\tag{14.84}
+\end{equation}
+as we found in Equation 14.73. The four-vector velocity can therefore be written as
+\begin{equation}
+\boxed{\mathbb{V} = \frac{1}{\sqrt{1-\beta^2}}\,(\vect{u}, ic)}
+\tag{14.85}
+\end{equation}
+where $\vect{u}$ represents the three space components of ordinary velocity, $u_1$, $u_2$, $u_3$. (Remember that the particle's velocity is now denoted by $\vect{u}$ to distinguish it from the moving frame velocity $\vect{v}$.) The four-vector momentum is now simply the mass times four-vector velocity,\fn{A four-vector multiplied by a four-scalar is also a four-vector.} because mass is invariant:
+\begin{gather}
+\mathbb{P} = m\mathbb{V}
+\tag{14.86}\\[1ex]
+\boxed{\mathbb{P} = \left(\frac{m\vect{u}}{\sqrt{1-\beta^2}}, ip_4\right)}
+\tag{14.87}
+\end{gather}
+where
+\begin{equation}
+p_4 \equiv \frac{mc}{\sqrt{1-\beta^2}}
+\tag{14.88}
+\end{equation}
+
+The first three components of the four-vector momentum $\mathbb{P}$ are the components of the relativistic momentum (Equation 14.45):
+\begin{equation}
+P_j = p_j = \gamma m u_j, \quad j = 1, 2, 3
+\tag{14.89}
+\end{equation}
+Using Equation 14.63, the fourth component of the momentum is related to the total energy $E$:
+\begin{equation}
+p_4 = \gamma mc = \frac{E}{c}
+\tag{14.90}
+\end{equation}
+The four-vector momentum can therefore be written as
+\begin{equation}
+\mathbb{P} = \left(\vect{p}, i\frac{E}{c}\right)
+\tag{14.91}
+\end{equation}
+where $\vect{p}$ stands for the three space components of momentum. Thus, in relativity theory, momentum and energy are linked in a manner similar to that which joins the concepts of space and time. If we apply the Lorentz transformation matrix
+% Source PDF 590
+\origpage{574}%
+(Equation 14.77) to the momentum $\mathbb{P}$, we find
+\begin{equation}
+\boxed{\begin{aligned}
+p_1' &= \frac{p_1 - (v/c^2)E}{\sqrt{1-\beta^2}}\\
+p_2' &= p_2\\
+p_3' &= p_3\\
+E' &= \frac{E - vp_1}{\sqrt{1-\beta^2}}
+\end{aligned}}
+\tag{14.92}
+\end{equation}
+
+\begin{example}{14.9}
+Using the methods of this section, derive Equation 14.67.
+\solution
+If we place the origin of the moving system $K'$ fixed on the particle, we have $u = v$. The square of the four-vector velocity (Equation 14.85) is invariant:
+\begin{equation}
+\mathbb{V}^2 = \sum_\mu V_\mu^2 = \frac{v^2-c^2}{1-\beta^2} = -c^2
+\tag{14.93}
+\end{equation}
+Hence, the square of the four-vector momentum is also invariant:
+\begin{equation}
+\mathbb{P}^2 = \sum_\mu P_\mu^2 = m^2\mathbb{V}^2 = -m^2c^2
+\tag{14.94}
+\end{equation}
+From Equation 14.91, we also have, using $\vect{p}\cdot\vect{p} = p^2 = p_1^2 + p_2^2 + p_3^2$,
+\begin{equation}
+\mathbb{P}^2 = p^2 - \frac{E^2}{c^2}
+\tag{14.95}
+\end{equation}
+Combining the last two equations gives Equation 14.67.
+\[
+E^2 = p^2c^2 + m^2c^4 = p^2c^2 + E_0^2
+\]
+\end{example}
+
+If we define an angle $\phi$ such that $\beta = \sin\phi$, the relativistic relations between velocity, momentum, and energy can be obtained by trigonometric relations involving the so-called ``relativistic triangle'' (Figure~14-7).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-07}
+  \figcaption{14-7}{The relativistic triangle allows us to find relations between velocity, momentum, and energy by using trigonometric relations.}
+\end{figure}
+
+\begin{example}{14.10}
+Derive the velocity addition rule.
+\solution
+Suppose that there are three inertial reference frames, $K$, $K'$, and $K''$, which are in collinear motion along their respective $x_1$-axes. Let the velocity of $K'$ relative to $K$ be $v_1$ and let the velocity of $K''$ relative to $K'$ be $v_2$. The speed of $K''$ relative to $K$ cannot be $v_1+v_2$, because it must be possible to propagate a signal between any two inertial frames, and if both $v_1$ and $v_2$ are greater than $c/2$ (but less than $c$), then $v_1+v_2>c$. Therefore, the rule for the addition of velocities in relativity must be different from that in Galilean theory. The relativistic
+% Source PDF 591
+\origpage{575}%
+velocity addition rule can be obtained by considering the Lorentz transformation matrix connecting $K$ and $K''$. The individual transformation matrices are
+\begin{gather*}
+\bvec{\lambda}_{K'\to K} = \begin{pmatrix}
+\gamma_1 & 0 & 0 & i\beta_1\gamma_1\\
+0 & 1 & 0 & 0\\
+0 & 0 & 1 & 0\\
+-i\beta_1\gamma_1 & 0 & 0 & \gamma_1
+\end{pmatrix}\\[1ex]
+\bvec{\lambda}_{K''\to K'} = \begin{pmatrix}
+\gamma_2 & 0 & 0 & i\beta_2\gamma_2\\
+0 & 1 & 0 & 0\\
+0 & 0 & 1 & 0\\
+-i\beta_2\gamma_2 & 0 & 0 & \gamma_2
+\end{pmatrix}
+\end{gather*}
+The transformation from $K''$ to $K$ is just the product of these two transformations:
+\[
+\bvec{\lambda}_{K''\to K} = \bvec{\lambda}_{K''\to K'}\bvec{\lambda}_{K'\to K} = \begin{pmatrix}
+\gamma_1\gamma_2(1+\beta_1\beta_2) & 0 & 0 & i\gamma_1\gamma_2(\beta_1+\beta_2)\\
+0 & 1 & 0 & 0\\
+0 & 0 & 1 & 0\\
+-i\gamma_1\gamma_2(\beta_1+\beta_2) & 0 & 0 & \gamma_1\gamma_2(1+\beta_1\beta_2)
+\end{pmatrix}
+\]
+So that the elements of this matrix correspond to those of the normal Lorentz matrix (Equation 14.77), we must identify $\beta$ and $\gamma$ for the $K''\to K$ transformation as
+\begin{equation}
+\left.\begin{aligned}
+\gamma &= \gamma_1\gamma_2(1+\beta_1\beta_2)\\
+\beta\gamma &= \gamma_1\gamma_2(\beta_1+\beta_2)
+\end{aligned}\right\}
+\tag{14.96}
+\end{equation}
+from which we obtain
+\begin{equation}
+\beta = \frac{\beta_1+\beta_2}{1+\beta_1\beta_2}
+\tag{14.97}
+\end{equation}
+% Source PDF 592
+\origpage{576}%
+If we multiply this last expression by $c$, we have the usual form of the velocity (speed) addition rule:
+\begin{equation}
+\boxed{v = \frac{v_1+v_2}{1+(v_1v_2/c^2)}}
+\tag{14.98}
+\end{equation}
+It follows that if $v_1<c$ and $v_2<c$, then $v<c$ also.
+\end{example}
+
+Even though \emph{signal} velocities can never exceed $c$, there are other types of velocity that can be greater than $c$. For example, the \emph{phase velocity} of a light wave in a medium for which the index of refraction is less than unity is greater than $c$, but the phase velocity does not correspond to the signal velocity in such a medium; the signal velocity is indeed less than $c$. Or consider an electron gun that emits a beam of electrons. If the gun is rotated, then the electron beam describes a certain path on a screen placed at some appropriate distance. If the angular velocity of the gun and the distance to the screen are sufficiently large, then the velocity of the spot traveling across the screen can be \emph{any} velocity, arbitrarily large. Thus, the \emph{writing speed} of an oscilloscope can exceed $c$, but again the writing speed does not correspond to the signal velocity; that is, information cannot be transmitted from one point on the screen to another by means of the electron beam. In such a device, a signal can be transmitted only from the gun to the screen, and this transmission takes place at the velocity of the electrons in the beam (i.e., $<c$).
+
+\begin{example}{14.11}
+Derive the relativistic Doppler effect if the angle between the light source and direction of relative motion of the observer is $\theta$ (Figure~14-8).
+\solution
+This example can easily be solved using the momentum-energy four-vector by treating the light as a photon with total energy $E = h\nu$. The light source is at rest in system $K$ and emits a single frequency $\nu_0$.
+\begin{gather}
+E = h\nu_0
+\tag{14.99}\\[1ex]
+p = \frac{E}{c} = \frac{h\nu_0}{c}
+\tag{14.100}
+\end{gather}
+The observer moving to the right in system $K'$ measures the energy $E'$ for a photon of frequency $\nu'$. From Equation 14.92, we have
+\begin{gather}
+E' = \gamma(h\nu_0 - vp_1)
+\tag{14.101}\\[1ex]
+h\nu' = \gamma\left(h\nu_0 - \frac{vh\nu_0}{c}\cos\theta\right)
+\tag{14.102}
+\end{gather}
+where $p_1 = p\cos\theta$. Equation 14.102 reduces to
+\begin{equation}
+\nu' = \gamma\nu_0(1-\beta\cos\theta)
+\tag{14.103}
+\end{equation}
+% Source PDF 593
+\origpage{577}%
+which is equivalent to Equation 14.34, depending on the value of $\theta$. For an early time, the observer is far to the left of the source, and as the observer approaches the source $(\theta = \pi)$,
+\begin{equation}
+\nu' = \nu_0\frac{\sqrt{1+\beta}}{\sqrt{1-\beta}}\qquad\text{observer approaching source}
+\tag{14.104}
+\end{equation}
+as in Equation 14.31. At a much later time, the observer is receding $(\theta = 0)$ and
+\begin{equation}
+\nu' = \nu_0\frac{\sqrt{1-\beta}}{\sqrt{1+\beta}}\qquad\text{observer receding from source}
+\tag{14.105}
+\end{equation}
+as in Equation 14.33. When the observer just passes the source $(\theta = \pi/2)$,
+\begin{equation}
+\nu' = \frac{\nu_0}{\sqrt{1-\beta^2}}\qquad\text{observer passing source}
+\tag{14.106}
+\end{equation}
+We can also treat the case where the observer is at rest and the source is moving (see Problem 14-18). We still obtain Equations 14.104--14.106 because, according to the principle of relativity, it is not possible to distinguish between the motion of the observer and the motion of the source.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-08}
+  \figcaption{14-8}{A light source fixed in system $K$ emits light at a single frequency $\nu_0$. An observer in system $K'$, moving to the right at velocity $\vect{v}$ with respect to $K$, measures the light frequency to be $\nu'$.}
+\end{figure}
+
+% Source PDF 594
+\origpage{578}%
+\section{Lagrangian Function in Special Relativity}
+
+Lagrangian and Hamiltonian dynamics (discussed in Chapter 7) must be adjusted in light of the new concepts presented here. We can extend the Lagrangian formalism into the realm of special relativity in the following way. For a single (nonrelativistic) particle moving in a velocity-independent potential, the rectangular momentum components (see Equation 7.150) may be written as
+\begin{equation}
+p_i = \frac{\partial L}{\partial u_i}
+\tag{14.107}
+\end{equation}
+According to Equation 14.87, the relativistic expression for the ordinary (i.e., space) momentum component is
+\begin{equation}
+p_i = \frac{mu_i}{\sqrt{1-\beta^2}}
+\tag{14.108}
+\end{equation}
+We now require that the \emph{relativistic} Lagrangian, when differentiated with respect to $u_i$ as in Equation 14.107, yield the momentum components given by Equation 14.108:
+\begin{equation}
+\frac{\partial L}{\partial u_i} = \frac{mu_i}{\sqrt{1-\beta^2}}
+\tag{14.109}
+\end{equation}
+This requirement involves only the \emph{velocity} of the particle, so we expect that the velocity-\emph{independent} part of the relativistic Lagrangian is unchanged from the nonrelativistic case. The velocity-\emph{dependent} part, however, may no longer be equal to the kinetic energy. We therefore write
+\begin{equation}
+L = T^* - U
+\tag{14.110}
+\end{equation}
+where $U = U(x_i)$ and $T^* = T^*(u_i)$. The function $T^*$ must satisfy the relation
+\begin{equation}
+\frac{\partial T^*}{\partial u_i} = \frac{mu_i}{\sqrt{1-\beta^2}}
+\tag{14.111}
+\end{equation}
+It can be easily verified that a suitable expression for $T^*$ (apart from a possible constant of integration that can be suppressed) is
+\begin{equation}
+T^* = -mc^2\sqrt{1-\beta^2}
+\tag{14.112}
+\end{equation}
+Hence, the relativistic Lagrangian can be written as
+\begin{equation}
+\boxed{L = -mc^2\sqrt{1-\beta^2} - U}
+\tag{14.113}
+\end{equation}
+and the equations of motion are obtained in the standard way from Lagrange's equations.
+
+Notice that the Lagrangian is \emph{not} given by $T-U$, because the relativistic expression for the kinetic energy (Equation 14.58) is
+\begin{equation}
+T = \frac{mc^2}{\sqrt{1-\beta^2}} - mc^2
+\tag{14.114}
+\end{equation}
+
+% Source PDF 595
+\origpage{579}%
+The Hamiltonian (see Equation 7.153) can be calculated from
+\begin{align*}
+H &= \sum_i u_i p_i - L\\
+  &= \sum_i \frac{p_i^2 c^2}{\gamma m c^2} + \frac{mc^2}{\gamma} + U
+\end{align*}
+where we have used Equations 14.108 and 14.113 and changed $\sqrt{1-\beta^2}$ to $\gamma^{-1}$. Thus,
+\begin{align}
+H &= \frac{p^2c^2}{\gamma mc^2} + \frac{mc^2}{\gamma} + U = \frac{1}{\gamma mc^2}\,(p^2c^2 + m^2c^4) + U \notag\\
+  &= \frac{E^2}{\gamma mc^2} + U \notag\\
+  &= E + U = T + U + E_0 \tag{14.115}
+\end{align}
+The relativistic Hamiltonian is equal to the total energy defined in Section 14.8 \emph{plus} the potential energy. It differs from the total energy used previously in Chapter 7 by now including the rest energy.
+
+\section{Relativistic Kinematics}
+
+In the event that the velocities in a collision process are not negligible with respect to the velocity of light, it becomes necessary to use \emph{relativistic} kinematics. In the discussion in Chapter 9, we took advantage of the properties of the center-of-mass coordinate system in deriving many of the kinematic relations. Because mass and energy are interrelated in relativity theory, it no longer is meaningful to speak of a ``center-of-mass'' system; in relativistic kinematics, one uses a ``center-of-momentum'' coordinate system instead. Such a system possesses the same essential property as the previously used center-of-mass system---the total linear momentum in the system is zero. Therefore, if a particle of mass $m_1$ collides elastically with a particle of mass $m_2$, then in the center-of-momentum system we have
+\begin{equation}
+p_1' = p_2' \tag{14.116}
+\end{equation}
+Using Equation 14.87, the space components of the momentum four-vector can be written as
+\begin{equation}
+m_1u_1'\gamma_1' = m_2u_2'\gamma_2' \tag{14.117}
+\end{equation}
+where, as before, $\gamma \equiv 1/\sqrt{1-\beta^2}$ and $\beta \equiv u/c$.
+
+In a collision problem, it is convenient to associate the laboratory coordinate system with the inertial system $K$ and the center-of-momentum system with $K'$ (see Figure~14-9). A simple Lorentz transformation then connects the two systems. To derive the relativistic kinematic expressions, the procedure is
+% Source PDF 596
+\origpage{580}%
+to obtain the center-of-momentum relations and then perform a Lorentz transformation back to the laboratory system. We choose the coordinate axes so that $m_1$ moves along the $x$-axis in $K$ with speed $u_1$. Because $m_2$ is initially at rest in $K$, $u_2 = 0$. In $K'$, $m_2$ moves with speed $u_2'$ and so $K'$ moves with respect to $K$ also with speed $u_2'$ and in the same direction as the initial motion of $m_1$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-09}
+  \figcaption{14-9}{The elastic collision schematic of Figure 9-10 is redisplayed with systems $K$ and $K'$ indicated.}
+\end{figure}
+
+Using the fact that $\beta\gamma = \sqrt{\gamma^2-1}$, we have
+\begin{align}
+p_1' &= m_1u_1'\gamma_1' = m_1c\beta_1'\gamma_1' \notag\\
+     &= m_1c\sqrt{\gamma_1'^2-1} = m_2c\sqrt{\gamma_2'^2-1} \notag\\
+     &= p_2' \tag{14.118}
+\end{align}
+which expresses the equality of the momenta in the center-of-momentum system.
+
+According to Equation 14.92, the transformation of the momentum $p_1$ (from $K$ to $K'$) is
+\begin{equation}
+p_1' = \left(p_1 - \frac{u_2'}{c^2}\,E_1\right)\gamma_2' \tag{14.119}
+\end{equation}
+We also have
+\begin{equation}
+\left.\begin{aligned}
+p_1 &= m_1u_1\gamma_1\\
+E_1 &= m_1c^2\gamma_1
+\end{aligned}\right\} \tag{14.120}
+\end{equation}
+% Source PDF 597
+\origpage{581}%
+so Equation 14.118 can be used to obtain
+\begin{align}
+m_1c\sqrt{\gamma_1'^2-1} &= (m_1c\beta_1\gamma_1 - \beta_2'm_1c\gamma_1)\gamma_2' \notag\\
+  &= m_1c\left(\gamma_2'\sqrt{\gamma_1^2-1} - \gamma_1\sqrt{\gamma_2'^2-1}\right) \notag\\
+  &= m_2c\sqrt{\gamma_2'^2-1} \tag{14.121}
+\end{align}
+These equations can be solved for $\gamma_1'$ and $\gamma_2'$ in terms of $\gamma_1$:
+\begin{gather}
+\gamma_1' = \frac{\gamma_1 + \dfrac{m_1}{m_2}}{\sqrt{1 + 2\gamma_1\left(\dfrac{m_1}{m_2}\right) + \left(\dfrac{m_1}{m_2}\right)^2}} \tag{14.122a}\\[2ex]
+\gamma_2' = \frac{\gamma_1 + \dfrac{m_2}{m_1}}{\sqrt{1 + 2\gamma_1\left(\dfrac{m_2}{m_1}\right) + \left(\dfrac{m_2}{m_1}\right)^2}} \tag{14.122b}
+\end{gather}
+Next, we write the equations of the transformation of the momentum components from $K'$ back to $K$ after the scattering. We now have both $x$- and $y$-components:
+\begin{align}
+p_{1,x} &= \left(p_{1,x}' + \frac{u_2'}{c^2}\,E_1'\right)\gamma_2' \notag\\
+  &= (m_1c\beta_1'\gamma_1'\cos\theta + m_1c\beta_2'\gamma_1')\gamma_2' \notag\\
+  &= m_1c\gamma_1'\gamma_2'(\beta_1'\cos\theta + \beta_2') \tag{14.123a}
+\end{align}
+(Note that, because the transformation is from $K'$ to $K$, a plus sign occurs before the second term, in contrast to Equation 14.119.) Also,
+\begin{equation}
+p_{1,y} = m_1c\beta_1'\gamma_1'\sin\theta \tag{14.123b}
+\end{equation}
+The tangent of the laboratory scattering angle $\psi$ is given by $p_{1,y}/p_{1,x}$; therefore, dividing Equation 14.123b by Equation 14.123a, we obtain
+\[
+\tan\psi = \frac{1}{\gamma_2'}\,\frac{\sin\theta}{\cos\theta + (\beta_2'/\beta_1')}
+\]
+Using Equation 14.117 to express $\beta_2'/\beta_1'$, the result is
+\begin{equation}
+\tan\psi = \frac{1}{\gamma_2'}\,\frac{\sin\theta}{\cos\theta + (m_1\gamma_1'/m_2\gamma_2')} \tag{14.124}
+\end{equation}
+For the recoil particle, we have
+\begin{align}
+p_{2,x} &= \left(p_{2,x}' + \frac{u_2'}{c^2}\,E_2'\right)\gamma_2' \notag\\
+  &= (-m_2c\beta_2'\gamma_2'\cos\theta + m_2c\beta_2'\gamma_2')\gamma_2' \notag\\
+  &= m_2c\beta_2'\gamma_2'^2(1-\cos\theta) \tag{14.125a}
+\end{align}
+% Source PDF 598
+\origpage{582}%
+where a minus sign occurs in the first term because $p_{2,x}'$ is directed opposite to $p_{1,x}$. Also,
+\begin{equation}
+p_{2,y} = -m_2c\beta_2'\gamma_2'\sin\theta \tag{14.125b}
+\end{equation}
+As before, the tangent of the laboratory recoil angle $\zeta$ is given by $p_{2,y}/p_{2,x}$:
+\begin{equation}
+\tan\zeta = -\frac{1}{\gamma_2'}\,\frac{\sin\theta}{1-\cos\theta} \tag{14.126}
+\end{equation}
+The overall minus sign indicates that if $m_1$ is scattered toward positive values of $\psi$, then $m_2$ recoils in the negative $\zeta$-direction.
+
+A case of special interest is that in which $m_1 = m_2$. From Equations 14.122, we find
+\begin{equation}
+\gamma_1' = \gamma_2' = \sqrt{\frac{1+\gamma_1}{2}},\qquad m_1 = m_2 \tag{14.127}
+\end{equation}
+The tangents of the scattering angles become
+\begin{gather}
+\tan\psi = \sqrt{\frac{2}{1+\gamma_1}}\cdot\frac{\sin\theta}{1+\cos\theta} \tag{14.128}\\[1ex]
+\tan\zeta = -\sqrt{\frac{2}{1+\gamma_1}}\cdot\frac{\sin\theta}{1-\cos\theta} \tag{14.129}
+\end{gather}
+The product is therefore
+\begin{equation}
+\tan\psi\tan\zeta = -\frac{2}{1+\gamma_1},\qquad m_1 = m_2 \tag{14.130}
+\end{equation}
+(The minus sign is of no essential importance; it only indicates that $\psi$ and $\zeta$ are measured in opposite directions.)
+
+We previously found that in the nonrelativistic limit there was always a right angle between the final velocity vectors in the scattering of particles of equal mass. Indeed, in the limit $\gamma_1 \rightarrow 1$, Equations 14.128 and 14.129 become equal to Equations 9.69 and 9.73, respectively, and so $\psi + \zeta = \pi/2$. Equation 14.130, however, shows that in the relativistic case $\psi + \zeta < \pi/2$; thus, the included angle in the scattering is always smaller than in the nonrelativistic limit. For equal scattering and recoil angles ($\psi = \zeta$), Equation 14.130 becomes
+\[
+\tan\psi = \left(\frac{2}{1+\gamma_1}\right)^{1/2},\qquad m_1 = m_2
+\]
+and the included angle between the directions of the scattered and recoil particles is
+\begin{align}
+\phi &= \psi + \zeta = 2\psi \notag\\
+     &= 2\tan^{-1}\left(\frac{2}{1+\gamma_1}\right)^{1/2},\qquad m_1 = m_2 \tag{14.131}
+\end{align}
+% Source PDF 599
+\origpage{583}%
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig14-10}
+  \figcaption{14-10}{The included scattering angle, $\phi = \psi + \zeta$, is shown as a function of the relativistic parameter $\gamma_1$ for $m_1 = m_2$. For nonrelativistic scattering ($\gamma_1 = 1$), this angle is always $90^\circ$.}
+\end{figure}
+
+Figure~14-10 shows $\phi$ as a function of $\gamma_1$ up to $\gamma_1 = 20$. At $\gamma_1 = 10$, the included angle is approximately $46^\circ$. This value of $\gamma_1$ corresponds to an initial velocity that is 99.5\% of the velocity of light. According to Equation 14.58, the kinetic energy is given by $T_1 = m_1c^2(\gamma_1 - 1)$; therefore, a proton with $\gamma_1 = 10$ would have a kinetic energy of approximately 8.4~GeV, whereas an electron with the same velocity would have $T_1 \cong 4.6$~MeV.\fn{These units of energy are defined in Problem 14-39: 1~GeV $= 10^3$~MeV $= 10^9$~eV $= 1.602\times10^{-3}$~erg $= 1.602\times10^{-10}$~J.}
+
+By using the transformation properties of the fourth component of the momentum four-vector (i.e., the total energy), it is possible to obtain the relativistic analogs of all the energy equations we have previously derived in the nonrelativistic limit.
+
+\problems
+
+\problem{14-1} Prove Equation 14.13 by using Equations 14.9--14.12.
+
+\problem{14-2} Show that the transformation equations connecting the $K'$ and $K$ systems (Equations 14.14) can be expressed as
+\begin{align*}
+x_1' &= x_1\cosh\alpha - ct\sinh\alpha\\
+x_2' &= x_2,\quad x_3' = x_3\\
+t' &= t\cosh\alpha - \frac{x_1}{c}\sinh\alpha
+\end{align*}
+where $\tanh\alpha = v/c$. Show that the Lorentz transformation corresponds to a rotation through an angle $i\alpha$ in four-dimensional space.
+% Source PDF 600
+\origpage{584}%
+
+\problem{14-3} Show that the equation
+\[
+\nabla^2\Psi - \frac{1}{c^2}\frac{\partial^2\Psi}{\partial t^2} = 0
+\]
+is invariant under a Lorentz transformation but not under a Galilean transformation. (This is the wave equation that describes the propagation of light waves in free space.)
+
+\problem{14-4} Show that the expression for the FitzGerald-Lorentz contraction (Equation 14.19) can also be obtained if the observer in the $K'$ system measures the time necessary for the rod to pass a fixed point in that system and then multiplies the result by $v$.
+
+\problem{14-5} What is the apparent shape of a cube moving with a uniform velocity directly \emph{toward} or \emph{away from} an observer?
+
+\problem{14-6} Consider two events that take place at different points in the $K$ system at the same instant $t$. If these two points are separated by a distance $\Delta x$, show that in the $K'$ system the events are not simultaneous but are separated by a time interval $\Delta t' = -v\gamma\,\Delta x/c^2$.
+
+\problem{14-7} Two clocks located at the origins of the $K$ and $K'$ systems (which have a relative speed $v$) are synchronized when the origins coincide. After a time $t$, an observer at the origin of the $K$ system observes the $K'$ clock by means of a telescope. What does the $K'$ clock read?
+
+\problem{14-8} In his 1905 paper (see the translation in Lo23), Einstein states: ``We conclude that a balance-clock at the equator must go more slowly, by a very small amount, than a precisely similar clock situated at one of the poles under otherwise identical conditions.'' Neglect the fact that the equator clock does not undergo uniform motion and show that after a century the clocks will differ by approximately 0.0038~s.
+
+\problem{14-9} Consider a relativistic rocket whose velocity with respect to a certain inertial frame is $v$ and whose exhaust gases are emitted with a constant velocity $V$ with respect to the rocket. Show that the equation of motion is
+\[
+m\frac{dv}{dt} + V\frac{dm}{dt}\,(1-\beta^2) = 0
+\]
+where $m = m(t)$ is the mass of the rocket in its rest frame and $\beta = v/c$.
+
+\problem{14-10} Show by algebraic methods that Equations 14.15 follow from Equations 14.14.
+
+\problem{14-11} A stick of length $l$ is fixed at an angle $\theta$ from its $x_1$-axis in its own rest system $K$. What is the length and orientation of the stick as measured by an observer moving along $x_1$ with speed $v$?
+
+\problem{14-12} A racer attempting to break the land speed record rockets by two markers spaced 100~m apart on the ground in a time of 0.4~$\mu$s as measured by an observer on the ground. How far apart do the two markers appear to the racer? What elapsed time does the racer measure? What speeds do the racer and ground observer measure?
+
+\problem{14-13} A muon is moving with speed $v = 0.999c$ vertically down through the atmosphere. If its half-life in its own rest frame is 1.5~$\mu$s, what is its half-life as measured by an observer on Earth?
+% Source PDF 601
+\origpage{585}%
+
+\problem{14-14} Show that Equation 14.31 is valid when a receiver approaches a fixed light source with speed $v$.
+
+\problem{14-15} A star is known to be moving away from Earth at a speed of $4\times10^4$~m/s. This speed is determined by measuring the shift of the $H_\alpha$ line ($\lambda = 656.3$~nm). By how much and in what direction is the shift of the wavelength of the $H_\alpha$ line?
+
+\problem{14-16} A photon is emitted at an angle $\theta'$ by a star (system $K'$) and then received at an angle $\theta$ on Earth (system $K$). The angles are measured from a line between the star and Earth. The star is receding at speed $v$ with respect to Earth. Find the relation between $\theta$ and $\theta'$; this effect is called the \emph{aberration of light.}
+
+\problem{14-17} The wavelength of a spectral line measured to be $\lambda$ on Earth is found to increase by 50\% on a far distant galaxy. What is the speed of the galaxy relative to Earth?
+
+\problem{14-18} Solve Example 14.11 for the case of the observer at rest and the source moving. Show that the results are the same as those given in Example 14.11.
+
+\problem{14-19} Equation 14.34 indicates that a red (blue) shift occurs when a source and observer are receding (approaching) with respect to one another in purely radial motion (i.e., $\beta = \beta_r$). Show that, if there is also a relative tangential speed $\beta_t$, Equation 14.34 becomes
+\[
+\frac{\lambda_0}{\lambda} = \frac{\nu}{\nu_0} = \frac{\sqrt{1-\beta_r^2-\beta_t^2}}{1-\beta_r}
+\]
+and that the condition for always having a red shift (i.e., no blue shift), $\lambda > \lambda_0$ or $\nu < \nu_0$, is\fn{See J.~J. Dykla, \emph{Am. J. Phys.} \textbf{47}, 381 (1979).}
+\[
+\beta_t^2 > 2\beta_r(1-\beta_r)
+\]
+
+\problem{14-20} An astronaut travels to the nearest star system, 4 light years away, and returns at speed $0.3c$. How much has the astronaut aged relative to those people remaining on Earth?
+
+\problem{14-21} The expression for the ordinary force is
+\[
+\vect{F} = \frac{d}{dt}\left(\frac{m\vect{u}}{\sqrt{1-\beta^2}}\right)
+\]
+Take $\vect{u}$ to be in the $x_1$-direction and compute the components of the force. Show that
+\[
+F_1 = m_l\dot{u}_1,\quad F_2 = m_t\dot{u}_2,\quad F_3 = m_t\dot{u}_3
+\]
+where $m_l$ and $m_t$ are, respectively, the \emph{longitudinal mass} and the \emph{transverse mass}:
+\[
+m_l = \frac{m}{(1-\beta^2)^{3/2}},\qquad m_t = \frac{m}{\sqrt{1-\beta^2}}
+\]
+% Source PDF 602
+\origpage{586}%
+
+\problem{14-22} The average rate at which solar radiant energy reaches Earth is approximately $1.4\times10^3$~W/m$^2$. Assume that all this energy results from the conversion of mass to energy. Calculate the rate at which the solar mass is being lost. If this rate is maintained, calculate the remaining lifetime of the Sun. (Pertinent numerical data can be found in Table 8-1.)
+
+\problem{14-23} Show that the momentum and the kinetic energy of a particle are related by $p^2c^2 = 2Tmc^2 + T^2$.
+
+\problem{14-24} What is the minimum proton energy needed in an accelerator to produce antiprotons $\overline{p}$ by the reaction
+\[
+p + p \rightarrow p + p + (p + \overline{p})
+\]
+The mass of a proton and antiproton is $m_p$.
+
+\problem{14-25} A particle of mass $m$, kinetic energy $T$, and charge $q$ is moving perpendicular to a magnetic field $B$ as in a cyclotron. Find the relation for the radius $r$ of the particle's path in terms of $m$, $T$, $q$, and $B$.
+
+\problem{14-26} Show that an isolated photon cannot be converted into an electron-positron pair, $\gamma \rightarrow e^- + e^+$. (The conservation laws allow this to happen only near another object.)
+
+\problem{14-27} Electrons and positrons collide from opposite directions head-on with equal energies in a storage ring to produce protons by the reaction
+\[
+e^- + e^+ \rightarrow p + \overline{p}
+\]
+The rest energy of a proton and antiproton is 938~MeV. What is the minimum kinetic energy for each particle to produce this reaction?
+
+\problem{14-28} Calculate the range of speeds for a particle of mass $m$ in which the classical relation for kinetic energy, $\frac{1}{2}mv^2$, is within one percent of the correct relativistic value. Find the values for an electron and a proton.
+
+\problem{14-29} The 2-mile long Stanford Linear Accelerator accelerates electrons to 50~GeV ($50\times10^9$~eV). What is the speed of the electrons at the end?
+
+\problem{14-30} A free neutron is unstable and decays into a proton and an electron. How much energy other than the rest energies of the proton and electron is available if a neutron at rest decays? (This is an example of nuclear beta decay. Another particle, called a neutrino---actually an antineutrino $\bar{\nu}$ is also produced.)
+
+\problem{14-31} A neutral pion $\pi^0$ moving at speed $v = 0.98c$ decays in flight into two photons. If the two photons emerge on each side of the pion's direction with equal angles $\theta$, find the angle $\theta$ and energies of the photons. The rest energy of $\pi^0$ is 135~MeV.
+
+\problem{14-32} In nuclear and particle physics, momentum is usually quoted in MeV$/c$ to facilitate calculations. Calculate the kinetic energy of an electron and proton if each has a momentum of 1000~MeV$/c$.
+
+\problem{14-33} A neutron ($m_n = 939.6$~MeV$/c^2$) at rest decays into a proton ($m_p = 938.3$~MeV$/c^2$), an electron ($m_e = 0.5$~MeV$/c^2$), and an antineutrino ($m_{\bar{\nu}} \approx 0$). The three particles
+% Source PDF 603
+\origpage{587}%
+emerge at symmetrical angles in a plane, $120^\circ$ apart. Find the momentum and kinetic energy of each particle.
+
+\problem{14-34} Show that $\Delta s^2$ is invariant in all inertial systems moving at relative velocities to each other.
+
+\problem{14-35} A spacecraft passes Saturn with a speed of $0.9c$ relative to Saturn. A second spacecraft is observed to pass the first one (going in the same direction) at relative speed of $0.2c$. What is the speed of the second spacecraft relative to Saturn?
+
+\problem{14-36} We define the four-vector force $\mathbb{F}$ (called the Minkowski force) by differentiating the four-vector momentum with respect to proper time.
+\[
+\mathbb{F} = \frac{d\mathbb{P}}{d\tau}
+\]
+Show that the four-vector force transformation is
+\begin{align*}
+F_1' &= \gamma(F_1 + i\beta F_4)\\
+F_2' &= F_2\\
+F_3' &= F_3\\
+F_4' &= \gamma(F_4 - i\beta F_1)
+\end{align*}
+
+\problem{14-37} Consider a one-dimensional, relativistic harmonic oscillator for which the Lagrangian is
+\[
+L = mc^2\left(1 - \sqrt{1-\beta^2}\right) - \frac{1}{2}kx^2
+\]
+Obtain the Lagrange equation of motion and show that it can be integrated to yield
+\[
+E = mc^2 + \frac{1}{2}ka^2
+\]
+where $a$ is the maximum excursion from equilibrium of the oscillating particle. Show that the period
+\[
+\tau = 4\int_{x=0}^{x=a} dt
+\]
+can be expressed as
+\[
+\tau = \frac{2a}{\kappa c}\int_0^{\pi/2}\frac{1 + 2\kappa^2\cos^2\phi}{\sqrt{1+\kappa^2\cos^2\phi}}\,d\phi
+\]
+Expand the integrand in powers of $\kappa \equiv (a/2)\sqrt{k/mc^2}$ and show that, to first order in $\kappa$,
+\[
+\tau \cong \tau_0\left(1 + \frac{3}{16}\,\frac{ka^2}{mc^2}\right)
+\]
+where $\tau_0$ is the nonrelativistic period for small oscillations, $2\pi\sqrt{m/k}$.
+% Source PDF 604
+\origpage{588}%
+
+\problem{14-38} Show that the relativistic form of Newton's Second Law becomes
+\[
+F = m\frac{du}{dt}\left(1 - \frac{u^2}{c^2}\right)^{-3/2}
+\]
+
+\problem{14-39} A common unit of energy used in atomic and nuclear physics is the electron volt (eV), the energy acquired by an electron in falling through a potential difference of one volt: 1~MeV $= 10^6$~eV $= 1.602\times10^{-13}$~J. In these units, the mass of an electron is $m_ec^2 = 0.511$~MeV and that of a proton is $m_pc^2 = 938$~MeV. Calculate the kinetic energy and the quantities $\beta$ and $\gamma$ for an electron and for a proton each having a momentum of 100~MeV$/c$. Show that the electron is ``relativistic'' whereas the proton is ``nonrelativistic.''
+
+\problem{14-40} Consider an inertial frame $K$ that contains a number of particles with masses $m_\alpha$, ordinary momentum components $p_{\alpha,j}$, and total energies $E_\alpha$. The center-of-mass system of such a group of particles is defined to be that system in which the net ordinary momentum is zero. Show that the velocity components of the center-of-mass system with respect to $K$ are given by
+\[
+\frac{v_j}{c} = \frac{\sum\limits_\alpha p_{\alpha,j}c}{\sum\limits_\alpha E_\alpha}
+\]
+
+\problem{14-41} Show that the relativistic expression for the kinetic energy of a particle scattered through an angle $\psi$ by a target particle of equal mass is
+\[
+\frac{T_1}{T_0} = \frac{2\cos^2\psi}{(\gamma_1+1) - (\gamma_1-1)\cos^2\psi}
+\]
+The expression evidently reduces to Equation 9.89a in the nonrelativistic limit $\gamma_1 \rightarrow 1$. Sketch $T_1(\psi)$ for neutron-proton scattering for incident neutron energies of 100~MeV, 1~GeV, and 10~GeV.
+
+\problem{14-42} The energy of a light quantum (or photon) is expressed by $E = h\nu$, where $h$ is Planck's constant and $\nu$ is the frequency of the photon. The momentum of the photon is $h\nu/c$. Show that, if the photon scatters from a free electron (of mass $m_e$), the scattered photon has an energy
+\[
+E' = E\left[1 + \frac{E}{m_ec^2}\,(1-\cos\theta)\right]^{-1}
+\]
+where $\theta$ is the angle through which the photon scatters. Show also that the electron acquires a kinetic energy
+\[
+T = \frac{E^2}{m_ec^2}\left[\frac{1-\cos\theta}{1 + \dfrac{E}{m_ec^2}\,(1-\cos\theta)}\right]
+\]
+
+\par\vspace{3\baselineskip}
+\begin{center}
+``\textit{Better is the end of a thing than the beginning thereof.}''---Ecclesiastes
+\end{center}
+

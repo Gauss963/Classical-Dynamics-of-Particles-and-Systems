@@ -1,0 +1,189 @@
+% Thornton & Marion, Classical Dynamics of Particles and Systems, 5th ed.
+% Appendix B (book pages 594--598, source PDF 610--614)
+% Source PDF 610
+\chapter{Elliptic Integrals}
+\origpage{594}%
+
+There is a large and important class of integrals called \textbf{elliptic integrals} that cannot be evaluated in closed form in terms of elementary functions. Elliptic integrals occur in many physical situations; for example, see the exact solution to the plane pendulum in Section~4.4. Any integral of the form
+\begin{equation}
+\int (a\sin\theta + b\cos\theta + c)^{\pm 1/2}\,d\theta, \quad\text{or}\quad \int R\bigl(x, \sqrt{y}\bigr)\,dx
+\tag{B.1}
+\end{equation}
+where $R$ is a rational function, $y = ax^4 + bx^3 + cx^2 + dx + e$, with distinct linear factors and $a$, $b$, $c$, $d$, and $e$ constants (with not both $a$, $b$ zero) is an elliptic integral. It is customary, however, to transform all elliptic integrals into one or more of three standard forms. These standard forms have been much studied and tabulated. Several handbooks are available with tables of values for them\fn{One of the best of these is Abramowitz and Stegun (Ab65). See also extensive numerical tables in Adams and Hippisley (Ad22) and short tables in Dwight (Dw61).}
+
+\section{Elliptic Integrals of the First Kind}
+
+\begin{equation}
+F(k, \phi) = \int_0^\phi \frac{d\theta}{\sqrt{1 - k^2\sin^2\theta}}, \quad k^2 < 1
+\tag{B.2a}
+\end{equation}
+or if $z = \sin\theta$
+\begin{equation}
+\overline{F}(k, x) = \int_0^x \frac{dz}{\sqrt{(1 - z^2)(1 - k^2z^2)}}, \quad k^2 < 1
+\tag{B.2b}
+\end{equation}
+
+% Source PDF 611
+\origpage{595}%
+\section{Elliptic Integrals of the Second Kind}
+
+\begin{equation}
+E(k, \phi) = \int_0^\phi \sqrt{1 - k^2\sin^2\theta}\,d\theta, \quad k^2 < 1
+\tag{B.3a}
+\end{equation}
+or if $z = \sin\theta$
+\begin{equation}
+\overline{E}(k, x) = \int_0^x \sqrt{\frac{1 - k^2z^2}{1 - z^2}}\,dz, \quad k^2 < 1
+\tag{B.3b}
+\end{equation}
+
+\section{Elliptic Integrals of the Third Kind}
+
+\begin{equation}
+\Pi(n, k, \phi) = \int_0^\phi \frac{d\theta}{(1 + n\sin^2\theta)\sqrt{1 - k^2\sin^2\theta}}
+\tag{B.4a}
+\end{equation}
+or if $z = \sin\theta$
+\begin{equation}
+\overline{\Pi}(n, k, x) = \int_0^x \frac{dz}{(1 + nz^2)\sqrt{(1 - z^2)(1 - k^2z^2)}}
+\tag{B.4b}
+\end{equation}
+These standard forms obey the following identities, which are often helpful:
+\begin{equation}
+\left.\begin{aligned}
+F(k, \phi) &= F(k, \pi) - F(k, \pi - \phi)\\
+E(k, \phi) &= E(k, \pi) - E(k, \pi - \phi)
+\end{aligned}\right\}
+\tag{B.5}
+\end{equation}
+and
+\begin{equation}
+\left.\begin{aligned}
+F(k, m\pi + \phi) &= mF(k, \pi) + F(k, \phi)\\
+E(k, m\pi + \phi) &= mE(k, \pi) + E(k, \phi)
+\end{aligned}\right\}
+\tag{B.6}
+\end{equation}
+where $m$ is an integer.
+
+If tables are not handy or if $\phi$ or $x$ is needed as a variable, the standard integrals may be approximated by expanding the integrand in an infinite series and integrating term by term. For example, consider
+\[
+E(k, \phi) = \int_0^\phi \sqrt{1 - k^2\sin^2\theta}\,d\theta
+\]
+Using the binomial theorem on the integrand
+\[
+(1 - k^2\sin^2\theta)^{1/2} = 1 - \frac{1}{2}k^2\sin^2\theta - \frac{1}{8}k^4\sin^4\theta - \cdots
+\]
+% Source PDF 612
+\origpage{596}%
+so
+\begin{align}
+E(k, \phi) &= \int_0^\phi \biggl[1 - \frac{1}{2}k^2\sin^2\theta - \frac{1}{8}k^4\sin^4\theta - \cdots \notag\\
+&\qquad - \frac{1\cdot3\cdot5\cdots(2n - 3)}{2\cdot4\cdot6\cdots(2n)}k^{2n}\sin^{2n}\theta - \cdots\biggr]\,d\theta \notag\\
+&= \phi - \frac{k^2}{2}\int_0^\phi \sin^2\theta\,d\theta - \cdots - \frac{1\cdot3\cdot5\cdots(2n - 3)}{2\cdot4\cdot6\cdots(2n)}k^{2n} \notag\\
+&\qquad \times \int_0^\phi \sin^{2n}\theta\,d\theta - \cdots
+\tag{B.7}
+\end{align}
+Similarly, the binomial theorem can be used to expand $(1 - k^2\sin^2\theta)^{-1/2}$ to yield
+\begin{align}
+F(k, \phi) &= \phi + \frac{1}{2}k^2\int_0^\phi \sin^2\theta\,d\theta + \frac{3}{8}k^4\int_0^\phi \sin^4\theta\,d\theta + \cdots \notag\\
+&\qquad + \frac{1\cdot3\cdot5\cdots(2n - 1)}{2\cdot4\cdot6\cdots(2n)}k^{2n}\int_0^\phi \sin^{2n}\theta\,d\theta + \cdots
+\tag{B.8}
+\end{align}
+
+\begin{example}{B.1}
+Put the integral $\displaystyle\int_{\phi_1}^{\phi_2} \sqrt{1 - k^2\sin^2\theta}\,d\theta$ into standard form.
+\solution
+Recall from calculus that for any integral $\displaystyle\int_a^b f(x)\,dx$ it is possible to write
+\[
+\int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx
+\]
+so
+\[
+\int_{\phi_1}^{\phi_2} \sqrt{1 - k\sin^2\theta}\,d\theta = \int_{\phi_1}^0 \sqrt{1 - k^2\sin^2\theta}\,d\theta + \int_0^{\phi_2} \sqrt{1 - k^2\sin^2\theta}\,d\theta
+\]\ednote{The first integrand above is printed with $k$ in place of $k^2$.}
+But there is another property of integrals:
+\[
+\int_a^b f(x)\,dx = -\int_b^a f(x)\,dx
+\]
+so
+\[
+\int_{\phi_1}^{\phi_2} \sqrt{1 - k^2\sin^2\theta}\,d\theta = \int_0^{\phi_2} \sqrt{1 - k^2\sin^2\theta}\,d\theta - \int_0^{\phi_1} \sqrt{1 - k^2\sin^2\theta}\,d\theta
+\]
+% Source PDF 613
+\origpage{597}%
+or
+\begin{equation}
+\int_{\phi_1}^{\phi_2} \sqrt{1 - k^2\sin^2\theta}\,d\theta = E(k, \phi_2) - E(k, \phi_1)
+\tag{B.9}
+\end{equation}
+The terms on the right can be looked up in a handbook.
+\end{example}
+
+\begin{example}{B.2}
+Transform the elliptic integral
+\[
+\int_0^\phi \frac{d\theta}{\sqrt{1 - n^2\sin^2\theta}}, \quad\text{where } n^2 > 1
+\]
+into a standard form.
+\solution
+To reduce this integral to standard form, the radical must be transformed to $\sqrt{1 - k^2\sin^2\theta}$, with $k^2 < 1$. To do this, consider the transformation $n\sin\theta = \sin\beta$. Differentiating, we have
+\[
+n\cos\theta\,d\theta = \cos\beta\,d\beta
+\]
+so
+\[
+d\theta = \frac{\cos\beta\,d\beta}{n\cos\theta}
+\]
+Using the identity $\sin^2\theta + \cos^2\theta = 1$ leads to
+\[
+\cos\theta = \sqrt{1 - \sin^2\theta} = \sqrt{1 - \left(\frac{\sin\beta}{n}\right)^2}
+\]
+Also, $\cos\beta = \sqrt{1 - \sin^2\beta}$, and $\sqrt{1 - n^2\sin^2\theta} = \sqrt{1 - \sin^2\beta}$. Hence the integral becomes
+\begin{align*}
+\int_0^\phi \frac{d\theta}{\sqrt{1 - n^2\sin^2\theta}} &= \int_0^{\sin^{-1}(n\sin\phi)} \frac{\sqrt{1 - \sin^2\beta}}{n\sqrt{1 - \left(\dfrac{\sin\beta}{n}\right)^2}\sqrt{1 - \sin^2\beta}}\,d\beta\\
+&= \frac{1}{n}\int_0^{\sin^{-1}(n\sin\phi)} \frac{d\beta}{\sqrt{1 - \left(\dfrac{1}{n^2}\right)\sin^2\beta}}
+\end{align*}
+% Source PDF 614
+\origpage{598}%
+so
+\begin{equation}
+\int_0^\phi \frac{d\theta}{\sqrt{1 - n^2\sin^2\theta}} = \frac{1}{n}\int_0^{\sin^{-1}(n\sin\phi)} \frac{d\beta}{\sqrt{1 - \left(\dfrac{1}{n^2}\right)\sin^2\beta}}
+\tag{B.10}
+\end{equation}
+where $1/n^2 < 1$. The integral on the right is now in standard form.
+\end{example}
+
+\begin{example}{B.3}
+Transform the elliptic integral
+\[
+\int_0^\phi \frac{d\theta}{\sqrt{\cos 2\theta}}
+\]
+into a standard form.
+\solution
+Let $\mu = \sin\theta$; then $d\mu = \cos\theta\,d\theta$. Because $\cos^2\theta + \sin^2\theta = 1$, $\cos\theta = \sqrt{1 - \sin^2\theta} = \sqrt{1 - \mu^2}$, so $d\theta = d\mu/\sqrt{1 - \mu^2}$. By another trigonometric identity, $\cos 2\theta = 1 - 2\sin^2\theta = 1 - 2\mu^2$. Thus $\sqrt{\cos 2\theta} = \sqrt{1 - 2\mu^2}$, and
+\[
+\int_0^\phi \frac{d\theta}{\sqrt{\cos 2\theta}} = \int_0^{\sin\phi} \frac{d\mu}{\sqrt{1 - \mu^2}\sqrt{1 - 2\mu^2}}
+\]
+Let $z = \sqrt{2}\,\mu$; then $dz = \sqrt{2}\,d\mu$, so
+\begin{equation}
+\int_0^\phi \frac{d\theta}{\sqrt{\cos 2\theta}} = \frac{1}{\sqrt{2}}\int_0^{\sqrt{2}\sin\phi} \frac{dz}{\sqrt{(1 - z^2)\bigl(1 - \frac{1}{2}z^2\bigr)}}
+\tag{B.11}
+\end{equation}
+The integral on the right is in standard form.
+\end{example}
+
+\problems
+
+\problem{B-1} Evaluate the following integrals using a set of tables.\par
+\begin{tabular}{@{}l@{\hspace{3em}}l@{}}
+\textbf{(a)} $F(0.27, \pi/3)$ & \textbf{(b)} $E(0.27, \pi/3)$\\
+\textbf{(c)} $F(0.27, 7\pi/4)$ & \textbf{(d)} $E(0.27, 7\pi/4)$
+\end{tabular}
+
+\problem{B-2} Reduce to standard form:
+\[
+\textbf{(a)}\quad \int_0^{\pi/6} \frac{d\theta}{\sqrt{1 - 4\sin^2\theta}} \qquad\qquad \textbf{(b)}\quad \int_{-1/4}^{3/4} \sqrt{\frac{25 - 4z^2}{1 - z^2}}\,dz
+\]
+
+\problem{B-3} Find the binomial expansion of $(1 - k^2\sin^2\theta)^{-1/2}$ and then derive Equation~B.8.

@@ -1,0 +1,47 @@
+\begin{tikzpicture}[>={Latex[length=1.6mm]},scale=1.55,
+    x={(-0.72cm,-0.76cm)},y={(1cm,0cm)},z={(0cm,1cm)}]
+  % element: r in [R,R+dr], phi in [a,a+da], z in [Z,Z+dz]
+  \def\R{1.75}\def\dr{0.3}\def\a{58}\def\da{15}\def\Z{2.3}\def\dz{0.75}
+  \pgfmathsetmacro{\Ro}{\R+\dr}\pgfmathsetmacro{\b}{\a+\da}\pgfmathsetmacro{\Zt}{\Z+\dz}
+  \foreach \n/\r/\p in {1/\R/\a,2/\R/\b,3/\Ro/\b,4/\Ro/\a}{
+    \coordinate (B\n) at ({\r*cos(\p)},{\r*sin(\p)},0);
+    \coordinate (L\n) at ({\r*cos(\p)},{\r*sin(\p)},\Z);
+    \coordinate (U\n) at ({\r*cos(\p)},{\r*sin(\p)},\Zt);}
+  % axes
+  \draw (0,0,0) -- (2.1,0,0);
+  \draw (0,0,0) -- (0,3.9,0);
+  \draw (0,0,0) -- (0,0,4.2);
+  % rays from the z axis
+  \draw (0,0,\Zt) -- (U1); \draw (0,0,\Zt) -- (U2);
+  \draw (0,0,\Z) -- (L1);  \draw (0,0,\Z) -- (L2);
+  \draw (0,0,0) -- (B1);   \draw (0,0,0) -- (B2);
+  % projection on the base plane
+  \filldraw[fill=gray!45,draw=black] (B1) -- (B2) -- (B3) -- (B4) -- cycle;
+  \foreach \n in {1,2,3,4}{\draw[dashed] (B\n) -- (L\n);}
+  % the volume element
+  \shade[left color=gray!25,right color=gray!60] (L1) -- (L4) -- (U4) -- (U1) -- cycle;
+  \fill[white] (U1) -- (U2) -- (U3) -- (U4) -- cycle;
+  \draw (L1) -- (L4) -- (U4) -- (U1) -- cycle;
+  \shade[left color=gray!40,right color=white] (L4) -- (L3) -- (U3) -- (U4) -- cycle;
+  \draw (L4) -- (L3) -- (U3) -- (U4);
+  \draw (U1) -- (U2) -- (U3);
+  \draw[densely dashed] (L1) -- (L2) -- (L3); \draw[densely dashed] (L2) -- (U2);
+  % labels
+  \node[anchor=south] (rdp) at ($(U1)+(-0.25cm,0.55cm)$) {$r\,d\phi$};
+  \draw[->] (rdp.south) ++(0.05cm,0cm) -- ($(U1)!0.5!(U2)+(0cm,0.03cm)$);
+  \node[anchor=south west] (drl) at ($(U3)+(0.25cm,0.55cm)$) {$dr$};
+  \draw[->] (drl.south west) -- ($(U3)!0.5!(U4)+(0.04cm,0.04cm)$);
+  \draw[<-] ($(U3)!0.45!(L3)+(0.04cm,0cm)$) -- ++(0.45cm,0cm) node[right] {$dz$};
+  \node[above=4pt] at ($(0,0,\Z)!0.35!(L1)$) {$r$};
+  \node[right] at ($(B3)!0.45!(L3)$) {$z$};
+  \node[anchor=south west,align=right,font=\small] at ($(0,0,4.2)+(1.0cm,-0.25cm)$)
+    {Cylindrical coordinates:\\$dv=r\,dr\,d\phi\,dz$};
+  \node[anchor=north,align=center,font=\small] at ($(0,3.5,0)+(0.05cm,-0.08cm)$)
+    {Plane polar\\coordinates:\\$da=r\,dr\,d\phi$};
+  \node[left] (rdpb) at ($(B1)+(-0.45cm,-0.15cm)$) {$r\,d\phi$};
+  \draw[->] (rdpb.east) -- ($(B1)!0.5!(B2)+(0cm,-0.03cm)$);
+  \node[below] (drb) at ($(B1)+(-0.08cm,-0.62cm)$) {$dr$};
+  \draw[->] (drb.north) -- ($(B1)!0.5!(B4)$);
+  \node (phl) at ($(0,0,0)+(-0.75cm,-0.42cm)$) {$\phi$};
+  \draw[->] ($(phl.north east)+(-0.05cm,-0.05cm)$) -- ({0.5*cos(28)},{0.5*sin(28)},0);
+\end{tikzpicture}

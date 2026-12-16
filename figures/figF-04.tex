@@ -1,0 +1,74 @@
+\begin{tikzpicture}[>={Latex[length=1.6mm]},scale=1.45,
+    x={(-0.72cm,-0.76cm)},y={(1cm,0cm)},z={(0cm,1cm)}]
+  % element: r in [R,Ro], theta in [a,b], phi in [pc,pd]
+  \def\R{3}\def\Ro{3.85}\def\a{36}\def\b{54}\def\pc{50}\def\pd{72}
+  % corners
+  \coordinate (I1) at ({(\R)*sin(\a)*cos(\pc)},{(\R)*sin(\a)*sin(\pc)},{(\R)*cos(\a)});
+  \coordinate (I2) at ({(\R)*sin(\a)*cos(\pd)},{(\R)*sin(\a)*sin(\pd)},{(\R)*cos(\a)});
+  \coordinate (I3) at ({(\R)*sin(\b)*cos(\pd)},{(\R)*sin(\b)*sin(\pd)},{(\R)*cos(\b)});
+  \coordinate (I4) at ({(\R)*sin(\b)*cos(\pc)},{(\R)*sin(\b)*sin(\pc)},{(\R)*cos(\b)});
+  \coordinate (O1) at ({(\Ro)*sin(\a)*cos(\pc)},{(\Ro)*sin(\a)*sin(\pc)},{(\Ro)*cos(\a)});
+  \coordinate (O2) at ({(\Ro)*sin(\a)*cos(\pd)},{(\Ro)*sin(\a)*sin(\pd)},{(\Ro)*cos(\a)});
+  \coordinate (O3) at ({(\Ro)*sin(\b)*cos(\pd)},{(\Ro)*sin(\b)*sin(\pd)},{(\Ro)*cos(\b)});
+  \coordinate (O4) at ({(\Ro)*sin(\b)*cos(\pc)},{(\Ro)*sin(\b)*sin(\pc)},{(\Ro)*cos(\b)});
+  \coordinate (E1) at ({(\R)*sin(90)*cos(\pc)},{(\R)*sin(90)*sin(\pc)},{(\R)*cos(90)});
+  \coordinate (E2) at ({(\R)*sin(90)*cos(\pd)},{(\R)*sin(90)*sin(\pd)},{(\R)*cos(90)});
+  \coordinate (Z) at (0,0,{\R*cos(\a)});
+  % axes
+  \draw (0,0,0) -- (2.4,0,0);
+  \draw (0,0,0) -- (0,4.6,0);
+  \draw (0,0,0) -- (0,0,4.9);
+  % rays from the origin and from the z axis
+  \draw (0,0,0) -- (I1);
+  \draw (0,0,0) -- (I4);
+  \draw (Z) -- (I1);
+  \draw (Z) -- (I2);
+  % meridians down to the equatorial plane, and rays in that plane
+  \draw plot[domain=\b:90,samples=30] ({(\R)*sin(\x)*cos(\pc)},{(\R)*sin(\x)*sin(\pc)},{(\R)*cos(\x)});
+  \draw plot[domain=\b:90,samples=30] ({(\R)*sin(\x)*cos(\pd)},{(\R)*sin(\x)*sin(\pd)},{(\R)*cos(\x)});
+  \draw plot[domain=\pc:\pd,samples=10] ({(\R)*sin(90)*cos(\x)},{(\R)*sin(90)*sin(\x)},{(\R)*cos(90)});
+  \draw (0,0,0) -- (E1);
+  \draw (0,0,0) -- (E2);
+  % volume element
+  \fill[white] plot[domain=\pc:\pd,samples=10] ({(\R)*sin(\a)*cos(\x)},{(\R)*sin(\a)*sin(\x)},{(\R)*cos(\a)}) --
+    plot[domain=\a:\b,samples=10] ({(\R)*sin(\x)*cos(\pd)},{(\R)*sin(\x)*sin(\pd)},{(\R)*cos(\x)}) --
+    plot[domain=\pd:\pc,samples=10] ({(\R)*sin(\b)*cos(\x)},{(\R)*sin(\b)*sin(\x)},{(\R)*cos(\b)}) --
+    plot[domain=\b:\a,samples=10] ({(\R)*sin(\x)*cos(\pc)},{(\R)*sin(\x)*sin(\pc)},{(\R)*cos(\x)}) -- cycle;
+  \shade[left color=white,right color=gray!60] plot[domain=\pc:\pd,samples=10] ({(\Ro)*sin(\a)*cos(\x)},{(\Ro)*sin(\a)*sin(\x)},{(\Ro)*cos(\a)}) --
+    plot[domain=\a:\b,samples=10] ({(\Ro)*sin(\x)*cos(\pd)},{(\Ro)*sin(\x)*sin(\pd)},{(\Ro)*cos(\x)}) --
+    plot[domain=\pd:\pc,samples=10] ({(\Ro)*sin(\b)*cos(\x)},{(\Ro)*sin(\b)*sin(\x)},{(\Ro)*cos(\b)}) --
+    plot[domain=\b:\a,samples=10] ({(\Ro)*sin(\x)*cos(\pc)},{(\Ro)*sin(\x)*sin(\pc)},{(\Ro)*cos(\x)}) -- cycle;
+  \draw[thick] plot[domain=\pc:\pd,samples=10] ({(\Ro)*sin(\a)*cos(\x)},{(\Ro)*sin(\a)*sin(\x)},{(\Ro)*cos(\a)}) --
+    plot[domain=\a:\b,samples=10] ({(\Ro)*sin(\x)*cos(\pd)},{(\Ro)*sin(\x)*sin(\pd)},{(\Ro)*cos(\x)}) --
+    plot[domain=\pd:\pc,samples=10] ({(\Ro)*sin(\b)*cos(\x)},{(\Ro)*sin(\b)*sin(\x)},{(\Ro)*cos(\b)}) --
+    plot[domain=\b:\a,samples=10] ({(\Ro)*sin(\x)*cos(\pc)},{(\Ro)*sin(\x)*sin(\pc)},{(\Ro)*cos(\x)}) -- cycle;
+  \draw[thick] plot[domain=\pc:\pd,samples=10] ({(\R)*sin(\a)*cos(\x)},{(\R)*sin(\a)*sin(\x)},{(\R)*cos(\a)}) -- (O2);
+  \draw[thick] (O1) -- (I1) -- plot[domain=\a:\b,samples=10] ({(\R)*sin(\x)*cos(\pc)},{(\R)*sin(\x)*sin(\pc)},{(\R)*cos(\x)}) -- (O4);
+  \draw[thick] plot[domain=\pc:\pd,samples=10] ({(\R)*sin(\b)*cos(\x)},{(\R)*sin(\b)*sin(\x)},{(\R)*cos(\b)}) -- (O3);
+  % angles
+  \draw[->] plot[domain=2:\a,samples=20] ({(0.8)*sin(\x)*cos(\pc)},{(0.8)*sin(\x)*sin(\pc)},{(0.8)*cos(\x)});
+  \node at ({(0.55)*sin(\a/2)*cos(\pc)},{(0.55)*sin(\a/2)*sin(\pc)},{(0.55)*cos(\a/2)}) {$\theta$};
+  \draw[<-] plot[domain=\a:\b,samples=10] ({(1.45)*sin(\x)*cos(\pc)},{(1.45)*sin(\x)*sin(\pc)},{(1.45)*cos(\x)});
+  \node at ({(1.6)*sin(\a-6)*cos(\pc)},{(1.6)*sin(\a-6)*sin(\pc)},{(1.6)*cos(\a-6)}) [left=2pt] {$d\theta$};
+  \draw[->] plot[domain=3:\pc-2,samples=30] ({(0.55)*sin(90)*cos(\x)},{(0.55)*sin(90)*sin(\x)},{(0.55)*cos(90)});
+  \node at ({(0.8)*sin(90)*cos(\pc/2)},{(0.8)*sin(90)*sin(\pc/2)},{(0.8)*cos(90)}) [below=1pt] {$\phi$};
+  \draw[<-] plot[domain=\pc:\pd,samples=10] ({(2.0)*sin(90)*cos(\x)},{(2.0)*sin(90)*sin(\x)},{(2.0)*cos(90)});
+  \node (dpb) at ($({(2.0)*sin(90)*cos((\pc+\pd)/2)},{(2.0)*sin(90)*sin((\pc+\pd)/2)},{(2.0)*cos(90)})+(0.1cm,-0.85cm)$) {$d\phi$};
+  \draw[->] (dpb.north) to[bend right=15] ($({(2.0)*sin(90)*cos((\pc+\pd)/2)},{(2.0)*sin(90)*sin((\pc+\pd)/2)},{(2.0)*cos(90)})+(0.02cm,-0.02cm)$);
+  \draw[<-] plot[domain=\pc:\pd,samples=10] ({1.55*sin(\a)*cos(\x)},{1.55*sin(\a)*sin(\x)},{\R*cos(\a)});
+  \node (dph) at ($(Z)+(1.5cm,1.0cm)$) {$d\phi$};
+  \draw[->] (dph.south) to[bend left=10] ({1.55*sin(\a)*cos((\pc+\pd)/2)},{1.55*sin(\a)*sin((\pc+\pd)/2)},{\R*cos(\a)});
+  % labels
+  \node[above] at ($(0,0,0)!0.62!(I1)$) {$r$};
+  \node (rst) at ($(Z)+(0.5cm,1.15cm)$) {$r\sin\theta$};
+  \draw[->] (rst.south) -- ($(Z)!0.45!(I1)$);
+  \node (drl) at ($(O2)+(0.45cm,0.7cm)$) {$dr$};
+  \draw[->] (drl.south) to[bend left=15] ($(I2)!0.5!(O2)$);
+  \node[right] at ($(O2)+(0.55cm,0.05cm)$) {$da=r^2\sin\theta\,d\theta\,d\phi$};
+  \node (rdt) at ($(I4)+(0.55cm,-0.3cm)$) {$r\,d\theta$};
+  \draw[->] (rdt.north) to[bend left=20] ($({(\R)*sin((\a+\b)/2)*cos(\pc)},{(\R)*sin((\a+\b)/2)*sin(\pc)},{(\R)*cos((\a+\b)/2)})+(-0.03cm,0)$);
+  \node[right] (rsd) at ($(O3)+(0.2cm,-0.35cm)$) {$r\sin\theta\,d\phi$};
+  \draw[->] (rsd.west) -- ($({(\R)*sin(\b)*cos((\pc+\pd)/2)},{(\R)*sin(\b)*sin((\pc+\pd)/2)},{(\R)*cos(\b)})+(0cm,-0.03cm)$);
+  \node[anchor=south,align=left,font=\small] at ($(0,0,4.9)+(2.6cm,-0.75cm)$)
+    {Spherical coordinates:\\$dv=r^2\sin\theta\,dr\,d\theta\,d\phi$};
+\end{tikzpicture}

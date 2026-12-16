@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=0.02cm,y=0.02cm,>=Latex,
+  str/.style={thick},
+  img/.style={dashed,thin},
+  mv/.style={->,line width=1.6pt,>={Latex[length=2.2mm,width=2mm]}}]
+  % (a) t = 0: f and g coincide
+  \begin{scope}[yshift=0cm]
+    \node[anchor=west,font=\small] at (345,115) {(a)};
+    \draw[str] (415,0) -- (577,0) -- (657,100) -- (740,0) -- (905,0);
+    \draw[img] (577,0) -- (657,50) -- (740,0);
+    \draw[mv] (555,70) -- (522,70);
+    \draw[mv] (760,70) -- (793,70);
+  \end{scope}
+  % (b)
+  \begin{scope}[yshift=-2.9cm]
+    \node[anchor=west,font=\small] at (345,95) {(b)};
+    \draw[str] (415,0) -- (537,0) -- (617,50) -- (697,50) -- (780,0) -- (905,0);
+    \draw[img] (537,0) -- (617,0) -- (697,50);
+    \draw[img] (617,50) -- (697,0) -- (780,0);
+    \draw[mv] (518,45) -- (485,45);
+    \draw[mv] (785,45) -- (818,45);
+  \end{scope}
+  % (c)
+  \begin{scope}[yshift=-5.4cm]
+    \node[anchor=west,font=\small] at (345,95) {(c)};
+    \draw[str] (415,0) -- (497,0) -- (577,50) -- (657,0) -- (740,50) -- (822,0) -- (905,0);
+    \draw[mv] (510,45) -- (477,45);
+    \draw[mv] (805,45) -- (838,45);
+  \end{scope}
+  % (d)
+  \begin{scope}[yshift=-7.9cm]
+    \node[anchor=west,font=\small] at (345,95) {(d)};
+    \draw[str] (415,0) -- (455,0) -- (537,50) -- (617,0) -- (705,0) -- (785,50) -- (865,0) -- (905,0);
+    \draw[mv] (470,40) -- (437,40);
+    \draw[mv] (850,40) -- (883,40);
+  \end{scope}
+\end{tikzpicture}

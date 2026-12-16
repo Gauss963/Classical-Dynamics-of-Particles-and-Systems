@@ -1,0 +1,155 @@
+% Source PDF 624
+\chapter[Useful Formulas]{Useful Formulas\fn{An extensive list may be found, for example, in Dwight (Dw61).}}
+\origpage{608}%
+
+\section{Binomial Expansion}
+
+\begin{align}
+(1+x)^n = 1 + nx + \frac{n(n-1)}{2!}\,x^2 + \frac{n(n-1)(n-2)}{3!}\,x^3&\notag\\
++ \cdots + \binom{n}{r} x^r + \cdots,&\qquad \lvert x\rvert < 1 \tag{D.1}\\[1ex]
+(1-x)^n = 1 - nx + \frac{n(n-1)}{2!}\,x^2 - \frac{n(n-1)(n-2)}{3!}\,x^3&\notag\\
++ \cdots + (-1)^r\binom{n}{r} x^r + \cdots,&\qquad \lvert x\rvert < 1 \tag{D.2}
+\end{align}
+where the \textbf{binomial coefficient} is
+\begin{equation}
+\binom{n}{r} \equiv \frac{n!}{(n-r)!\,r!} \tag{D.3}
+\end{equation}
+Some particularly useful cases of the above are
+\begin{align}
+(1\pm x)^{1/2} &= 1 \pm \frac{1}{2}x - \frac{1}{8}x^2 \pm \frac{1}{16}x^3 - \cdots \tag{D.4}\\
+(1\pm x)^{1/3} &= 1 \pm \frac{1}{3}x - \frac{1}{9}x^2 \pm \frac{5}{81}x^3 - \cdots \tag{D.5}
+% Source PDF 625
+\origpage{609}%
+\\
+(1\pm x)^{-1/2} &= 1 \mp \frac{1}{2}x + \frac{3}{8}x^2 \mp \frac{5}{16}x^3 + \cdots \tag{D.6}\\
+(1\pm x)^{-1/3} &= 1 \mp \frac{1}{3}x + \frac{2}{9}x^2 \mp \frac{14}{81}x^3 + \cdots \tag{D.7}\\
+(1\pm x)^{-1} &= 1 \mp x + x^2 \mp x^3 + \cdots \tag{D.8}\\
+(1\pm x)^{-2} &= 1 \mp 2x + 3x^2 \mp 4x^3 + \cdots \tag{D.9}\\
+(1\pm x)^{-3} &= 1 \mp 3x + 6x^2 \mp 10x^3 + \cdots \tag{D.10}
+\end{align}
+For convergence of \emph{all} the above series, we must have $\lvert x\rvert < 1$.
+
+\section{Trigonometric Relations}
+
+\begin{align}
+\sin(A\pm B) &= \sin A\cos B \pm \cos A\sin B \tag{D.11}\\
+\cos(A\pm B) &= \cos A\cos B \mp \sin A\sin B \tag{D.12}\\
+\sin 2A &= 2\sin A\cos A = \frac{2\tan A}{1+\tan^2 A} \tag{D.13}\\
+\cos 2A &= 2\cos^2 A - 1 \tag{D.14}\\
+\sin^2\frac{A}{2} &= \frac{1}{2}(1-\cos A) \tag{D.15}\\
+\cos^2\frac{A}{2} &= \frac{1}{2}(1+\cos A) \tag{D.16}\\
+\sin^2 A &= \frac{1}{2}(1-\cos 2A) \tag{D.17}\\
+\sin^3 A &= \frac{1}{4}(3\sin A - \sin 3A) \tag{D.18}\\
+\sin^4 A &= \frac{1}{8}(3 - 4\cos 2A + \cos 4A) \tag{D.19}\\
+\cos^2 A &= \frac{1}{2}(1+\cos 2A) \tag{D.20}\\
+\cos^3 A &= \frac{1}{4}(3\cos A + \cos 3A) \tag{D.21}\\
+\cos^4 A &= \frac{1}{8}(3 + 4\cos 2A + \cos 4A) \tag{D.22}
+% Source PDF 626
+\origpage{610}%
+\\
+\tan(A+B) &= \frac{\tan A + \tan B}{1-\tan A\tan B} \tag{D.23}\\
+\tan^2\frac{A}{2} &= \frac{1-\cos A}{1+\cos A} \tag{D.24}\\
+\sin x &= \frac{e^{ix}-e^{-ix}}{2i} \tag{D.25}\\
+\cos x &= \frac{e^{ix}+e^{-ix}}{2} \tag{D.26}\\
+e^{ix} &= \cos x + i\sin x \tag{D.27}
+\end{align}
+
+\section{Trigonometric Series}
+
+\begin{align}
+\sin x &= x - \frac{x^3}{3!} + \frac{x^5}{5!} - \frac{x^7}{7!} + \cdots \tag{D.28}\\
+\cos x &= 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \frac{x^6}{6!} + \cdots \tag{D.29}\\
+\tan x &= x + \frac{x^3}{3} + \frac{2}{15}x^5 + \cdots, &&\lvert x\rvert < \pi/2 \tag{D.30}\\
+\sin^{-1} x &= x + \frac{x^3}{6} + \frac{3}{40}x^5 + \cdots, &&\begin{cases}\lvert x\rvert < 1\\ \lvert\sin^{-1} x\rvert < \pi/2\end{cases} \tag{D.31}\\
+\cos^{-1} x &= \frac{\pi}{2} - x - \frac{x^3}{6} - \frac{3}{40}x^5 - \cdots, &&\begin{cases}\lvert x\rvert < 1\\ 0 < \cos^{-1} x < \pi\end{cases} \tag{D.32}\\
+\tan^{-1} x &= x - \frac{x^3}{3} + \frac{x^5}{5} - \frac{x^7}{7} + \cdots, &&\lvert x\rvert < 1 \tag{D.33}
+\end{align}
+
+\section{Exponential and Logarithmic Series}
+
+\begin{align}
+e^x &= 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots = \sum_{n=0}^{\infty}\frac{x^n}{n!} \tag{D.34}\\
+\ln(1+x) &= x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \cdots, \qquad \lvert x\rvert < 1,\quad x=1 \tag{D.35}\\
+\ln\bigl[\sqrt{(x^2/a^2)+1} + (x/a)\bigr] &= \sinh^{-1} x/a \tag{D.36}\\
+&= -\ln\bigl[\sqrt{(x^2/a^2)+1} - (x/a)\bigr] \tag{D.37}
+\end{align}
+
+% Source PDF 627
+\origpage{611}%
+\section{Complex Quantities}
+
+\begin{alignat}{2}
+&\text{Cartesian form:}\quad && z = x + iy,\ \text{complex conjugate } z^* = x - iy,\ i = \sqrt{-1} \tag{D.38}\\
+&\text{Polar form:} && z = \lvert z\rvert\, e^{i\theta} \tag{D.39}\\
+& && z^* = \lvert z\rvert\, e^{-i\theta} \tag{D.40}\\
+& && zz^* = \lvert z\rvert^2 = x^2 + y^2 \tag{D.41}\\
+&\text{Real part of } z\text{:} && \operatorname{Re} z = \frac{1}{2}(z+z^*) = x \tag{D.42}\\
+&\text{Imaginary part of } z\text{:}\qquad && \operatorname{Im} z = -\frac{1}{2}(z-z^*) = y^{\dagger} \tag{D.43}\\
+&\text{Euler's formula:} && e^{i\theta} = \cos\theta + i\sin\theta \tag{D.44}
+\end{alignat}%
+% editorial note for (D.43): mark set by hand inside alignat, text here
+\begingroup\renewcommand{\thefootnote}{\ensuremath{\dagger}}%
+\footnotetext[0]{\emph{Transcription note.} In (D.43) the scan prints $-\frac{1}{2}$; the correct factor is $-\frac{i}{2}$ (i.e., $\operatorname{Im} z = (z-z^*)/2i$).}%
+\endgroup%
+
+\section{Hyperbolic Functions}
+
+\begin{align}
+\sinh x &= \frac{e^x - e^{-x}}{2} \tag{D.45}\\
+\cosh x &= \frac{e^x + e^{-x}}{2} \tag{D.46}\\
+\tanh x &= \frac{e^{2x}-1}{e^{2x}+1} \tag{D.47}\\
+\sin ix &= i\sinh x \tag{D.48}\\
+\cos ix &= \cosh x \tag{D.49}\\
+\sinh ix &= i\sin x \tag{D.50}\\
+\cosh ix &= \cos x \tag{D.51}\\
+\sinh^{-1} x &= \tanh^{-1}\left(\frac{x}{\sqrt{x^2+1}}\right) \tag{D.52}\\
+&= \ln\bigl(x + \sqrt{x^2+1}\bigr) \tag{D.53}\\
+&= \cosh^{-1}\bigl(\sqrt{x^2+1}\bigr), &&\begin{cases} {>}\,0, & x > 0\\ {<}\,0, & x < 0\end{cases} \tag{D.54}\\
+\cosh^{-1} x &= \pm\tanh^{-1}\left(\frac{\sqrt{x^2-1}}{x}\right), && x > 1 \tag{D.55}\\
+&= \pm\ln\bigl(x + \sqrt{x^2-1}\bigr), && x > 1 \tag{D.56}
+% Source PDF 628
+\origpage{612}%
+\\
+\cosh^{-1} x &= \pm\sinh^{-1}\bigl(\sqrt{x^2-1}\bigr), && x > 1 \tag{D.57}\\
+\frac{d}{dy}\sinh y &= \cosh y \tag{D.58}\\
+\frac{d}{dy}\cosh y &= \sinh y \tag{D.59}\\
+\sinh(x_1+x_2) &= \sinh x_1\cosh x_2 + \cosh x_1\sinh x_2 \tag{D.60}\\
+\cosh(x_1+x_2) &= \cosh x_1\cosh x_2 + \sinh x_1\sinh x_2 \tag{D.61}\\
+\cosh^2 x - \sinh^2 x &= 1 \tag{D.62}
+\end{align}
+
+\problems
+
+\problem{D-1} Is it possible to ascribe a meaning to the inequality $z_1 < z_2$? Explain. Does the inequality $\lvert z_1\rvert < \lvert z_2\rvert$ have a different meaning?
+
+\problem{D-2} Solve the following equations:\\
+\textbf{(a)} $z^2 + 2z + 2 = 0$\qquad \textbf{(b)} $2z^2 + z + 2 = 0$
+
+\problem{D-3} Express the following in polar form:\\
+\begin{tabular}{@{}l@{\hspace{2.5em}}l@{}}
+\textbf{(a)} $z_1 = i$ & \textbf{(b)} $z_2 = -1$\\
+\textbf{(c)} $z_3 = 1 + i\sqrt{3}$ & \textbf{(d)} $z_4 = 1 + 2i$\\
+\textbf{(e)} Find the product $z_1z_2$ & \textbf{(f)} Find the product $z_1z_3$\\
+\textbf{(g)} Find the product $z_3z_4$ &
+\end{tabular}
+
+\problem{D-4} Express $(z^2-1)^{-1/2}$ in polar form.
+
+\problem{D-5} If the function $w = \sin^{-1}z$ is defined as the inverse of $z = \sin w$, then use the Euler relation for $\sin w$ to find an equation for $\exp(iw)$. Solve this equation and obtain the result
+\[
+w = \sin^{-1} z = -i\ln\Bigl(iz + \sqrt{1-z^2}\Bigr)
+\]
+
+\problem{D-6} Show that
+\[
+y = Ae^{ix} + Be^{-ix}
+\]
+can be written as
+\[
+y = C\cos(x-\delta)
+\]
+where $A$ and $B$ are \emph{complex} but where $C$ and $\delta$ are \emph{real}.
+
+\problem{D-7} Show that\\
+\textbf{(a)} $\sinh(x_1+x_2) = \sinh x_1\cosh x_2 + \cosh x_1\sinh x_2$\\
+\textbf{(b)} $\cosh(x_1+x_2) = \cosh x_1\cosh x_2 + \sinh x_1\sinh x_2$

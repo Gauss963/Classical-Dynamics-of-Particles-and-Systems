@@ -1,0 +1,40 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  \pgfmathsetmacro{\ph}{42}
+  \coordinate (O) at (0,0);
+  \coordinate (R) at (4,0);
+  \coordinate (T) at ({4},{4*tan(\ph)});
+  \coordinate (Q) at ({4*cos(\ph)},{4*sin(\ph)});
+  % triangle
+  \draw[line width=1.1pt] (O) -- (R) -- (T) -- cycle;
+  % arc of radius 1
+  \draw[line width=1.1pt] (R) arc[start angle=0,end angle=\ph,radius=4];
+  % beta
+  \draw[dashed] (Q) -- ({4*cos(\ph)},0);
+  \node at ({4*cos(\ph)-0.3},1.25) {$\beta$};
+  % angle phi
+  \draw (0.75,0) arc[start angle=0,end angle=\ph,radius=0.75];
+  \node[right,font=\small] at (0.68,0.3) {$\phi=\sin^{-1}\beta$};
+  % angle at top
+  \draw ($(T)+(0,-0.6)$) arc[start angle=270,end angle={180+\ph},radius=0.6];
+  \node[font=\scriptsize] at ($(Q)+(0.58,-0.1)$) {$\sin^{-1}\dfrac{1}{\gamma}$};
+  % horizontal dimension: 1
+  \draw (0,-0.1) -- (0,-0.55); \draw (4,-0.1) -- (4,-0.55);
+  \draw[<->] (0,-0.4) -- node[fill=white,inner sep=2pt] {$1$} (4,-0.4);
+  % vertical dimension: |p|/mc
+  \draw (4.1,0) -- (4.55,0); \draw (4.1,{4*tan(\ph)}) -- (4.55,{4*tan(\ph)});
+  \draw[<->] (4.4,0) -- node[fill=white,inner sep=2pt] {$\dfrac{\lvert p\rvert}{mc}$} (4.4,{4*tan(\ph)});
+  % hypotenuse dimension: E/mc^2 = gamma
+  \begin{scope}[rotate=\ph]
+    \pgfmathsetmacro{\hy}{4/cos(\ph)}
+    \pgfmathsetmacro{\hq}{4}
+    \draw (0,0.1) -- (0,1.3);
+    \draw (\hy,0.1) -- (\hy,1.3);
+    \draw[<->] (0,1.15) -- (\hy,1.15);
+    \node[fill=white,inner sep=1pt] at (1.6,1.15) {$\dfrac{E}{mc^2}=\gamma$};
+    % T/mc^2
+    \draw (\hq,0.1) -- (\hq,0.55);
+    \draw[->] (\hq-0.45,0.4) -- (\hq,0.4);
+    \draw[->] (\hy+0.45,0.4) -- (\hy,0.4);
+    \node[font=\small] at ({(\hq+\hy)/2},0.72) {$\tfrac{T}{mc^2}$};
+  \end{scope}
+\end{tikzpicture}

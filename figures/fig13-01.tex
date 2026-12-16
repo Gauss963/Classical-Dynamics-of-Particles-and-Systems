@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+  % supports (walls)
+  \fill[Shade] (-0.18,-0.25) rectangle (0,1.35);
+  \fill[Shade] (5.4,-0.25) rectangle (5.58,1.35);
+  \draw (0,-0.25) -- (0,1.35);
+  \draw (5.4,-0.25) -- (5.4,1.35);
+  % plucked string
+  \draw[line width=1.1pt] (0,0) -- (2.7,1.2) -- (5.4,0);
+  % equilibrium line
+  \draw[dashed] (0,0) -- (5.4,0);
+  % h
+  \draw[->] (2.7,0.78) -- (2.7,1.18);
+  \draw[->] (2.7,0.42) -- (2.7,0.02);
+  \node at (2.7,0.6) {$h$};
+  % L/2 dimension
+  \draw (0,1.55) -- (0,1.85);
+  \draw (2.7,1.55) -- (2.7,1.85);
+  \draw[<->] (0,1.7) -- (2.7,1.7) node[midway,fill=white,inner sep=2pt] {$L/2$};
+  % L dimension
+  \draw (5.4,-0.15) -- (5.4,-0.55);
+  \draw[<->] (0,-0.4) -- (5.4,-0.4) node[midway,fill=white,inner sep=2pt] {$L$};
+\end{tikzpicture}

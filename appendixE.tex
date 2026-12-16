@@ -1,0 +1,72 @@
+% Source PDF 629
+\chapter[Useful Integrals]{Useful Integrals\fn{This list is confined to those (nontrivial) integrals that arise in the text and in the problems. Extremely useful compilations are, for example, Pierce and Foster (Pi57) and Dwight (Dw61).}}
+\origpage{613}%
+
+\section{Algebraic Functions}
+
+\begin{align}
+\int\frac{dx}{a^2+x^2} &= \frac{1}{a}\tan^{-1}\left(\frac{x}{a}\right), \qquad \left\lvert\tan^{-1}\left(\frac{x}{a}\right)\right\rvert < \frac{\pi}{2} \tag{E.1}\\
+\int\frac{x\,dx}{a^2+x^2} &= \frac{1}{2}\ln(a^2+x^2) \tag{E.2}\\
+\int\frac{dx}{x(a^2+x^2)} &= \frac{1}{2a^2}\ln\left(\frac{x^2}{a^2+x^2}\right) \tag{E.3}\\
+\int\frac{dx}{a^2x^2-b^2} &= \frac{1}{2ab}\ln\left(\frac{ax-b}{ax+b}\right) \tag{E.4a}\\
+&= -\frac{1}{ab}\coth^{-1}\left(\frac{ax}{b}\right), \qquad a^2x^2 > b^2 \tag{E.4b}\\
+&= -\frac{1}{ab}\tanh^{-1}\left(\frac{ax}{b}\right), \qquad a^2x^2 < b^2 \tag{E.4c}\\
+\int\frac{dx}{\sqrt{a+bx}} &= \frac{2}{b}\sqrt{a+bx} \tag{E.5}\\
+\int\frac{dx}{\sqrt{x^2+a^2}} &= \ln\bigl(x+\sqrt{x^2+a^2}\bigr) \tag{E.6}
+% Source PDF 630
+\origpage{614}%
+\\
+\int\frac{x^2\,dx}{\sqrt{a^2-x^2}} &= -\frac{x}{2}\sqrt{a^2-x^2} + \frac{a^2}{2}\sin^{-1}\frac{x}{a} \tag{E.7}\\
+\int\frac{dx}{\sqrt{ax^2+bx+c}} &= \frac{1}{\sqrt{a}}\ln\bigl(2\sqrt{a}\sqrt{ax^2+bx+c}+2ax+b\bigr), \quad a > 0 \tag{E.8a}\\
+&= \frac{1}{\sqrt{a}}\sinh^{-1}\left(\frac{2ax+b}{\sqrt{4ac-b^2}}\right), \quad
+\begin{cases} a > 0\\ 4ac > b^2\end{cases} \tag{E.8b}\\
+&= -\frac{1}{\sqrt{-a}}\sin^{-1}\left(\frac{2ax+b}{\sqrt{b^2-4ac}}\right), \quad
+\begin{cases} a < 0\\ b^2 > 4ac\\ \lvert 2ax+b\rvert < \sqrt{b^2-4ac}\end{cases} \tag{E.8c}\\
+\int\frac{x\,dx}{\sqrt{ax^2+bx+c}} &= \frac{1}{a}\sqrt{ax^2+bx+c} - \frac{b}{2a}\int\frac{dx}{\sqrt{ax^2+bx+c}} \tag{E.9}\\
+\int\frac{dx}{x\sqrt{ax^2+bx+c}} &= -\frac{1}{\sqrt{c}}\sinh^{-1}\left(\frac{bx+2c}{\lvert x\rvert\sqrt{4ac-b^2}}\right), \quad
+\begin{cases} c > 0\\ 4ac > b^2\end{cases} \tag{E.10a}\\
+&= \frac{1}{\sqrt{-c}}\sin^{-1}\left(\frac{bx+2c}{\lvert x\rvert\sqrt{b^2-4ac}}\right), \quad
+\begin{cases} c < 0\\ b^2 > 4ac\end{cases} \tag{E.10b}\\
+&= -\frac{1}{\sqrt{c}}\ln\left(\frac{2\sqrt{c}}{x}\sqrt{ax^2+bx+c}+\frac{2c}{x}+b\right), \quad c > 0 \tag{E.10c}\\
+\int\sqrt{ax^2+bx+c}\;dx &= \frac{2ax+b}{4a}\sqrt{ax^2+bx+c} + \frac{4ac-b^2}{8a}\int\frac{dx}{\sqrt{ax^2+bx+c}} \tag{E.11}
+\end{align}
+
+\section{Trigonometric Functions}
+
+\begin{align}
+\int\sin^2 x\,dx &= \frac{x}{2} - \frac{1}{4}\sin 2x \tag{E.12}\\
+\int\cos^2 x\,dx &= \frac{x}{2} + \frac{1}{4}\sin 2x \tag{E.13}\\
+\int\frac{dx}{a+b\sin x} &= \frac{2}{\sqrt{a^2-b^2}}\tan^{-1}\left[\frac{a\tan(x/2)+b}{\sqrt{a^2-b^2}}\right], \quad a^2 > b^2 \tag{E.14}
+% Source PDF 631
+\origpage{615}%
+\\
+\int\frac{dx}{a+b\cos x} &= \frac{2}{\sqrt{a^2-b^2}}\tan^{-1}\left[\frac{(a-b)\tan(x/2)}{\sqrt{a^2-b^2}}\right], \quad a^2 > b^2 \tag{E.15}\\
+\int\frac{dx}{(a+b\cos x)^2} &= \frac{b\sin x}{(b^2-a^2)(a+b\cos x)} - \frac{a}{b^2-a^2}\int\frac{dx}{a+b\cos x} \tag{E.16}\\
+\int\tan x\,dx &= -\ln\lvert\cos x\rvert \tag{E.17a}\\
+\int\tanh x\,dx &= \ln\cosh x \tag{E.17b}\\
+\int e^{ax}\sin x\,dx &= \frac{e^{ax}}{a^2+1}(a\sin x - \cos x) \tag{E.18a}\\
+\int e^{ax}\sin^2 x\,dx &= \frac{e^{ax}}{a^2+4}\left(a\sin^2 x - 2\sin x\cos x + \frac{2}{a}\right) \tag{E.18b}\\
+\int_{-\infty}^{\infty} e^{-ax^2}\,dx &= \sqrt{\pi/a} \tag{E.18c}
+\end{align}
+
+\section{Gamma Functions}
+
+\begin{align}
+\Gamma(n) &= \int_0^\infty x^{n-1}e^{-x}\,dx \tag{E.19a}\\
+&= \int_0^1 [\ln(1/x)]^{n-1}\,dx \tag{E.19b}\\
+\Gamma(n) &= (n-1)!, \quad \text{for $n$ = positive integer} \tag{E.19c}\\
+n\Gamma(n) &= \Gamma(n+1) \tag{E.20}\\
+\Gamma\left(\frac{1}{2}\right) &= \sqrt{\pi} \tag{E.21}\\
+\Gamma(1) &= 1 \tag{E.22}\\
+\Gamma\left(1\frac{1}{4}\right) &= 0.906 \tag{E.23}\\
+\Gamma\left(1\frac{3}{4}\right) &= 0.919 \tag{E.24}
+% Source PDF 632
+\origpage{616}%
+\\
+\Gamma(2) &= 1 \tag{E.25}
+\end{align}
+\begin{gather}
+\int_0^1\frac{dx}{\sqrt{1-x^n}} = \frac{\sqrt{\pi}}{n}\,\frac{\Gamma\left(\dfrac{1}{n}\right)}{\Gamma\left(\dfrac{1}{n}+\dfrac{1}{2}\right)} \tag{E.26}\\[1ex]
+\int_0^1 x^m(1-x^2)^n\,dx = \frac{\Gamma(n+1)\,\Gamma\left(\dfrac{m+1}{2}\right)}{2\Gamma\left(n+\dfrac{m+3}{2}\right)} \tag{E.27a}\\[1ex]
+\int_0^{\pi/2}\cos^n x\,dx = \frac{\sqrt{\pi}}{2}\,\frac{\Gamma\left(\dfrac{n+1}{2}\right)}{\Gamma\left(\dfrac{n}{2}+1\right)}, \qquad n > -1 \tag{E.27b}
+\end{gather}

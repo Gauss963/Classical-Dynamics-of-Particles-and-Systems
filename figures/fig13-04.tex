@@ -1,0 +1,41 @@
+\begin{tikzpicture}[x=0.02cm,y=0.02cm,>=Latex,
+  str/.style={thick},
+  img/.style={dashed,thin},
+  mv/.style={->,line width=1.6pt,>={Latex[length=2.2mm,width=2mm]}}]
+  % (a)
+  \begin{scope}[yshift=0cm]
+    \node[anchor=west,font=\small] at (360,100) {(a)};
+    \draw (620,-55) -- (620,70);
+    \draw[str] (620,0) -- (693,0) -- (722,43) -- (790,0) -- (885,0);
+    \draw[img] (355,0) -- (450,0) -- (518,-43) -- (547,0) -- (620,0);
+    \draw[mv] (690,25) -- (660,25);
+    \draw[mv] (538,-38) -- (570,-38);
+  \end{scope}
+  % (b)
+  \begin{scope}[yshift=-2.9cm]
+    \node[anchor=west,font=\small] at (360,100) {(b)};
+    \draw (620,-55) -- (620,70);
+    \draw[img] (355,0) -- (522,0) -- (592,-43) -- (620,0);
+    \draw[str] (620,0) -- (648,43) -- (715,0) -- (885,0);
+    \draw[mv] (650,43) -- (622,43);
+    \draw[mv] (585,-45) -- (615,-45);
+  \end{scope}
+  % (c)
+  \begin{scope}[yshift=-5.8cm]
+    \node[anchor=west,font=\small] at (360,100) {(c)};
+    \draw (620,-55) -- (620,70);
+    \draw[img] (355,0) -- (525,0) -- (553,43) -- (620,0);
+    \draw[str] (620,0) -- (687,-43) -- (715,0) -- (885,0);
+    \draw[mv] (510,40) -- (478,40);
+    \draw[mv] (730,-30) -- (762,-30);
+  \end{scope}
+  % (d)
+  \begin{scope}[yshift=-8.7cm]
+    \node[anchor=west,font=\small] at (360,100) {(d)};
+    \draw (620,-55) -- (620,70);
+    \draw[img] (345,0) -- (370,0) -- (398,43) -- (465,0) -- (620,0);
+    \draw[str] (620,0) -- (750,0) -- (817,-43) -- (845,0) -- (878,0);
+    \draw[mv] (382,48) -- (350,48);
+    \draw[mv] (842,-30) -- (874,-30);
+  \end{scope}
+\end{tikzpicture}

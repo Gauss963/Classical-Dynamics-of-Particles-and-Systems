@@ -1,0 +1,67 @@
+% Source PDF 639
+\chapter{Numerical Solution for Example 2.7}
+\origpage{623}%
+
+% One line of the MathCad worksheet: definition (left) and the side comment (right).
+\providecommand{\mathcadrow}[2]{\par\smallskip\noindent
+  \begin{minipage}[t]{0.55\linewidth}\raggedright #1\end{minipage}\hfill
+  \begin{minipage}[t]{0.41\linewidth}\raggedright #2\end{minipage}\par\medskip}
+
+In this appendix, we show the MathCad solution that produced Figures 2-8 and 2-9 for Example 2.7. This program was written for MathCad for Windows, version 4.0.\ednote{In the scan the side comments ``initial velocity,'' ``initial horizontal velocity,'' and ``initial vertical velocity'' stand one line below the definitions of $\mathrm{vo}$, $\mathrm{u}$, and $\mathrm{v}$ that they describe; they are kept here in their printed positions.}
+
+\mathcadrow{$\mathrm{g}\coloneqq 9.8$}{acceleration of gravity}
+\mathcadrow{$\mathrm{th}\coloneqq 60\cdot\left(\dfrac{\pi}{180}\right)$}{initial angle}
+\mathcadrow{$\mathrm{vo}\coloneqq 600$}{}
+\mathcadrow{$\mathrm{u}\coloneqq\mathrm{vo}\cdot\cos\,(\mathrm{th})$}{initial velocity}
+\mathcadrow{$\mathrm{v}\coloneqq\mathrm{vo}\cdot\sin\,(\mathrm{th})$}{initial horizontal velocity}
+\mathcadrow{$\mathrm{i}\coloneqq 1\,..\,6$}{initial vertical velocity}
+\mathcadrow{\hspace*{1.5em}$\mathrm{k}_{\mathrm{i}}\coloneqq$}{}
+\mathcadrow{\renewcommand{\arraystretch}{1.15}%
+  \begin{tabular}[t]{|c|}\hline 0.0000001\\\hline 0.01\\\hline 0.02\\\hline 0.04\\\hline 0.08\\\hline 0.005\\\hline\end{tabular}}{table of drag coefficients}
+\mathcadrow{$\mathrm{t}\coloneqq 0,1\,..\,130$}{range of time values}
+\mathcadrow{$\mathrm{x(t,K)}\coloneqq\left(\left(\dfrac{\mathrm{u}}{\mathrm{K}}\right)\right)\cdot(1-\exp(-K\cdot t))$}{calculate horizontal position}
+
+% Source PDF 640
+\origpage{624}%
+\par\smallskip\noindent
+$\mathrm{y(t,K)}\coloneqq-\mathrm{g}\cdot\dfrac{\mathrm{t}}{\mathrm{K}}+\dfrac{\mathrm{K}\cdot\mathrm{v}+\mathrm{g}}{(\mathrm{K})^2}\cdot(1-\exp(-\mathrm{K}\cdot\mathrm{t}))$\qquad calculate vertical position
+\par\medskip
+
+\noindent\hspace*{1em}\emph{[Now plot $y(t,k_j)$ versus $x(t,k_j)$ to produce Figure 2-8.]}
+
+\begin{figure}[!htbp]
+  \centering\input{figures/figH-01}
+  \renewcommand{\thefigure}{2-8}\caption{}
+\end{figure}
+
+\noindent Now set up an equation to solve Equation 2.45 for $T$ for any value of the retarding force constant k.
+
+\par\smallskip\noindent
+$\mathrm{f(k,T)}\coloneqq\mathrm{root}\left[\mathrm{T}-\dfrac{\mathrm{k}\cdot\mathrm{v}+\mathrm{g}}{\mathrm{g}\cdot\mathrm{k}}\cdot(1-\exp(-\mathrm{k}\cdot\mathrm{T})),\mathrm{T}\right]$\hfill(2.45)
+\par\medskip
+
+\mathcadrow{$\mathrm{j}\coloneqq 1,2\,..\,81$}{Set up range of values to calculate; 80 values.}
+\mathcadrow{$\mathrm{K}_{\mathrm{j}}\coloneqq-0.001+0.001\cdot\mathrm{j}+0.00000001$}{This will allow us to calculate over a range of k values from 0 to 0.08.}
+\mathcadrow{$\mathrm{Tr}_0\coloneqq 100$}{The time value for k${}={}$0 is 106~s. This is a guess to get the calculation started.}
+\mathcadrow{$\mathrm{Tr}_{\mathrm{j}}\coloneqq\mathrm{f}(\mathrm{K}_{\mathrm{j}},\mathrm{Tr}_{\mathrm{j}-1})$}{We now determine the solution for the time T for all the values of k. Solve Equation 2.45.}
+\mathcadrow{$\mathrm{Tr}_1\coloneqq 106.074$}{This is the value of T for k1. We do not bother to calculate all the others here.}
+
+% Source PDF 641
+\origpage{625}%
+\noindent Now we want to calculate the range R for all the values of T (as a function of k) that we have just found. To do this, we need to solve Equation 2.43 for each of the values of k and t${}={}$T that we have just found.
+
+\mathcadrow{$\mathrm{x}\coloneqq 100$}{This is the guess for the first value of x. The actual value of the guess does not matter.}
+\mathcadrow{$\mathrm{f(k,T)}\coloneqq\mathrm{root}\left[\mathrm{x}-\dfrac{\mathrm{u}}{\mathrm{k}}\cdot(1-\exp(-\mathrm{k}\cdot\mathrm{T})),\mathrm{x}\right]$}{This is the Equation 2.43 that we need to solve to find the range R.}
+\mathcadrow{$\mathrm{R}_{\mathrm{j}}\coloneqq\mathrm{f}(\mathrm{K}_{\mathrm{j}},\mathrm{Tr}_{\mathrm{j}})$}{Now calculate the range R for all the values.}
+\mathcadrow{$\mathrm{R}_1=3.182\cdot10^4$}{We just list the first value and plot the remainder. This is the range for no air resistance, that is k${}={}$0.}
+
+\noindent Now let's calculate and plot the range determined from the approximate calculation. Calculate Equation 2.55.
+
+\mathcadrow{$\mathrm{Rp}_{\mathrm{j}}\coloneqq\mathrm{R}_1\cdot\left(1-\dfrac{4\cdot\mathrm{K}_{\mathrm{j}}\cdot\mathrm{v}}{3\cdot\mathrm{g}}\right)$}{}
+
+\noindent\hspace*{1em}\emph{[Now plot $R_j$ and $R_{pj}$ versus $K_j$ to produce Figure 2-9.]}
+
+\begin{figure}[!htbp]
+  \centering\input{figures/figH-02}
+  \renewcommand{\thefigure}{2-9}\caption{}
+\end{figure}

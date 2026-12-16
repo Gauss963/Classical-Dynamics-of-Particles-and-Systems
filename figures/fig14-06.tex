@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=0.03cm,y=0.03cm,>=Stealth,
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}}]
+  % shaded "elsewhere" region
+  \fill[Shade] (-122,-115) rectangle (136,122);
+  \fill[white] (0,0) -- (-53.7,122) -- (53.7,122) -- cycle;
+  \fill[white] (0,0) -- (-50.6,-115) -- (50.6,-115) -- cycle;
+  % axes
+  \draw (-122,0) -- (143,0) node[right] {$x$};
+  \draw (0,-135) -- (0,145) node[above] {$ct$};
+  % light lines
+  \draw[line width=1.1pt] (-53.7,122) -- (50.6,-115);
+  \draw[line width=1.1pt] (53.7,122) -- (-50.6,-115);
+  % worldline A -> B
+  \draw[semithick,mid] (-15,-65) .. controls (-11,-42) and (-3,-20) .. (0,0);
+  \draw[semithick,mid] (0,0) .. controls (3,25) and (9,62) .. (19,85);
+  \fill (-15,-65) circle (2.2pt) node[below=2pt] {$A$};
+  \fill (19,85) circle (2.2pt) node[above=1pt] {$B$};
+  % labels
+  \node[font=\small] at (-22,108) {Future};
+  \node[font=\small] at (-26,-101) {Past};
+  \node[font=\small] at (66,-30) {Elsewhere};
+  \node[font=\small] (P) at (64,25) {Present};
+  \draw[->] (P.west) .. controls (35,25) and (20,4) .. (2,1);
+  \node[font=\small,align=center] (L) at (86,74) {$x=ct$\\[-2pt]Light};
+  \draw[->] (L.west|-0,80) .. controls (58,80) and (45,64) .. (29,62);
+  \node[font=\small] at (5,-150) {Light cone};
+\end{tikzpicture}

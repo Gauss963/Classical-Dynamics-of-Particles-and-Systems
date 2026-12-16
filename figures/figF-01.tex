@@ -1,0 +1,31 @@
+\begin{tikzpicture}[>={Latex[length=1.8mm]},scale=1.9,
+    x={(-0.72cm,-0.76cm)},y={(1cm,0cm)},z={(0cm,1cm)}]
+  % quarter cylinder: radius R=1, height H=1.85; point P at phi=58 deg, z=1.05
+  \def\H{1.85}\def\p{58}\def\zz{1.05}
+  % curved (shaded) face
+  \shade[left color=Shade!40,right color=Shade!40,middle color=gray!70,shading angle=90]
+    plot[domain=0:90,samples=40] ({cos(\x)},{sin(\x)},0)
+    -- plot[domain=90:0,samples=40] ({cos(\x)},{sin(\x)},\H) -- cycle;
+  % axes
+  \draw (0,0,0) -- (1.45,0,0) node[below left=-1pt] {$x_1$};
+  \draw (0,0,0) -- (0,2.35,0) node[below left=-1pt,yshift=-2pt] {$x_2$};
+  \draw (0,0,0) -- (0,0,2.3) node[left=1pt,yshift=-3pt] {$z=x_3$};
+  % outline of the solid
+  \draw (1,0,0) -- (1,0,\H) -- (0,0,\H);
+  \draw (0,1,0) -- (0,1,\H) -- (0,0,\H);
+  \draw plot[domain=0:90,samples=40] ({cos(\x)},{sin(\x)},0);
+  \draw plot[domain=0:90,samples=40] ({cos(\x)},{sin(\x)},\H);
+  % point P and construction lines
+  \coordinate (P) at ({cos(\p)},{sin(\p)},\zz);
+  \coordinate (Q) at ({cos(\p)},{sin(\p)},0);
+  \draw[dashed] (0,0,0) -- (Q) -- (P);
+  \draw[dashed] (0,0,\zz) -- node[above,pos=0.62] {$r$} (P);
+  \node[left] at (0,0,0.55) {$z$};
+  % angle phi
+  \draw[->] plot[domain=6:52,samples=20] ({0.42*cos(\x)},{0.42*sin(\x)},0);
+  \node at ({0.62*cos(22)},{0.62*sin(22)},0) {$\phi$};
+  % unit vectors
+  \draw[vector] (P) -- ++(0,0,0.42) node[above right=-2pt] {$\vect{e}_z$};
+  \draw[vector] (P) -- ++({-0.42*sin(\p)},{0.42*cos(\p)},0.18) node[right] {$\vect{e}_\phi$};
+  \draw[vector] (P) -- ++({0.42*cos(\p)},{0.42*sin(\p)},0) node[right] {$\vect{e}_r$};
+\end{tikzpicture}

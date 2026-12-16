@@ -1,0 +1,1151 @@
+% Thornton & Marion, Classical Dynamics of Particles and Systems, 5th ed.
+% Chapter 13 (book pages 512--545, source PDF 528--561)
+% Source PDF 528
+\chapter{Continuous Systems; Waves}
+\origpage{512}%
+
+\section{Introduction}
+
+We have so far been considering particles, systems of particles, or rigid bodies. Now, we want to consider bodies (gases, liquids, or solids) that are not rigid, that is, bodies whose particles move (however slightly) with respect to one another. The general study of such bodies is quite complex. However, one aspect of these \emph{continuous} bodies is very important throughout physics---the ability to transmit wave motion. A disturbance on one part of the body can be transmitted by wave propagation throughout the body.
+
+The simplest example of such phenomena is a vibrating string stretched under uniform tension between two fixed supports. As usual, the simple example represents many of the important results needed to understand other physical examples, such as stretched membranes and waves in solids. Waves may be either transverse or longitudinal. An example of a longitudinal wave is the vibration of molecules along the direction of propagation of a wave moving in a solid rod. Longitudinal waves occur in fluids and solids and are of great importance in acoustics.
+
+Whereas both transverse and longitudinal waves may occur in solids, only longitudinal waves occur inside fluids, in which shearing forces are not possible. We have already considered (Chapter 12) both kinds of vibrations for a system of particles. A detailed study of the transverse vibrating string is important for several reasons. A study of a one-dimensional model of such string vibrations allows a mathematical solution with results that are applicable to more complex two- and three-dimensional problems. The modes of oscillation are similar. In particular, the application of boundary conditions (fixed ends), which are of extreme importance in many areas of physics, is easiest in one-dimensional problems.
+% Source PDF 529
+\origpage{513}%
+Boundary conditions play a role in the use of partial differential equations similar to the role initial conditions play in ordinary differential equations using Newtonian or Lagrangian techniques.
+
+In this chapter, we extend the discussion of the vibrations of a loaded string presented in Chapter 12 by examining the consequences of allowing the number of particles on the string to become infinite (while maintaining a constant linear mass density). In this way, we pass to the case of a \textbf{continuous string.} All the results of interest for such a string can be obtained by this limiting process---including the derivation of the important \textbf{wave equation,} one of the truly fundamental equations of mathematical physics.
+
+The solutions of the wave equation are in general subject to limitations imposed by certain physical restrictions peculiar to a given problem. These limitations frequently take the form of conditions on the solution that must be met at the extremes of the intervals of space and time that are of physical interest. We must therefore deal with a \textbf{boundary-value problem} involving a partial differential equation. Indeed, such a description characterizes essentially the whole of what we call \emph{mathematical physics.}
+
+We confine ourselves here to the solution to a one-dimensional wave equation. Such waves can describe a two-dimensional wave in two dimensions and can describe, for example, the motion of a vibrating string. The compression (or sound) waves that may be transmitted through an elastic medium, such as a gas, can also be approximated as one-dimensional waves if the medium is large enough that the edge effects are unimportant. In such a case, the condition of the medium is approximately the same at every point on a plane, and the properties of the wave motion are then functions only of the distance along a line normal to the plane. Such a wave in an extended medium, called a \emph{plane wave,} is mathematically identical to the one-dimensional waves treated here.
+
+\section{Continuous String as a Limiting Case of the Loaded String}
+
+In the preceding chapter, we considered a set of equally spaced point masses suspended by a string. We now wish to allow the number of masses to become infinite so that we have a continuous string. To do this, we must require that as $n\to\infty$ we simultaneously let the mass of each particle and the distance between each particle approach zero ($m\to0$, $d\to0$) in such a manner that the ratio $m/d$ remains constant. We note that $m/d\equiv\rho$ is just the linear mass density of the string. Thus, we have
+\begin{equation}
+\left.\begin{alignedat}{3}
+&n\to\infty,\quad &&d\to0,\quad &&\text{such that }(n+1)d=L\\
+&m\to0,\quad &&d\to0,\quad &&\text{such that }\frac{m}{d}=\rho=\text{constant}
+\end{alignedat}\right\}
+\tag{13.1}
+\end{equation}
+% Source PDF 530
+\origpage{514}%
+From Equation 12.154, we have
+\begin{equation}
+q_j(t)=\sum_r\eta_r(t)\sin\left(j\frac{r\pi}{n+1}\right)
+\tag{13.2}
+\end{equation}
+We can now write
+\begin{equation}
+j\frac{r\pi}{n+1}=r\pi\frac{jd}{(n+1)d}=r\pi\frac{x}{L}
+\tag{13.3}
+\end{equation}
+where $jd=x$ now specifies the distance along the continuous string. Thus, $q_j(t)$ becomes a continuous function of the variables $x$ and $t$:
+\begin{equation}
+q(x,t)=\sum_r\eta_r(t)\sin\left(\frac{r\pi x}{L}\right)
+\tag{13.4}
+\end{equation}
+or
+\begin{equation}
+q(x,t)=\sum_r\beta_re^{i\omega_rt}\sin\left(\frac{r\pi x}{L}\right)
+\tag{13.5}
+\end{equation}
+
+In the case of a loaded string containing $n$ particles, there are $n$ degrees of freedom of motion and therefore $n$ normal modes and $n$ characteristic frequencies. Thus, in Equation 12.154 (or Equation 13.2) the sum is over the range $r=1$ to $r=n$. But now the number of particles is infinite, so there is an infinite set of normal modes and the sum in Equations 13.4 and 13.5 runs from $r=1$ to $r=\infty$. There are, then, infinitely many constants (the real and imaginary parts of the $\beta_r$) that must be evaluated to completely specify the motion of the continuous string. This is exactly the situation encountered in representing some function as a Fourier series---the infinitely many constants are specified by certain integrals involving the original function (see Equations 3.91). We may view the situation in another way: There are infinitely many arbitrary constants in the solution of the equation of motion, but there are also infinitely many initial conditions available for their evaluation, namely, the continuous functions $q(x,0)$ and $\dot{q}(x,0)$. The real and imaginary parts of the $\beta_r$ can thus be obtained in terms of the initial conditions by a procedure analogous to that used in Section 12.9. Using $\beta_r=\mu_r+i\nu_r$, we have from Equation 13.5,
+\begin{align}
+q(x,0)&=\sum_r\mu_r\sin\left(\frac{r\pi x}{L}\right)\tag{13.6a}\\
+\dot{q}(x,0)&=-\sum_r\omega_r\nu_r\sin\left(\frac{r\pi x}{L}\right)\tag{13.6b}
+\end{align}
+Next, we multiply each of these equations by $\sin(s\pi x/L)$ and integrate from $x=0$ to $x=L$. We can make use of the trigonometric relation
+\begin{equation}
+\int_0^L\sin\left(\frac{r\pi x}{L}\right)\sin\left(\frac{s\pi x}{L}\right)dx=\frac{L}{2}\,\delta_{rs}
+\tag{13.7}
+\end{equation}
+% Source PDF 531
+\origpage{515}%
+from which we obtain
+\begin{align}
+\mu_r&=\frac{2}{L}\int_0^Lq(x,0)\sin\left(\frac{r\pi x}{L}\right)dx\tag{13.8a}\\
+\nu_r&=-\frac{2}{\omega_rL}\int_0^L\dot{q}(x,0)\sin\left(\frac{r\pi x}{L}\right)dx\tag{13.8b}
+\end{align}
+
+The characteristic frequency $\omega_r$ may also be obtained as the limiting value of the result for the loaded string. From Equation 12.152, we have
+\begin{equation}
+\omega_r=2\sqrt{\frac{\tau}{md}}\,\sin\left[\frac{r\pi}{2(n+1)}\right]
+\tag{13.9}
+\end{equation}
+which can be written as
+\begin{equation}
+\omega_r=\frac{2}{d}\sqrt{\frac{\tau}{\rho}}\,\sin\left(\frac{r\pi d}{2L}\right)
+\tag{13.10}
+\end{equation}
+When $d\to0$, we can approximate the sine term by its argument, with the result
+\begin{equation}
+\omega_r=\frac{r\pi}{L}\sqrt{\frac{\tau}{\rho}}
+\tag{13.11}
+\end{equation}
+
+\begin{example}{13.1}
+Find the displacement $q(x,t)$ for a ``plucked string,'' where one point of the string is displaced (such that the string assumes a triangular shape) and then released from rest. Consider the case shown in Figure~13-1, in which the center of the string is displaced a distance $h$.
+\solution
+The initial conditions are
+\begin{equation}
+\left.\begin{aligned}
+q(x,0)&=\left\{\begin{aligned}
+&\frac{2h}{L}x, &&0\le x\le L/2\\
+&\frac{2h}{L}(L-x), &&L/2\le x\le L
+\end{aligned}\right\}\\
+\dot{q}(x,0)&=0
+\end{aligned}\right.
+\tag{13.12}
+\end{equation}
+% Source PDF 532
+\origpage{516}%
+Because the string is released from rest, all the $\nu_r$ vanish. The $\mu_r$ are given by
+\[
+\mu_r=\frac{4h}{L^2}\int_0^{L/2}x\sin\left(\frac{r\pi x}{L}\right)dx+\frac{4h}{L^2}\int_{L/2}^L(L-x)\sin\left(\frac{r\pi x}{L}\right)dx
+\]
+Integrating,
+\[
+\mu_r=\frac{8h}{r^2\pi^2}\sin\frac{r\pi}{2}
+\]
+so that
+\[
+\mu_r=\begin{cases}
+0, & r\text{ even}\\[4pt]
+\dfrac{8h}{r^2\pi^2}(-1)^{\frac{1}{2}(r-1)}, & r\text{ odd}
+\end{cases}
+\]
+Therefore,
+\begin{equation}
+q(x,t)=\frac{8h}{\pi^2}\left[\sin\left(\frac{\pi x}{L}\right)\cos\omega_1t-\frac{1}{9}\sin\left(\frac{3\pi x}{L}\right)\cos\omega_3t+\cdots\right]
+\tag{13.13}
+\end{equation}
+where the $\omega_r$ are proportional to $r$ and are given by Equation 13.11.
+
+From Equation 13.13, we see that the fundamental mode (with frequency $\omega_1$) and all the \emph{odd} harmonics (with frequencies $\omega_3$, $\omega_5$, etc.) are excited but that none of the \emph{even} harmonics are involved in the motion. Because the initial displacement was symmetrical, the subsequent motion must also be symmetrical, so none of the even modes (for which the center position of the string is a node) are excited. In general, if the string is plucked at some arbitrary point, none of the harmonics with nodes at that point will be excited.
+
+As we prove in the next section, the energy in each of the excited modes is proportional to the square of the coefficient of the corresponding term in Equation 13.13. Thus, the energy ratios for the fundamental, third harmonic, fifth harmonic, and so on are $1:\frac{1}{81}:\frac{1}{625}:\cdots$. Therefore the energy in the system (or the intensity of the emitted sound) is dominated by the fundamental. The third harmonic is 19~dB\fn{The \emph{decibel} (dB) is a unit of relative sound intensity (or acoustic power). The intensity ratio of a sound with intensity $I$ to a sound with intensity $I_0$ is given by $10\log(I/I_0)$~dB. Thus, for the fundamental ($I_0$) and third harmonic ($I$), we have $10\log(1/81)=-19.1$~dB or ``19~dB down'' in intensity. A ratio of 3~dB corresponds approximately to a factor of two in relative intensity.} down from the fundamental and the fifth harmonic is down by 28~dB.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig13-01}
+  \figcaption{13-1}{Example 13.1. A string is ``plucked'' by pulling the center of the string a distance $h$ from equilibrium so that the string has a triangular shape. The string is released from rest in this position.}
+\end{figure}
+
+\section{Energy of a Vibrating String}
+
+Because we have made the assumption that frictional forces are not present, the total energy of a vibrating string must remain constant. We now show this explicitly; moreover, we show that the energy of the string is expressed simply as the
+% Source PDF 533
+\origpage{517}%
+sum of contributions from each of the normal modes. According to Equation 13.4, the displacement of the string is given by
+\begin{equation}
+q(x,t)=\sum_r\eta_r(t)\sin\left(\frac{r\pi x}{L}\right)
+\tag{13.14}
+\end{equation}
+where the normal coordinates are
+\begin{equation}
+\eta_r(t)=\beta_re^{i\omega_rt}
+\tag{13.15}
+\end{equation}
+As always, the $\beta_r$ are complex quantities and the physically meaningful normal coordinates are obtained by taking the \emph{real part} of Equation 13.15.
+
+The kinetic energy of the string is obtained by calculating the kinetic energy for an element of the string, $\frac{1}{2}(\rho\,dx)\dot{q}^2$, and then integrating over the length. Thus,
+\begin{equation}
+T=\frac{1}{2}\rho\int_0^L\left(\frac{\partial q}{\partial t}\right)^2dx
+\tag{13.16}
+\end{equation}
+or, using Equation 13.14,
+\begin{equation}
+T=\frac{1}{2}\rho\int_0^L\left[\sum_r\dot{\eta}_r\sin\left(\frac{r\pi x}{L}\right)\right]^2dx
+\tag{13.17}
+\end{equation}
+The square of the series can be expressed as a double sum, this technique ensuring that all cross terms are properly included:
+\begin{equation}
+T=\frac{1}{2}\rho\sum_{r,s}\dot{\eta}_r\dot{\eta}_s\int_0^L\sin\left(\frac{r\pi x}{L}\right)\sin\left(\frac{s\pi x}{L}\right)dx
+\tag{13.18}
+\end{equation}
+The integral is now the same as that in Equation 13.7, so
+\begin{align}
+T&=\frac{\rho L}{4}\sum_{r,s}\dot{\eta}_r\dot{\eta}_s\delta_{rs}\notag\\
+&=\frac{\rho L}{4}\sum_r\dot{\eta}_r^2\tag{13.19}
+\end{align}
+
+In the evaluation of the kinetic energy, we must be careful to take the product of real quantities. We must therefore compute the square of the real part of $\dot{\eta}_r$:
+\begin{align*}
+(\operatorname{Re}\dot{\eta}_r)^2&=\left(\operatorname{Re}\frac{d}{dt}\,[(\mu_r+i\nu_r)(\cos\omega_rt+i\sin\omega_rt)]\right)^2\\
+&=(-\omega_r\mu_r\sin\omega_rt-\omega_r\nu_r\cos\omega_rt)^2
+\end{align*}
+The kinetic energy of the string is therefore
+\begin{equation}
+T=\frac{\rho L}{4}\sum_r\omega_r^2(\mu_r\sin\omega_rt+\nu_r\cos\omega_rt)^2
+\tag{13.20}
+\end{equation}
+
+The potential energy of the string can be calculated easily by writing down the expression for the loaded string and then passing to the limit of a continuous
+% Source PDF 534
+\origpage{518}%
+string. (Recall that we consider the potential energy to be only the elastic energy in the string.) For the loaded string,
+\[
+U=\frac{1}{2}\frac{\tau}{d}\sum_j(q_{j-1}-q_j)^2
+\]
+Multiplying and dividing by $d$,
+\[
+U=\frac{1}{2}\tau\sum_j\left(\frac{q_{j-1}-q_j}{d}\right)^2d
+\]
+In passing to the limit, $d\to0$, the term in parentheses becomes just the partial derivative of $q(x,t)$ with respect to $x$, and the sum (including the factor $d$) becomes an integral:
+\begin{equation}
+U=\frac{1}{2}\tau\int_0^L\left(\frac{\partial q}{\partial x}\right)^2dx
+\tag{13.21}
+\end{equation}
+Using Equation 13.14, we have
+\begin{equation}
+\frac{\partial q}{\partial x}=\sum_r\frac{r\pi}{L}\,\eta_r\cos\left(\frac{r\pi x}{L}\right)
+\tag{13.22}
+\end{equation}
+so that
+\begin{equation}
+U=\frac{1}{2}\tau\int_0^L\left[\sum_r\frac{r\pi}{L}\,\eta_r\cos\left(\frac{r\pi x}{L}\right)\right]^2dx
+\tag{13.23}
+\end{equation}
+Again, the squared term can be written as a double sum, and because the trigonometric relation (Equation 13.7) applies for cosines as well as sines, we have
+\begin{align}
+U&=\frac{\tau}{2}\sum_{r,s}\frac{r\pi}{L}\frac{s\pi}{L}\,\eta_r\eta_s\int_0^L\cos\left(\frac{r\pi x}{L}\right)\cos\left(\frac{s\pi x}{L}\right)dx\notag\\
+&=\frac{\tau}{2}\sum_{r,s}\frac{r\pi}{L}\frac{s\pi}{L}\,\eta_r\eta_s\cdot\frac{L}{2}\,\delta_{rs}\notag\\
+&=\frac{\tau}{2}\sum_r\frac{r^2\pi^2}{L^2}\cdot\frac{L}{2}\,\eta_r^2\notag\\
+&=\frac{\rho L}{4}\sum_r\omega_r^2\eta_r^2\tag{13.24}
+\end{align}
+where Equation 13.11 has been used in the last line to express the result in terms of $\omega_r^2$. Evaluating the square of the real part of $\eta_r$, we have, finally,
+\begin{equation}
+U=\frac{\rho L}{4}\sum_r\omega_r^2(\mu_r\cos\omega_rt-\nu_r\sin\omega_rt)^2
+\tag{13.25}
+\end{equation}
+% Source PDF 535
+\origpage{519}%
+
+The total energy is now obtained by adding Equations 13.20 and 13.25, in which the cross terms cancel and the squared terms add to unity:
+\begin{align}
+E&=T+U\notag\\
+&=\frac{\rho L}{4}\sum_r\omega_r^2(\mu_r^2+\nu_r^2)\tag{13.26a}
+\end{align}
+or
+\begin{equation}
+E=\frac{\rho L}{4}\sum_r\omega_r^2\lvert\beta_r\rvert^2
+\tag{13.26b}
+\end{equation}
+The total energy is therefore constant in time and, furthermore, is given by a sum of contributions from each of the normal modes.
+
+The kinetic and potential energies each vary with time, so it is sometimes useful to calculate the \emph{time-averaged} kinetic and potential energies---that is, the averages over one complete period of the fundamental vibration $r=1$:
+\begin{equation}
+\langle T\rangle=\frac{\rho L}{4}\sum_r\omega_r^2\langle(\mu_r\sin\omega_rt+\nu_r\cos\omega_rt)^2\rangle
+\tag{13.27}
+\end{equation}
+where the slanted brackets denote an average over the time interval $2\pi/\omega_1$. The averages of $\sin^2\omega_1t$ or $\cos^2\omega_1t$ over this interval are equal to $\frac{1}{2}$. Similarly, the averages of $\sin^2\omega_rt$ and $\cos^2\omega_rt$ for $r\ge2$ are also $\frac{1}{2}$, because the period of the fundamental vibration is always some integer times the period of a higher harmonic vibration. The averages of the cross terms, $\cos\omega_rt\sin\omega_rt$, all vanish. Therefore,
+\begin{align}
+\langle T\rangle&=\frac{\rho L}{8}\sum_r\omega_r^2(\mu_r^2+\nu_r^2)\notag\\
+&=\frac{\rho L}{8}\sum_r\omega_r^2\lvert\beta_r\rvert^2\tag{13.28}
+\end{align}
+For the time-averaged potential energy, we have a similar result:
+\begin{align}
+\langle U\rangle&=\frac{\rho L}{4}\sum_r\omega_r^2\langle(\mu_r\cos\omega_rt-\nu_r\sin\omega_rt)^2\rangle\notag\\
+&=\frac{\rho L}{8}\sum_r\omega_r^2(\mu_r^2+\nu_r^2)\notag\\
+&=\frac{\rho L}{8}\sum_r\omega_r^2\lvert\beta_r\rvert^2\tag{13.29}
+\end{align}
+We therefore have the important result that \emph{the average kinetic energy of a vibrating string is equal to the average potential energy.}\fn{This result also follows from the virial theorem.}
+\begin{equation}
+\langle T\rangle=\langle U\rangle
+\tag{13.30}
+\end{equation}
+% Source PDF 536
+\origpage{520}%
+Notice also the simplification that results from the use of normal coordinates: Both $\langle T\rangle$ and $\langle U\rangle$ are simple sums of contributions from each of the normal modes.
+
+\section{Wave Equation}
+
+Our procedure thus far has been to describe the motion of a continuous string as the limiting case of the loaded string for which we have a complete solution; we have not yet written down the fundamental equation of motion for the continuous case. We may accomplish this by returning to the loaded string and again using the limit technique---but now on the equation of motion rather than on the solution. Equation 12.131 can be expressed as
+\begin{equation}
+\frac{m}{d}\,\ddot{q}_j=\frac{\tau}{d}\left(\frac{q_{j-1}-q_j}{d}\right)-\frac{\tau}{d}\left(\frac{q_j-q_{j+1}}{d}\right)
+\tag{13.31}
+\end{equation}
+As $d$ approaches zero, we have
+\[
+\frac{q_j-q_{j+1}}{d}\to\frac{q(x)-q(x+d)}{d}\to-\left.\frac{\partial q}{\partial x}\right|_{x+d/2}
+\]
+which is the derivative at $x+d/2$. For the other term in Equation 13.31, we have
+\[
+\frac{q_{j-1}-q_j}{d}\to\frac{q(x-d)-q(x)}{d}\to-\left.\frac{\partial q}{\partial x}\right|_{x-d/2}
+\]
+which is the derivative at $x-d/2$. The limiting value of the right-hand side of Equation 13.31 is therefore
+\[
+\lim_{d\to0}\tau\left(\frac{\left.\dfrac{\partial q}{\partial x}\right|_{x+d/2}-\left.\dfrac{\partial q}{\partial x}\right|_{x-d/2}}{d}\right)=\tau\left.\frac{\partial^2q}{\partial x^2}\right|_x=\tau\frac{\partial^2q}{\partial x^2}
+\]
+Also in the limit, $m/d$ becomes $\rho$, so the equation of motion is
+\begin{equation}
+\rho\ddot{q}=\tau\frac{\partial^2q}{\partial x^2}
+\tag{13.32}
+\end{equation}
+or
+\begin{equation}
+\boxed{\frac{\partial^2q}{\partial x^2}=\frac{\rho}{\tau}\frac{\partial^2q}{\partial t^2}}
+\tag{13.33}
+\end{equation}
+This is the \textbf{wave equation} in one dimension. In Section 13.6, we shall discuss the solutions to this equation.
+
+We now want to show that Equation 13.33 can also be easily obtained by considering the forces on a continuous string. Only transverse waves are considered. A portion of the string fixed at both ends, as discussed so far in this chapter, is shown in Figure~13-2.
+% Source PDF 537
+\origpage{521}%
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig13-02}
+  \figcaption{13-2}{A portion, length $ds$, of a string fixed at both ends is shown. The displacement from equilibrium is $q$ on the left and $q+dq$ on the right. The tensions $\tau$ at each end are equal in magnitude, but not in direction. Only transverse waves are considered.}
+\end{figure}
+
+We assume that the string has a constant mass density $\rho$(mass/length). We consider a length $ds$ of the string described by $s(x,t)$. The tensions $\bm{\tau}$ on each end of the string are equal in magnitude but not in direction. This imbalance leads to a force and thus an acceleration of the system. We assume that the displacement $q$ (perpendicular to $x$) is small. The mass $dm$ of the length of string $ds$ is $\rho\,ds$. The horizontal components of the tension are approximately equal and opposite, so we neglect the movement of the string in the $x$-direction. The force in the $q$-direction is
+\begin{equation}
+\Delta F=\rho\,ds\frac{\partial^2q}{\partial t^2}
+\tag{13.34}
+\end{equation}
+where $\Delta F$ represents the difference in tension at $x$ and $x+dx$. We use partial derivatives to describe the acceleration, $\partial^2q/\partial t^2$, because we are not considering the $x$-dependence of the displacement $q(x,t)$.
+
+The force can be found from the difference in the $y$-components of the tension.
+\begin{align}
+(\Delta F)_y&=-\tau\sin\theta_1+\tau\sin\theta_2\notag\\
+&=-\tau\tan\theta_1+\tau\tan\theta_2\notag\\
+&=-\tau\left.\left(\frac{\partial q}{\partial x}\right)\right|_x+\tau\left.\left(\frac{\partial q}{\partial x}\right)\right|_{x+dx}\notag\\
+&=\tau\frac{\partial^2q}{\partial x^2}dx\tag{13.35}
+\end{align}
+where we let $\sin\theta\approx\tan\theta$ because the angles $\theta$ are small for small displacements.
+
+We now set Equations 13.34 and 13.35 equal, letting $ds\approx dx$:
+\begin{gather}
+\tau\frac{\partial^2q}{\partial x^2}dx=\rho\,dx\frac{\partial^2q}{\partial t^2}\notag\\
+\frac{\partial^2q}{\partial x^2}=\frac{\rho}{\tau}\frac{\partial^2q}{\partial t^2}\tag{13.36}
+\end{gather}
+% Source PDF 538
+\origpage{522}%
+Equation 13.36 is identical to Equation 13.33 but does not provide the useful information obtained earlier from the normal coordinate method.
+
+\section{Forced and Damped Motion}
+
+We can easily determine Lagrange's equations of motion for the vibrating string by using the kinetic energy from Equation 13.19 and the potential energy from Equation 13.24:
+\begin{align}
+L&=T-U\notag\\
+&=\frac{\rho b}{4}\sum_r\dot{\eta}_r^2-\frac{\rho b}{4}\sum_r\omega_r^2\eta_r^2\notag\\
+&=\frac{\rho b}{4}\sum_r(\dot{\eta}_r^2-\omega_r^2\eta_r^2)\tag{13.37}
+\end{align}
+where the length of the string has been set equal to $b$ to avoid confusion between the $L$s. The ease of the normal coordinate description is apparent. The equations of motion follow from Equation 13.37:
+\begin{equation}
+\ddot{\eta}_r+\omega_r^2\eta_r=0
+\tag{13.38}
+\end{equation}
+
+Next, we add a force per unit length $F(x,t)$ acting along the string. We also add a damping force proportional to the velocity. The wave equation (Equation 13.33) now becomes
+\begin{equation}
+\rho\frac{\partial^2q}{\partial t^2}+D\frac{\partial q}{\partial t}-\tau\frac{\partial^2q}{\partial x^2}=F(x,t)
+\tag{13.39}
+\end{equation}
+where each term represents a force per unit length, and $D$ is the damping (resistive) term. Equation 13.39 is solved using normal coordinates. As we did in Section 13.2, we use a solution
+\begin{equation}
+q(x,t)=\sum_r\eta_r(t)\sin\left(\frac{r\pi x}{b}\right)
+\tag{13.40}
+\end{equation}
+Substitution of Equation 13.40 into Equation 13.39 gives Lagrange's equations of motion---similar to Equation 13.38 but with the damping and forced terms added:
+\begin{equation}
+\sum_{r=1}^\infty\left[\left(\rho\ddot{\eta}_r+D\dot{\eta}_r+\frac{r^2\pi^2\tau}{b^2}\,\eta_r\right)\sin\left(\frac{r\pi x}{b}\right)\right]=F(x,t)
+\tag{13.41}
+\end{equation}
+The sum over $r$ is again from 1 to $\infty$ because we are considering a continuous string. The solution of Equation 13.41 parallels that of Section 13.2 (which we do not repeat here in detail) by comparing real and imaginary components. We multiply each side of Equation 13.41 by $\sin(s\pi x/b)$ and integrate over $dx$ from 0 to $b$ (remember that $b=L=\text{length of string}$). Using Equation 13.7, we have
+\begin{equation}
+\sum_{r=1}^\infty\left(\rho\ddot{\eta}_r+D\dot{\eta}_r+\frac{r^2\pi^2\tau}{b^2}\,\eta_r\right)\frac{b}{2}\,\delta_{rs}=\int_0^bF(x,t)\sin\left(\frac{s\pi x}{b}\right)dx
+\tag{13.42}
+\end{equation}
+% Source PDF 539
+\origpage{523}%
+which becomes
+\begin{equation}
+\ddot{\eta}_s+\frac{D}{\rho}\,\dot{\eta}_s+\frac{s^2\pi^2\tau}{\rho b^2}\,\eta_s=\frac{2}{\rho b}\int_0^bF(x,t)\sin\left(\frac{s\pi x}{b}\right)dx
+\tag{13.43}
+\end{equation}
+We now let $f_s(t)$ be the Fourier coefficient of the Fourier expansion of $F(x,t)$, which is on the right side of Equation 13.43:
+\begin{equation}
+f_s(t)=\int_0^bF(x,t)\sin\left(\frac{s\pi x}{b}\right)dx
+\tag{13.44}
+\end{equation}
+In normal coordinate terms, Equation 13.43 simply becomes
+\begin{equation}
+\ddot{\eta}_s+\frac{D}{\rho}\,\dot{\eta}_s+\frac{s^2\pi^2\tau}{\rho b^2}\,\eta_s=\frac{2}{\rho b}\,f_s(t)
+\tag{13.45}
+\end{equation}
+It is now apparent that $f_s(t)$ is the component of $F(x,t)$ effective in driving the normal coordinate $s$.
+
+\begin{example}{13.2}
+Reconsider Example 13.1. A sinusoidal driving force of angular frequency $\omega$ drives the string at $x=b/2$. Find the displacement.
+\solution
+The driving force per unit length is
+\begin{equation}
+\left.\begin{alignedat}{2}
+F(x,t)&=F_0\cos\omega t,\quad&&x=b/2\\
+&=0.&&x\neq b/2
+\end{alignedat}\right\}
+\tag{13.46}
+\end{equation}
+The driving Fourier coefficient becomes
+\begin{equation}
+f_s(t)=F_0\cos\omega t\sin\frac{s\pi}{2}
+\tag{13.47}
+\end{equation}
+Notice that $f_s(t)=0$ for even values of $s$. Only the odd terms are driven.
+
+If we include a small damping term, Equation 13.45 becomes
+\begin{equation}
+\ddot{\eta}_s+\frac{D}{\rho}\,\dot{\eta}_s+\frac{s^2\pi^2\tau}{\rho b^2}\,\eta_s=\frac{2}{\rho b}\,F_0\cos\omega t\sin\frac{s\pi}{2}
+\tag{13.48}
+\end{equation}
+With the damping term effective, we need not determine a complementary solution, which will be damped out. We need only find a particular (steady-state) solution, as was done in Section 3.6. Equation 13.48 may be compared with Equation 3.53, where
+\begin{equation}
+\left.\begin{aligned}
+\frac{D}{\rho}&=2\beta\\
+\frac{s^2\pi^2\tau}{\rho b^2}&=\omega_0^2\\
+\frac{2F_0\sin(s\pi/2)}{\rho b}&=A
+\end{aligned}\right\}
+\tag{13.49}
+\end{equation}
+% Source PDF 540
+\origpage{524}%
+The solution (see Equation 3.60) for $\eta(t)$ becomes
+\begin{equation}
+\eta_s(t)=\frac{2F_0\sin(s\pi/2)\cos(\omega t-\delta)}{\rho b\sqrt{\left(\dfrac{s^2\pi^2\tau}{\rho b^2}-\omega^2\right)+\dfrac{D^2}{\rho^2}\,\omega^2}}
+\tag{13.50}
+\end{equation}
+where\ednote{In Equations 13.50 and 13.52 the book prints the first term under the square root without the exponent; it should read $\bigl(\frac{s^2\pi^2\tau}{\rho b^2}-\omega^2\bigr)^2$ (compare Equation 3.60).}
+\begin{equation}
+\delta=\tan^{-1}\left[\frac{D\omega}{\rho\left(\dfrac{s^2\pi^2\tau}{\rho b^2}-\omega^2\right)}\right]
+\tag{13.51}
+\end{equation}
+and the displacement of $q(x,t)$ is
+\begin{equation}
+q(x,t)=\sum_r\frac{2F_0\sin\dfrac{r\pi}{2}\cos(\omega t-\delta)\sin\left(\dfrac{r\pi x}{b}\right)}{\rho b\sqrt{\left(\dfrac{r^2\pi^2\tau}{\rho b^2}-\omega^2\right)+\dfrac{D^2}{\rho^2}\,\omega^2}}
+\tag{13.52}
+\end{equation}
+where we have neglected the part of the solution that is damped out. Equation 13.52 represents many of the features discussed previously. Depending on the driving frequency, only a few of the normal coordinates may dominate because of the resonance effects inherent in the denominator. If the damping term is negligible, the dominant normal coordinate terms are
+\begin{equation}
+r^2=\frac{\omega^2\rho b^2}{\pi^2\tau}
+\tag{13.53}
+\end{equation}
+and because of the $\sin(r\pi/2)$ term of Equation 13.52, only odd values of $r$ are effective.
+\end{example}
+
+\section{General Solutions of the Wave Equation}
+
+The one-dimensional wave equation for a vibrating string (see Equation 13.33) is\fn{We use the notation $\varPsi=\varPsi(x,t)$ to denote a \emph{time-dependent} wave function and $\psi=\psi(x)$ to denote a \emph{time-independent} wave function.}
+\begin{equation}
+\frac{\partial^2\varPsi}{\partial x^2} - \frac{\rho}{\tau}\frac{\partial^2\varPsi}{\partial t^2} = 0
+\tag{13.54}
+\end{equation}
+where $\rho$ is the linear mass density of the string, $\tau$ is the tension, and $\varPsi$ is called the \textbf{wave function.} The dimensions of $\rho$ are $[ML^{-1}]$ and the dimensions of $\tau$ are those of a force, namely, $[MLT^{-2}]$. The dimensions of $\rho/\tau$ are therefore $[T^2L^{-2}]$, that is, the dimensions of the reciprocal of a squared velocity. If we write $\sqrt{\tau/\rho}=v$, the wave equation becomes
+\begin{equation}
+\boxed{\frac{\partial^2\varPsi}{\partial x^2} - \frac{1}{v^2}\frac{\partial^2\varPsi}{\partial t^2} = 0}
+\tag{13.55}
+\end{equation}
+% Source PDF 541
+\origpage{525}%
+One of our tasks is to give a physical interpretation of the velocity $v$; it is not sufficient to say that $v$ is the ``velocity of propagation'' of the wave.
+
+To show that Equation 13.55 does indeed represent a general wave motion, we introduce two new variables,
+\begin{equation}
+\left.\begin{aligned}
+\xi &\equiv x + vt\\
+\eta &\equiv x - vt
+\end{aligned}\right\}
+\tag{13.56}
+\end{equation}
+Evaluating the derivatives of $\varPsi=\varPsi(x,t)$, which appear in Equation 13.55, we have
+\begin{equation}
+\frac{\partial\varPsi}{\partial x} = \frac{\partial\varPsi}{\partial\xi}\frac{\partial\xi}{\partial x} + \frac{\partial\varPsi}{\partial\eta}\frac{\partial\eta}{\partial x} = \frac{\partial\varPsi}{\partial\xi} + \frac{\partial\varPsi}{\partial\eta}
+\tag{13.57}
+\end{equation}
+Then,
+\begin{align}
+\frac{\partial^2\varPsi}{\partial x^2} &= \frac{\partial}{\partial x}\frac{\partial\varPsi}{\partial x} = \frac{\partial}{\partial x}\left(\frac{\partial\varPsi}{\partial\xi} + \frac{\partial\varPsi}{\partial\eta}\right)\notag\\
+&= \frac{\partial}{\partial\xi}\left(\frac{\partial\varPsi}{\partial\xi} + \frac{\partial\varPsi}{\partial\eta}\right)\frac{\partial\xi}{\partial x} + \frac{\partial}{\partial\eta}\left(\frac{\partial\varPsi}{\partial\xi} + \frac{\partial\varPsi}{\partial\eta}\right)\frac{\partial\eta}{\partial x}\notag\\
+&= \frac{\partial^2\varPsi}{\partial\xi^2} + 2\frac{\partial^2\varPsi}{\partial\xi\partial\eta} + \frac{\partial^2\varPsi}{\partial\eta^2}
+\tag{13.58}
+\end{align}
+Similarly, we find
+\begin{equation}
+\frac{1}{v}\frac{\partial\varPsi}{\partial t} = \frac{\partial\varPsi}{\partial\xi} - \frac{\partial\varPsi}{\partial\eta}
+\tag{13.59}
+\end{equation}
+and
+\begin{align}
+\frac{1}{v^2}\frac{\partial^2\varPsi}{\partial t^2} &= \frac{1}{v}\frac{\partial}{\partial t}\left(\frac{1}{v}\frac{\partial\varPsi}{\partial t}\right) = \frac{1}{v}\frac{\partial}{\partial t}\left(\frac{\partial\varPsi}{\partial\xi} - \frac{\partial\varPsi}{\partial\eta}\right)\notag\\
+&= \frac{\partial^2\varPsi}{\partial\xi^2} - 2\frac{\partial^2\varPsi}{\partial\xi\partial\eta} + \frac{\partial^2\varPsi}{\partial\eta^2}
+\tag{13.60}
+\end{align}
+But according to Equation 13.55, the right-hand sides of Equations 13.58 and 13.60 must be equal. This can be true only if
+\begin{equation}
+\frac{\partial^2\varPsi}{\partial\xi\,\partial\eta} \equiv 0
+\tag{13.61}
+\end{equation}
+
+The most general expression for $\varPsi$ that can satisfy this equation is a sum of two terms, one of which depends only on $\xi$ and the other only on $\eta$; no more complicated function of $\xi$ and $\eta$ permits Equation 13.61 to be valid. Thus,
+\begin{equation}
+\varPsi = f(\xi) + g(\eta)
+\tag{13.62a}
+\end{equation}
+or, substituting for $\xi$ and $\eta$,
+\begin{equation}
+\varPsi = f(x+vt) + g(x-vt)
+\tag{13.62b}
+\end{equation}
+% Source PDF 542
+\origpage{526}%
+where $f$ and $g$ are \emph{arbitrary} functions of the variables $x+vt$ and $x-vt$, respectively, which are not necessarily of a periodic nature, although they may be.
+
+As time increases, the value of $x$ must also increase in order to maintain a constant value for $x-vt$. The function $g$ therefore retains its original form as time increases if we shift our viewpoint along the $x$-direction (in a positive sense) with a speed $v$. Thus, the function $g$ must represent a disturbance that moves to the right (i.e., to larger values of $x$) with a speed $v$, whereas $f$ represents the propagation of a disturbance to the left. We therefore conclude that Equation 13.55 does indeed describe wave motion and, in general, a \textbf{traveling} (or \textbf{propagating}) wave.
+
+Let us now attempt to interpret Equation 13.62b in terms of the motion of a stretched string. At time $t=0$, the displacement of the string is described by
+\[
+q(x,0) = f(x) + g(x)
+\]
+If we take identical triangular forms for $f(x)$ and $g(x)$, the shape of the string at $t=0$ is as shown at the top of Figure~13-3. As time increases, the disturbance represented by $f(x+vt)$ propagates to the \emph{left,} whereas the disturbance represented by $g(x-vt)$ propagates to the \emph{right.} This propagation of the individual disturbances to the left and right is illustrated in the lower part of Figure~13-3.
+
+Consider next the left-going disturbance alone. If we terminate the string (at $x=0$) by attaching it to a rigid support, we find the phenomenon of \textbf{reflection.} Because the support is \emph{rigid,} we must have $f(vt)\equiv0$ for all values of time. This condition cannot be met by the function $f$ alone (unless it trivially vanishes). We can satisfy the condition at $x=0$ if we consider, in addition to $f(x+vt)$,
+% Source PDF 543
+\origpage{527}%
+an imaginary disturbance, $-f(-x+vt)$, which approaches the boundary point from the left, as in Figure~13-4. The disturbance $f(x+vt)$ continues to propagate to the left, even into the imaginary section of the string ($x<0$), while the disturbance $-f(-x+vt)$ propagates across the boundary and along the real string. The net effect is that the original disturbance is reflected at the support and thereafter propagates to the right.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig13-03}
+  \figcaption{13-3}{The propagation of a string is shown as a function of time from (a) to (d). At time $t=0$ the string is described as $f(x)+g(x)$ as shown in (a). As time progresses, the disturbance $f(x+\nu t)$ propagates to the left and $g(x-\nu t)$ propagates to the right.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig13-04}
+  \figcaption{13-4}{Consider only the left moving disturbance of Figure 13-3. The end of the string is fixed, and the wave reflects, because $f(\nu t)=0$ always at the end. We can visualize the motion as if an imaginary disturbance (dashed line) was moving from the left to the right as time proceeds from (a) to (d).}
+\end{figure}
+
+If the string is terminated by rigid supports at $x=0$ and also at $x=L$, the disturbance propagates periodically back and forth with a period $2L/v$.
+
+\section{Separation of the Wave Equation}
+
+If we require a general solution of the wave equation that is harmonic (as for the vibrating string or, for that matter, for a large number of problems of physical interest), we can write
+\begin{equation}
+\varPsi(x,t) = \psi(x)e^{i\omega t}
+\tag{13.63}
+\end{equation}
+so that the one-dimensional wave equation (Equation 13.55) becomes
+\begin{equation}
+\frac{\partial^2\psi}{\partial x^2} + \frac{\omega^2}{v^2}\psi = 0
+\tag{13.64}
+\end{equation}
+where $\psi$ is now a function of $x$ only.
+
+% Source PDF 544
+\origpage{528}%
+The general wave motion of a system is not restricted to a single frequency $\omega$. For a system with $n$ degrees of freedom, there are $n$ possible characteristic frequencies, and for a continuous string there is an infinite set of frequencies.\fn{An infinite set of frequencies would exist for a truly continuous string, but because a real string is composed fundamentally of atoms, there does exist an upper limit for $\omega$ (see Section 13.8).} If we designate the $r$th frequency by $\omega_r$, the wave function corresponding to this frequency is
+\begin{equation}
+\varPsi_r(x,t) = \psi_r(x)e^{i\omega_rt}
+\tag{13.65}
+\end{equation}
+The complete wave function is a superposition (recall that we are dealing with a \emph{linear} system) of all the particular wave functions (or \emph{modes}). Thus
+\begin{equation}
+\varPsi(x,t) = \sum_r\varPsi_r(x,t) = \sum_r\psi_r(x)e^{i\omega_rt}
+\tag{13.66}
+\end{equation}
+
+In Equation 13.63, we \emph{assumed} that the wave function was periodic in time. But now we see that this assumption entails no real restriction at all (apart from the usual assumptions regarding the continuity of the functions and the convergence of the series), because the summation in Equation 13.66 actually gives a Fourier representation of the wave function and is therefore the most general expression for the true wave function.\fn{Euler proved in 1748 that the wave equation for a continuous string is satisfied by an arbitrary function of $x\pm vt$, and Daniel Bernoulli showed in 1753 that the motion of a string is a superposition of its characteristic frequencies. These two results, taken together, indicated that an arbitrary function could be described by a superposition of trigonometric functions. This Euler could not believe, and so he (as well as Lagrange) rejected Bernoulli's superposition principle. The French mathematician Alexis Claude Clairaut (1713--1765) gave a proof in an obscure paper in 1754 that the results of Euler and Bernoulli were actually consistent, but it was not until Fourier gave his famous proof in 1807 that the question was settled.}
+
+We now wish to show that Equation 13.65 results naturally from a powerful method that can often be used to obtain solutions to partial differential equations---the method of \textbf{separation of variables.} First, we express the solution as
+\begin{equation}
+\varPsi(x,t) \equiv \psi(x)\cdot\chi(t)
+\tag{13.67}
+\end{equation}
+that is, we assume that the variables are \emph{separable} and therefore that the complete wave function can be expressed as the product of two functions, one of which is a spatial function only, and one of which is a temporal function only. It is not guaranteed that we will always find such functions, but many of the partial differential equations encountered in physical problems are separable in at least one coordinate system; some (such as those involving the Laplacian operator) are separable in many coordinate systems. In short, the justification of the method of separation of variables, as is the case with many assumptions in physics, is in its success in producing mathematically acceptable solutions to a problem that eventually are found to properly describe the physical situation, i.e., are ``experimentally verifiable.''
+
+Substituting $\varPsi=\psi\chi$ into Equation 13.55, we have
+\[
+\chi\frac{d^2\psi}{dx^2} - \frac{\psi}{v^2}\frac{d^2\chi}{dt^2} = 0
+\]
+% Source PDF 545
+\origpage{529}%
+or
+\begin{equation}
+\frac{v^2}{\psi}\frac{d^2\psi}{dx^2} = \frac{1}{\chi}\frac{d^2\chi}{dt^2}
+\tag{13.68}
+\end{equation}
+But, in view of the definitions of $\psi(x)$ and $\chi(t)$, the left-hand side of Equation 13.68 is a function of $x$ alone, whereas the right-hand side is a function of $t$ alone. This situation is possible only if each part of the equation is equal to the same constant. To be consistent with our previous notation, we choose this constant to be $-\omega^2$. Thus, we have
+\begin{equation}
+\frac{d^2\psi}{dx^2} + \frac{\omega^2}{v^2}\psi = 0
+\tag{13.69a}
+\end{equation}
+and
+\begin{equation}
+\frac{d^2\chi}{dt^2} + \omega^2\chi = 0
+\tag{13.69b}
+\end{equation}
+These equations are of a familiar form, and we know that the solutions are
+\begin{align}
+\psi(x) &= Ae^{i(\omega/v)x} + Be^{-i(\omega/v)x} \tag{13.70a}\\
+\chi(t) &= Ce^{i\omega t} + De^{-i\omega t} \tag{13.70b}
+\end{align}
+where the constants $A$, $B$, $C$, $D$ are determined by the boundary conditions. We may write the solution $\varPsi(x,t)$ in a shorthand manner as
+\begin{align}
+\varPsi(x,t) = \psi(x)\chi(t) &\sim \exp[\pm i(\omega/v)x]\exp[\pm i\omega t]\notag\\
+&\sim \exp[\pm i(\omega/v)(x\pm vt)]
+\tag{13.71}
+\end{align}
+This notation means that the wave function $\varPsi$ varies as a \emph{linear combination} of the terms
+\begin{gather*}
+\exp[i(\omega/v)(x+vt)]\\
+\exp[i(\omega/v)(x-vt)]\\
+\exp[-i(\omega/v)(x+vt)]\\
+\exp[-i(\omega/v)(x-vt)]
+\end{gather*}
+
+The \emph{separation constant} for Equation 13.68 was chosen to be $-\omega^2$. There is nothing in the mathematics of the problem to indicate that there is a unique value of $\omega$; hence, there must exist a set\fn{At this stage of the development, the set is in fact infinite, because no frequencies have yet been eliminated by boundary conditions.} of equally acceptable frequencies $\omega_r$. To each such frequency, there corresponds a wave function:
+\[
+\varPsi_r(x,t) \sim \exp[\pm i(\omega_r/v)(x\pm vt)]
+\]
+The general solution is therefore not only a linear combination of the harmonic terms but also a sum over all possible frequencies:
+\begin{align}
+\varPsi(x,t) &\sim \sum_r a_r\varPsi_r\notag\\
+&\sim \sum_r a_r\exp[\pm i(\omega_r/v)(x\pm vt)]
+\tag{13.72}
+\end{align}
+
+% Source PDF 546
+\origpage{530}%
+The general solution of the wave equation therefore leads to a very complicated wave function. There are, in fact, an infinite number of arbitrary constants $a_r$. This is a general result for partial differential equations; but this infinity of constants must satisfy the physical requirements of the problem (the boundary conditions), and therefore they can be evaluated in the same manner that the coefficients of an infinite Fourier expansion can be evaluated.
+
+For much of our discussion, it is sufficient to consider only one of the four possible combinations expressed by Equation 13.71; that is, we select a wave propagating in a particular direction and with a particular phase. Then, we can write, for example,
+\[
+\varPsi_r(x,t) \sim \exp[-i(\omega_r/v)(x-vt)]
+\]
+This is the $r$th Fourier component of the wave function, and the general solution is a summation over all such components. The functional form of each component is, however, the same, and so they can be discussed separately. Thus, we shall usually write, for simplicity,
+\begin{equation}
+\varPsi(x,t) \sim \exp[-i(\omega/v)(x-vt)]
+\tag{13.73}
+\end{equation}
+The general solution must be obtained by a summation over all frequencies that are allowed by the particular physical situation.
+
+It is customary to write the differential equation for $\psi(x)$ as
+\begin{equation}
+\boxed{\frac{d^2\psi}{dx^2} + k^2\psi = 0}
+\tag{13.74}
+\end{equation}
+which is the time-dependent form\ednote{Presumably ``time-independent'' is meant, since $\psi=\psi(x)$.} of the one-dimensional wave equation, also called the \textbf{Helmholtz equation,}\fn{Hermann von Helmholtz (1821--1894) used this form of the wave equation in his treatment of acoustic waves in 1859.} and where
+\begin{equation}
+k^2 \equiv \frac{\omega^2}{v^2}
+\tag{13.75}
+\end{equation}
+
+The quantity $k$, called the \textbf{propagation constant} or the \textbf{wave number} (i.e., proportional to the number of wavelengths per unit length), has dimensions $[L^{-1}]$. The wavelength $\lambda$ is the distance required for one complete vibration of the wave,
+\[
+\lambda = \frac{v}{\nu} = \frac{2\pi v}{\omega}
+\]
+and thus the relation\fn{More properly the wave number should be defined as $k=1/\lambda$ rather than $2\pi/\lambda$, because $1/\lambda$ is the number of wavelengths per unit distance. However, $k=2\pi/\lambda$ is more commonly used in theoretical physics, and we follow that usage here.} between $k$ and $\lambda$ is
+\[
+k = \frac{2\pi}{\lambda}
+\]
+% Source PDF 547
+\origpage{531}%
+We can therefore write, in general,
+\[
+\varPsi_r(x,t) \sim e^{\pm ik_r(x\pm vt)}
+\]
+or, for the simplified wave function,
+\begin{equation}
+\varPsi(x,t) \sim e^{-ik(x-vt)} = e^{i(\omega t-kx)}
+\tag{13.76}
+\end{equation}
+
+If we superimpose two traveling waves of the type given by Equation 13.76 and if these waves are of equal magnitude (amplitude) but moving in opposite directions, then
+\begin{equation}
+\varPsi = \varPsi_+ + \varPsi_- = Ae^{-ik(x+vt)} + Ae^{-ik(x-vt)}
+\tag{13.77}
+\end{equation}
+or
+\begin{align*}
+\varPsi &= Ae^{-ikx}(e^{i\omega t} + e^{-i\omega t})\\
+&= 2Ae^{-ikx}\cos\omega t
+\end{align*}
+the real part of which is
+\begin{equation}
+\varPsi = 2A\cos kx\cos\omega t
+\tag{13.78}
+\end{equation}
+
+Such a wave no longer has the property that it propagates; the wave form does not move forward with time. There are, in fact, certain positions at which there is no motion. These positions, the \textbf{nodes,} result from the complete cancellation of one wave by the other. The nodes of the wave function given by Equation 13.78 occur at $x=(2n+1)\pi/2k$, where $n$ is an integer. Because there are fixed positions in waves of this type, they are called \textbf{standing waves.} Solutions to the problem of the vibrating string are of this form (but with a phase factor attached to the term $kx$ such that the cosine is transformed into a sine function satisfying the boundary conditions).
+
+\begin{example}{13.3}
+Consider a string consisting of two densities, $\rho_1$ in region 1 where $x<0$ and $\rho_2$ in region 2 where $x>0$. A continuous wave train is incident from the left (i.e., from negative values of $x$). What are the ratios of the square of the amplitude magnitudes for the reflected and transmitted waves to the incident wave?
+\solution
+The wave will be both reflected and transmitted at $x=0$ where the mass density discontinuity occurs. Therefore, in region 1 we have the superposition of the incident and reflected waves, and in region 2 we have only the transmitted wave. If the incident wave is $Ae^{i(\omega t-k_1x)}$, then we have for the waves $\varPsi_1(x,t)$ and $\varPsi_2(x,t)$ in regions 1 and 2, respectively (see Equation 13.77)
+\begin{equation}
+\left.\begin{aligned}
+\varPsi_1(x,t) &= \varPsi_{\text{inc}} + \varPsi_{\text{refl}} = Ae^{i(\omega t-k_1x)} + Be^{i(\omega t+k_1x)}\\
+\varPsi_2(x,t) &= \varPsi_{\text{trans}} = Ce^{i(\omega t-k_2x)}
+\end{aligned}\right\}
+\tag{13.79}
+\end{equation}
+% Source PDF 548
+\origpage{532}%
+
+In Equation 13.79, we have explicitly taken into account the fact that the waves in both regions have the same frequency. But because the wave velocity on a string is given by
+\[
+v = \sqrt{\frac{\tau}{\rho}}
+\]
+we have $v_1\neq v_2$, and therefore $k_1\neq k_2$. We also have
+\begin{equation}
+k = \frac{\omega}{v} = \omega\sqrt{\frac{\rho}{\tau}}
+\tag{13.80}
+\end{equation}
+so, in terms of the wave number of the incident wave,
+\begin{equation}
+k_2 = k_1\sqrt{\frac{\rho_2}{\rho_1}}
+\tag{13.81}
+\end{equation}
+
+The amplitude $A$ of the incident wave (see Equation 13.79) is given and is real. We must then obtain the amplitudes $B$ and $C$ of the reflected and transmitted waves to complete the solution of the problem. There are as yet no restrictions on $B$ and $C$, and they may be complex quantities.
+
+The physical requirements on the problem may be stated in terms of the boundary conditions. These are, simply, that the total wave function $\varPsi=\varPsi_1+\varPsi_2$ and its derivative must be continuous across the boundary. The continuity of $\varPsi$ results from the fact that the string is continuous. The condition on the derivative prevents the occurrence of a ``kink'' in the string, for if $\partial\varPsi/\partial x_{0+}\neq\partial\varPsi/\partial x_{0-}$, then $\partial^2\varPsi/\partial x^2$ is infinite at $x=0$; but the wave equation relates $\partial^2\varPsi/\partial x^2$ and $\partial^2\varPsi/\partial t^2$; and if the former is infinite, this implies an infinite acceleration, which is not allowed by the physical situation. We have, therefore, for all values of the time $t$,
+\begin{equation*}
+\boxed{\begin{aligned}
+\varPsi_1\big|_{x=0} &= \varPsi_2\big|_{x=0}\\[1ex]
+\frac{\partial\varPsi_1}{\partial x}\bigg|_{x=0} &= \frac{\partial\varPsi_2}{\partial x}\bigg|_{x=0}
+\end{aligned}}
+\tag*{$\begin{aligned}&\vphantom{\varPsi_1\big|_{x=0}}\text{(13.82a)}\\[1ex]
+&\vphantom{\frac{\partial\varPsi_1}{\partial x}\bigg|_{x=0}}\text{(13.82b)}\end{aligned}$}
+\end{equation*}
+
+From Equations 13.79 and 13.82a, we have
+\begin{equation}
+A + B = C
+\tag{13.83a}
+\end{equation}
+and from Equations 13.79 and 13.82b we obtain
+\begin{equation}
+-k_1A + k_1B = -k_2C
+\tag{13.83b}
+\end{equation}
+The solution of this pair of equations yields
+\begin{equation}
+B = \frac{k_1-k_2}{k_1+k_2}A
+\tag{13.84a}
+\end{equation}
+and
+\begin{equation}
+C = \frac{2k_1}{k_1+k_2}A
+\tag{13.84b}
+\end{equation}
+% Source PDF 549
+\origpage{533}%
+The wave numbers $k_1$ and $k_2$ are both real, so amplitudes $B$ and $C$ are likewise real. Furthermore, $k_1$, $k_2$, and $A$ are all positive, so $C$ is always positive. Thus, the transmitted wave is always in phase with the incident wave. Similarly, if $k_1>k_2$, then the incident and reflected waves are in phase, but they are out of phase for $k_2>k_1$, that is, for $\rho_2>\rho_1$.
+
+The \textbf{reflection coefficient} $R$ is defined as the ratio of the squared magnitudes of the amplitudes of the reflected and incident waves:
+\begin{equation}
+R \equiv \frac{\lvert B\rvert^2}{\lvert A\rvert^2} = \left(\frac{k_1-k_2}{k_1+k_2}\right)^2
+\tag{13.85}
+\end{equation}
+Because the energy content of a wave is proportional to the square of the amplitude of the wave function, $R$ represents the ratio of the reflected energy to the incident energy. The quantity $\lvert B\rvert^2$ represents the \emph{intensity} of the reflected wave.
+
+No energy can be stored in the junction of the two strings, so the incident energy must be equal to the sum of the reflected and transmitted energies; that is, $R+T=1$. Thus,
+\begin{equation}
+T = 1 - R = \frac{4k_1k_2}{(k_1+k_2)^2}
+\tag{13.86}
+\end{equation}
+or
+\begin{equation}
+T = \frac{k_2}{k_1}\frac{\lvert C\rvert^2}{\lvert A\rvert^2}
+\tag{13.87}
+\end{equation}
+
+In the study of the reflection and transmission of electromagnetic waves, we find quite similar expressions for $R$ and $T$.
+\end{example}
+
+\section{Phase Velocity, Dispersion, and Attenuation}
+
+We have seen in Equations 13.71 that the general solution to the wave equation produces, even in the one-dimensional case, a complicated system of exponential factors. For the purposes of further discussion, we restrict our attention to the particular combination
+\begin{equation}
+\boxed{\varPsi(x,t) = Ae^{i(\omega t-kx)}}
+\tag{13.88}
+\end{equation}
+This equation describes the propagation to the right (larger $x$) of a wave possessing a well-defined angular frequency $\omega$. Certain physical situations can be quite adequately approximated by a wave function of this type---for example, the propagation of a monochromatic light wave in space or the propagation of a sinusoidal wave on a long (strictly, infinitely long) string.
+
+If the argument of the exponential in Equation 13.88 remains constant, then the wave function $\varPsi(x,t)$ also remains constant. The argument of the exponential is called the \textbf{phase} $\phi$ of the wave,
+\begin{equation}
+\phi \equiv \omega t - kx
+\tag{13.89}
+\end{equation}
+% Source PDF 550
+\origpage{534}%
+If we move our viewpoint along the $x$-axis at a velocity such that the phase at every point is the same, we always see a stationary wave of the same shape. The velocity $V$ with which we must move, called the \textbf{phase velocity} of the wave, corresponds to the velocity with which the \textbf{wave form} propagates. To ensure $\phi=\text{constant}$, we set
+\begin{equation}
+d\phi = 0
+\tag{13.90}
+\end{equation}
+or
+\[
+\omega\,dt = k\,dx
+\]
+from which
+\begin{equation}
+V = \frac{dx}{dt} = \frac{\omega}{k} = v
+\tag{13.91}
+\end{equation}
+so that the phase velocity in this case is just the quantity originally introduced as the velocity. It is possible to speak of a phase velocity only when the wave function has the same form throughout its length. This condition is necessary so we can measure the wavelength by taking the distance between \emph{any} two successive wave crests (or between \emph{any} two successive corresponding points on the wave). If the wave form were to change as a function of time or of distance along the wave, these measurements would not always yield the same results. The wavelength is not a function of time or space (i.e., that $\omega$ is \emph{pure}) only if the wave train is of infinite length. If the wave train is of finite length, there must be a spectrum of frequencies present in the wave, each with its own phase velocity. We will often assign a single frequency and phase velocity to a wave of finite length as a convenient approximation.
+
+Let us return to the example of the loaded string and examine the properties of the phase velocity in that case. We have previously found (Equation 12.152) that the frequency for the $r$th mode of the loaded string when terminated at both ends is given by
+\begin{equation}
+\omega_r = 2\sqrt{\frac{\tau}{md}}\sin\left[\frac{r\pi}{2(n+1)}\right]
+\tag{13.92}
+\end{equation}
+where the notation is the same as in Chapter 12. Recall that we take only positive values for the frequencies. When $r=1$, there is a node at each end, and none between; hence, the length of the string is one-half of a wavelength. Similarly, when $r=2$, then $L=\lambda$ and, in general, $\lambda_r=2L/r$. Therefore,
+\begin{equation}
+\frac{r\pi}{2(n+1)} = \frac{r\pi d}{2d(n+1)} = \frac{r\pi d}{2L} = \frac{\pi d}{\lambda_r} = \frac{k_rd}{2}
+\tag{13.93}
+\end{equation}
+and
+\begin{equation}
+\omega_r = 2\sqrt{\frac{\tau}{md}}\sin\left(\frac{k_rd}{2}\right)
+\tag{13.94}
+\end{equation}
+Because this expression no longer contains $n$ or $L$, it applies equally well to a terminated or infinite loaded string.
+
+% Source PDF 551
+\origpage{535}%
+
+To study the propagation of a wave in the loaded string, we initiate a disturbance by forcing one of the particles, say, the \emph{zeroth} one, to move according to
+\begin{equation}
+q_0(t) = Ae^{i\omega t}
+\tag{13.95}
+\end{equation}
+If the string contains many particles,\fn{Strictly, we need an infinite number of particles for this type of analysis, but we may approach the ideal conditions as closely as desired by increasing the finite number of particles.} then any angular frequency less than $2\sqrt{\tau/md}$ is an allowed frequency (actually an eigenfrequency), satisfying Equation 13.95. After the transient effects have subsided and the steady-state conditions are attained, the phase velocity of the wave is given by\fn{In Equation 13.92 the values of $r$ are required to be $\leq n$ (see Equation 12.144), so we automatically have $\omega_r \geq 0$ because $\sin[r\pi/2(n+1)] \geq 0$ for $0 \leq r \leq n$. We no longer have such a restriction on $kd$, so $\sin(kd/2)$ can become negative. We continue to consider only positive frequencies by always taking only the magnitude of $\sin(kd/2)$.\par This result was obtained by Baden-Powell in 1841, but William Thomson (Lord Kelvin) (1824--1907) realized the full significance only in 1881.}
+\begin{equation}
+\boxed{V = \frac{\omega}{k} = \sqrt{\frac{\tau d}{m}}\,\frac{\lvert\sin(kd/2)\rvert}{kd/2} = V(k)}
+\tag{13.96}
+\end{equation}
+Thus the phase velocity is a function of the wave number; that is, $V$ is frequency-dependent. When $V = V(k)$ for a given medium, that medium is said to be \textbf{dispersive,} and the wave exhibits \textbf{dispersion.} The best-known example of this phenomenon is the simple optical prism. The index of refraction of the prism depends on the wavelength of the incident light (i.e., the prism is a dispersive medium for optical light); on passing through the prism, the light is separated into a spectrum of wavelengths (i.e., the light wave is dispersed).
+
+For a longitudinal wave propagating down a long, slender rod, most of the energy is associated with the direction of the longitudinal wave propagation. There is, however, a small amount of energy dissipated in a transverse wave moving at right angles. This lateral disturbance causes the phase velocity of the longitudinal wave to be decreased, and the effect depends on wavelength. For large wavelengths, the effect is small; for short wavelengths, especially those approaching the radius of the rod, the velocity dispersion is pronounced.
+
+From Equation 13.96, we see that, as the wavelength becomes very long ($\lambda \to \infty$ or $k \to 0$), the phase velocity approaches the constant value
+\begin{equation}
+V(\lambda \to \infty) = \sqrt{\frac{\tau d}{m}}
+\tag{13.97}
+\end{equation}
+Otherwise, $V = V(k)$, and the wave is dispersive. We note that the phase velocity for the continuous string (see Equation 13.55) is
+\begin{equation}
+V_{\text{cont.}} = v = \sqrt{\frac{\tau}{\rho}}
+\tag{13.98}
+\end{equation}
+and because $m/d$ for the loaded string corresponds to $\rho$ for the continuous string, the phase velocities for the two cases are equal in the long-wavelength limit (but \emph{only} in this limit). This is a reasonable result because as $\lambda$ becomes
+% Source PDF 552
+\origpage{536}%
+large compared with $d$, the properties of the wave are less sensitive to the spacing between particles, and in the limit, $d$ may vanish without affecting the phase velocity.
+
+In Equation 13.94, the restriction on $r$ is $1 \leq r \leq n$. Then, because $k_r = r\pi/L$, we see that the value of $k_r$ that maximizes $\omega_r$ in Equation 13.94 is
+\begin{equation}
+k_{\text{max}} = \pi/d
+\tag{13.99}
+\end{equation}
+The corresponding frequency, from Equation 13.96, is $2\sqrt{\tau/md}$. What is the result of forcing the string to vibrate at a frequency \emph{greater} than $2\sqrt{\tau/md}$? For this purpose, we allow $k$ to become complex and investigate the consequences:
+\begin{equation}
+k \equiv \kappa - i\beta, \qquad \kappa,\ \beta > 0
+\tag{13.100}
+\end{equation}
+The expression for $\omega$ (Equation 13.94) then becomes
+\begin{align}
+\omega &= 2\sqrt{\frac{\tau}{md}}\,\sin\left[\frac{d}{2}(\kappa - i\beta)\right] \notag\\
+&= 2\sqrt{\frac{\tau}{md}}\left(\sin\frac{d\kappa}{2}\cos\frac{i\beta d}{2} - \cos\frac{\kappa d}{2}\,\sin\frac{i\beta d}{2}\right) \notag\\
+&= 2\sqrt{\frac{\tau}{md}}\left(\sin\frac{\kappa d}{2}\,\cosh\frac{\beta d}{2} - i\cos\frac{\kappa d}{2}\,\sinh\frac{\beta d}{2}\right)
+\tag{13.101}
+\end{align}
+If the frequency is to be a real quantity, the imaginary part of this expression must vanish. Thus, we may have either $\cos(\kappa d/2) = 0$ or $\sinh(\beta d/2) = 0$. But the latter choice requires $\beta = 0$, contrary to the requirement that $k$ be complex. We therefore have
+\begin{equation}
+\cos\frac{\kappa d}{2} = 0
+\tag{13.102}
+\end{equation}
+For this case, we must also have
+\begin{equation}
+\sin\frac{\kappa d}{2} = 1
+\tag{13.103}
+\end{equation}
+The expression for the angular frequency becomes
+\begin{equation}
+\omega = 2\sqrt{\frac{\tau}{md}}\,\cosh\frac{\beta d}{2}
+\tag{13.104}
+\end{equation}
+Thus, we have the result that, for $\omega \leq 2\sqrt{\tau/md}$, the wave number $k$ is real and the relation between $\omega$ and $k$ is given by Equation 13.94; whereas, for $\omega > 2\sqrt{\tau/md}$, $k$ is complex with the real part $\kappa$ fixed by Equation 13.102 at the value $\kappa = \pi/d$ and with the imaginary part $\beta$ given by Equation 13.104. The situation is shown in Figure~13-5.
+
+What is the physical significance of a complex wave number? Our original wave function was of the form
+\[
+\varPsi = Ae^{i(\omega t - kx)}
+\]
+% Source PDF 553
+\origpage{537}%
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig13-05}
+  \figcaption{13-5}{In the case of the loaded string the wave number $k$ is real for angular frequencies $\omega \leq 2\sqrt{\tau/md}$. For $\omega > 2\sqrt{\tau/md}$, the wave number $k$ is complex $(\kappa - i\beta)$ with the real part denoted by $\kappa$ (displayed as fixed at $\pi/d$) and the imaginary part denoted by $\beta$ (dashed line).}
+\end{figure}
+
+\noindent but, if $k = \kappa - i\beta$, then $\varPsi$ can be written as
+\begin{equation}
+\varPsi = Ae^{-\beta x}e^{i(\omega t - \kappa x)}
+\tag{13.105}
+\end{equation}
+and the factor $\exp(-\beta x)$ represents a damping, or \emph{attenuation,} of the wave with increasing distance $x$. We therefore conclude that the wave is propagated without attenuation for $\omega \leq 2\sqrt{\tau/md}$ (this region is called the \emph{passing band} of frequencies), and that attenuation sets in at $\omega_c = 2\sqrt{\tau/md}$ (called the \emph{critical} or \emph{cutoff frequency}\fn{The occurrence of a cutoff frequency was discovered by Lord Kelvin in 1881.}) and increases with increasing frequency.
+
+The physical significance of the real and imaginary parts of $k$ is now apparent: $\beta$ is the attenuation coefficient\fn{The reason for writing $k = \kappa - i\beta$ rather than $k = \kappa + i\beta$ in Equation 13.100 is now clear; if $\beta > 0$ for the latter choice, then the amplitude of the wave increases without limit rather than decreasing toward zero.} (and exists only if $\omega > \omega_c$), whereas $\kappa$ is the wave number in the sense that the phase velocity $V'$ is given by
+\begin{equation}
+V' = \frac{\omega}{\kappa} = \frac{\omega}{\operatorname{Re} k}
+\tag{13.106}
+\end{equation}
+rather than by $V = \omega/k$. If $k$ is real, these expressions for $V$ and $V'$ are identical.
+
+This example emphasizes the fact that the fundamental definition of the phase velocity is based on the requirement of the constancy of the phase and \emph{not} on the ratio $\omega/k$. Thus, in general, the phase velocity $V$ and the so-called wave velocity $v$ are distinct quantities. We note also that if $\omega$ is real and if the wave number $k$ is complex, then the \emph{wave velocity} $v$ must also be complex so that the product $kv$ yields a real quantity for the frequency through the relation $\omega = kv$. On the other hand, the \emph{phase velocity,} which arises from the requirement that $\phi = \text{constant}$, is necessarily always a real quantity.
+
+In the preceding discussion, we considered the system to be conservative and argued that this requires $\omega$ to be a real quantity.\fn{See the discussion in Section 12.4 in the paragraph following Equation 12.39.} We found that if $\omega$ exceeds
+% Source PDF 554
+\origpage{538}%
+the critical frequency $\omega_c$, attenuation results and the wave number becomes complex. If we relax the condition that the system is conservative, the frequency may then be complex and the wave number real. In such a case, the wave is damped in \emph{time} rather than in \emph{space} (see Problem 13-13). Spatial attenuation ($\omega$ real, $k$ complex) is of particular significance for traveling waves, whereas temporal attenuation ($\omega$ complex, $k$ real) is important for standing waves.
+
+Although attenuation occurs in the loaded string if $\omega > \omega_c$, the system is still conservative and no energy is lost. This seemingly anomalous situation results because the force applied to the particle in the attempt to initiate a traveling wave is (after the steady-state condition of an attenuated wave is set up) exactly $90^\circ$ out of phase with the velocity of the particle, so that the power transferred, $P = \vect{F}\cdot\vect{v}$, is zero.
+
+In this treatment of the loaded string, we have tacitly assumed an ideal situation; that is, the system was assumed to be lossless. As a result, we found that there was attenuation for $\omega > \omega_c$ but none for $\omega < \omega_c$. However, every real system is subject to loss, so in fact there is some attenuation even for $\omega < \omega_c$.
+
+\section{Group Velocity and Wave Packets}
+
+It was demonstrated in Section 3.9 that the superposition of various solutions of a linear differential equation is still a solution to the equation. Indeed, we formed the general solution to the problem of small oscillations (see Equation 12.43) by summing all the particular solutions. Let us assume, therefore, that we have two almost equal solutions to the wave equation represented by the wave functions $\varPsi_1$ and $\varPsi_2$, each of which has the same amplitude,
+\begin{equation}
+\left.\begin{aligned}
+\varPsi_1(x, t) &= Ae^{i(\omega t - kx)}\\
+\varPsi_2(x, t) &= Ae^{i(\varOmega t - Kx)}
+\end{aligned}\right\}
+\tag{13.107}
+\end{equation}
+but whose frequencies and wave numbers differ by only small amounts:
+\begin{equation}
+\left.\begin{aligned}
+\varOmega &= \omega + \Delta\omega\\
+K &= k + \Delta k
+\end{aligned}\right\}
+\tag{13.108}
+\end{equation}
+Forming the solution that consists of the sum $\varPsi_1$ and $\varPsi_2$, we have
+\begin{align*}
+\varPsi(x, t) = \varPsi_1 + \varPsi_2 &= A\bigl[\exp(i\omega t)\exp(-ikx)\\
+&\qquad + \exp\{i(\omega + \Delta\omega)t\}\exp\{-i(k + \Delta k)x\}\bigr]\\
+&= A\left[\exp\left\{i\left(\omega + \frac{\Delta\omega}{2}\right)t\right\}\exp\left\{-i\left(k + \frac{\Delta k}{2}\right)x\right\}\right]\\
+&\qquad \cdot\left[\exp\left\{-i\left(\frac{(\Delta\omega)t - (\Delta k)x}{2}\right)\right\} + \exp\left\{i\left(\frac{(\Delta\omega)t - (\Delta k)x}{2}\right)\right\}\right]
+\end{align*}
+% Source PDF 555
+\origpage{539}%
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig13-06}
+  \figcaption{13-6}{When two wave functions having frequencies very close together are summed, the phenomenon of beats (slowly varying amplitude) is observed.}
+\end{figure}
+
+\noindent The second bracket is just twice the cosine of the argument of the exponential, and the real part of the first bracket is also a cosine. Thus, the real part of the wave function is
+\begin{equation}
+\varPsi(x, t) = 2A\cos\left[\frac{(\Delta\omega)t - (\Delta k)x}{2}\right]\cos\left[\left(\omega + \frac{\Delta\omega}{2}\right)t - \left(k + \frac{\Delta k}{2}\right)x\right]
+\tag{13.109}
+\end{equation}
+This expression is similar to that obtained in the problem of the weakly coupled oscillators (see Section 12.3), in which we found a slowly varying amplitude, corresponding to the term
+\[
+2A\cos\left[\frac{(\Delta\omega)t - (\Delta k)x}{2}\right]
+\]
+which modulates the wave function. The primary oscillation takes place at a frequency $\omega + (\Delta\omega/2)$, which, according to our assumption that $\Delta\omega$ is small, differs negligibly from $\omega$. The varying amplitude gives rise to \textbf{beats} (Figure~13-6).
+
+The velocity $U$ (called the \textbf{group velocity}\fn{The concept of group velocity is due to Hamilton, 1839; the distinction between phase and group velocity was made clear by Lord Rayleigh (\emph{Theory of Sound,} 1st edition, 1877; see Ra94).}) with which the modulations (or groups of waves) propagate is given by the requirement that the phase of the amplitude term be constant. Thus,
+\begin{equation}
+U = \frac{dx}{dt} = \frac{\Delta\omega}{\Delta k}
+\tag{13.110}
+\end{equation}
+In a nondispersive medium $\Delta\omega/\Delta k = V$, so the group and phase velocities are identical.\fn{This identity is shown explicitly in Equation 13.117.} If dispersion is present, however, $U$ and $V$ are distinct.
+
+Thus far, we have considered only the superposition of two waves. If we wish to superpose a system of $n$ waves, we must write
+\begin{equation}
+\varPsi(x, t) = \sum_{r=1}^{n} A_r\exp[i(\omega_r t - k_r x)]
+\tag{13.111a}
+\end{equation}
+% Source PDF 556
+\origpage{540}%
+where $A_r$ represents the amplitudes of the individual waves. In the event that $n$ becomes very large (strictly, infinite), the frequencies are continuously distributed, and we may replace the summation by an integration, obtaining\fn{We have previously made the tacit assumption that $k \geq 0$. However, $k$ is defined by $k^2 = \omega^2/v^2$ (see Equation 13.75), so there is no mathematical reason why we may not also have $k < 0$. We may therefore extend the region of integration to include $-\infty < k < 0$ without mathematical difficulty. This procedure allows the identification of the integral representation of $\varPsi(x, t)$ as a Fourier integral.}
+\begin{equation}
+\varPsi(x, t) = \int_{-\infty}^{+\infty} A(k)\,e^{i(\omega t - kx)}\,dk
+\tag{13.111b}
+\end{equation}
+where the factor $A(k)$ represents the distribution amplitudes of the component waves with different frequencies, that is, the \textbf{spectral distribution} of the waves. The most interesting cases occur when $A(k)$ has a significant value only in the neighborhood of a particular wave number (say, $k_0$) and becomes vanishingly small for $k$ outside a small range, denoted by $k_0 \pm \Delta k$. In such a case, the wave function can be written as
+\begin{equation}
+\varPsi(x, t) = \int_{k_0 - \Delta k}^{k_0 + \Delta k} A(k)\,e^{i(\omega t - kx)}\,dk
+\tag{13.112}
+\end{equation}
+A function of this type is called a \textbf{wave packet.}\fn{The term \emph{wave packet} is due to Erwin Schr\"odinger.} The concept of group velocity can be applied only to those cases that can be represented by a wave packet, that is, to wave functions containing a small range (or \emph{band}) of frequencies.
+
+For the case of the wave packet represented by Equation 13.112, the contributing frequencies are restricted to those lying near $\omega(k_0)$. We can therefore expand $\omega(k)$ about $k = k_0$:
+\begin{equation}
+\omega(k) = \omega(k_0) + \left(\frac{d\omega}{dk}\right)_{k=k_0}\cdot(k - k_0) + \cdots
+\tag{13.113a}
+\end{equation}
+which we can abbreviate as
+\begin{equation}
+\omega = \omega_0 + \omega_0'(k - k_0) + \cdots
+\tag{13.113b}
+\end{equation}
+The argument of the exponential in the wave packet integral becomes, approximately,
+\[
+\omega t - kx = (\omega_0 t - k_0 x) + \omega_0'(k - k_0)t - (k - k_0)x
+\]
+where we have added and subtracted the term $k_0 x$. Thus,
+\begin{equation}
+\omega t - kx = (\omega_0 t - k_0 x) + (k - k_0)(\omega_0' t - x)
+\tag{13.114}
+\end{equation}
+and Equation 13.112 becomes
+\begin{equation}
+\varPsi(x, t) = \int_{k_0 - \Delta k}^{k_0 + \Delta k} A(k)\exp[i(k - k_0)(\omega_0' t - x)]\exp[i(\omega_0 t - k_0 x)]\,dk
+\tag{13.115}
+\end{equation}
+% Source PDF 557
+\origpage{541}%
+
+The wave packet, expressed in this fashion, may be interpreted as follows. The quantity
+\[
+A(k)\exp[i(k - k_0)(\omega_0' t - x)]
+\]
+constitutes an effective amplitude that, because of the small quantity $(k - k_0)$ in the exponential, varies slowly with time and describes the motion of the wave packet (or envelope of a group of waves) in the same manner that the term
+\[
+2A\cos\left[\frac{(\Delta\omega)t - (\Delta k)x}{2}\right]
+\]
+describes the propagation of the packet formed from two superposed waves. The requirement of constant phase for the amplitude term leads to
+\begin{equation}
+U = \omega_0' = \left(\frac{d\omega}{dk}\right)_{k=k_0}
+\tag{13.116}
+\end{equation}
+for the group velocity. As stated earlier, only if the medium is dispersive does $U$ differ from the phase velocity $V$. To show this explicitly, we write Equation 13.116 as
+\[
+\frac{1}{U} = \left(\frac{dk}{d\omega}\right)_0
+\]
+where the subscript zero means ``evaluated at $k = k_0$ or, equivalently, at $\omega = \omega_0$.'' Because $k = \omega/v$,
+\[
+\frac{1}{U} = \left[\frac{d}{d\omega}\left(\frac{\omega}{v}\right)\right]_0 = \frac{v_0 - (\omega\,dv/d\omega)_0}{v_0^2}
+\]
+Thus,
+\begin{equation}
+U = \frac{v_0}{1 - \dfrac{\omega_0}{v_0}\left(\dfrac{dv}{d\omega}\right)_0}
+\tag{13.117}
+\end{equation}
+If the medium is nondispersive, $v = V = \text{constant}$, so $dv/d\omega = 0$ (see Equation 13.91); hence $U = v_0 = V$.
+
+The remaining quantity in Equation 13.115, $\exp[i(\omega_0 t - k_0 x)]$, varies rapidly with time; and if this were the only factor in $\varPsi$, it would describe an infinite wave train oscillating at frequency $\omega_0$ and traveling with phase velocity $V = \omega_0/k_0$.
+
+We should note that an infinite train of waves of a given frequency cannot transmit a signal or carry information from one point to another. Such transmission can be accomplished only by starting and stopping the wave train and thereby impressing a signal on the wave---in other words, by forming a wave
+% Source PDF 558
+\origpage{542}%
+packet. As a consequence of this fact, it is the group velocity, not the phase velocity, that corresponds to the velocity at which a signal may be transmitted.\fn{The group velocity corresponds to the signal velocity only in nondispersive media (in which case the phase, group, and signal velocities are all equal) and in media of normal dispersion (in which case the phase velocity exceeds the group and signal velocities). In media with anomalous dispersion, the group velocity may exceed the signal velocity (and, in fact, may even become negative or infinite). We need only note here that a medium in which the wave number $k$ is complex exhibits attenuation, and the dispersion is said to be \emph{anomalous.} If $k$ is real, there is no attenuation, and the dispersion is \emph{normal.} What is called anomalous dispersion (due to a historical misconception) is, in fact, normal (i.e., frequent), and so-called normal dispersion is anomalous (i.e., rare). Dispersive effects are quite important in optical and electromagnetic phenomena.\par Detailed analyses of the interrelationship among phase, group, and signal velocities were made by Arnold Sommerfeld and by L\'eon Brillouin in 1914. Translations of these papers are given in the book by Brillouin (Br60).}
+
+\problems
+
+\problem{13-1} Discuss the motion of a continuous string when the initial conditions are $\dot{q}(x, 0) = 0$, $q(x, 0) = A\sin(3\pi x/L)$. Resolve the solution into normal modes.
+
+\problem{13-2} Rework the problem in Example 13.1 in the event that the plucked point is a distance $L/3$ from one end. Comment on the nature of the allowed modes.
+
+\problem{13-3} Refer to Example 13.1. Show by a numerical calculation that the initial displacement of the string is well represented by the first three terms of the series in Equation 13.13. Sketch the shape of the string at intervals of time of $\frac{1}{8}$ of a period.
+
+\problem{13-4} Discuss the motion of a string when the initial conditions are $q(x, 0) = 4x(L - x)/L^2$, $\dot{q}(x, 0) = 0$. Find the characteristic frequencies and calculate the amplitude of the $n$th mode.
+
+\problem{13-5} A string with no initial displacement is set into motion by being struck over a length $2s$ about its center. This center section is given an initial velocity $v_0$. Describe the subsequent motion.
+
+\problem{13-6} A string is set into motion by being struck at a point $L/4$ from one end by a triangular hammer. The initial velocity is greatest at $x = L/4$ and decreases linearly to zero at $x = 0$ and $x = L/2$. The region $L/2 \leq x \leq L$ is initially undisturbed. Determine the subsequent motion of the string. Why are the fourth, eighth, and related harmonics absent? How many decibels down from the fundamental are the second and third harmonics?
+
+\problem{13-7} A string is pulled aside a distance $h$ at a point $3L/7$ from one end. At a point $3L/7$ from the other end, the string is pulled aside a distance $h$ in the opposite direction. Discuss the vibrations in terms of normal modes.
+
+\problem{13-8} Compare, by plotting a graph, the characteristic frequencies $\omega_r$ as a function of the mode number $r$ for a loaded string consisting of 3, 5, and 10 particles and for a continuous string with the same values of $\tau$ and $m/d = \rho$. Comment on the results.
+% Source PDF 559
+\origpage{543}%
+
+\problem{13-9} In Example 13.2, the complementary solution (transient part) was omitted. If transient effects are included, what are the appropriate conditions for overdamped, critically damped, and underdamped motion? Find the displacement $q(x, t)$ that results when underdamped motion is included in Example 13.2 (assume that the motion is underdamped for all normal modes).
+
+\problem{13-10} Consider the string of Example 13.1. Show that if the string is driven at an arbitrary point, none of the normal modes with nodes at the driving point will be excited.
+
+\problem{13-11} When a particular driving force is applied to a string, it is observed that the string vibration is purely of the $n$th harmonic. Find the driving force.
+
+\problem{13-12} Determine the complementary solution for Example 13.2.
+
+\problem{13-13} Consider the simplified wave function
+\[
+\varPsi(x, t) = Ae^{i(\omega t - kx)}
+\]
+Assume that $\omega$ and $v$ are complex quantities and that $k$ is real:
+\begin{gather*}
+\omega = \alpha + i\beta\\
+v = u + iw
+\end{gather*}
+Show that the wave is damped in time. Use the fact that $k^2 = \omega^2/v^2$ to obtain expressions for $\alpha$ and $\beta$ in terms of $u$ and $w$. Find the phase velocity for this case.
+
+\problem{13-14} Consider an electrical transmission line that has a uniform inductance per unit length $L$ and a uniform capacitance per unit length $C$. Show that an alternating current $I$ in such a line obeys the wave equation
+\[
+\frac{\partial^2 I}{\partial x^2} - LC\frac{\partial^2 I}{\partial t^2} = 0
+\]
+so that the wave velocity is $v = 1/\sqrt{LC}$.
+
+\problem{13-15} Consider the superposition of two infinitely long wave trains with almost the same frequencies but with different amplitudes. Show that the phenomenon of beats occurs but that the waves never beat to zero amplitude.
+
+\problem{13-16} Consider a wave $g(x - vt)$ propagating in the $+\,x$-direction with velocity $v$. A rigid wall is placed at $x = x_0$. Describe the motion of the wave for $x < x_0$.
+
+\problem{13-17} Treat the problem of wave propagation along a string loaded with particles of two different masses, $m'$ and $m''$, which alternate in placement; that is,
+\[
+m_j = \begin{cases} m', & \text{for } j \text{ even}\\ m'', & \text{for } j \text{ odd} \end{cases}
+\]
+Show that the $\omega - k$ curve has two branches in this case, and show that there is attenuation for frequencies between the branches as well as for frequencies above the upper branch.
+% Source PDF 560
+\origpage{544}%
+
+\problem{13-18} Sketch the phase velocity $V(k)$ and the group velocity $U(k)$ for the propagation of waves along a loaded string in the range of wave numbers $0 \leq k \leq \pi/d$. Show that $U(\pi/d) = 0$, whereas $V(\pi/d)$ does not vanish. What is the interpretation of this result in terms of the behavior of the waves?
+
+\problem{13-19} Consider an infinitely long continuous string with linear mass density $\rho_1$ for $x < 0$ and for $x > L$, but density $\rho_2 > \rho_1$ for $0 < x < L$. If a wave train oscillating with an angular frequency $\omega$ is incident from the left on the high-density section of the string, find the reflected and transmitted intensities for the various portions of the string. Find a value of $L$ that allows a maximum transmission through the high-density section. Discuss briefly the relationship of this problem to the application of nonreflective coatings to optical lenses.
+
+\problem{13-20} Consider an infinitely long continuous string with tension $\tau$. A mass $M$ is attached to the string at $x = 0$. If a wave train with velocity $\omega/k$ is incident from the left, show that reflection and transmission occur at $x = 0$ and that the coefficients $R$ and $T$ are given by
+\[
+R = \sin^2\theta,\quad T = \cos^2\theta
+\]
+where
+\[
+\tan\theta = \frac{M\omega^2}{2k\tau}
+\]
+Consider carefully the boundary condition on the derivatives of the wave functions at $x = 0$. What are the phase changes for the reflected and transmitted waves?
+
+\problem{13-21} Consider a wave packet in which the amplitude distribution is given by
+\[
+A(k) = \begin{cases} 1, & \lvert k - k_0\rvert < \Delta k\\ 0, & \text{otherwise} \end{cases}
+\]
+Show that the wave function is
+\[
+\varPsi(x, t) = \frac{2\sin[(\omega_0' t - x)\Delta k]}{\omega_0' t - x}\,e^{i(\omega_0 t - k_0 x)}
+\]
+Sketch the shape of the wave packet (choose $t = 0$ for simplicity).
+
+\problem{13-22} Consider a wave packet with a Gaussian amplitude distribution
+\[
+A(k) = B\exp[-\sigma(k - k_0)^2]
+\]
+where $2/\sqrt{\sigma}$ is equal to the $1/e$ width\fn{At the points $k = k_0 \pm 1/\sqrt{\sigma}$, the amplitude distribution is $1/e$ of its maximum value $A(k_0)$. Thus $2/\sqrt{\sigma}$ is the width of the curve at the $1/e$ height.} of the packet. Using this function for $A(k)$, show that
+\begin{align*}
+\varPsi(x, 0) &= B\int_{-\infty}^{+\infty}\exp[-\sigma(k - k_0)^2]\exp(-ikx)\,dk\\
+&= B\sqrt{\frac{\pi}{\sigma}}\exp(-x^2/4\sigma)\exp(-ik_0 x)
+\end{align*}
+% Source PDF 561
+\origpage{545}%
+Sketch the shape of this wave packet. Next, expand $\omega(k)$ in a Taylor series, retain the first two terms, and integrate the wave packet equation to obtain the general result
+\[
+\varPsi(x, t) = B\sqrt{\frac{\pi}{\sigma}}\exp[-(\omega_0' t - x)^2/4\sigma]\exp[i(\omega_0 t - k_0 x)]
+\]
+Finally, take one additional term in the Taylor series expression of $\omega(k)$ and show that $\sigma$ is now replaced by a complex quantity. Find the expression for the $1/e$ width of the packet as a function of time for this case and show that the packet moves with the same group velocity as before but spreads in width as it moves. Illustrate this result with a sketch.
+

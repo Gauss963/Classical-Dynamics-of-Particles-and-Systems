@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+  \begin{axis}[
+      width=9cm, height=7.5cm,
+      xmin=0.5, xmax=20.5, ymin=0, ymax=90,
+      axis x line*=bottom, axis y line*=left,
+      xtick={1,5,10,15,20},
+      ytick={0,30,60,90},
+      yticklabels={$0^\circ$,$30^\circ$,$60^\circ$,$90^\circ$},
+      minor ytick={10,20,40,50,70,80},
+      tick align=inside, tick style={black,thin}, major tick length=2.5mm, minor tick length=2.5mm,
+      xlabel={$\gamma_1 \longrightarrow$},
+      ylabel={\begin{tabular}{c}Included\\ Scattering\\ Angle, $\phi$\end{tabular}},
+      ylabel style={rotate=-90, at={(axis description cs:-0.12,0.55)}, anchor=east},
+      clip=false,
+    ]
+    \addplot[domain=1:20, samples=120, thick, color=black]
+      {2*atan(sqrt(2/(1+x)))};
+    \node at (axis cs:12,62) {$m_1 = m_2$};
+  \end{axis}
+\end{tikzpicture}

@@ -65,7 +65,7 @@
 % "CHAPTER 1" with a large numeral, a rule, then the italic title, all flush right.
 \titleformat{\chapter}[display]
   {\normalfont\raggedleft}
-  {\Large\scshape Chapter\,\fontsize{60}{60}\selectfont\thechapter}
+  {\Large\scshape\chaptertitlename\,\fontsize{60}{60}\selectfont\thechapter}% Chapter 1 / Appendix A
   {0pt}
   {\titlerule[.6pt]\vspace{3ex}\fontsize{30}{36}\selectfont\itshape}
 \titlespacing*{\chapter}{0pt}{40pt}{70pt}
@@ -193,8 +193,18 @@
 \input{chapter10}
 \input{chapter11}
 \input{chapter12}
-% \input{chapter13}
-% \input{chapter14}
+\input{chapter13}
+\input{chapter14}
+% Appendixes A--H: numbered A, B, ...; equations (A.1), figures F-1, problems A-1.
+\appendix
+\input{appendixA}
+\input{appendixB}
+\input{appendixC}
+\input{appendixD}
+\input{appendixE}
+\input{appendixF}
+\input{appendixG}
+\input{appendixH}
 \backmatter
 % \input{index}
 

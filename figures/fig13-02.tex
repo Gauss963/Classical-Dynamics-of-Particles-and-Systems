@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+  % baseline
+  \draw (-1.7,-1.75) -- (5.0,-1.75);
+  % vertical dashed lines at x and x+dx
+  \draw[dashed] (0,-1.75) -- (0,1.3);
+  \draw[dashed] (3.4,-1.75) -- (3.4,1.3);
+  \draw (3.4,-1.75) -- (3.4,-1.6);
+  \node[below] at (0,-1.75) {$x$};
+  \node[below] at (3.4,-1.75) {$x+dx$};
+  % horizontal dashed lines at q and q+dq
+  \draw[dashed] (-1.7,0) -- (5.0,0) node[right] {$q$};
+  \draw[dashed] (3.4,0.62) -- (5.0,0.62) node[right] {$q+dq$};
+  % string element
+  \draw[line width=1.5pt] (0,0) -- (3.4,0.62);
+  % tension vectors
+  \draw[line width=1.2pt,-{Latex[length=2.4mm]}] (0,0) -- (-1.55,-0.38) node[left] {$\bm{\tau}$};
+  \draw[line width=1.2pt,-{Latex[length=2.4mm]}] (3.4,0.62) -- (5.0,0.82) node[above] {$\bm{\tau}$};
+  % labels
+  \node at (1.7,0.62) {$ds$};
+  \node at (1.6,-0.28) {$dx$};
+  \node at (3.62,0.27) {$dq$};
+  \draw[->] (4.3,0.22) -- (4.3,0.6);
+  % angle markers
+  \node at (-1.1,0.62) {$\theta_1$};
+  \draw[->] (-1.1,0.42) -- (-1.1,0.02);
+  \draw[->] (-0.85,-0.75) -- (-0.98,-0.3);
+  \node at (4.0,1.12) {$\theta_2$};
+  \draw[->] (4.2,1.02) -- (4.35,0.68);
+\end{tikzpicture}
