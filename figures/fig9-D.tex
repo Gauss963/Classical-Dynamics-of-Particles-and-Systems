@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  % table top with a hole
+  \filldraw[fill=Shade,draw=black] (-3.1,0) rectangle (-1.62,0.12);
+  \filldraw[fill=Shade,draw=black] (-1.5,0) rectangle (3.1,0.12);
+  % legs
+  \filldraw[fill=Shade,draw=black] (-2.8,0) rectangle (-2.65,-1.6);
+  \filldraw[fill=Shade,draw=black] (2.65,0) rectangle (2.8,-1.6);
+  % coiled rope on the table
+  \foreach \y in {0.18,0.26,0.34}
+    \draw[line width=1.6pt,draw=black!75,decorate,decoration={coil,aspect=0.4,segment length=2.5pt,amplitude=1.3pt}] (-2.2,\y) -- (-0.75,\y);
+  % hanging part through the hole
+  \draw[line width=1.6pt,draw=black!75,decorate,decoration={coil,aspect=0.4,segment length=2.5pt,amplitude=1.3pt}] (-1.56,0.18) -- (-1.56,-0.95);
+  % x arrow
+  \draw[->] (0.3,0) -- (0.3,-0.95);
+  \node[right] at (0.3,-0.45) {$x$};
+\end{tikzpicture}

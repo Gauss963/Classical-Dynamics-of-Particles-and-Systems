@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  \coordinate (O) at (0,0);
+  % axes
+  \draw[thin] (O) -- (0,3.4) node[above] {$z$};
+  \draw[thin] (O) -- (5.9,0) node[right] {$y$};
+  \draw[thin] (O) -- (-2.55,-2.05) node[below left=-2pt] {$x$};
+  % bob and string
+  \coordinate (B) at (2.45,-1.5);
+  \draw[thin] (B) -- (1.8,3.9);
+  \node at (1.95,0.65) {$l$};
+  \draw[thin,->] (2.4,2.85) -- (2.4,3.55);
+  \node[right,align=left,font=\small] at (2.45,3.55) {Suspension point\\at great height};
+  % projections
+  \draw[construction,color=black] (B) -- (-1.86,-1.5);
+  \draw[construction,color=black] (B) -- (4.31,0);
+  % force components
+  \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (B) -- ++(0,0.5) node[above left=-1pt] {$\vect{T}$};
+  \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (B) -- ++(0,-0.55) node[below=1pt] {$m\vect{g}$};
+  \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (B) -- ++(0.4,0.32) node[above right=-3pt,font=\small] {$T_x = -T\cdot\dfrac{x}{l}$};
+  \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (B) -- ++(-0.55,0);
+  \node[font=\small] at (1.2,-2.0) {$T_y = -T\cdot\dfrac{y}{l}$};
+  \fill (B) circle (2.2pt);
+\end{tikzpicture}

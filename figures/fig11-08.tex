@@ -1,0 +1,33 @@
+\begin{tikzpicture}[>=Latex,scale=1,x={(1cm,0cm)},y={(0cm,1cm)},z={(-0.58cm,-0.264cm)}]
+  % coordinates (X_2, X_3, X_1); cube of side b with corner Q at the origin
+  \def\b{2.7}
+  \coordinate (Q) at (0,0,0);
+  \coordinate (O) at (\b/2,\b/2,\b/2);
+  % hidden edges of the cube (along the X_i-axes)
+  \draw[dashed,thin] (Q) -- (0,\b,0);
+  \draw[dashed,thin] (Q) -- (\b,0,0);
+  \draw[dashed,thin] (Q) -- (0,0,\b);
+  % visible edges
+  \draw[thin] (0,0,\b) -- (\b,0,\b) -- (\b,\b,\b) -- (0,\b,\b) -- cycle;
+  \draw[thin] (0,\b,\b) -- (0,\b,0) -- (\b,\b,0) -- (\b,\b,\b);
+  \draw[thin] (\b,\b,0) -- (\b,0,0) -- (\b,0,\b);
+  % X_i-axes outside the cube
+  \draw[thin] (0,\b,0) -- (0,\b+0.75,0) node[above=1pt] {$X_3$};
+  \draw[thin] (\b,0,0) -- (\b+1.1,0,0) node[right=1pt] {$X_2$};
+  \draw[thin] (0,0,\b) -- (0,0,\b+0.85) node[left=1pt] {$X_1$};
+  % x_i-axes through the center of mass O
+  \draw[dashed,thin] (O) -- (\b/2,\b,\b/2);
+  \draw[thin] (\b/2,\b,\b/2) -- (\b/2,\b+0.75+\b/2*0.264,\b/2) node[above=1pt] {$x_3$};
+  \draw[dashed,thin] (O) -- (\b,\b/2,\b/2);
+  \draw[thin] (\b,\b/2,\b/2) -- (\b+1.1,\b/2,\b/2) node[right=1pt] {$x_2$};
+  \draw[dashed,thin] (O) -- (0,0.35*\b,\b);
+  \draw[thin] (0,0.35*\b,\b) -- (0,0.35*\b,\b+0.85) node[left=1pt] {$x_1$};
+  % vector a
+  \draw[vector,line width=1.4pt] (Q) -- (O) node[pos=0.55,right=2pt] {$\vect{a}$};
+  \node[below right=-1pt] at (Q) {$Q$};
+  \node[above left=-2pt] at (O) {$O$};
+  % side lengths
+  \node[left=1pt] at (0,\b/2,\b) {$b$};
+  \node[below=1pt] at (\b/2,0,\b) {$b$};
+  \node[below right=0pt] at (\b,0,\b/2) {$b$};
+\end{tikzpicture}

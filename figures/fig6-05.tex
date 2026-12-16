@@ -1,0 +1,29 @@
+\begin{tikzpicture}[>=Latex,scale=1.6]
+  % axes
+  \draw (0,0) -- (0,3.0) node[above] {$y$};
+  \draw (0,0) -- (3.25,0) node[right] {$x$};
+  \draw (0,0) -- (-1.75,-1.45);
+  % strip dA
+  \fill[Shade] (0.82,1.12) arc[start angle=0,end angle=-180,x radius=0.82,y radius=0.25]
+     -- (-0.78,0.97) arc[start angle=180,end angle=360,x radius=0.78,y radius=0.24] -- cycle;
+  % surface of revolution (profile curves)
+  \draw (1.14,1.7) .. controls (1.1,1.35) and (0.85,1.2) .. (0.75,0.95) .. controls (0.65,0.75) and (0.57,0.65) .. (0.55,0.5);
+  \draw (-1.14,1.7) .. controls (-1.1,1.35) and (-0.85,1.2) .. (-0.75,0.95) .. controls (-0.65,0.75) and (-0.57,0.65) .. (-0.55,0.5);
+  % ellipses
+  \draw (0,1.7) ellipse[x radius=1.14,y radius=0.33];
+  \draw (0,1.12) ellipse[x radius=0.85,y radius=0.25];
+  \draw (0,0.97) ellipse[x radius=0.78,y radius=0.24];
+  \draw (0,0.5) ellipse[x radius=0.55,y radius=0.2];
+  % points
+  \fill (1.14,1.7) circle (1.6pt) node[right] {$(x_2, y_2)$};
+  \fill (0.55,0.5) circle (1.6pt) node[right] {$(x_1, y_1)$};
+  % ds marker
+  \draw (0.85,1.12) -- (1.2,1.3);
+  \draw (0.78,0.97) -- (1.13,1.15);
+  \draw[->] (1.38,1.52) -- (1.07,1.24);
+  \draw[->] (0.93,0.85) -- (1.0,1.06);
+  \node[right] at (1.05,0.9) {$ds = (dx^2 + dy^2)^{1/2}$};
+  % dA
+  \node[left] at (-1.15,0.75) {$dA$};
+  \draw[->] (-1.15,0.75) -- (-0.8,1.02);
+\end{tikzpicture}

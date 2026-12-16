@@ -1,0 +1,56 @@
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  % ---------- (a) ----------
+  \begin{scope}
+    % inertial frame x'y'z'
+    \coordinate (O) at (3.0,5.2);
+    \draw[thin] (O) -- ++(0,0.65) node[above] {$z'$};
+    \draw[thin] (O) -- ++(0.65,0) node[right] {$y'$};
+    \draw[thin] (O) -- ++(-0.55,-0.38) node[below left,inner sep=1pt] {$x'$};
+    % Moon
+    \draw[thin] (-3,1.9) circle (0.2);
+    \node[above] at (-3,2.15) {$M_m$};
+    \node[below] at (-3,1.65) {Moon};
+    % Earth
+    \coordinate (E) at (5.4,1.9);
+    \draw[thin] (E) circle (1.3);
+    \node[below] at (5.4,0.55) {Earth};
+    \coordinate (m) at ($(E)+(68:1.3)$);
+    \fill (m) circle (0.05);
+    \node[above right,inner sep=1.5pt] at (m) {$m$};
+    \node[below right,inner sep=1.5pt] at (E) {$M_E$};
+    % vectors
+    \draw[vector] (-3,1.9) -- (E) node[pos=0.45,below] {$\mathbf{D}$};
+    \draw[vector] (-3,1.9) -- (m) node[pos=0.45,above] {$\mathbf{R}$};
+    \draw[vector] (O) -- (E) node[pos=0.5,left] {$\mathbf{r}'_E$};
+    \draw[vector] (O) -- (m) node[pos=0.55,above right] {$\mathbf{r}'_m$};
+    \draw[vector] (E) -- (m) node[pos=0.55,right] {$\mathbf{r}$};
+    \node at (2.0,0.0) {(a)};
+  \end{scope}
+  % ---------- (b) ----------
+  \begin{scope}[yshift=-4.4cm]
+    \draw[thin] (-3,0.25) circle (0.2);
+    \node[below] at (-3,-0.05) {Moon};
+    \draw[vector,line width=1.3pt] (-2.7,0.25) -- (-2.1,0.25);
+    \node[below] at (-2.4,0.2) {$\mathbf{e}_D$};
+    \coordinate (C) at (5.4,0);
+    \draw[thin] (C) circle (1.3);
+    \draw[thin] ($(C)+(-1.45,0)$) -- ($(C)+(1.45,0)$) node[right] {$x$};
+    \draw[thin] ($(C)+(0,-1.45)$) -- ($(C)+(0,1.6)$) node[above] {$y$};
+    \foreach \a/\l/\p in {0/a/above right,180/b/above left,90/c/above left,-90/d/below left}
+      {\fill ($(C)+(\a:1.3)$) circle (0.05);
+       \node[\p,inner sep=1.5pt] at ($(C)+(\a:1.3)$) {$\l$};}
+    \fill (C) circle (0.05);
+    \coordinate (e) at ($(C)+(30:1.3)$);
+    \fill (e) circle (0.05);
+    \node[above right,inner sep=1pt] at (e) {$e$};
+    \draw[thin] (C) -- (e) node[pos=0.65,above left,inner sep=1pt] {$r$};
+    \draw[angle arc] ($(C)+(0.45,0)$) arc[start angle=0,end angle=30,radius=0.45];
+    \node at ($(C)+(15:0.7)$) {$\theta$};
+    \node[align=left,below right,inner sep=1.5pt] at (C) {Polar\\[-2pt]axis};
+    \draw[vector,line width=1.3pt] ($(C)+(0,1.3)$) -- ++(15:0.55) node[right] {$\mathbf{e}_R$};
+    \draw[vector,line width=1.3pt] ($(C)+(0,-1.3)$) -- ++(-15:0.55) node[right] {$\mathbf{e}_R$};
+    \draw[vector,line width=1.3pt] ($(C)+(-1.65,-0.3)$) -- ++(-0.55,0) node[below] {$\mathbf{F}_T$};
+    \draw[vector,line width=1.3pt] ($(C)+(1.65,-0.3)$) -- ++(0.55,0) node[below] {$\mathbf{F}_T$};
+    \node at (2.0,-1.75) {(b)};
+  \end{scope}
+\end{tikzpicture}

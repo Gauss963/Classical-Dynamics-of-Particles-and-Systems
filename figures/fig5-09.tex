@@ -1,0 +1,38 @@
+\begin{tikzpicture}[>=Latex,scale=1.3]
+  % disk of radius a (perspective ellipse)
+  \def\ry{0.42}
+  \draw[thin] (0,0) ellipse (2.4 and {2.4*\ry});
+  % shaded thin ring of radius x, width dx
+  \fill[Shade,even odd rule] (0,0) ellipse (1.6 and {1.6*\ry}) (0,0) ellipse (1.42 and {1.42*\ry});
+  \draw[thin] (0,0) ellipse (1.6 and {1.6*\ry});
+  \draw[thin] (0,0) ellipse (1.42 and {1.42*\ry});
+  % symmetry axis
+  \draw[thin] (0,0) -- (0,2.9);
+  \draw[thin,dashed] (0,0) -- (0,-1.6);
+  % radius a
+  \draw[thin] (0,0) -- (2.4,0);
+  \node[above] at (0.9,0) {$a$};
+  % point on the ring
+  \coordinate (Q) at (215:1.51 and {1.51*\ry});
+  \draw[thin] (0,0) -- (Q);
+  \node[above] at ($(0,0)!0.5!(Q)$) {$x$};
+  % mass m and line r
+  \coordinate (m) at (0,2.6);
+  \fill (m) circle (0.07);
+  \node[right] at (m) {$m$};
+  \draw[thin] (Q) -- (m);
+  \node[left] at ($(Q)!0.55!(m)$) {$r$};
+  \node[right] at (0,1.25) {$z$};
+  \draw[angle arc,->] ($(m)+(-90:0.6)$) arc[start angle=-90,end angle=-112.6,radius=0.6];
+  \node[right] at (0,1.95) {$\theta$};
+  % dx marker
+  \coordinate (Qo) at (215:1.6 and {1.6*\ry});
+  \coordinate (Qi) at (215:1.42 and {1.42*\ry});
+  \draw[thin] ($(Qo)+(118:0.12)$) -- ($(Qo)+(-62:0.12)$);
+  \draw[thin] ($(Qi)+(118:0.12)$) -- ($(Qi)+(-62:0.12)$);
+  \draw[thin,->] ($(Qo)+(196:0.6)$) -- (Qo);
+  \draw[thin,->] ($(Qi)+(16:0.6)$) -- (Qi);
+  \node[right] at ($(Qi)+(10:0.45)$) {$dx$};
+  \node at (-1.95,0.3) {$dM$};
+  \node at (2.0,-0.95) {$M$};
+\end{tikzpicture}

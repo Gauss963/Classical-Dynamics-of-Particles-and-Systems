@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1.5cm,y=1.5cm]
+  % reference line BA
+  \draw[construction,black] (0.1,0) -- (4.62,0);
+  \draw[construction,black] (2.41,-0.05) -- (2.41,-1.42);
+  \node at (1.83,0.17) {$2d$};
+  % pulley B
+  \draw[thin] (0,-0.35) circle (0.36);
+  \fill (0,-0.35) circle (1.6pt);
+  \node[above] at (0,0) {$B$};
+  % point A
+  \fill (4.62,0) circle (1.6pt);
+  \node[above] at (4.62,0) {$A$};
+  % lower pulley with m2
+  \draw[thin] (2.41,-1.42) circle (0.36);
+  \fill (2.41,-1.42) circle (1.6pt);
+  \draw[thin] (2.41,-1.42) -- (2.41,-2.21);
+  \draw[thin] (2.11,-2.21) rectangle (2.75,-2.73);
+  \node at (2.43,-2.47) {$m_2$};
+  % string
+  \draw[thin] (-0.36,-0.35) arc[start angle=180,end angle=50.2,radius=0.36]
+    -- (2.1796,-1.6966) arc[start angle=230.2,end angle=310.6,radius=0.36]
+    -- (4.62,0);
+  \draw[thin] (-0.36,-0.35) -- (-0.36,-2.86);
+  \draw[thin] (-0.66,-2.86) rectangle (-0.03,-3.38);
+  \node at (-0.34,-3.12) {$m_1$};
+  % dimensions
+  \draw[vector,thin] (-0.94,0) -- (-0.94,-3.11);
+  \node[right] at (-0.94,-1.49) {$x_1$};
+  \draw[vector,thin] (3.15,0) -- (3.15,-1.78);
+  \node[fill=white,inner sep=1pt] at (3.15,-0.92) {$x_2$};
+  \draw[thin,{Latex[length=2.2mm]}-{Latex[length=2.2mm]}] (3.15,-1.80) -- (3.15,-2.46);
+  \node[right] at (3.15,-2.15) {$c$};
+  \node at (0.70,-1.13) {$\dfrac{b-x_1}{2}$};
+  \node at (4.18,-1.20) {$\dfrac{b-x_1}{2}$};
+\end{tikzpicture}

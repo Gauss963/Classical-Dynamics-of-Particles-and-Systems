@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  \coordinate (O) at (0,0);
+  \draw[thin] (O) -- (0,4.2) node[left=1pt] {$x_3$};
+  \draw[thin] (O) -- (3.5,0) node[right=1pt] {$x_2$};
+  \draw[thin] (O) -- (-2.6,-1.75) node[below left=-2pt] {$x_1$};
+  % unit vectors
+  \draw[vector] (O) -- (0,0.6) node[right=0pt] {$\vect{e}_3$};
+  \draw[vector] (O) -- (0.8,0) node[below left=1pt] {$\vect{e}_2$};
+  \draw[vector] (O) -- (-0.68,-0.46) node[above left=0pt] {$\vect{e}_1$};
+  % rotation arrows
+  % omega_3 about x_3
+  \draw[thin,->] (-0.26,3.07) arc[start angle=130,end angle=-200,x radius=0.34,y radius=0.17];
+  \node[right] at (0.25,2.95) {$\omega_3$};
+  % omega_2 about x_2
+  \draw[thin,->] (2.15,0.5) arc[start angle=110,end angle=-220,x radius=0.17,y radius=0.42];
+  \node[below] at (2.2,-0.4) {$\omega_2$};
+  % omega_1 about x_1
+  \begin{scope}[shift={(-1.65,-1.11)},rotate=34]
+    \draw[thin,->] (0.05,0.4) arc[start angle=100,end angle=-230,x radius=0.17,y radius=0.42];
+  \end{scope}
+  \node[right] at (-1.35,-1.45) {$\omega_1$};
+\end{tikzpicture}

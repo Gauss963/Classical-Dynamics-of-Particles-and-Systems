@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=0.012cm,y=-0.012cm]
+  \coordinate (O) at (357,1098);
+  % axes
+  \draw[thin] (O) -- (357,815);
+  \draw[thin] (O) -- (690,1098);
+  \draw[thin] (O) -- (298,1205);
+  % body outline
+  \draw[profile] plot[smooth cycle,tension=0.6] coordinates {(460,830) (520,818) (575,850) (640,868) (688,905) (684,962) (660,1028) (620,1040) (560,1030) (510,1010) (470,985) (447,945) (465,900) (452,860)};
+  \coordinate (CM) at (560,935);
+  \coordinate (A) at (598,1023);
+  \fill (CM) circle (1.6pt);
+  \node[above] at (563,925) {CM};
+  \node[right] at (606,1021) {$\alpha$};
+  \draw[vector] (O) -- (CM);
+  \draw[vector] (O) -- (A);
+  \draw[vector] (CM) -- (A);
+  \node at (452,1004) {$\vect{R}$};
+  \node at (512,1068) {$\vect{r}_\alpha$};
+  \node at (603,972) {$\vect{r}'_\alpha$};
+\end{tikzpicture}

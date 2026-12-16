@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,>=Latex]
+  % overdamped: x = C1 e^{-a t} + C2 e^{-b t}, a = beta - omega_2, b = beta + omega_2
+  \def\la{0.13}
+  \def\lb{0.75}
+  % axes
+  \draw[thin] (-3.3,0) -- (3.05,0) node[right] {$x$};
+  \draw[thin] (0,-2.45) -- (0,2.4) node[above] {$\dot{x}$};
+  % asymptotic lines
+  \draw[thin,dashed] (-2.65,{2.65*0.7}) -- (2.65,{-2.65*0.7});
+  \draw[thin,dashed] (-3.05,{3.05*\la}) -- (2.95,{-2.95*\la});
+  \node[left] (Lb) at (-2.6,2.25) {\small$\dot{x} = -(\beta+\omega_2)\,x$};
+  \draw[->] (-2.62,2.2) -- (-2.36,{2.36*0.7+0.08});
+  \node[left] (La) at (-3.0,0.6) {\small$\dot{x} = -(\beta-\omega_2)\,x$};
+  \draw[->] (-3.02,0.55) -- (-2.8,{2.8*\la+0.04});
+  % phase paths
+  \foreach \xo/\vo in {-0.47/1.94, -2.37/1.32, -0.97/1.32, 1.58/0.62, 2.83/-0.40, 2.41/-1.33, 2.10/-2.23, 0.55/-1.96, -2.07/-1.08}{
+    \pgfmathsetmacro{\cb}{-(\vo+\la*\xo)/(\lb-\la)}
+    \pgfmathsetmacro{\ca}{\xo-\cb}
+    \draw[thick] plot[domain=0:40,samples=300]
+      ({\ca*exp(-\la*\x)+\cb*exp(-\lb*\x)},{-\la*\ca*exp(-\la*\x)-\lb*\cb*exp(-\lb*\x)});
+    \fill (\xo,\vo) circle (1.6pt);
+  }
+  % labels
+  \node[align=left,font=\small,right] at (0.12,1.95) {Dots represent\\initial values};
+  \draw[->] (0.15,2.17) -- (-0.4,1.98);
+  \node[above] at (1.58,0.68) {I};
+  \node[right] at (2.88,-0.40) {II};
+  \node[below right] at (0.5,-2.0) {III};
+\end{tikzpicture}

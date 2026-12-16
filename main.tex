@@ -1,0 +1,205 @@
+% Stephen T. Thornton & Jerry B. Marion
+% CLASSICAL DYNAMICS OF PARTICLES AND SYSTEMS (Fifth edition)
+% LaTeX transcription. Compile with: tectonic main.tex
+\documentclass[11pt,a4paper,twoside,openany]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,decorations.markings,patterns,shapes,positioning,angles,quotes,3d,shadings,intersections,through}
+% Bodies, forces, field/velocity directions and construction lines.
+\definecolor{BodyBlue}{HTML}{145580}
+\definecolor{ForceRed}{HTML}{B33C18}
+\definecolor{FieldTeal}{HTML}{00736D}
+\definecolor{Guide}{HTML}{586778}
+\definecolor{AngleInk}{HTML}{713B82}
+\definecolor{Shade}{HTML}{D9DEE4}
+\tikzset{
+  profile/.style={color=BodyBlue,line width=.95pt},
+  axis/.style={color=black,thin,-{Latex[length=1.6mm]}},
+  vector/.style={color=black,line width=.95pt,-{Latex[length=2.2mm]}},
+  load arrow/.style={color=ForceRed,line width=.95pt,-{Latex[length=2.2mm]}},
+  direction/.style={color=FieldTeal,line width=.95pt,-{Latex[length=2.2mm]}},
+  construction/.style={color=Guide,thin,dashed},
+  angle arc/.style={color=AngleInk,semithick},
+  shaded region/.style={fill=Shade,draw=none},
+  section hatch/.style={pattern=north east lines,pattern color=Guide,draw=Guide,thin},
+}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\usepackage{array,booktabs}
+\usepackage{enumitem}
+\usepackage{needspace,multicol}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[perpage,symbol*]{footmisc}
+\usepackage[hidelinks,hypertexnames=false]{hyperref} % unique anchors for \tag-ged equations
+
+% ---------- Layout ----------
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{2em}
+\let\cleardoublepage\clearpage
+\raggedbottom
+\setlength{\headheight}{14pt}
+\allowdisplaybreaks[2]
+
+% Running heads as in the book: "1 / MATRICES, ..." on the left,
+% "1.3 COORDINATE TRANSFORMATIONS" on the right.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\textbf{\thepage}\hfill\footnotesize\MakeUppercase{\leftmark}}
+\fancyhead[RO]{\footnotesize\MakeUppercase{\rightmark}\hfill\normalsize\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\ / #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace #1}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Headings ----------
+% "CHAPTER 1" with a large numeral, a rule, then the italic title, all flush right.
+\titleformat{\chapter}[display]
+  {\normalfont\raggedleft}
+  {\Large\scshape Chapter\,\fontsize{60}{60}\selectfont\thechapter}
+  {0pt}
+  {\titlerule[.6pt]\vspace{3ex}\fontsize{30}{36}\selectfont\itshape}
+\titlespacing*{\chapter}{0pt}{40pt}{70pt}
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{4ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+\titleformat{\subsection}[runin]
+  {\normalfont\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{1.5ex plus .5ex}{.5em}
+\setcounter{secnumdepth}{1}
+
+% Equation numbers are given explicitly with \tag{1.2a}, \tag{1.18c}, ...
+% exactly as printed; unnumbered displays use \[ \] or starred environments.
+\renewcommand{\theequation}{\thechapter.\arabic{equation}}
+
+% Figures are numbered as in the book ("Figure 1-2"); the number is passed
+% explicitly to \figcaption so each figure keeps its printed label.
+\captionsetup{font=small,labelfont={bf,sc},labelsep=quad,justification=raggedright,singlelinecheck=false}
+\renewcommand{\figurename}{Figure}
+\newcommand{\figcaption}[2]{%
+  \renewcommand{\thefigure}{#1}\caption{#2}\label{fig:#1}}
+
+% ---------- Examples ----------
+% \begin{example}{1.4} ... \end{example}; \solution starts the solution.
+\newenvironment{example}[1]
+  {\par\Needspace{5\baselineskip}\bigskip\noindent
+   \colorbox{black}{\strut\hspace{.6em}\textcolor{white}{\small\scshape Example #1}\hspace{3em}}%
+   \leaders\hrule height .8pt\hfill\kern0pt\par\nobreak\smallskip\noindent\ignorespaces}
+  {\par\nobreak\smallskip\noindent\rule{\linewidth}{1.2pt}\par\bigskip}
+\newcommand{\solution}{\par\smallskip\noindent\textbf{\textit{Solution.}}\ }
+
+% ---------- Problems ----------
+% \problems opens the end-of-chapter list; \problem{1-1} starts each problem.
+\newcommand{\problems}{\par\Needspace{6\baselineskip}\bigskip\noindent\rule{\linewidth}{.6pt}\par\nobreak
+  \section*{Problems}\markright{Problems}}
+% The label column is wide enough for five-character numbers such as "10-10".
+\newcommand{\problem}[1]{\par\medskip\noindent\hangindent=3.4em\hangafter=0
+  \llap{\makebox[3.4em][l]{\textbf{#1.}}}\ignorespaces}
+
+% ---------- Notation macros ----------
+\newcommand{\vect}[1]{\mathbf{#1}}                         % vectors: A, r, e_1
+\newcommand{\bvec}[1]{\bm{#1}}                             % bold Greek: \bvec{\omega}
+\newcommand{\mat}[1]{\text{\normalfont\sffamily\bfseries #1}} % matrices: bold sans A, B
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\od}[2]{\frac{d #1}{d #2}}
+\newcommand{\odd}[2]{\frac{d^2 #1}{d #2^2}}
+\newcommand{\const}{\text{const.}}
+\newcommand{\grad}{\operatorname{\mathbf{grad}}}
+\renewcommand{\div}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{\mathbf{curl}}}
+\newcommand{\fn}[1]{\footnote{#1}}
+% Keep editorial notes distinct from the book's own footnotes.
+\newcommand{\ednote}[1]{%
+  \begingroup
+  \renewcommand{\thefootnote}{\ensuremath{\dagger}}%
+  \footnote[0]{\emph{Transcription note.} #1}%
+  \endgroup}
+% Anchors at the folios of the printed edition.
+\newcommand{\origpage}[1]{\hypertarget{original.#1}{}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Tr}{Tr}
+
+% Book-style opening
+\newcommand{\lead}[1]{#1}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\title{\Huge\bfseries CLASSICAL DYNAMICS OF PARTICLES AND SYSTEMS}
+\author{Stephen T.~THORNTON \and Jerry B.~MARION}
+
+\begin{document}
+
+% ================= Front matter =================
+\frontmatter
+% The cover and its verso have no folios or PDF page anchors.
+\hypersetup{pageanchor=false}
+% Full-bleed covers are drawn as an overlay on the current page; changing the
+% geometry here would force a page break and leave an empty first page.
+\newcommand{\coverpage}[1]{%
+  \thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0pt] at (current page.center)
+      {\includegraphics[width=\paperwidth,height=\paperheight]{#1}};
+  \end{tikzpicture}%
+  \null\clearpage}
+\coverpage{cover/front.pdf}
+\thispagestyle{empty}\null\clearpage
+\hypersetup{pageanchor=true}
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\Huge\bfseries CLASSICAL DYNAMICS\\[1ex] OF PARTICLES AND SYSTEMS\par}
+  \vspace{1.5cm}
+  {\Large FIFTH EDITION\par}
+  \vspace{3cm}
+  {\LARGE Stephen T.~Thornton\par}
+  {\normalsize\itshape University of Virginia\par}
+  \vspace{1cm}
+  {\LARGE Jerry B.~Marion\par}
+  \vfill
+  {\large Brooks/Cole---Thomson Learning\par}
+  \vspace{1cm}
+  {\small This \LaTeX{} transcription was prepared for readability; the text follows the fifth edition (2004).\par}
+\end{titlepage}
+
+\setcounter{page}{5}
+\tableofcontents
+
+% \chapter*{Preface}
+% \markboth{Preface}{Preface}
+% \addcontentsline{toc}{chapter}{Preface}
+% \input{preface}
+
+% ================= Main matter =================
+\mainmatter
+\input{chapter1}
+\input{chapter2}
+\input{chapter3}
+\input{chapter4}
+\input{chapter5}
+\input{chapter6}
+\input{chapter7}
+\input{chapter8}
+\input{chapter9}
+\input{chapter10}
+\input{chapter11}
+\input{chapter12}
+% \input{chapter13}
+% \input{chapter14}
+\backmatter
+% \input{index}
+
+% Back cover
+\clearpage
+\coverpage{cover/back.pdf}
+
+\end{document}

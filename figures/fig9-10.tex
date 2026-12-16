@@ -1,0 +1,76 @@
+\begin{tikzpicture}[>=Latex,scale=1.0,
+    dot/.style={circle,fill=black,inner sep=1.6pt}]
+  % ===================== headings =====================
+  \node at (2.0,1.3) {Laboratory System};
+  \node at (8.3,1.3) {Center-of-Mass System};
+  % ===================== (a) =====================
+  \node[dot] (a1) at (0,0) {};
+  \node[above] at (-0.1,0.1) {$m_1$};
+  \draw[vector] (0,0) -- (2.6,0) node[pos=0.45,above] {$\vect{u}_1$};
+  \draw[vector] (1.8,-0.35) -- (2.6,-0.35);
+  \node[below] at (2.0,-0.38) {$\vect{V}$};
+  \node[dot] at (3.9,0) {};
+  \node[above] at (3.9,0.1) {$m_2$};
+  \node[below] at (4.05,-0.2) {$\vect{u}_2 = 0$};
+  \node at (2.0,-1.3) {(a) Initial condition};
+  % ===================== (b) =====================
+  \node[dot] at (6.4,0) {};
+  \node[above] at (6.3,0.1) {$m_1$};
+  \draw[vector] (6.4,0) -- (8.9,0) node[pos=0.4,above] {$\vect{u}'_1$};
+  \node[dot] at (10.4,0) {};
+  \draw[vector] (10.4,0) -- (9.5,0);
+  \node[above] at (9.9,0.05) {$\vect{u}'_2$};
+  \node[above] at (10.5,0.1) {$m_2$};
+  \node at (8.3,-1.3) {(b) Initial condition};
+  % ===================== (c) =====================
+  \begin{scope}[shift={(1.0,-4.4)},scale=1.35,every node/.style={transform shape=false}]
+    \coordinate (O) at (0,0);
+    \coordinate (C) at (1.0,0);
+    \coordinate (M1) at ($(C)+(60:1.7)$);
+    \coordinate (M2) at ($(C)+(240:1.0)$);
+    \draw[construction,color=black] (-1.4,0) -- (2.9,0);
+    \draw[thin] (M1) -- (M2);
+    \draw[vector] (O) -- (C);
+    \draw[vector] (O) -- (M1);
+    \draw[vector] (O) -- (M2);
+    \node[dot] at (M1) {};
+    \node[dot] at (M2) {};
+    \node[above] at ($(M1)+(0.1,0.1)$) {$m_1$};
+    \node[below] at ($(M2)+(0,-0.12)$) {$m_2$};
+    \node[above left] at ($(O)!0.55!(M1)$) {$\vect{v}_1$};
+    \node[left] at ($(O)!0.6!(M2)+(-0.05,0.05)$) {$\vect{v}_2$};
+    % V label with pointer
+    \node at (1.3,0.62) {$\vect{V}$};
+    \draw[->] (1.2,0.5) -- (0.7,0.06);
+    % angles
+    \pgfmathsetmacro{\psiang}{atan2(1.7*sin(60),1+1.7*cos(60))}
+    \pgfmathsetmacro{\zetang}{atan2(-sin(60),1-cos(60))}
+    \draw[->,angle arc,color=black] (0.45,0) arc (0:\psiang:0.45);
+    \node at (25:0.6) {$\psi$};
+    \draw[->,angle arc,color=black] (0.4,0) arc (0:\zetang:0.4);
+    \node at (-35:0.6) {$\zeta$};
+    \draw[->,angle arc,color=black] ($(C)+(0.55,0)$) arc (0:60:0.55);
+    \node at ($(C)+(30:0.8)$) {$\theta$};
+    \draw[->,angle arc,color=black] ($(C)+(0.4,0)$) arc (0:-120:0.4);
+    \node[right] at ($(C)+(-0.35,-0.75)$) {$\phi = \pi - \theta$};
+    \node at (0.8,-1.6) {(c) Final condition};
+  \end{scope}
+  % ===================== (d) =====================
+  \begin{scope}[shift={(8.0,-4.4)},scale=1.35]
+    \coordinate (C) at (0,0);
+    \coordinate (M1) at (60:1.9);
+    \coordinate (M2) at (240:0.75);
+    \draw[construction,color=black] (-2.2,0) -- (1.8,0);
+    \draw[vector] (C) -- (M1);
+    \draw[vector] (C) -- (M2);
+    \node[dot] at (M1) {};
+    \node[dot] at (M2) {};
+    \node[right] at ($(C)!0.6!(M1)+(0.05,0.15)$) {$\vect{v}'_1$};
+    \node[left] at ($(C)!0.5!(M2)+(-0.05,0.05)$) {$\vect{v}'_2$};
+    \draw[->,angle arc,color=black] (0.5,0) arc (0:60:0.5);
+    \node at (30:0.75) {$\theta$};
+    \draw[->,angle arc,color=black] (0.35,0) arc (0:-120:0.35);
+    \node[right] at (-0.1,-0.65) {$\phi = \pi - \theta$};
+    \node at (0.3,-1.6) {(d) Final condition};
+  \end{scope}
+\end{tikzpicture}

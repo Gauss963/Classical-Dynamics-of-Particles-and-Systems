@@ -1,0 +1,37 @@
+\begin{tikzpicture}[>=Latex,x=0.0145cm,y=-0.0145cm,font=\small]
+  % direction of inertial motion of B
+  \draw[-{Latex[length=2.4mm]}] (465,362) -- (920,362);
+  % asymptotes of the hyperbolic path
+  \draw (493,284) -- (700,651);
+  \draw (520,392) -- (700,74);
+  % lines through B parallel to the asymptotes
+  \draw (645,385) -- (763,176);
+  \draw (650,348) -- (763,547);
+  % hyperbolic path (focus at B)
+  \draw[line width=1.1pt,-{Latex[length=2.6mm]},postaction={decorate},decoration={markings,
+      mark=at position 0.17 with {\arrow{Latex[length=2.4mm]}},
+      mark=at position 0.38 with {\arrow{Latex[length=2.4mm]}},
+      mark=at position 0.6 with {\arrow{Latex[length=2.4mm]}},
+      mark=at position 0.8 with {\arrow{Latex[length=2.4mm]}}}]
+    (726,677) -- plot[domain=-1.75:1.83,samples=70,variable=\t] ({537+59.6*cosh(\t)},{362-105.3*sinh(\t)});
+  \fill (658,362) circle (5.5);
+  \node[anchor=north west,inner sep=1pt] at (664,366) {$B$};
+  % deflection angle
+  \draw[-{Latex[length=2mm]}] (537,362) ++(-119.5:62) arc[start angle=-119.5,end angle=-62,radius=62];
+  \node at (522,296) {$\delta$};
+  % labels
+  \node[anchor=west] at (712,140) {$v_f'$};
+  \node[anchor=west] at (707,598) {$v_i'$};
+  \node[align=center] at (830,418) {Direction of\\inertial motion\\of $B$};
+  % spacecraft (schematic)
+  \begin{scope}[shift={(769,754)},rotate=29.4]
+    \fill[black!85] (-95,-45) -- (-38,-50) -- (-38,40) -- (-95,30) -- cycle;
+    \fill[black!85] (38,-50) -- (95,-45) -- (95,30) -- (38,40) -- cycle;
+    \draw[fill=black!25] (-30,-55) rectangle (30,45);
+    \foreach \y in {-40,-25,...,35} \draw[black!60] (-30,\y) -- (30,\y);
+    \draw[fill=black!10] (0,58) ellipse (32 and 12);
+    \draw[thick] (0,-55) -- (0,-80);
+    \draw[fill=black!40] (0,-82) circle (6);
+  \end{scope}
+  \node[anchor=west] at (848,700) {Spacecraft};
+\end{tikzpicture}

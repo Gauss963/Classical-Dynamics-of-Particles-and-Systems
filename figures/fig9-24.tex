@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Latex,scale=1.0,font=\small]
+  % inertial frame
+  \draw (-1.6,-2.0) -- (-1.6,1.9);
+  \draw (-1.75,-1.65) -- (3.9,-1.65);
+  \node[anchor=north west] at (-1.6,-1.65) {Inertial reference system};
+  \node[anchor=west,align=left] at (-0.35,1.55) {Free space\\$F = 0$};
+  % rocket (pointing in +x)
+  \draw[fill=white] (0,0.33) -- (-0.27,0.85) -- (1.5,0.38) -- cycle;
+  \draw[fill=white] (0,-0.33) -- (-0.27,-0.85) -- (1.5,-0.38) -- cycle;
+  \draw[fill=white] (0,0.33) -- (2.35,0.42)
+     .. controls (3.05,0.42) .. (3.55,0)
+     .. controls (3.05,-0.42) .. (2.35,-0.42) -- (0,-0.33)
+     .. controls (-0.08,0) .. (0,0.33) -- cycle;
+  \foreach \x in {2.35,2.48,2.61} \draw (\x,0.42) -- (\x,-0.42);
+  \node at (1.5,0) {$m$};
+  % exhaust element
+  \fill (-0.7,0) circle (1.7pt);
+  \node[above left=-1pt] at (-0.6,0.05) {$dm'$};
+  \draw[vector] (-0.85,0) -- (-1.45,0);
+  \node[below] at (-1.15,-0.03) {$\vect{u}$};
+  % velocity
+  \draw[vector] (2.85,0.9) -- (3.45,0.9);
+  \node[above] at (3.15,0.92) {$\vect{v}$};
+\end{tikzpicture}

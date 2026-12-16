@@ -1,0 +1,29 @@
+\begin{tikzpicture}[>=Latex,x=0.0125cm,y=-0.0125cm]
+  \tikzset{ball/.style={draw=none,ball color=Shade!60!gray}}
+  % normal aa' and plane of contact bb'
+  \draw[construction,black] (607,72) -- (607,320);
+  \node[above] at (607,72) {$a'$};
+  \node[below] at (607,320) {$a$};
+  \draw[construction,black] (490,198) -- (722,198);
+  \node[left] at (490,198) {$b$};
+  \node[right] at (722,198) {$b'$};
+  % trajectories
+  \draw[thin] (500,127) -- (607,187) -- (787,135);
+  \draw[thin] (473,278) -- (607,210) -- (817,268);
+  % velocity arrows
+  \draw[vector] (512,134) -- (548,154) node[pos=0.2,above right] {$\vect{u}_1$};
+  \draw[vector] (485,272) -- (521,254) node[pos=0.95,below right] {$\vect{u}_2$};
+  \draw[vector] (801,131) -- (840,120) node[right] {$\vect{v}_1$};
+  \draw[vector] (833,273) -- (870,284) node[right] {$\vect{v}_2$};
+  % balls
+  \shade[ball] (500,127) circle (16);
+  \shade[ball] (473,278) circle (18);
+  \shade[ball] (787,135) circle (16);
+  \shade[ball] (817,268) circle (18);
+  \shade[ball] (607,187) ellipse (16 and 12);
+  \shade[ball] (607,210) ellipse (18 and 13);
+  \node[above] at (500,108) {$m_1$};
+  \node[below] at (473,297) {$m_2$};
+  \node[above] at (787,116) {$m_1$};
+  \node[below] at (817,287) {$m_2$};
+\end{tikzpicture}

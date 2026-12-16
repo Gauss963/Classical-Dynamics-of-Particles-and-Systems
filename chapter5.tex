@@ -1,0 +1,656 @@
+% Thornton & Marion, Classical Dynamics of Particles and Systems, 5th ed.
+% Chapter 5 (book pages 182--206, source PDF 198--222)
+% Source PDF 198
+\chapter{Gravitation}
+\origpage{182}%
+
+\section{Introduction}
+
+By 1666, Newton had formulated and numerically checked the gravitation law he eventually published in his book \emph{Principia} in 1687. Newton waited almost 20 years to publish his results because he could not justify his method of numerical calculation in which he considered Earth and the Moon as point masses. With mathematics formulated on calculus (which Newton later invented), we have a much easier time proving the problem Newton found so difficult in the seventeenth century.
+
+Newton's law of universal gravitation states that \emph{each mass particle attracts every other particle in the universe with a force that varies directly as the product of the two masses and inversely as the square of the distance between them.} In mathematical form, we write the law as
+\begin{equation}
+\vect{F} = -G\frac{mM}{r^2}\,\vect{e}_r
+\tag{5.1}
+\end{equation}
+where at a distance $r$ from a particle of mass $M$ a second particle of mass $m$ experiences an attractive force (see Figure~5-1). The unit vector $\vect{e}_r$ points from $M$ to $m$, and the minus sign ensures that the force is attractive---that is, that $m$ is attracted toward $M$.
+
+A laboratory verification of the law and a determination of the value of $G$ was made in 1798 by the English physicist Henry Cavendish (1731--1810). Cavendish's experiment, described in many elementary physics texts, used a torsion balance with two small spheres fixed at the ends of a light rod. The two spheres were attracted to two other large spheres that could be placed on either side of the smaller spheres. The official value for $G$ is $6.673 \pm 0.010 \times 10^{-11}\ \mathrm{N}\cdot\mathrm{m}^2/\mathrm{kg}^2$. Interestingly, although $G$ is perhaps the oldest known of the fundamental constants,
+% Source PDF 199
+\origpage{183}%
+we know it with less precision than we know most of the modern fundamental constants such as $e$, $c$, and $\hbar$. Considerable research is ongoing today to improve the precision of $G$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-01}
+  \figcaption{5-1}{Particle $m$ feels an attractive gravitational force toward $M$.}
+\end{figure}
+
+In the form of Equation 5.1, the law strictly applies only to \emph{point particles.} If one or both of the particles is replaced by a body with a certain extension, we must make an additional hypothesis before we can calculate the force. We must assume that the gravitational force field is a \emph{linear field.} In other words, we assume that it is possible to calculate the net gravitational force on a particle due to many other particles by simply taking the vector sum of all the individual forces. For a body consisting of a continuous distribution of matter, the sum becomes an integral (Figure~5-2):
+\begin{equation}
+\vect{F} = -Gm\int_V \frac{\rho(\vect{r}')\vect{e}_r}{r^2}\,dv'
+\tag{5.2}
+\end{equation}
+where $\rho(\vect{r}')$ is the mass density and $dv'$ is the element of volume at the position defined by the vector $\vect{r}'$ from the (arbitrary) origin to the point within the mass distribution.
+
+If both the body of mass $M$ and the body of mass $m$ have finite extension, a second integration over the volume of $m$ will be necessary to compute the total gravitational force.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-02}
+  \figcaption{5-2}{To find the gravitational force between a point mass $m$ and a continuous distribution of matter, we integrate the mass density over the volume.}
+\end{figure}
+
+% Source PDF 200
+\origpage{184}%
+The \textbf{gravitational field vector} $\vect{g}$ is the vector representing the force per unit mass exerted on a particle in the field of a body of mass $M$. Thus
+\begin{equation}
+\vect{g} = \frac{\vect{F}}{m} = -G\frac{M}{r^2}\,\vect{e}_r
+\tag{5.3}
+\end{equation}
+or
+\begin{equation}
+\boxed{\vect{g} = -G\int_V \frac{\rho(\vect{r}')\vect{e}_r}{r^2}\,dv'}
+\tag{5.4}
+\end{equation}
+Note that the direction of $\vect{e}_r$ varies with $r'$ (in Figure~5-2).
+
+The quantity $\vect{g}$ has the dimensions of \emph{force per unit mass}, also equal to \emph{acceleration}. In fact, near the surface of the earth, the magnitude of $\vect{g}$ is just the quantity that we call the \textbf{gravitational acceleration constant.} Measurement with a simple pendulum (or some more sophisticated variation) is sufficient to show that $\lvert\vect{g}\rvert$ is approximately $9.80\ \mathrm{m/s^2}$ (or $9.80\ \mathrm{N/kg}$) at the surface of the earth.
+
+\section{Gravitational Potential}
+
+The gravitational field vector $\vect{g}$ varies as $1/r^2$ and therefore satisfies the requirement\fn{That is, $\bm{\nabla}\times\vect{g} \equiv 0$.} that permits $\vect{g}$ to be represented as the gradient of a scalar function. Hence, we can write
+\begin{equation}
+\boxed{\vect{g} \equiv -\bm{\nabla}\varPhi}
+\tag{5.5}
+\end{equation}
+where $\varPhi$ is called the \textbf{gravitational potential} and has dimensions of (\emph{force per unit mass}) $\times$ (\emph{distance}), or \emph{energy per unit mass.}
+
+Because $\vect{g}$ has only a radial variation, the potential $\varPhi$ can have at most a variation with $r$. Therefore, using Equation 5.3 for $\vect{g}$, we have
+\[
+\bm{\nabla}\varPhi = \frac{d\varPhi}{dr}\,\vect{e}_r = G\frac{M}{r^2}\,\vect{e}_r
+\]
+Integrating, we obtain
+\begin{equation}
+\boxed{\varPhi = -G\frac{M}{r}}
+\tag{5.6}
+\end{equation}
+The possible constant of integration has been suppressed, because the potential is undetermined to within an additive constant; that is, only \emph{differences} in potential are meaningful, not particular values. We usually remove the ambiguity in the value of the potential by arbitrarily requiring that $\varPhi \to 0$ as $r \to \infty$; then Equation 5.6 correctly gives the potential for this condition.
+
+% Source PDF 201
+\origpage{185}%
+The potential due to a continuous distribution of matter is
+\begin{equation}
+\varPhi = -G\int_V \frac{\rho(\vect{r}')}{r}\,dv'
+\tag{5.7}
+\end{equation}
+Similarly, if the mass is distributed only over a thin shell (i.e., a \emph{surface} distribution), then
+\begin{equation}
+\varPhi = -G\int_S \frac{\rho_s}{r}\,da'
+\tag{5.8}
+\end{equation}
+where $\rho_s$ is the surface density of mass (or \emph{areal mass density}).
+
+Finally, if there is a \emph{line source} with linear mass density $\rho_l$, then
+\begin{equation}
+\varPhi = -G\int_\Gamma \frac{\rho_l}{r}\,ds'
+\tag{5.9}
+\end{equation}
+
+The physical significance of the gravitational potential function becomes clear if we consider the work per unit mass $dW'$ that must be done by an outside agent on a body in a gravitational field to displace the body a distance $d\vect{r}$. In this case, work is equal to the scalar product of the force and the displacement. Thus, for the work done \emph{on} the body per unit mass, we have
+\begin{equation}
+\begin{aligned}
+dW' &= -\vect{g}\cdot d\vect{r} = (\bm{\nabla}\varPhi)\cdot d\vect{r}\\
+&= \sum_i \frac{\partial\varPhi}{\partial x_i}\,dx_i = d\varPhi
+\end{aligned}
+\tag{5.10}
+\end{equation}
+because $\varPhi$ is a function only of the coordinates of the point at which it is measured: $\varPhi = \varPhi(x_1, x_2, x_3) = \varPhi(x_i)$. Therefore the amount of work per unit mass that must be done on a body to move it from one position to another in a gravitational field is equal to the difference in potential at the two points.
+
+If the final position is farther from the source of mass $M$ than the initial position, work has been done \emph{on} the unit mass. The positions of the two points are arbitrary, and we may take one of them to be at infinity. If we define the potential to be zero at infinity, we may interpret $\varPhi$ at any point to be the work per unit mass required to bring the body from infinity to that point. The \emph{potential energy} is equal to the mass of the body multiplied by the potential $\varPhi$. If $U$ is the potential energy, then
+\begin{equation}
+U = m\varPhi
+\tag{5.11}
+\end{equation}
+and the force on a body is given by the negative of the gradient of the potential energy of that body,
+\begin{equation}
+\vect{F} = -\bm{\nabla}U
+\tag{5.12}
+\end{equation}
+which is just the expression we have previously used (Equation 2.88).
+
+We note that both the potential and the potential energy \emph{increase} when work is done \emph{on} the body. (The potential, according to our definition, is always negative and only approaches its maximum value, that is, zero, as $r$ tends to infinity.)
+
+% Source PDF 202
+\origpage{186}%
+A certain potential energy exists whenever a body is placed in the gravitational field of a source mass. This potential energy resides in the \emph{field,}\fn{See, however, the remarks at the end of Section 9.5 regarding the energy in a field.} but it is customary under these circumstances to speak of the potential energy ``of the body.'' We shall continue this practice here. We may also consider the source mass itself to have an intrinsic potential energy. This potential energy is equal to the gravitational energy released when the body was formed or, conversely, is equal to the energy that must be supplied (i.e., the work that must be done) to disperse the mass over the sphere at infinity. For example, when interstellar gas condenses to form a star, the gravitational energy released goes largely into the initial heating of the star. As the temperature increases, energy is radiated away as electromagnetic radiation. In all the problems we treat, the structure of the bodies is considered to remain unchanged during the process we are studying. Thus, there is no change in the intrinsic potential energy, and it may be neglected for the purposes of whatever calculation we are making.
+
+\begin{example}{5.1}
+What is the gravitational potential both inside and outside a spherical shell of inner radius $b$ and outer radius $a$?
+\solution One of the important problems of gravitational theory concerns the calculation of the gravitational force due to a homogeneous sphere. This problem is a special case of the more general calculation for a homogeneous spherical shell. A solution to the problem of the shell can be obtained by directly computing the force on an arbitrary object of unit mass brought into the field (see Problem 5-6), but it is easier to use the potential method.
+
+We consider the shell shown in Figure~5-3 and calculate the potential at point $P$ a distance $R$ from the center of the shell. Because the problem has symmetry about the line connecting the center of the sphere and the field point $P$, the azimuthal angle $\phi$ is not shown in Figure~5-3 and we can immediately integrate over $d\phi$ in the expression for the potential. Thus,
+\begin{align}
+\varPhi &= -G\int_V \frac{\rho(r')}{r}\,dv' \notag\\
+&= -2\pi\rho G\int_b^a r'^2\,dr'\int_0^\pi \frac{\sin\theta}{r}\,d\theta
+\tag{5.13}
+\end{align}
+where we have assumed a homogeneous mass distribution for the shell, $\rho(r') = \rho$. According to the law of cosines,
+\begin{equation}
+r^2 = r'^2 + R^2 - 2r'R\cos\theta
+\tag{5.14}
+\end{equation}
+Because $R$ is a constant, for a given $r'$ we may differentiate this equation and obtain
+\[
+2r\,dr = 2r'R\sin\theta\,d\theta
+\]
+% Source PDF 203
+\origpage{187}%
+or
+\begin{equation}
+\frac{\sin\theta}{r}\,d\theta = \frac{dr}{r'R}
+\tag{5.15}
+\end{equation}
+Substituting this expression into Equation 5.13, we have
+\begin{equation}
+\varPhi = -\frac{2\pi\rho G}{R}\int_b^a r'\,dr'\int_{r_{\text{min}}}^{r_{\text{max}}} dr
+\tag{5.16}
+\end{equation}
+The limits on the integral over $dr$ depend on the location of point $P$. If $P$ is \emph{outside} the shell, then
+\begin{align}
+\varPhi(R > a) &= -\frac{2\pi\rho G}{R}\int_b^a r'\,dr'\int_{R-r'}^{R+r'} dr \notag\\
+&= -\frac{4\pi\rho G}{R}\int_b^a r'^2\,dr' \notag\\
+&= -\frac{4}{3}\,\frac{\pi\rho G}{R}\,(a^3 - b^3)
+\tag{5.17}
+\end{align}
+But the mass $M$ of the shell is
+\begin{equation}
+M = \frac{4}{3}\pi\rho(a^3 - b^3)
+\tag{5.18}
+\end{equation}
+so the potential is
+\begin{equation}
+\boxed{\varPhi(R > a) = -\frac{GM}{R}}
+\tag{5.19}
+\end{equation}
+% Source PDF 204
+\origpage{188}%
+If the field point lies inside the shell, then
+\begin{align}
+\varPhi(R < b) &= -\frac{2\pi\rho G}{R}\int_b^a r'\,dr'\int_{r'-R}^{r'+R} dr \notag\\
+&= -4\pi\rho G\int_b^a r'\,dr' \notag\\
+&= -2\pi\rho G(a^2 - b^2)
+\tag{5.20}
+\end{align}
+The potential is therefore constant and independent of position inside the shell.
+
+Finally, if we wish to calculate the potential for points \emph{within} the shell, we need only replace the lower limit of integration in the expression for $\varPhi(R < b)$ by the variable $R$, replace the upper limit of integration in the expression for $\varPhi(R > a)$ by $R$, and add the results. We find
+\begin{align}
+\varPhi(b < R < a) &= -\frac{4\pi\rho G}{3R}(R^3 - b^3) - 2\pi\rho G(a^2 - R^2) \notag\\
+&= -4\pi\rho G\left(\frac{a^2}{2} - \frac{b^3}{3R} - \frac{R^2}{6}\right)
+\tag{5.21}
+\end{align}
+We see that if $R \to a$, then Equation 5.21 yields the same result as Equation 5.19 for the same limit. Similarly, Equations 5.21 and 5.20 produce the same result for the limit $R \to b$. The potential is therefore \emph{continuous.} If the potential were not continuous at some point, the gradient of the potential---and hence, the force---would be infinite at that point. Because infinite forces do not represent physical reality, we conclude that realistic potential functions must always be continuous.
+
+Note that we treated the mass shell as homogeneous. In order to perform calculations for a solid, massive body like a planet that has a spherically symmetric mass distribution, we could add up a number of shells or, if we choose, we could allow the density to change as a function of radius.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-03}
+  \figcaption{5-3}{The geometry for finding the gravitational potential at point $P$ due to a spherical shell of mass.}
+\end{figure}
+
+The results of Example 5.1 are very important. Equation 5.19 states that the potential at any point outside of a spherically symmetric distribution of matter (shell or solid, because solids are composed of many shells) is independent of the size of the distribution. Therefore, to calculate the external potential (or the force), we consider all the mass to be concentrated at the center. Equation 5.20 indicates that the potential is constant (and the force zero) anywhere inside a spherically symmetric mass shell. And finally, at points within the mass shell, the potential given by Equation 5.21 is consistent with both of the previous results.
+
+The magnitude of the field vector $\vect{g}$ may be computed from $g = -d\varPhi/dR$ for each of the three regions. The results are
+\begin{equation}
+\left.\begin{aligned}
+g(R < b) &= 0\\
+g(b < R < a) &= \frac{4\pi\rho G}{3}\left(\frac{b^3}{R^2} - R\right)\\
+g(R > a) &= -\frac{GM}{R^2}
+\end{aligned}\right\}
+\tag{5.22}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-04}
+  \figcaption{5-4}{The results of Example 5.1 indicating the gravitational potential and magnitude of the field vector $\vect{g}$ (actually $-\vect{g}$) as a function of radial distance.}
+\end{figure}
+
+% Source PDF 205
+\origpage{189}%
+We see that not only the potential but also the field vector (and hence, the force) are continuous. The \emph{derivative} of the field vector, however, is not continuous across the outer and inner surfaces of the shell.
+
+All these results for the potential and the field vector can be summarized as in Figure~5-4.
+
+\begin{example}{5.2}
+Astronomical measurements indicate that the orbital speed of masses in many spiral galaxies rotating about their centers is approximately constant as a function of distance from the center of the galaxy (like our own Milky Way and our nearest neighbor Andromeda) as shown in Figure~5-5. Show that this experimental result is inconsistent with the galaxy having its mass concentrated near the center of the galaxy and can be explained if the mass of the galaxy increases with distance $R$.
+\solution We can find the expected orbital speed $v$ due to the galaxy mass $M$ that is within the radius $R$. In this case, however, the distance $R$ may be hundreds of light years. We only assume the mass distribution is spherically symmetric. The gravitational force in this case is equal to the centripetal force due to the
+% Source PDF 206
+\origpage{190}%
+mass $m$ having orbital speed $v$:\ednote{In the following equation the left-hand side has $r^2$ (lowercase) in the original; $R^2$ is evidently meant.}
+\[
+\frac{GMm}{r^2} = \frac{mv^2}{R}
+\]
+We solve this equation for $v$:
+\[
+v = \sqrt{\frac{GM}{R}}
+\]
+If this were the case, we would expect the orbital speed to decrease as $1/\sqrt{R}$ as shown by the dashed line in Figure~5-5, whereas what is found experimentally is that $v$ is constant as a function of $R$. This can only happen in the previous equation if the mass $M$ of the galaxy itself is a linear function of $R$, $M(R) \propto R$. Astrophysicists conclude from this result that for many galaxies there must be matter other than that observed, and that this unobserved matter, often called ``dark matter,'' must account for more than 90 percent of the known mass in the universe. This area of research is at the forefront of astrophysics today.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-05}
+  \figcaption{5-5}{Example 5.2. The solid line represents data for the orbital speed of mass as a function of distance from the center of the Andromeda galaxy. The dashed line represents the $1/\sqrt{R}$ behavior expected from the Keplerian result of Newton's laws.}
+\end{figure}
+
+\begin{example}{5.3}
+Consider a thin uniform circular ring of radius $a$ and mass $M$. A mass $m$ is placed in the plane of the ring. Find a position of equilibrium and determine whether it is stable.
+\solution From symmetry, we might believe that the mass $m$ placed in the center of the ring (Figure~5-6) should be in equilibrium because it is uniformly surrounded by mass. Put mass $m$ at a distance $r'$ from the center of the ring, and place the $x$-axis along this direction.
+
+% Source PDF 207
+\origpage{191}%
+The potential is given by Equation 5.7 where $\rho = M/2\pi a$:
+\begin{equation}
+d\varPhi = -G\frac{dM}{b} = -\frac{Ga\rho}{b}\,d\phi
+\tag{5.23}
+\end{equation}
+where $b$ is the distance between $dM$ and $m$, and $dM = \rho a\,d\phi$. Let $\vect{r}$ and $\vect{r}'$ be the position vectors to $dM$ and $m$, respectively.
+\begin{align}
+b = \lvert\vect{r} - \vect{r}'\rvert &= \lvert a\cos\phi\,\vect{e}_1 + a\sin\phi\,\vect{e}_2 - r'\vect{e}_1\rvert \notag\\
+&= \lvert(a\cos\phi - r')\vect{e}_1 + a\sin\phi\,\vect{e}_2\rvert = [(a\cos\phi - r')^2 + a^2\sin^2\phi]^{1/2} \notag\\
+&= (a^2 + r'^2 - 2ar'\cos\phi)^{1/2} = a\left[1 + \left(\frac{r'}{a}\right)^2 - \frac{2r'}{a}\cos\phi\right]^{1/2}
+\tag{5.24}
+\end{align}
+Integrating Equation 5.23 gives
+\begin{align}
+\varPhi(r') &= -G\int\frac{dM}{b} = -\rho aG\int_0^{2\pi}\frac{d\phi}{b} \notag\\
+&= -\rho G\int_0^{2\pi}\frac{d\phi}{\left[1 + \left(\dfrac{r'}{a}\right)^2 - \dfrac{2r'}{a}\cos\phi\right]^{1/2}}
+\tag{5.25}
+\end{align}
+The integral in Equation 5.25 is difficult, so let us consider positions close to the equilibrium point, $r' = 0$. If $r' \ll a$, we can expand the denominator in Equation 5.25.
+\begin{align}
+\left[1 + \left(\frac{r'}{a}\right)^2 - \frac{2r'}{a}\cos\phi\right]^{-1/2}
+&= 1 - \frac{1}{2}\left[\left(\frac{r'}{a}\right)^2 - \frac{2r'}{a}\cos\phi\right] \notag\\
+&\quad + \frac{3}{8}\left[\left(\frac{r'}{a}\right)^2 - \frac{2r'}{a}\cos\phi\right]^2 + \cdots \notag\\
+&= 1 + \frac{r'}{a}\cos\phi + \frac{1}{2}\left(\frac{r'}{a}\right)^2(3\cos^2\phi - 1) + \cdots
+\tag{5.26}
+\end{align}
+% Source PDF 208
+\origpage{192}%
+Equation 5.25 becomes
+\begin{equation}
+\varPhi(r') = -\rho G\int_0^{2\pi}\left\{1 + \frac{r'}{a}\cos\phi + \frac{1}{2}\left(\frac{r'}{a}\right)^2(3\cos^2\phi - 1) + \cdots\right\}d\phi
+\tag{5.27}
+\end{equation}
+which is easily integrated with the result
+\begin{equation}
+\varPhi(r') = -\frac{MG}{a}\left[1 + \frac{1}{4}\left(\frac{r'}{a}\right)^2 + \cdots\right]
+\tag{5.28}
+\end{equation}
+The potential energy $U(r')$ is from Equation 5.11, simply
+\begin{equation}
+U(r') = m\varPhi(r') = -\frac{mMG}{a}\left[1 + \frac{1}{4}\left(\frac{r'}{a}\right)^2 + \cdots\right]
+\tag{5.29}
+\end{equation}
+The position of equilibrium is found (from Equation 2.100) by
+\begin{equation}
+\frac{dU(r')}{dr'} = 0 = -\frac{mMG}{a}\,\frac{1}{2}\,\frac{r'}{a^2} + \cdots
+\tag{5.30}
+\end{equation}
+so $r' = 0$ is an equilibrium point. We use Equation 2.103 to determine the stability:
+\begin{equation}
+\frac{d^2U(r')}{dr'^2} = -\frac{mMG}{2a^3} + \cdots < 0
+\tag{5.31}
+\end{equation}
+so the equilibrium point is unstable.
+
+This last result is not obvious, because we might be led to believe that a small displacement from $r' = 0$ might still be returned to $r' = 0$ by the gravitational forces from all the mass in the ring surrounding it.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-06}
+  \figcaption{5-6}{Example 5.3. The geometry of the point mass $m$ and ring of mass $M$.}
+\end{figure}
+
+\par\bigskip\noindent{\large\bfseries Poisson's Equation}\par\nobreak\smallskip\noindent
+It is useful to compare these properties of gravitational fields with some of the familiar results from electrostatics that were determined in the formulation of Maxwell's equations. Consider an arbitrary surface as in Figure~5-7 with a mass $m$ placed somewhere inside. Similar to electric flux, let's find the gravitational flux $\varPhi_m$ emanating from mass $m$ through the arbitrary surface $S$.
+\begin{equation}
+\varPhi_m = \int_S \vect{n}\cdot\vect{g}\,da
+\tag{5.32}
+\end{equation}
+where the integral is over the surface $S$ and the unit vector $\vect{n}$ is normal to the surface at the differential area $da$. If we substitute $\vect{g}$ from Equation 5.3 for
+% Source PDF 209
+\origpage{193}%
+the gravitational field vector for a body of mass $m$, we have for the scalar product $\vect{n}\cdot\vect{g}$,
+\[
+\vect{n}\cdot\vect{g} = -Gm\frac{\cos\theta}{r^2}
+\]
+where $\theta$ is the angle between $\vect{n}$ and $\vect{g}$. We substitute this into Equation 5.32 and obtain
+\[
+\varPhi_m = -Gm\int_S \frac{\cos\theta}{r^2}\,da
+\]
+The integral is over the solid angle of the arbitrary surface and has the value $4\pi$ steradians, which gives for the mass flux
+\begin{equation}
+\varPhi_m = \int_S \vect{n}\cdot\vect{g}\,da = -4\pi Gm
+\tag{5.33}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-07}
+  \figcaption{5-7}{An arbitrary surface with a mass $m$ placed inside. The unit vector $\vect{n}$ is normal to the surface at the differential area $da$.}
+\end{figure}
+
+Note that it is immaterial where the mass is located inside the surface $S$. We can generalize this result for many masses $m_i$ inside the surface $S$ by summing over the masses.
+\begin{equation}
+\int_S \vect{n}\cdot\vect{g}\,da = -4\pi G\sum_i m_i
+\tag{5.34}
+\end{equation}
+If we change to a continuous mass distribution within surface $S$, we have
+\begin{equation}
+\int_S \vect{n}\cdot\vect{g}\,da = -4\pi G\int_V \rho\,dv
+\tag{5.35}
+\end{equation}
+where the integral on the right-hand side is over the volume $V$ enclosed by $S$, $\rho$ is the mass density, and $dv$ is the differential volume. We use Gauss's divergence theorem to rewrite this result. Gauss's divergence theorem, Equation 1.130 where $d\vect{a} = \vect{n}\,da$, is
+\begin{equation}
+\int_S \vect{n}\cdot\vect{g}\,da = \int_V \bm{\nabla}\cdot\vect{g}\,dv
+\tag{5.36}
+\end{equation}
+% Source PDF 210
+\origpage{194}%
+If we set the right-hand sides of Equations 5.35 and 5.36 equal, we have
+\[
+\int_V (-4\pi G)\rho\,dv = \int_V \bm{\nabla}\cdot\vect{g}\,dv
+\]
+and because the surface $S$, and its volume $V$, is completely arbitrary, the two integrands must be equal.
+\begin{equation}
+\bm{\nabla}\cdot\vect{g} = -4\pi G\rho
+\tag{5.37}
+\end{equation}
+This result is similar to the differential form of Gauss's law for electric field, $\bm{\nabla}\cdot\vect{E} = \rho/\varepsilon$, where $\rho$ in this case is the charge density.
+
+We insert $\vect{g} = -\bm{\nabla}\varPhi$ from Equation 5.5 into the left-hand side of Equation 5.37 and obtain $\bm{\nabla}\cdot\vect{g} = -\bm{\nabla}\cdot\bm{\nabla}\varPhi = -\bm{\nabla}^2\varPhi$. Equation 5.37 becomes
+\begin{equation}
+\bm{\nabla}^2\varPhi = 4\pi G\rho
+\tag{5.38}
+\end{equation}
+which is known as \emph{Poisson's equation} and is useful in a number of potential theory applications. When the right-hand side of Equation 5.38 is zero, the result $\bm{\nabla}^2\varPhi = 0$ is an even better known equation called \emph{Laplace's equation.} Poisson's equation is useful in developing Green's functions, whereas we often encounter Laplace's equation when dealing with various coordinate systems.
+
+\section{Lines of Force and Equipotential Surfaces}
+
+Let us consider a mass that gives rise to a gravitational field that can be described by a field vector $\vect{g}$. Let us draw a line outward from the surface of the mass such that the direction of the line at every point is the same as the direction of $\vect{g}$ at that point. This line will extend from the surface of the mass to infinity. Such a line is called a \textbf{line of force.}
+
+By drawing similar lines from every small increment of surface area of the mass, we can indicate the direction of the force field at any arbitrary point in space. The lines of force for a single point mass are all straight lines extending from the mass to infinity. Defined in this way, the lines of force are related only to the \emph{direction} of the force field at any point. We may consider, however, that the \emph{density} of such lines---that is, the number of lines passing through a unit area oriented perpendicular to the lines---is proportional to the \emph{magnitude} of the force at that area. The lines-of-force picture is thus a convenient way to visualize both the magnitude and the direction (i.e., the \emph{vector} property) of the field.
+
+The potential function is defined at every point in space (except at the position of a point mass). Therefore, the equation
+\begin{equation}
+\varPhi = \varPhi(x_1, x_2, x_3) = \text{constant}
+\tag{5.39}
+\end{equation}
+defines a surface on which the potential is constant. Such a surface is called an \textbf{equipotential surface.} The field vector $\vect{g}$ is equal to the gradient of $\varPhi$, so $\vect{g}$ can
+% Source PDF 211
+\origpage{195}%
+have no component \emph{along} an equipotential surface. It therefore follows that every line of force must be normal to every equipotential surface. Thus, the field does no work on a body moving along an equipotential surface. Because the potential function is single valued, no two equipotential surfaces can intersect or touch. The surfaces of equal potential that surround a single, isolated point mass (or any spherically symmetric mass) are all spheres. Consider two point masses $M$ that are separated by a certain distance. If $r_1$ is the distance from one mass to some point in space and if $r_2$ is the distance from the other mass to the same point, then
+\begin{equation}
+\varPhi = -GM\left(\frac{1}{r_1} + \frac{1}{r_2}\right) = \text{constant}
+\tag{5.40}
+\end{equation}
+defines the equipotential surfaces. Several of these surfaces are shown in Figure~5-8 for this two-particle system. In three dimensions, the surfaces are generated by rotating this diagram around the line connecting the two masses.
+
+% ch5_b: PDF 211 (from Figure 5-8 / Section 5.4) to PDF 222 (end of Chapter 5).
+% The PDF 211 marker and the paragraph ending "connecting the two masses." are in ch5_a.
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-08}
+  \figcaption{5-8}{The equipotential surfaces due to two point masses $M$.}
+\end{figure}
+
+\section{When Is the Potential Concept Useful?}
+
+The use of potentials to describe the effects of ``action-at-a-distance'' forces is an extremely important and powerful technique. We should not, however, lose sight of the fact that the ultimate justification for using a potential is to provide a
+% Source PDF 212
+\origpage{196}%
+convenient means of calculating the force on a body (or the energy for the body in the field)---for it is the \emph{force} (and energy) and not the \emph{potential} that is the physically meaningful quantity. Thus, in some problems, it may be easier to calculate the force directly, rather than computing a potential and then taking the gradient. The advantage of using the potential method is that the potential is a \emph{scalar} quantity\fn{We shall see in Chapter~7 another example of a scalar function from which vector results may be obtained. This is the \textbf{Lagrangian function,} which, to emphasize the similarity, is sometimes (mostly in older treatments) called the \emph{kinetic potential.}}: We need not deal with the added complication of sorting out the components of a vector until the gradient operation is performed. In direct calculations of the force, the components must be carried through the entire computation. Some skill, then, is necessary in choosing the particular approach to use. For example, if a problem has a particular symmetry that, from physical considerations, allows us to determine that the force has a certain direction, then the choice of that direction as one of the coordinate directions reduces the vector calculation to a simple scalar calculation. In such a case, the direct calculation of the force may be sufficiently straightforward to obviate the necessity of using the potential method. Every problem requiring a force must be examined to discover the easiest method of computation.
+
+\begin{example}{5.4}
+Consider a thin uniform disk of mass $M$ and radius $a$. Find the force on a mass $m$ located along the axis of the disk.
+\solution
+We solve this problem by using both the potential and direct force approaches. Consider Figure~5.9. The differential potential $d\varPhi$ at a distance $z$ is
+% Source PDF 213
+\origpage{197}%
+given by
+\begin{equation}
+d\varPhi = -G\frac{dM}{r}
+\tag{5.41}
+\end{equation}
+The differential mass $dM$ is a thin ring of width $dx$, because we have azimuthal symmetry.
+\begin{equation}
+dM = \rho\, dA = \rho 2\pi x\, dx
+\tag{5.42}
+\end{equation}
+\begin{align}
+d\varPhi &= -2\pi\rho G\frac{x\,dx}{r} = -2\pi\rho G\frac{x\,dx}{(x^2 + z^2)^{1/2}} \notag\\
+\varPhi(z) &= -\pi\rho G\int_0^a \frac{2x\,dx}{(x^2 + z^2)^{1/2}} = -2\pi\rho G(x^2 + z^2)^{1/2}\bigg|_0^a \notag\\
+&= -2\pi\rho G[(a^2 + z^2)^{1/2} - z] \tag{5.43}
+\end{align}
+We find the force from
+\begin{equation}
+\vect{F} = -\nabla U = -m\nabla\varPhi
+\tag{5.44}
+\end{equation}
+From symmetry, we have only a force in the $z$ direction,
+\begin{equation}
+F_z = -m\frac{\partial\varPhi(z)}{\partial z} = +2\pi m\rho G\left[\frac{z}{(a^2 + z^2)^{1/2}} - 1\right]
+\tag{5.45}
+\end{equation}
+
+\indent In our second method, we compute the force directly using Equation~4.2:\ednote{As printed. The law of gravitation used here is Equation~5.1.}
+\begin{equation}
+d\vect{F} = -Gm\frac{dM'}{r^2}\vect{e}_r
+\tag{5.46}
+\end{equation}
+where $dM'$ refers to the mass of a small differential area more like a square than a thin ring. The vectors complicate matters. How can symmetry help? For every small $dM'$ on one side of the thin ring of width $dx$, another $dM'$ exists on the other side that exactly cancels the horizontal component of $d\vect{F}$ on $m$. Similarly, all horizontal components cancel, and we need only consider the vertical component of $d\vect{F}$ along $z$.
+\[
+dF_z = \cos\theta\,\lvert d\vect{F}\rvert = -mG\frac{\cos\theta\, dM'}{r^2}
+\]
+and, because $\cos\theta = z/r$,
+\[
+dF_z = -mG\frac{z\,dM'}{r^3}
+\]
+Now we integrate over the mass $dM' = \rho 2\pi x\,dx$ around the ring and obtain
+\[
+dF_z = -mG\rho\frac{2\pi xz\,dx}{r^3}
+\]
+% Source PDF 214
+\origpage{198}%
+and
+\begin{align}
+F_z &= -\pi m\rho Gz\int_0^a \frac{2x\,dx}{(z^2 + x^2)^{3/2}} \notag\\
+&= -\pi m\rho Gz\left[\frac{-2}{(z^2 + x^2)^{1/2}}\right]\bigg|_0^a \notag\\
+&= 2\pi m\rho G\left[\frac{z}{(a^2 + z^2)^{1/2}} - 1\right] \tag{5.47}
+\end{align}
+which is identical to Equation~5.45. Notice that the value of $F_z$ is negative, indicating that the force is downward in Figure~5-9 and attractive.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-09}
+  \figcaption{5-9}{Example~5.4. We use the geometry shown here to find the gravitational force on a point mass $m$ due to a thin uniform disk of mass $M$.}
+\end{figure}
+
+\section{Ocean Tides}
+
+The ocean tides have long been of interest to humans. Galileo tried unsuccessfully to explain ocean tides but could not account for the timing of the approximately two high tides each day. Newton finally gave an adequate explanation. The tides are caused by the gravitational attraction of the ocean to both the Moon and the Sun, but there are several complicating factors.
+
+The calculation is complicated by the fact that the surface of Earth is not an inertial system. Earth and Moon rotate about their center of mass (and move about the Sun), so we may regard the water nearest the Moon as being pulled away from Earth, and Earth as being pulled away from the water farthest from the Moon. However, Earth rotates while the Moon rotates about Earth. Let's first consider only the effect of the Moon, adding the effect of the Sun later. We will assume a simple model whereby Earth's surface is completely covered with water, and we shall add the effect of Earth's rotation at an appropriate time. We set up an inertial frame of reference $x'y'z'$ as shown in Figure~5.10a. We let $M_m$ be the mass of the Moon, $r$ the radius of a circular Earth, and $D$ the distance from the center of the Moon to the center of Earth. We consider the effect of both the Moon's and Earth's gravitational attraction on a small mass $m$ placed on the surface of Earth. As displayed in Figure~5-10a, the position vector of the mass $m$ from the Moon is $\vect{R}$, from the center of Earth is $\vect{r}$, and from our inertial system $\vect{r}'_m$. The position vector from the inertial system to the center of Earth is $\vect{r}'_E$. As measured from the inertial system, the force on $m$, due to the earth and the Moon, is
+\begin{equation}
+m\ddot{\vect{r}}'_m = -\frac{GmM_E}{r^2}\vect{e}_r - \frac{GmM_m}{R^2}\vect{e}_R
+\tag{5.48}
+\end{equation}
+Similarly, the force on the center of mass of Earth caused by the Moon is
+\begin{equation}
+M_E\ddot{\vect{r}}'_E = -\frac{GM_EM_m}{D^2}\vect{e}_D
+\tag{5.49}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-10}
+  \figcaption{5-10}{(a) Geometry to find ocean tides on Earth due to the Moon. (b) Polar view with the polar axis along the $z$-axis.}
+\end{figure}
+
+% Source PDF 215
+\origpage{199}%
+We want to find the acceleration $\ddot{\vect{r}}$ as measured in the noninertial system placed at the center of Earth. Therefore, we want
+\begin{align}
+\ddot{\vect{r}} = \ddot{\vect{r}}'_m - \ddot{\vect{r}}'_E &= \frac{m\ddot{\vect{r}}'_m}{m} - \frac{M_E\ddot{\vect{r}}'_E}{M_E} \notag\\
+&= -\frac{GM_E}{r^2}\vect{e}_r - \frac{GM_m}{R^2}\vect{e}_R + \frac{GM_m}{D^2}\vect{e}_D \notag\\
+&= -\frac{GM_E}{r^2}\vect{e}_r - GM_m\left(\frac{\vect{e}_R}{R^2} - \frac{\vect{e}_D}{D^2}\right) \tag{5.50}
+\end{align}
+The first part is due to Earth, and the second part is the acceleration from the \textbf{tidal} force, which is responsible for producing the ocean tides. It is due to the difference between the Moon's gravitational pull at the center of Earth and on Earth's surface.
+
+% Source PDF 216
+\origpage{200}%
+We next find the effect of the tidal force at various points on Earth as noted in Figure~5-10b. We show a polar view of Earth with the polar axis along the $z$-axis. The tidal force $\vect{F}_T$ on the mass $m$ on Earth's surface is
+\begin{equation}
+\vect{F}_T = -GmM_m\left(\frac{\vect{e}_R}{R^2} - \frac{\vect{e}_D}{D^2}\right)
+\tag{5.51}
+\end{equation}
+where we have used only the second part of Equation~5.50. We look first at point $a$, the farthest point on Earth from the Moon. Both unit vectors $\vect{e}_R$ and $\vect{e}_D$ are pointing in the same direction away from the Moon along the $x$-axis. Because $R > D$, the second term in Equation~5.51 predominates, and the tidal force is along the $+x$-axis as shown in Figure~5-10b. For point $b$, $R < D$ and the tidal force has approximately the same magnitude as at point $a$ because $r/D \ll 1$, but is along the $-x$-axis. The magnitude of the tidal force along the $x$-axis, $F_{Tx}$, is
+\begin{align*}
+F_{Tx} = -GmM_m\left(\frac{1}{R^2} - \frac{1}{D^2}\right) &= -GmM_m\left(\frac{1}{(D + r)^2} - \frac{1}{D^2}\right)\\
+&= -\frac{GmM_m}{D^2}\left(\frac{1}{\left(1 + \dfrac{r}{D}\right)^2} - 1\right)
+\end{align*}
+We expand the first term in brackets using the $(1 + x)^{-2}$ expansion in Equation~D.9.
+\begin{equation}
+F_{Tx} = -\frac{GmM_m}{D^2}\left[1 - 2\frac{r}{D} + 3\left(\frac{r}{D}\right)^2 - \cdots - 1\right] = +\frac{2GmM_mr}{D^3}
+\tag{5.52}
+\end{equation}
+where we have kept only the largest nonzero term in the expansion, because $r/D = 0.02$.
+
+For point $c$, the unit vector $\vect{e}_R$ (Figure~5-10b) is not quite exactly along $\vect{e}_D$, but the $x$-axis components approximately cancel, because $R \simeq D$ and the $x$-components of $\vect{e}_R$ and $\vect{e}_D$ are similar. There will be a small component of $\vect{e}_R$ along the $y$-axis. We approximate the $y$-component of $\vect{e}_R$ by $(r/D)\vect{j}$, and the tidal force at point $c$, call it $\vect{F}_{Ty}$, is along the $y$-axis and has the magnitude
+\begin{equation}
+F_{Ty} = -GmM_m\left(\frac{1}{D^2}\frac{r}{D}\right) = -\frac{GmM_mr}{D^3}
+\tag{5.53}
+\end{equation}
+Note that this force is along the $-y$-axis toward the center of Earth at point $c$. We find similarly at point $D$ the same magnitude, but the component of $\vect{e}_R$ will be along the $-y$-axis, so the force itself, with the sign of Equation~5.53, will be along the $+y$-axis toward the center of Earth. We indicate the tidal forces at points $a$, $b$, $c$, and $d$ on Figure~5-11a.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-11}
+  \figcaption{5-11}{(a) The tidal forces are shown at various places on Earth's surface including the points $a$, $b$, $c$, and $d$ of Figure~5-10. (b) An exaggerated view of Earth's ocean tides.}
+\end{figure}
+
+% Source PDF 217
+\origpage{201}%
+We determine the force at an arbitrary point $e$ by noting that the $x$- and $y$-components of the tidal force can be found by substituting $x$ and $y$ for $r$ in $F_{Tx}$ and $F_{Ty}$, respectively, in Equations~5.52 and 5.53.
+\begin{align*}
+F_{Tx} &= \frac{2GmM_mx}{D^3}\\
+F_{Ty} &= -\frac{GmM_my}{D^3}
+\end{align*}
+% Source PDF 218
+\origpage{202}%
+Then at an arbitrary point such as $e$, we let $x = r\cos\theta$ and $y = r\sin\theta$, so we have
+\begin{align}
+F_{Tx} &= \frac{2GmM_mr\cos\theta}{D^3} \tag{5.54a}\\
+F_{Ty} &= -\frac{GmM_mr\sin\theta}{D^3} \tag{5.54b}
+\end{align}
+Equations~5.54a and b give the tidal force around Earth for all angles $\theta$. Note that they give the correct result at points $a$, $b$, $c$, and $d$.
+
+Figure~5-11a gives a representation of the tidal forces. For our simple model, these forces lead to the water along the $y$-axis being more shallow than along the $x$-axis. We show an exaggerated result in Figure~5-11b. As Earth makes a revolution about its own axis every 24 hours, we will observe two high tides a day.
+
+A quick calculation shows that the Sun's gravitational attraction is about 175 times stronger than the Moon's on Earth's surface, so we would expect tidal forces from the Sun as well. The tidal force calculation is similar to the one we have just performed for the Moon. The result (Problem~5-18) is that the tidal force due to the Sun is 0.46 that of the Moon, a sizable effect. Despite the stronger attraction due to the Sun, the gravitational force gradient over the surface of Earth is much smaller, because of the much larger distance to the Sun.
+
+\begin{example}{5.5}
+Calculate the maximum height change in the ocean tides caused by the Moon.
+\solution
+We continue to use our simple model of the ocean surrounding Earth. Newton proposed a solution to this calculation by imagining that two wells be dug, one along the direction of high tide (our $x$-axis) and one along the direction of low tide (our $y$-axis). If the tidal height change we want to determine is $h$, then the difference in potential energy of mass $m$ due to the height difference is $mgh$. Let's calculate the difference in work if we move the mass $m$ from point $c$ in Figure~5-12 to the center of Earth and then to point $a$. This work $W$ done by gravity must equal the potential energy change $mgh$. The work $W$ is
+\[
+W = \int_{r+\delta_1}^{0} F_{Ty}\,dy + \int_0^{r+\delta_2} F_{Tx}\,dx
+\]
+where we use the tidal forces $F_{Ty}$ and $F_{Tx}$ of Equations~5.54. The small distances $\delta_1$ and $\delta_2$ are to account for the small variations from a spherical Earth, but these values are so small they can be henceforth neglected. The value for $W$ becomes
+\begin{align*}
+W &= \frac{GmM_m}{D^3}\left[\int_r^0 (-y)\,dy + \int_0^r 2x\,dx\right]\\
+&= \frac{GmM_m}{D^3}\left(\frac{r^2}{2} + r^2\right) = \frac{3GmM_mr^2}{2D^3}
+\end{align*}
+% Source PDF 219
+\origpage{203}%
+Because this work is equal to $mgh$, we have
+\begin{align}
+mgh &= \frac{3GmM_mr^2}{2D^3} \notag\\
+h &= \frac{3GM_mr^2}{2gD^3} \tag{5.55}
+\end{align}
+Note that the mass $m$ cancels, and the value of $h$ does not depend on $m$. Nor does it depend on the substance, so to the extent Earth is plastic, similar tidal effects should be (and are) observed for the surface land. If we insert the known values of the constants into Equation~5.55, we find
+\[
+h = \frac{3(6.67\times10^{-11}\,\text{m}^3/\text{kg}\cdot\text{s}^2)(7.350\times10^{22}\,\text{kg})(6.37\times10^{6}\,\text{m})^2}{2(9.80\,\text{m/s}^2)(3.84\times10^{8}\,\text{m})^3} = 0.54\ \text{m}
+\]
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-12}
+  \figcaption{5-12}{Example~5.5. We calculate the work done to move a point mass $m$ from point $c$ to the center of Earth and then to point $a$.}
+\end{figure}
+
+The highest tides (called \emph{spring} tides) occur when Earth, the Moon, and the Sun are lined up (new moon and full moon), and the smallest tides (called \emph{neap} tides) occur for the first and third quarters of the Moon when the Sun and Moon are at right angles to each other, partially cancelling their effects. The maximum tide, which occurs every 2 weeks, should be $1.46h = 0.83$~m for the spring tides.
+
+An observer who has spent much time near the ocean has noticed that typical oceanshore tides are greater than those calculated in Example~5.5. Several other effects come into play. Earth is not covered completely with water, and the continents play a significant role, especially the shelfs and narrow estuaries. Local effects can be dramatic, leading to tidal changes of several meters. The tides in midocean, however, are similar to what we have calculated. Resonances can affect the natural oscillation of the bodies of water and cause tidal changes.
+% Source PDF 220
+\origpage{204}%
+Tidal friction between water and Earth leads to a significant amount of energy loss on Earth. Earth is not rigid, and it is also distorted by tidal forces.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig5-13}
+  \figcaption{5-13}{Some effects cause the high tides to not be exactly along the Earth-Moon axis.}
+\end{figure}
+
+In addition to the effects just discussed, remember that as Earth rotates, the Moon is also orbiting Earth. This leads to the result that there are not quite exactly two high tides per day, because they occur once every 12~h and 26~min (Problem~5-19). The plane of the moon's orbit about Earth is also not perpendicular to Earth's rotation axis. This causes one high tide each day to be slightly higher than the other. The tidal friction between water and land mentioned previously also results in Earth ``dragging'' the ocean with it as Earth rotates. This causes the high tides to be not quite along the Earth-Moon axis, but rather several degrees apart as shown in Figure~5-13.
+
+\problems
+
+\problem{5-1} Sketch the equipotential surfaces and the lines of force for two point masses separated by a certain distance. Next, consider one of the masses to have a fictitious negative mass $-M$. Sketch the equipotential surfaces and lines of force for this case. To what kind of physical situation does this set of equipotentials and field lines apply? (Note that the lines of force have \emph{direction;} indicate this with appropriate arrows.)
+
+\problem{5-2} If the field vector is independent of the radial distance within a sphere, find the function describing the density $\rho = \rho(r)$ of the sphere.
+
+% Source PDF 221
+\origpage{205}%
+\problem{5-3} Assuming that air resistance is unimportant, calculate the minimum velocity a particle must have at the surface of Earth to escape from Earth's gravitational field. Obtain a numerical value for the result. (This velocity is called the \emph{escape velocity.})
+
+\problem{5-4} A particle at rest is attracted toward a center of force according to the relation $F = -mk^2/x^3$. Show that the time required for the particle to reach the force center from a distance $d$ is $d^2/k$.
+
+\problem{5-5} A particle falls to Earth starting from rest at a great height (many times Earth's radius). Neglect air resistance and show that the particle requires approximately $\frac{9}{11}$ of the total time of fall to traverse the first half of the distance.
+
+\problem{5-6} Compute directly the gravitational force on a unit mass at a point exterior to a homogeneous sphere of matter.
+
+\problem{5-7} Calculate the gravitational potential due to a thin rod of length $l$ and mass $M$ at a distance $R$ from the center of the rod and in a direction perpendicular to the rod.
+
+\problem{5-8} Calculate the gravitational field vector due to a homogeneous cylinder at exterior points on the axis of the cylinder. Perform the calculation \textbf{(a)} by computing the force directly and \textbf{(b)} by computing the potential first.
+
+\problem{5-9} Calculate the potential due to a thin circular ring of radius $a$ and mass $M$ for points lying in the plane of the ring and exterior to it. The result can be expressed as an elliptic integral.\fn{See Appendix~B for a list of some elliptic integrals.} Assume that the distance from the center of the ring to the field point is large compared with the radius of the ring. Expand the expression for the potential and find the first correction term.
+
+\problem{5-10} Find the potential at off-axis points due to a thin circular ring of radius $a$ and mass $M$. Let $R$ be the distance from the center of the ring to the field point, and let $\theta$ be the angle between the line connecting the center of the ring with the field point and the axis of the ring. Assume $R \gg a$ so that terms of order $(a/R)^3$ and higher may be neglected.
+
+\problem{5-11} Consider a massive body of arbitrary shape and a spherical surface that is exterior to and does not contain the body. Show that the average value of the potential due to the body taken over the spherical surface is equal to the value of the potential at the center of the sphere.
+
+\problem{5-12} In the previous problem, let the massive body be inside the spherical surface. Now show that the average value of the potential over the surface of the sphere is equal to the value of the potential that would exist on the surface of the sphere if all the mass of the body were concentrated at the center of the sphere.
+
+\problem{5-13} A planet of density $\rho_1$ (spherical core, radius $R_1$) with a thick spherical cloud of dust (density $\rho_2$, radius $R_2$) is discovered. What is the force on a particle of mass $m$ placed within the dust cloud?
+
+% Source PDF 222
+\origpage{206}%
+\problem{5-14} Show that the gravitational self-energy (energy of assembly piecewise from infinity) of a uniform sphere of mass $M$ and radius $R$ is
+\[
+U = -\frac{3}{5}\frac{GM^2}{R}
+\]
+
+\problem{5-15} A particle is dropped into a hole drilled straight through the center of Earth. Neglecting rotational effects, show that the particle's motion is simple harmonic if you assume Earth has uniform density. Show that the period of the oscillation is about 84~min.
+
+\problem{5-16} A uniformly solid sphere of mass $M$ and radius $R$ is fixed a distance $h$ above a thin infinite sheet of mass density $\rho_s$ (mass/area). With what force does the sphere attract the sheet?
+
+\problem{5-17} Newton's model of the tidal height, using the two water wells dug to the center of Earth, used the fact that the pressure at the bottom of the two wells should be the same. Assume water is incompressible and find the tidal height difference $h$, Equation~5.55, due to the Moon using this model. (\emph{Hint:} $\int_0^{y_{\text{max}}}\rho g_y\,dy = \int_0^{x_{\text{max}}}\rho g_x\,dx$; $h = x_{\text{max}} - y_{\text{max}}$, where $x_{max} + y_{max} = 2R_{\text{earth}}$, and $R_{\text{earth}}$ is Earth's median radius.)
+
+\problem{5-18} Show that the ratio of maximum tidal heights due to the Moon and Sun is given by
+\[
+\frac{M_m}{M_s}\left(\frac{R_{Es}}{D}\right)^3
+\]
+and that this value is 2.2. $R_{Es}$ is the distance between the Sun and Earth, and $M_s$ is the Sun's mass.
+
+\problem{5-19} The orbital revolution of the Moon about Earth takes about 27.3 days and is in the same direction as Earth's rotation (24~h). Use this information to show that high tides occur everywhere on Earth every 12~h and 26~min.
+
+\problem{5-20} A thin disk of mass $M$ and radius $R$ lies in the $(x, y)$ plane with the $z$-axis passing through the center of the disk. Calculate the gravitational potential $\varPhi(z)$ and the gravitational field $\vect{g}(z) = -\nabla\varPhi(z) = -\hat{\vect{k}}\,d\varPhi(z)/dz$ on the $z$-axis.
+
+\problem{5-21} A point mass $m$ is located a distance $D$ from the nearest end of a thin rod of mass $M$ and length $L$ along the axis of the rod. Find the gravitational force exerted on the point mass by the rod.
+

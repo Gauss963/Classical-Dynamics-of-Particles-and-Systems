@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=Latex,x=0.0125cm,y=-0.0125cm]
+  % table
+  \fill[Shade] (460,360) rectangle (880,385);
+  \draw[thin] (460,360) -- (880,360);
+  % reference lines
+  \draw[construction,black] (460,35) -- (880,35);
+  \draw[construction,black] (615,95) -- (682,95);
+  \draw[<->,thin] (648,35) -- (648,95);
+  \node[right] at (648,65) {$x$};
+  \draw[<->,thin] (805,35) -- (805,360);
+  \node[right] at (805,190) {$a$};
+  % rope
+  \def\rope{(585,98) -- (585,300) .. controls (585,330) and (550,325) .. (550,340) .. controls (550,350) and (575,352) .. (580,340)}
+  \draw[line width=2.4pt,black] \rope;
+  \draw[line width=1pt,white,dash pattern=on 1.2pt off 1.8pt] \rope;
+  % coiled pile on the table
+  \fill[black!85] (548,360) .. controls (545,340) and (575,330) .. (600,333) .. controls (625,336) and (632,350) .. (628,360) -- cycle;
+  \draw[line width=2.2pt,black] (560,358) -- (636,358);
+  \foreach \t in {0,...,5}
+    \draw[white,line width=0.5pt] ({556+12*\t},352) arc (180:320:8);
+  \draw[line width=0.6pt,white,dash pattern=on 1.2pt off 1.8pt] (560,358) -- (636,358);
+\end{tikzpicture}

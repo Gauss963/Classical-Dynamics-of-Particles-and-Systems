@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=0.012cm,y=-0.012cm,thin,font=\small,
+  rot arrow/.style={line width=2.2pt,-{Triangle[length=3mm,width=2.2mm]}}]
+  % ---- left cube: origin at back-bottom-left corner ----
+  \fill[Shade!70] (480,268) rectangle (625,415);
+  \fill[Shade!70!black!45] (625,415) -- (682,378) -- (682,231) -- (625,268) -- cycle;
+  \fill[white] (480,268) -- (537,231) -- (682,231) -- (625,268) -- cycle;
+  \draw (480,268) rectangle (625,415);
+  \draw (480,268) -- (537,231) -- (682,231) -- (625,268);
+  \draw (682,231) -- (682,378) -- (625,415);
+  \draw[dashed] (537,231) -- (537,378) -- (682,378);
+  \draw[dashed] (537,378) -- (480,415);
+  \draw (537,231) -- (537,115) node[above]{$x_3$};
+  \draw (682,378) -- (755,378) node[below right=-1pt]{$x_2$};
+  \draw (480,415) -- (385,480) node[below left=-2pt]{$x_1$};
+  % ---- arrow ----
+  \draw[rot arrow] (812,378) -- (925,378);
+  \node at (868,338) {(Inversion)};
+  % ---- right cube: inverted ----
+  \fill[Shade!70] (1077,377) rectangle (1222,522);
+  \fill[Shade!70!black!45] (1222,522) -- (1279,485) -- (1279,340) -- (1222,377) -- cycle;
+  \fill[white] (1077,377) -- (1134,340) -- (1279,340) -- (1222,377) -- cycle;
+  \draw (1077,377) rectangle (1222,522);
+  \draw (1077,377) -- (1134,340) -- (1279,340) -- (1222,377);
+  \draw (1279,340) -- (1279,485) -- (1222,522);
+  \draw[dashed] (1134,340) -- (1134,485) -- (1279,485);
+  \draw[dashed] (1134,485) -- (1077,522);
+  \draw (1279,340) -- (1378,272) node[above right=-2pt]{$x'_1$};
+  \draw (1077,377) -- (1000,377) node[below=1pt]{$x'_2$};
+  \draw (1222,522) -- (1222,640) node[below]{$x'_3$};
+\end{tikzpicture}

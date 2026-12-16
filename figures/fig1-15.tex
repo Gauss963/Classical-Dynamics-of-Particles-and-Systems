@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.85]
+  \draw[thin] (-0.55,0) -- (6.3,0) node[right] {$x_1$};
+  \draw[thin] (0,-0.25) -- (0,4.6) node[above] {$x_2$};
+  \draw[profile] plot[smooth,tension=0.7] coordinates {(1.85,4.35) (2.35,3.55) (2.8,3.08) (3.2,2.95) (3.9,2.65) (4.6,1.95) (5.05,1.15) (5.7,0.38)};
+  \node[right] at (2.05,4.2) {$\Gamma(s)$};
+  \coordinate (Q) at (3.2,2.95);
+  \coordinate (P) at (4.6,1.95);
+  \draw[vector] (0,0) -- (Q);
+  \draw[vector] (0,0) -- (P);
+  \draw[vector] (P) -- (Q);
+  \node[above] at (Q) {$Q$};
+  \node[right] at (4.62,2.05) {$P$};
+  \node at (4.5,2.7) {$\Delta\vect{A}$};
+  \node[left] at (2.1,2.1) {$\vect{A}(s+\Delta s)$};
+  \node at (2.75,0.85) {$\vect{A}(s)$};
+\end{tikzpicture}

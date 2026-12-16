@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>=Latex,scale=1.25]
+  % inclined plane (right triangle)
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4.3,0);
+  \coordinate (C) at (0,2.7);
+  \draw[thick] (C) -- (A) -- (B) -- cycle;
+  % unit normal to incline
+  \pgfmathsetmacro{\al}{atan2(2.7,4.3)}
+  \coordinate (n) at ({sin(\al)},{cos(\al)});
+  % contact point and disk
+  \coordinate (P) at ($(C)!0.45!(B)$);
+  \coordinate (O) at ($(P)+0.6*(n)$);
+  \draw (O) circle (0.6);
+  % dashed perpendiculars
+  \draw[dashed] (P) -- ($(P)+1.7*(n)$);
+  \draw[dashed] (C) -- ($(C)+1.7*(n)$);
+  % distance y
+  \draw[<->] ($(C)+1.38*(n)$) -- node[fill=white,inner sep=1pt] {$y$} ($(P)+1.38*(n)$);
+  % radius R
+  \draw[->] (O) -- ++(188:0.58);
+  \node at ($(O)+(-0.33,0.17)$) {$R$};
+  % angle theta
+  \draw[->] ($(O)+(50:0.3)$) arc[start angle=50,end angle=-146,radius=0.3];
+  \node at ($(O)+(0.42,0)$) {$\theta$};
+  % angle alpha
+  \draw[->] ($(B)+(-0.75,0)$) arc[start angle=180,end angle={180-\al},radius=0.75];
+  \node at ($(B)+(-0.95,0.2)$) {$\alpha$};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=0.01cm,y=-0.01cm,thin,font=\small,
+  vec/.style={line width=1.6pt,-{Triangle[length=2.6mm,width=1.8mm]}}]
+  \coordinate (O) at (835,465);
+  \coordinate (B) at (960,290);
+  \coordinate (A) at (1265,265);
+  \draw (O) -- (835,128) node[above]{$x_3$};
+  \draw (O) -- (1310,470) node[right]{$x_2$};
+  \draw (O) -- (712,592) node[below left=-2pt]{$x_1$};
+  \draw[vec] (O) -- (B);
+  \draw[vec] (O) -- (A);
+  \draw[vec] (B) -- (A);
+  \fill (B) circle[radius=5];
+  \fill (A) circle[radius=5];
+  \node[above left=0pt and -20pt] at (B) {$(\bar{x}_1, \bar{x}_2, \bar{x}_3)$};
+  \node[right] at (A) {$(x_1, x_2, x_3)$};
+  \node at (890,350) {$\vect{B}$};
+  \node at (1065,382) {$\vect{A}$};
+  \node at (1135,245) {$\vect{A} - \vect{B}$};
+\end{tikzpicture}

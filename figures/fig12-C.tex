@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=2.1cm,y=1.8cm]
+  \tikzset{ind/.style={thin,decorate,decoration={coil,aspect=0.7,segment length=2.6pt,amplitude=3.5pt}}}
+  % top wire with capacitors C1, C2
+  \draw[thin] (0,1.6) -- (0.35,1.6);
+  \draw[thin] (0.43,1.6) -- (1.15,1.6);
+  \draw[thin] (1.23,1.6) -- (1.6,1.6);
+  \foreach \x in {0.35,0.43,1.15,1.23} \draw[thick] (\x,1.48) -- (\x,1.72);
+  \node[above right] at (0.43,1.66) {$C_1$};
+  \node[above right] at (1.23,1.66) {$C_2$};
+  % bottom wire
+  \draw[thin] (0,0) -- (1.6,0);
+  % three inductive branches
+  \foreach \x/\lab in {0/L_1,0.8/L_{12},1.6/L_2}{
+    \draw[thin] (\x,1.6) -- (\x,1.1);
+    \draw[ind] (\x,1.1) -- (\x,0.5);
+    \draw[thin] (\x,0.5) -- (\x,0);
+    \node[left] at ({\x-0.1},0.8) {$\lab$};
+  }
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  % ground line and vertical axis
+  \draw (-3.5,0) -- (3.5,0);
+  \draw (0,-0.7) -- (0,3.1);
+  % hemisphere (drawn slightly flattened as in the scan)
+  \draw[thick] (-2.9,0) arc[start angle=180,end angle=0,x radius=2.9,y radius=2.2];
+  % particle at angle theta from the vertical
+  \coordinate (P) at ({2.9*sin(35)},{2.2*cos(35)});
+  \fill (P) ++(0.06,0.08) circle (3.2pt);
+  % radius r (dashed)
+  \draw[dashed] (0,0) -- (P);
+  \node at (1.2,0.95) {$r$};
+  % radius a (dashed) to the left
+  \draw[dashed] (0,0) -- ({-2.9*sin(62)},{2.2*cos(62)});
+  \node at (-1.45,0.36) {$a$};
+  % angle theta
+  \draw[->] (0,0.92) arc[start angle=90,end angle=55,radius=0.92];
+  \node at (0.22,1.2) {$\theta$};
+\end{tikzpicture}

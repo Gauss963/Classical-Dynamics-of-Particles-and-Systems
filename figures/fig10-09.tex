@@ -1,0 +1,43 @@
+\begin{tikzpicture}[>=Latex,scale=1.2]
+  \def\R{2}
+  \def\st{0.225}  % sin of viewing tilt
+  \def\ct{0.974}  % cos of viewing tilt
+  \def\lat{40}    % latitude of O
+  \def\lon{26}    % longitude of meridian through O
+  \coordinate (C) at (0,0);
+  % sphere
+  \shade[ball color=gray!18] (C) circle (\R);
+  % polar axis
+  \draw[thin] (0,-3.1) -- (0,{-\R*\ct});
+  \draw[thin,dashed] (0,{-\R*\ct}) -- (0,{\R*\ct});
+  \draw[thin] (0,{\R*\ct}) -- (0,3.2);
+  \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (0,{\R*\ct}) -- (0,2.65) node[right=1pt] {$\omega$};
+  \node[left=1pt] at (0,{\R*\ct-0.05}) {$N$};
+  \node[left=1pt] at (0,{-\R*\ct-0.25}) {$S$};
+  % equator
+  \draw[thin,dashed] (\R,0) arc[start angle=0,end angle=180,x radius=\R,y radius={\R*\st}];
+  \draw[thin] (-\R,0) arc[start angle=180,end angle=360,x radius=\R,y radius={\R*\st}];
+  % latitude circle through O
+  \pgfmathsetmacro{\ra}{\R*cos(\lat)}
+  \pgfmathsetmacro{\yc}{\R*sin(\lat)*\ct}
+  \draw[thin,dashed] (\ra,\yc) arc[start angle=0,end angle=180,x radius=\ra,y radius={\ra*\st}];
+  \draw[thin] (-\ra,\yc) arc[start angle=180,end angle=360,x radius=\ra,y radius={\ra*\st}];
+  % meridian through O
+  \draw[thin] plot[domain=90:-90,samples=60,smooth]
+    ({\R*cos(\x)*sin(\lon)},{\R*sin(\x)*\ct-\R*cos(\x)*cos(\lon)*\st});
+  % points O and equator point
+  \coordinate (O) at ({\R*cos(\lat)*sin(\lon)},{\R*sin(\lat)*\ct-\R*cos(\lat)*cos(\lon)*\st});
+  \coordinate (Eq) at ({\R*sin(\lon)},{-\R*cos(\lon)*\st});
+  \draw[thin] (C) -- (O);
+  \draw[thin] (C) -- (Eq);
+  % latitude angle
+  \draw[angle arc] ($(C)!0.42cm!(Eq)$) to[bend right=25] ($(C)!0.42cm!(O)$);
+  \node at ($(C)+(0.5,0.12)$) {$\lambda$};
+  % unit vectors at O
+  \draw[vector] (O) -- ($(C)!2.3!(O)$) node[left=1pt] {$\vect{e}_z$};
+  \draw[vector] (O) -- ($(O)+(1.2,0.1)$) node[right=0pt] {$\vect{e}_y$};
+  \draw[vector] (O) -- ($(O)+(0.17,-1.15)$) node[right=0pt] {$\vect{e}_x$};
+  \draw[vector] ($(O)+(1.5,1.45)$) -- ++(-0.32,-0.45) node[pos=0,right=1pt] {$\vect{g}$};
+  \fill (O) circle (1.3pt);
+  \node[left=2pt] at (O) {$O$};
+\end{tikzpicture}

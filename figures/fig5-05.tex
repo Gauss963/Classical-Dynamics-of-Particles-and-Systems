@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Latex]
+\begin{scope}[xscale=0.075,yscale=0.012]
+  \draw[->] (0,0) -- (106,0);
+  \draw[->] (0,0) -- (0,360);
+  \foreach \x in {20,40,60,80,100} {\draw (\x,0) -- (\x,-6) node[below] {\small $\x$};}
+  \node[below] at (0,-6) {\small $0$};
+  \foreach \y in {100,200,300} {\draw (0,\y) -- (-1.2,\y) node[left] {\small $\y$};}
+  \node[rotate=90] at (-13,170) {\small Orbital speed (km/s)};
+  \node[align=center] at (50,-100) {\small Radius from galactic center\\\small (thousands of light years)};
+  % data (solid)
+  \draw[line width=1.3pt] plot[smooth,tension=0.6] coordinates {(0,0) (10,125) (18,230) (24,265) (30,270) (38,255) (46,232) (54,222) (70,223) (98,224)};
+  % Keplerian (dashed)
+  \draw[dashed] plot[smooth,tension=0.6] coordinates {(0,0) (10,110) (17,220) (22,255) (26,262) (30,255) (38,222)};
+  \draw[dashed,domain=38:100,samples=40] plot (\x,{222*sqrt(38/\x)});
+  \node at (54,85) {$\dfrac{1}{\sqrt{R}}$};
+\end{scope}
+  \draw[->] (4.425,1.176) to[bend right=25] (5.775,1.62);
+\end{tikzpicture}

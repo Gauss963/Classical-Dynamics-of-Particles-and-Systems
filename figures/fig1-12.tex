@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=0.01cm,y=-0.01cm,thin,font=\small]
+  \coordinate (O) at (988,508);
+  \coordinate (A) at (1170,378);
+  \coordinate (P) at (1170,688);
+  \coordinate (A1) at (911,688);
+  \coordinate (A2) at (1247,508);
+  \coordinate (A3) at (988,198);
+  \draw (O) -- (988,155) node[above]{$x_3$};
+  \draw (O) -- (1390,508) node[right]{$x_2$};
+  \draw (O) -- (885,750) node[below]{$x_1$};
+  \draw[dashed] (A3) -- (A) -- (P);
+  \draw[dashed] (A1) -- (P) -- (A2);
+  \draw[dashed] (O) -- (P);
+  \draw[line width=1.6pt,-{Triangle[length=2.6mm,width=1.8mm]}] (O) -- (A);
+  \node[right] at (A) {$\vect{A}$};
+  \node at (958,330) {$A_3$};
+  \node at (1222,478) {$A_2$};
+  \node at (918,590) {$A_1$};
+  % angle alpha from the x1-axis to A
+  \draw[-{Latex[length=1.6mm]}] (959,575) to[out=-20,in=-80,looseness=1.1] (1050,465);
+  \node at (1030,532) {$\alpha$};
+\end{tikzpicture}

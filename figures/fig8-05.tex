@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Latex,xscale=0.9,yscale=2.2]
+  % V(r) = -k/r + l^2/(2 mu r^2) with k = 1, l^2/mu = 1
+  \draw (0,-1.75) -- (0,2.25);
+  \node[rotate=90,above] at (-0.05,1.85) {Energy};
+  \draw[axis] (0,0) -- (8.2,0) node[right] {$r$};
+  \node[above left] at (8,0) {$V(\infty)\equiv 0$};
+  % centrifugal term
+  \draw[construction,thick,domain=0.48:8,samples=120,smooth] plot (\x,{0.5/(\x*\x)});
+  \node[right] at (0.85,1.85) {$\dfrac{l^2}{2\mu r^2} = \frac{1}{2}\mu r^2\dot{\theta}^2$};
+  % -k/r term
+  \draw[construction,thick,domain=0.6:8,samples=120,smooth] plot (\x,{-1/\x});
+  \node[right] at (1.05,-1.25) {$-\dfrac{k}{r}$};
+  % effective potential
+  \draw[profile,domain=0.335:8,samples=200,smooth] plot (\x,{-1/\x+0.5/(\x*\x)});
+  \node[right] at (0.55,0.15) {$V(r)$};
+\end{tikzpicture}

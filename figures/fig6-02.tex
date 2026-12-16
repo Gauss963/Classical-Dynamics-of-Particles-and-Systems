@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Latex,x=1.45cm,y=1.05cm]
+  % axes
+  \draw (0,0) -- (0,7.3) node[above] {$y$};
+  \draw (0,0) -- (7.0,0) node[right] {$x$};
+  \foreach \t in {1.5708,3.1416,4.7124,6.2832} \draw (\t,0) -- (\t,0.1);
+  \node[below] at (0,0) {$0$};
+  \node[below] at (3.1416,0) {$\pi$};
+  \node[below] at (6.2832,0) {$2\pi$};
+  \draw[dashed] (6.2832,0) -- (6.2832,6.2832);
+  % alpha = 0 (extremum path), thin
+  \draw[thin] (0,0) -- (6.8,6.8);
+  % alpha = 1/2 and alpha = 1
+  \draw[thick,domain=0:6.2832,samples=80] plot (\x,{\x+0.5*sin(\x r)});
+  \draw[thick,domain=0:6.2832,samples=80] plot (\x,{\x+sin(\x r)});
+  % label (as printed)
+  \node at (1.85,3.75) {$y(\alpha, x) = +\,\alpha\sin x$};
+  \draw[->] (1.6,3.5) to[bend right=10] (1.45,2.45);
+  \draw[->] (1.75,3.5) to[bend left=5] (1.72,2.25);
+\end{tikzpicture}

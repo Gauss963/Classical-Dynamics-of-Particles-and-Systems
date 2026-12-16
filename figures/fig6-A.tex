@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Latex,scale=1.25]
+  % interface and normal
+  \draw (-1.53,0) -- (1.57,0) node[right] {$(n_2 > n_1)$};
+  \draw[dashed] (0,2.3) -- (0,-1.7);
+  \node at (1.17,0.24) {$n_1$};
+  \node at (1.17,-0.25) {$n_2$};
+  % incident ray
+  \draw[thick,postaction={decorate},decoration={markings,mark=at position 0.4 with {\arrow{Latex}}}] (-1.28,1.72) -- (0,0);
+  % refracted ray
+  \draw[thick,postaction={decorate},decoration={markings,mark=at position 0.75 with {\arrow{Latex}}}] (0,0) -- (0.67,-1.62);
+  % angles
+  \draw (0,0.85) arc[start angle=90,end angle=126.7,radius=0.85];
+  \node at (-0.2,0.55) {$\theta_1$};
+  \draw (0,-0.55) arc[start angle=270,end angle=292.5,radius=0.55];
+  \node at (0.16,-0.8) {$\theta_2$};
+\end{tikzpicture}

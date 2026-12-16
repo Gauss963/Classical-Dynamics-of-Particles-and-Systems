@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Latex]
+  \draw[thin] (-2.8,0) -- (2.75,0) node[right] {$x$};
+  \draw[thin] (0,-1.85) -- (0,1.85) node[above] {$\dot{x}$};
+  \foreach \a/\b in {0.81/0.39,1.19/0.58,1.51/0.75,1.82/0.92}{
+    \draw[black,line width=1.1pt] (0,0) ellipse ({\a} and {\b});
+    \foreach \p in {125,65,-60}{
+      \draw[black,line width=1.1pt,-{Latex[length=2mm]}] plot[domain=\p+8:\p,samples=5,smooth] ({\a*cos(\x)},{\b*sin(\x)});
+    }
+  }
+\end{tikzpicture}

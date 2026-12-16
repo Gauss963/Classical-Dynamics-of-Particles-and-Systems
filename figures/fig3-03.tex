@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=Latex]
+  % Lissajous curve, omega_y = (3/4) omega_x : x = A sin 4u, y = B cos 3u
+  \def\A{1.75}\def\B{1.75}
+  \draw[thin] (-\A,-\B) rectangle (\A,\B);
+  \draw[thin] (-\A,0) -- (\A,0) (0,-\B) -- (0,\B);
+  \draw[thin] (0,\B+0.15) -- (0,\B+0.65) node[above] {$y$};
+  \draw[thin] (\A+0.15,0) -- (\A+0.85,0) node[right] {$x$};
+  \draw[black,line width=1.1pt] plot[domain=0:360,samples=400,smooth cycle] ({\A*sin(4*\x)},{\B*cos(3*\x)});
+  \draw[black,line width=1.1pt,-{Latex[length=2mm]}] plot[domain=264:260.7,samples=6,smooth] ({\A*sin(4*\x)},{\B*cos(3*\x)});
+  % dimensions
+  \draw[thin] (-\A-1.25,\B) -- (-\A-0.1,\B) (-\A-1.25,-\B) -- (-\A-0.1,-\B);
+  \draw[thin,<->] (-\A-0.97,-\B) -- node[fill=white,inner sep=1pt] {$2B$} (-\A-0.97,\B);
+  \draw[thin] (-\A,-\B-0.1) -- (-\A,-\B-0.7) (\A,-\B-0.1) -- (\A,-\B-0.7);
+  \draw[thin,<->] (-\A,-\B-0.56) -- node[fill=white,inner sep=1pt] {$2A$} (\A,-\B-0.56);
+\end{tikzpicture}

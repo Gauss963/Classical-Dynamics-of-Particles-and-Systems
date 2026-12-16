@@ -1,0 +1,37 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  % --- before explosion: upper trajectory ---
+  \draw[construction,densely dashed,thick,color=black] (-0.2,0.6) .. controls (1.8,3.6) and (5.2,4.6) .. (7.2,3.2);
+  % projectile M (rotated shell)
+  \begin{scope}[shift={(7.55,2.85)},rotate=-38]
+    \draw[fill=Shade] (-0.45,-0.16) -- (0.25,-0.16) .. controls (0.45,-0.16) and (0.55,-0.05) .. (0.62,0)
+      .. controls (0.55,0.05) and (0.45,0.16) .. (0.25,0.16) -- (-0.45,0.16) -- cycle;
+  \end{scope}
+  % explosion rays
+  \foreach \a in {20,70,100,160,200,250,290,340}
+    \draw (7.55,2.85) ++(\a:0.6) -- ++(\a:0.3);
+  \node at (7.0,3.25) {$M$};
+  \draw[vector] (8.35,2.35) -- (8.75,2.0) node[right] {$\vect{v}$};
+  \node[align=left,font=\small,anchor=west] at (9.0,2.85) {Before\\explosion};
+  % --- after explosion: lower trajectory ---
+  \draw[construction,densely dashed,thick,color=black] (0.2,-2.6) .. controls (2.2,0.4) and (5.4,1.3) .. (7.2,-0.05);
+  % m2 fragment (moving back)
+  \begin{scope}[shift={(7.35,-0.25)},rotate=-38]
+    \draw[fill=Shade] (-0.18,-0.1) -- (0.12,-0.1) -- (0.2,0) -- (0.12,0.1) -- (-0.18,0.1) -- cycle;
+  \end{scope}
+  \draw[vector] (7.15,-0.05) -- (6.75,0.3) node[above right=-1pt] {$\vect{v}_2$};
+  \node at (6.95,-0.65) {$m_2$};
+  % m3 fragment (at rest)
+  \begin{scope}[shift={(7.95,-0.95)},rotate=40]
+    \draw[fill=Shade] (-0.18,-0.12) -- (0.15,-0.12) -- (0.2,0) -- (0.15,0.12) -- (-0.18,0.12) -- cycle;
+  \end{scope}
+  \node at (8.3,-0.6) {$m_3$};
+  % m1 fragment (forward)
+  \begin{scope}[shift={(8.55,-1.65)},rotate=-38]
+    \draw[fill=Shade] (-0.18,-0.14) -- (0.05,-0.14) .. controls (0.2,-0.14) and (0.27,-0.05) .. (0.3,0)
+      .. controls (0.27,0.05) and (0.2,0.14) .. (0.05,0.14) -- (-0.18,0.14) -- cycle;
+  \end{scope}
+  \node at (8.45,-2.15) {$m_1$};
+  \draw[vector] (9.05,-2.05) -- (9.45,-2.4);
+  \node at (9.3,-1.95) {$\vect{v}_1$};
+  \node[align=left,font=\small,anchor=west] at (9.0,-1.15) {After\\explosion};
+\end{tikzpicture}

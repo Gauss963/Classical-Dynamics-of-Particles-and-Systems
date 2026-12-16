@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=0.012cm,y=-0.012cm]
+  \coordinate (O) at (357,393);
+  % axes
+  \draw[thin] (O) -- (357,110);
+  \draw[thin] (O) -- (695,393);
+  \draw[thin] (O) -- (298,500);
+  \node[below right] at (357,393) {$0$};
+  % body outline
+  \draw[profile] plot[smooth cycle,tension=0.6] coordinates {(460,125) (530,118) (592,152) (670,166) (700,202) (690,242) (670,290) (650,330) (600,332) (540,320) (480,300) (455,265) (455,225) (475,195) (460,160)};
+  % particles
+  \foreach \p in {(487,243),(570,222),(657,196),(625,307)} \fill \p circle (1.8pt);
+  \node[above] at (487,236) {$1$};
+  \node[above] at (570,216) {CM};
+  \node[above] at (657,190) {$2$};
+  \node[right] at (629,307) {$3$};
+  % vectors
+  \draw[vector] (O) -- (487,243);
+  \draw[vector] (O) -- (570,222);
+  \draw[vector] (O) -- (657,196);
+  \draw[vector] (O) -- (625,307);
+  \node at (378,300) {$\vect{r}_1$};
+  \node at (515,256) {$\vect{R}$};
+  \node at (622,236) {$\vect{r}_2$};
+  \node at (530,350) {$\vect{r}_3$};
+\end{tikzpicture}

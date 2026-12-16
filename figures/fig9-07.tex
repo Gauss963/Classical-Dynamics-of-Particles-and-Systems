@@ -1,0 +1,50 @@
+\begin{tikzpicture}[x=0.0127cm,y=-0.0127cm]
+  \coordinate (M2) at (388,78);
+  \coordinate (M1) at (722,208);
+  \coordinate (CM) at (575,152);
+  % ground
+  \draw[thin] (330,425) -- (885,425);
+  % horizontal dashed line
+  \draw[construction] (330,152) -- (765,152);
+  % string and bobs
+  \draw[thin] (M2) -- (M1);
+  \shade[ball color=white!80!Shade] (M2) circle (12);
+  \draw[thin] (M2) circle (12);
+  \shade[ball color=white!80!Shade] (M1) circle (12);
+  \draw[thin] (M1) circle (12);
+  \node[left] at (374,74) {$m_2$};
+  \node[right] at (734,204) {$m_1$};
+  % CM tick and label
+  \draw[thin] (563,182) -- (597,98);
+  \node[right] at (580,140) {CM};
+  % dimension b
+  \draw[thin] (391,64) -- (405,30);
+  \draw[thin,<->,>=Latex] (398,47) -- (585,121);
+  \node[above] at (495,82) {$b$};
+  \node[below] at (650,188) {$a$};
+  % angle theta
+  \draw[angle arc,->,>=Latex] (520,152) arc (180:201.8:55);
+  \node[left] at (518,140) {$\theta$};
+  % velocities
+  \draw[vector,line width=1.3pt] (376,98) -- (362,142);
+  \node[below] at (358,148) {$\vect{v}_2$};
+  \draw[vector,line width=1.3pt] (588,198) -- (574,160);
+  \node[below] at (592,198) {$\vect{v}_0$};
+  % person (simplified)
+  \begin{scope}[line cap=round,line join=round]
+    \fill[Shade!70!black] (755,266) -- (774,268) -- (774,272) -- (755,271) -- cycle; % cap brim
+    \filldraw[fill=white,draw=black,thin] (756,272) circle (13);
+    \fill[Shade!70!black] (743,270) arc (180:360:13) -- cycle;
+    % torso
+    \filldraw[fill=white,draw=black,thin] (742,290) -- (768,290) -- (772,350) -- (744,352) -- cycle;
+    % legs
+    \filldraw[fill=Shade!80!black,draw=black,thin] (744,350) -- (772,350) -- (790,430) -- (778,432) -- (758,375) -- (748,432) -- (735,432) -- cycle;
+    % raised arm
+    \draw[line width=2.4pt] (746,296) -- (730,262) -- (722,226);
+    % lower arm
+    \draw[line width=2.4pt] (764,298) -- (770,340) -- (762,372);
+    % shoes
+    \fill (735,432) -- (748,432) -- (748,438) -- (728,438) -- cycle;
+    \fill (778,432) -- (790,430) -- (798,436) -- (778,438) -- cycle;
+  \end{scope}
+\end{tikzpicture}

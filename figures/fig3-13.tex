@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Latex]
+  % pendulum of length l moving through oil (Example 3.3)
+  \fill[Shade] (-2.4,0) rectangle (3.6,-4.95);
+  \foreach \i in {0,...,19} \draw[thin] ({-2.4+0.3*\i},0) arc[start angle=180,end angle=360,radius=0.15];
+  % vertical through the pivot
+  \draw[thin,dashed] (0,0) -- (0,-4.7);
+  % string and bob
+  \coordinate (O) at (0,-0.4);
+  \coordinate (B) at (1.17,-3.4);
+  \fill (O) circle (1.5pt);
+  \draw[semithick] (O) -- ($(B)!0.48cm!(O)$);
+  \draw[semithick,fill=white] (B) circle (0.48);
+  \node at (0.6,-1.0) {$\ell$};
+  % angle theta
+  \draw[thin,->] (0,-1.5) arc[start angle=-90,end angle=-69,radius=1.1];
+  \node at (0.3,-1.8) {$\theta$};
+  % tension
+  \draw[thick,->] (1.07,-2.85) -- (0.86,-2.27);
+  \node at (1.15,-2.15) {$T$};
+  % resistive force
+  \draw[thick,->] (1.62,-3.23) -- (2.35,-2.97);
+  \node[right] at (2.3,-3.05) {$2m\sqrt{gb}\,\dot{\theta}$}; % as printed in the book
+  % weight and its component
+  \draw[thick,->] (1.13,-3.88) -- (1.13,-4.7);
+  \node[left] at (1.1,-4.05) {$mg$};
+  \draw[thin,dashed,->] (1.15,-3.9) -- (1.42,-4.5);
+  \draw[thin,->] (1.42,-4.5) -- (1.2,-4.66);
+  \draw[thin] (1.45,-4.6) -- (1.62,-4.75);
+  \node[right] at (1.55,-4.78) {$mg\sin\theta$};
+\end{tikzpicture}

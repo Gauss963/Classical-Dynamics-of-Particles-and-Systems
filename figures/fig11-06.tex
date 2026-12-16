@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Latex,scale=0.9]
+  % axes X_i with origin Q
+  \coordinate (Q) at (0,0);
+  \draw[thin] (Q) -- (0,4.66) node[above=1pt] {$X_3$};
+  \draw[thin] (Q) -- (4.9,0) node[below=1pt] {$X_2$};
+  \draw[thin] (Q) -- (-0.8,-1.24) node[right=1pt] {$X_1$};
+  \node[above left=-1pt] at (Q) {$Q$};
+  % body axes x_i with origin O
+  \coordinate (O) at (3,2.32);
+  \draw[thin] (O) -- (3,4.46) node[above=1pt] {$x_3$};
+  \draw[thin] (O) -- (5.7,2.32) node[below=1pt] {$x_2$};
+  \draw[thin] (O) -- (1.84,0.46) node[right=1pt] {$x_1$};
+  \node[above right=-1pt] at (O) {$O$};
+  % vectors
+  \coordinate (P) at (3.8,1.4);
+  \draw[vector,line width=1.2pt] (Q) -- (O) node[pos=0.5,above left=0pt] {$\vect{a}$};
+  \draw[vector,line width=1.2pt] (Q) -- (P) node[pos=0.8,below=4pt] {$\vect{R}$};
+  \draw[vector,line width=1.2pt] (O) -- (P) node[pos=0.35,right=2pt] {$\vect{r}$};
+\end{tikzpicture}

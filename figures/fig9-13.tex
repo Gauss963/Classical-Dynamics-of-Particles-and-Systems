@@ -1,0 +1,25 @@
+\begin{tikzpicture}[>=Latex,scale=1.0,dot/.style={circle,fill=black,inner sep=1.6pt}]
+  \foreach \xs/\ps in {0/22, 7.2/62}{
+    \begin{scope}[xshift=\xs cm]
+      \pgfmathsetmacro{\zs}{90-\ps}
+      \coordinate (A) at (0,0);
+      \coordinate (B) at (3.4,0);
+      \node[dot] at (A) {};
+      \node[above] at (0.1,0.1) {$m_1$};
+      \draw[vector] (A) -- (B);
+      \node[dot] at (B) {};
+      \node[above left] at (B) {$m_2$};
+      \draw[thin] (B) -- ++(2.3,0);
+      \pgfmathsetmacro{\lone}{\ps<40 ? 2.6 : 1.3}
+      \pgfmathsetmacro{\ltwo}{\ps<40 ? 1.1 : 2.3}
+      \draw[vector] (B) -- ++(\ps:\lone) node[above right] {$m_1$};
+      \draw[vector] (B) -- ++(-\zs:\ltwo) node[below right] {$m_2$};
+      % right-angle mark
+      \draw ($(B)+(\ps:0.3)$) -- ($(B)+(\ps:0.3)+(-\zs:0.3)$) -- ($(B)+(-\zs:0.3)$);
+      \draw[->,angle arc,color=black] ($(B)+(0.65,0)$) arc (0:\ps:0.65);
+      \node at ($(B)+(\ps/2:0.9)$) {$\psi$};
+      \draw[->,angle arc,color=black] ($(B)+(0.5,0)$) arc (0:-\zs:0.5);
+      \node at ($(B)+(-\zs/2:0.8)$) {$\zeta$};
+    \end{scope}
+  }
+\end{tikzpicture}

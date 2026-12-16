@@ -1,0 +1,37 @@
+\begin{tikzpicture}[>=Latex,y=-1cm,scale=1.5]
+  % ceiling
+  \fill[Shade] (2.75,7.27) rectangle (6.9,7.45);
+  \draw (2.75,7.45) -- (6.9,7.45);
+  % pulley 1
+  \draw (4.37,7.45) -- (4.37,8.5);
+  \draw (4.37,8.5) circle (0.6);
+  \fill (4.37,8.5) circle (1.5pt);
+  \node[below] at (4.37,8.55) {\small Pulley 1};
+  % pulley 2
+  \draw (4.97,8.5) -- (4.97,10.32);
+  \draw (4.97,10.32) circle (0.6);
+  \fill (4.97,10.32) circle (1.5pt);
+  \node[below] at (4.97,10.37) {\small Pulley 2};
+  % ropes and masses
+  \draw (3.77,8.5) -- (3.77,9.6);
+  \draw[fill=white] (3.5,9.6) rectangle (4.05,10.0);
+  \node at (3.77,9.8) {$m_1$};
+  \draw (4.37,10.32) -- (4.37,11.7);
+  \draw[fill=white] (4.1,11.7) rectangle (4.62,12.1);
+  \node at (4.36,11.9) {$m_2$};
+  \draw (5.57,10.32) -- (5.57,11.12);
+  \draw[fill=white] (5.3,11.12) rectangle (5.83,11.52);
+  \node at (5.57,11.32) {$m_3$};
+  % reference lines
+  \draw[dashed] (2.5,8.5) -- (6.9,8.5);
+  \draw[dashed] (3.4,10.32) -- (6.9,10.32);
+  % distances
+  \draw[->,thick] (3.12,8.5) -- (3.12,9.78);
+  \node[left] at (3.05,9.15) {$x$};
+  \draw[->,thick] (6.07,8.5) -- (6.07,10.32);
+  \node[right] at (6.12,9.35) {$l_1 - x$};
+  \draw[->,thick] (3.68,10.32) -- (3.68,12.05);
+  \node[left] at (3.6,11.2) {$y$};
+  \draw[->,thick] (6.4,10.32) -- (6.4,11.35);
+  \node[right] at (6.45,10.8) {$l_2 - y$};
+\end{tikzpicture}

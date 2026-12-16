@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  \coordinate (O) at (0,0);
+  \draw[thin] (O) -- (0,2.7);
+  \draw[thin] (O) -- (4.0,0);
+  \draw[thin] (O) -- (-2.0,-1.75);
+  \draw[vector] (O) -- (0,2.05) node[right=1pt] {$\omega_z\vect{e}_z$};
+  \draw[vector] (O) -- (2.0,0) node[above=1pt] {$\vect{v}_r$};
+  \draw[vector] (O) -- (-1.5,-1.32) node[above left=0pt] {$-\omega_z\vect{e}_z\times\vect{v}_r$};
+  \draw[line width=.95pt] (O) .. controls (2.0,0) and (2.9,-0.7) .. (3.6,-1.9);
+  \draw[vector] (3.0,-0.95) -- (3.25,-1.27);
+  \node[right=4pt] at (3.15,-1.05) {Deflected path};
+\end{tikzpicture}

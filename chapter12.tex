@@ -1,0 +1,1615 @@
+% Thornton & Marion, Classical Dynamics of Particles and Systems, 5th ed.
+% Chapter 12 (book pages 468--511, source PDF 484--527)
+% Source PDF 484
+\chapter{Coupled Oscillations}
+\origpage{468}%
+
+\section{Introduction}
+
+In Chapter 3, we examined the motion of an oscillator subjected to an external driving force. The discussion was limited to the case in which the driving force is periodic; that is, the driver is itself a harmonic oscillator. We considered the action of the driver on the oscillator, but we did not include the feedback effect of the oscillator on the driver. In many instances, ignoring this effect is unimportant, but if two (or many) oscillators are connected in such a way that energy can be transferred back and forth between (or among) them, the situation becomes the more complicated case of \textbf{coupled oscillations.}\fn{The general theory of the oscillatory motion of a system of particles with a finite number of degrees of freedom was formulated by Lagrange during the period 1762--1765, but the pioneering work had been done in 1753 by Daniel Bernoulli (1700--1782).} Motion of this type can be quite complex (the motion may not even be periodic), but we can always describe the motion of any oscillatory system in terms of \textbf{normal coordinates,} which have the property that each oscillates with a single, well-defined frequency; that is, the normal coordinates are constructed in such a way that no coupling occurs among them, even though there is coupling among the ordinary (rectangular) coordinates describing the positions of particles. Initial conditions can always be prescribed for the system so that in the subsequent motion only one normal coordinate varies with time. In this circumstance, we say that one of the \textbf{normal modes} of the system has been excited. If the system has $n$ degrees of freedom (e.g., $n$-coupled one-dimensional oscillators or $n/3$-coupled three-dimensional oscillators), there are in general $n$ normal modes, some of which may be identical. The general motion of the system is a complicated superposition of all the normal modes of oscillation, but we can always find initial conditions such that any given one of the normal modes is independently excited. Identifying each of a system's normal
+% Source PDF 485
+\origpage{469}%
+modes allows us to construct a revealing picture of the motion, even though the system's \emph{general} motion is a complicated combination of all the normal modes.
+
+It is relatively easy to demonstrate some of the coupled oscillator phenomena described in this chapter. For example, two pendula coupled by a spring between their mass bobs, two pendula hung from a rope, and masses connected by springs can all be experimentally examined in the classroom. Similarly, the triatomic molecule discussed here is a reasonable description of CO$_2$. Similar models can approximate other molecules.
+
+In the following chapter, we shall continue the development begun here and discuss the motion of vibrating strings. This example by no means exhausts the usefulness of the normal-mode approach to the description of oscillatory systems; indeed, applications can be found in many areas of mathematical physics, such as the microscopic motions in crystalline solids and the oscillations of the electromagnetic field.
+
+\section{Two Coupled Harmonic Oscillators}
+
+A physical example of a coupled system is a solid in which the atoms interact by elastic forces between each other and oscillate about their equilibrium positions. Springs between the atoms represent the elastic forces. A molecule composed of a few such interacting atoms would be an even simpler model. We begin by considering a similar system of coupled motion in one dimension: two masses connected by a spring to each other and by springs to fixed positions (Figure~12-1). We return to this example throughout the chapter as we describe various instances of coupled motion.
+
+We let each of the oscillator springs have a force constant\fn{Henceforth, we denote force constants by $\kappa$ rather than by $k$ as heretofore. The symbol $k$ is reserved for (beginning in Chapter 13) an entirely different context.} $\kappa$: the force constant of the coupling spring is $\kappa_{12}$. We restrict the motion to the line connecting the masses, so the system has only two degrees of freedom, represented by the coordinates $x_1$ and $x_2$. Each coordinate is measured from the position of equilibrium.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-01}
+  \figcaption{12-1}{Two masses are connected by a spring to each other and by springs to fixed positions. This is a system of coupled motion in one dimension.}
+\end{figure}
+
+% Source PDF 486
+\origpage{470}%
+If $m_1$ and $m_2$ are displaced from their equilibrium position by amounts $x_1$ and $x_2$, respectively, the force on $m_1$ is $-\kappa x_1$---$\kappa_{12}(x_1-x_2)$,\ednote{The book prints a dash here; the minus sign $-\kappa x_1-\kappa_{12}(x_1-x_2)$ is meant.} and the force on $m_2$ is $-\kappa x_2-\kappa_{12}(x_2-x_1)$. Therefore the equations of motion are
+\begin{equation}
+\left.\begin{aligned}
+M\ddot{x}_1 + (\kappa+\kappa_{12})x_1 - \kappa_{12}x_2 &= 0\\
+M\ddot{x}_2 + (\kappa+\kappa_{12})x_2 - \kappa_{12}x_1 &= 0
+\end{aligned}\right\}
+\tag{12.1}
+\end{equation}
+
+Because we expect the motion to be oscillatory, we attempt a solution of the form
+\begin{equation}
+\left.\begin{aligned}
+x_1(t) &= B_1e^{i\omega t}\\
+x_2(t) &= B_2e^{i\omega t}
+\end{aligned}\right\}
+\tag{12.2}
+\end{equation}
+where the frequency $\omega$ is to be determined and where the amplitudes $B_1$ and $B_2$ may be complex.\fn{Because a complex amplitude has a \emph{magnitude} and a \emph{phase,} we have the two arbitrary constants necessary in the solution of a second-order differential equation; that is, we could equally well write $x(t)=\lvert B\rvert\exp[i(\omega t-\delta)]$ or $x(t)=\lvert B\rvert\cos(\omega t-\delta)$, as in Equation 3.6b. Later (see Equation 12.9), we shall find it more convenient to use two distinct \emph{real} amplitudes and the time-varying factors $\exp(i\omega t)$ and $\exp(-i\omega t)$. These various forms of solution are all entirely equivalent.} These trial solutions are complex functions. Thus, in the final step of the solution, the real parts of $x_1(t)$ and $x_2(t)$ will be taken, because the real part is all that is physically significant. We use this method of solution because of its great efficiency, and we use it again later, leaving out most of the details. Substituting these expressions for the displacements into the equations of motion, we find
+\begin{equation}
+\left.\begin{aligned}
+-M\omega^2B_1e^{i\omega t} + (\kappa+\kappa_{12})B_1e^{i\omega t} - \kappa_{12}B_2e^{i\omega t} &= 0\\
+-M\omega^2B_2e^{i\omega t} + (\kappa+\kappa_{12})B_2e^{i\omega t} - \kappa_{12}B_1e^{i\omega t} &= 0
+\end{aligned}\right\}
+\tag{12.3}
+\end{equation}
+Collecting terms and canceling the common exponential factor, we obtain
+\begin{equation}
+\left.\begin{aligned}
+(\kappa+\kappa_{12}-M\omega^2)B_1 - \kappa_{12}B_2 &= 0\\
+-\kappa_{12}B_1 + (\kappa+\kappa_{12}-M\omega^2)B_2 &= 0
+\end{aligned}\right\}
+\tag{12.4}
+\end{equation}
+For a nontrivial solution to exist for this pair of simultaneous equations, the determinant of the coefficients of $B_1$ and $B_2$ must vanish:
+\begin{equation}
+\begin{vmatrix}
+\kappa+\kappa_{12}-M\omega^2 & -\kappa_{12}\\
+-\kappa_{12} & \kappa+\kappa_{12}-M\omega^2
+\end{vmatrix} = 0
+\tag{12.5}
+\end{equation}
+The expansion of this secular determinant yields
+\begin{equation}
+(\kappa+\kappa_{12}-M\omega^2)^2 - \kappa_{12}^2 = 0
+\tag{12.6}
+\end{equation}
+Hence,
+\[
+\kappa+\kappa_{12}-M\omega^2 = \pm\,\kappa_{12}
+\]
+Solving for $\omega$, we obtain
+\begin{equation}
+\omega = \sqrt{\frac{\kappa+\kappa_{12}\pm\kappa_{12}}{M}}
+\tag{12.7}
+\end{equation}
+
+% Source PDF 487
+\origpage{471}%
+We therefore have two \textbf{characteristic frequencies} (or \textbf{eigenfrequencies}) for the system:
+\begin{equation}
+\omega_1 = \sqrt{\frac{\kappa+2\kappa_{12}}{M}},\qquad \omega_2 = \sqrt{\frac{\kappa}{M}}
+\tag{12.8}
+\end{equation}
+Thus, the general solution to the problem is
+\begin{equation}
+\left.\begin{aligned}
+x_1(t) &= B_{11}^+e^{i\omega_1t} + B_{11}^-e^{-i\omega_1t} + B_{12}^+e^{i\omega_2t} + B_{12}^-e^{-i\omega_2t}\\
+x_2(t) &= B_{21}^+e^{i\omega_1t} + B_{21}^-e^{-i\omega_1t} + B_{22}^+e^{i\omega_2t} + B_{22}^-e^{-i\omega_2t}
+\end{aligned}\right\}
+\tag{12.9}
+\end{equation}
+where we have explicitly written both positive and negative frequencies, because the radicals in Equations 12.7 and 12.8 can carry either sign.
+
+In Equation 12.9, the amplitudes are not all independent, as we may verify by substituting $\omega_1$ and $\omega_2$ into Equation 12.4. We find
+\begin{alignat*}{2}
+&\text{for}\quad w=\omega_1{:}\quad && B_{11} = -B_{21}\ednote{The book prints $w$ for $\omega$ in these two lines.}\\
+&\text{for}\quad w=\omega_2{:}\quad && B_{12} = B_{22}
+\end{alignat*}
+The only subscripts necessary on the $B$s are those indicating the particular eigenfrequency (i.e., the \emph{second} subscripts). We can therefore write the general solution as
+\begin{equation}
+\left.\begin{aligned}
+x_1(t) &= B_1^+e^{i\omega_1t} + B_1^-e^{-i\omega_1t} + B_2^+e^{i\omega_2t} + B_2^-e^{-i\omega_2t}\\
+x_2(t) &= -B_1^+e^{i\omega_1t} - B_1^-e^{-i\omega_1t} + B_2^+e^{i\omega_2t} + B_2^-e^{-i\omega_2t}
+\end{aligned}\right\}
+\tag{12.10}
+\end{equation}
+Thus, we have \emph{four} arbitrary constants in the general solution---just as we expect---because we have \emph{two} equations of motion that are of \emph{second} order.
+
+We mentioned earlier that we could always define a set of coordinates that have a simple time dependence and that correspond to the excitation of the various oscillation modes of the system. Let us examine the pair of coordinates defined by
+\begin{equation}
+\left.\begin{aligned}
+\eta_1 &\equiv x_1 - x_2\\
+\eta_2 &\equiv x_1 + x_2
+\end{aligned}\right\}
+\tag{12.11}
+\end{equation}
+or
+\begin{equation}
+\left.\begin{aligned}
+x_1 &= \frac{1}{2}(\eta_2+\eta_1)\\[1ex]
+x_2 &= \frac{1}{2}(\eta_2-\eta_1)
+\end{aligned}\right\}
+\tag{12.12}
+\end{equation}
+Substituting these expressions for $x_1$ and $x_2$ into Equation 12.1, we find
+\begin{equation}
+\left.\begin{aligned}
+M(\ddot{\eta}_1+\ddot{\eta}_2) + (\kappa+2\kappa_{12})\eta_1 + \kappa\eta_2 &= 0\\
+M(\ddot{\eta}_1-\ddot{\eta}_2) + (\kappa+2\kappa_{12})\eta_1 - \kappa\eta_2 &= 0
+\end{aligned}\right\}
+\tag{12.13}
+\end{equation}
+which can be solved (by adding and subtracting) to yield
+\begin{equation}
+\left.\begin{aligned}
+M\ddot{\eta}_1 + (\kappa+2\kappa_{12})\eta_1 &= 0\\
+M\ddot{\eta}_2 + \kappa\eta_2 &= 0
+\end{aligned}\right\}
+\tag{12.14}
+\end{equation}
+
+% Source PDF 488
+\origpage{472}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-02}
+  \figcaption{12-2}{The two characteristic frequencies are indicated schematically. One is the antisymmetrical mode (masses are out of phase) and the other is the symmetrical mode (masses are in phase).}
+\end{figure}
+
+The coordinates $\eta_1$ and $\eta_2$ are now \emph{uncoupled} and are therefore \emph{independent.} The solutions are
+\begin{equation}
+\left.\begin{aligned}
+\eta_1(t) &= C_1^+e^{i\omega_1t} + C_1^-e^{-i\omega_1t}\\
+\eta_2(t) &= C_2^+e^{i\omega_2t} + C_2^-e^{-i\omega_2t}
+\end{aligned}\right\}
+\tag{12.15}
+\end{equation}
+where the frequencies $\omega_1$ and $\omega_2$ are given by Equations 12.8. Thus, $\eta_1$ and $\eta_2$ are the \emph{normal coordinates} of the problem. In a later section, we establish a general method for obtaining the normal coordinates.
+
+If we impose the special initial conditions $x_1(0)=-x_2(0)$ and $\dot{x}_1(0)=-\dot{x}_2(0)$, we find $\eta_2(0)=0$ and $\dot{\eta}_2(0)=0$, which leads to $C_2^+=C_2^-=0$; that is, $\eta_2(t)\equiv0$ for all values of $t$. Thus, the particles oscillate always \emph{out of phase} and with frequency $\omega_1$; this is the \textbf{antisymmetrical} mode of oscillation. However, if we begin with $x_1(0)=x_2(0)$ and $\dot{x}_1(0)=\dot{x}_2(0)$, we find $\eta_1(t)\equiv0$, and the particles oscillate \emph{in phase} and with frequency $\omega_2$; this is the \textbf{symmetrical} mode of oscillation. These results are illustrated schematically in Figure~12-2. The general motion of the system is a linear combination of the symmetrical and antisymmetrical modes.
+
+The fact that the antisymmetrical mode has the higher frequency and the symmetrical mode has the lower frequency is actually a general result. In a complex system of linearly coupled oscillators, the mode possessing the highest degree of symmetry has the lowest frequency. If the symmetry is destroyed, then the springs must ``work harder'' in the antisymmetrical modes, and the frequency is raised.
+
+Notice that if we were to hold $m_2$ fixed and allow $m_1$ to oscillate, the frequency would be $\sqrt{(\kappa+\kappa_{12})/M}$. We would obtain the same result for the frequency of oscillation of $m_2$ if $m_1$ were held fixed. The oscillators are identical and in the absence of coupling have the same oscillation frequency. The effect of coupling is to separate the common frequency, with one characteristic frequency becoming larger and one becoming smaller than the frequency for uncoupled motion. If we denote by $\omega_0$ the frequency for uncoupled motion, then $\omega_1>\omega_0>\omega_2$, and we may schematically indicate the effect of the coupling as in Figure~12-3a. The solution for the characteristic frequencies in the problem of three coupled identical masses is illustrated in Figure~12-3b. Again,
+% Source PDF 489
+\origpage{473}%
+we have a splitting of the characteristic frequencies, with one greater and one smaller than $\omega_0$. This is a general result: For an even number $n$ of identical nearest neighbor coupled oscillators, $n/2$ characteristic frequencies are greater than $\omega_0$, and $n/2$ characteristic frequencies are smaller than $\omega_0$. If $n$ is odd, one characteristic frequency is equal to $\omega_0$, and the remaining $n-1$ characteristic frequencies are symmetrically distributed above and below $\omega_0$. The reader familiar with the phenomenon of the Zeeman effect in atomic spectra will appreciate the similarity with this result: In each case, there is a symmetrical splitting of the frequency caused by the introduction of an interaction (in one case by the application of a magnetic field and in the other by the coupling of particles through the intermediary of the springs).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-03}
+  \figcaption{12-3}{(a) Coupling separates the common frequency for two identical masses, with one characteristic frequency being higher and one being lower than the frequency $\omega_0$ for uncoupled motion. (b) For three coupled identical masses, one characteristic frequency is smaller than $\omega_0$ and one is larger. For $n$ (number of oscillators) odd, one characteristic frequency is equal to $\omega_0$. The separations are only schematic.}
+\end{figure}
+
+\section{Weak Coupling}
+
+Some of the more interesting cases of coupled oscillations occur when the coupling is \emph{weak}---that is, when the force constant of the coupling spring is small compared with that of the oscillator springs: $\kappa_{12}\ll\kappa$. According to Equations 12.8, the frequencies $\omega_1$ and $\omega_2$ are
+\begin{equation}
+\omega_1 = \sqrt{\frac{\kappa+2\kappa_{12}}{M}},\qquad \omega_2 = \sqrt{\frac{\kappa}{M}}
+\tag{12.16}
+\end{equation}
+If the coupling is weak, we may expand the expression for $\omega_1$:
+\[
+\omega_1 = \sqrt{\frac{\kappa}{M}}\sqrt{1+\frac{2\kappa_{12}}{\kappa}} = \sqrt{\frac{\kappa}{M}}\sqrt{1+4\varepsilon}
+\]
+where
+\begin{equation}
+\varepsilon \equiv \frac{\kappa_{12}}{2\kappa} \ll 1
+\tag{12.17}
+\end{equation}
+
+% Source PDF 490
+\origpage{474}%
+The frequency $\omega_1$ now reduces to
+\begin{equation}
+\omega_1 \cong \sqrt{\frac{\kappa}{M}}\,(1+2\varepsilon)
+\tag{12.18}
+\end{equation}
+
+The natural frequency of either oscillator, when the other is held fixed, is
+\begin{equation}
+\omega_0 = \sqrt{\frac{\kappa+\kappa_{12}}{M}} \cong \sqrt{\frac{\kappa}{M}}\,(1+\varepsilon)
+\tag{12.19}
+\end{equation}
+or
+\begin{equation}
+\sqrt{\frac{\kappa}{M}} \cong \omega_0(1-\varepsilon)
+\tag{12.20}
+\end{equation}
+Therefore, the two characteristic frequencies are given approximately by
+\begin{equation}
+\left.\begin{alignedat}{2}
+\omega_1 &\cong \sqrt{\frac{\kappa}{M}}\,(1+2\varepsilon), &\qquad \omega_2 &= \sqrt{\frac{\kappa}{M}}\\
+&\cong \omega_0(1-\varepsilon)(1+2\varepsilon) & &\cong \omega_0(1-\varepsilon)\\
+&\cong \omega_0(1+\varepsilon) & &
+\end{alignedat}\right\}
+\tag{12.21}
+\end{equation}
+
+We can now examine the way a weakly coupled system behaves. If we displace Oscillator 1 a distance $D$ and release it from rest, the initial conditions for the system are
+\begin{equation}
+x_1(0) = D,\quad x_2(0) = 0,\quad \dot{x}_1(0) = 0,\quad \dot{x}_2(0) = 0
+\tag{12.22}
+\end{equation}
+If we substitute these initial conditions into Equation 12.10 for $x_1(t)$ and $x_2(t)$, we find the amplitudes to be
+\begin{equation}
+B_1^+ = B_1^- = B_2^+ = B_2^- = \frac{D}{4}
+\tag{12.23}
+\end{equation}
+Then, $x_1(t)$ becomes
+\begin{equation}
+\begin{aligned}
+x_1(t) &= \frac{D}{4}\bigl[(e^{i\omega_1t}+e^{-i\omega_1t}) + (e^{i\omega_2t}+e^{-i\omega_2t})\bigr]\\
+&= \frac{D}{2}(\cos\omega_1t+\cos\omega_2t)\\
+&= D\cos\left(\frac{\omega_1+\omega_2}{2}\,t\right)\cos\left(\frac{\omega_1-\omega_2}{2}\,t\right)
+\end{aligned}
+\tag{12.24}
+\end{equation}
+But, according to Equation 12.21,
+\begin{equation}
+\frac{\omega_1+\omega_2}{2} = \omega_0;\qquad \frac{\omega_1-\omega_2}{2} = \varepsilon\omega_0
+\tag{12.25}
+\end{equation}
+Therefore,\fn{Note that in this fortuitous case, $x_1$ and $x_2$ were always real, so the real part did not have to be expressly taken in the final step as outlined after Equation 12.2.}
+\begin{equation}
+x_1(t) = (D\cos\varepsilon\omega_0t)\cos\omega_0t
+\tag{12.26a}
+\end{equation}
+
+% Source PDF 491
+\origpage{475}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-04}
+  \figcaption{12-4}{The solutions for $x_1(t)$ and $x_2(t)$ have a high frequency component ($\omega_0$) that oscillates inside a slowly varying component ($\varepsilon\omega_0$). Energy is transferred back and forth between the two oscillators.}
+\end{figure}
+
+\noindent Similarly,
+\begin{equation}
+x_2(t) = (D\sin\varepsilon\omega_0t)\sin\omega_0t
+\tag{12.26b}
+\end{equation}
+
+Because $\varepsilon$ is small, the quantities $D\cos\varepsilon\omega_0t$ and $D\sin\varepsilon\omega_0t$ vary slowly with time. Therefore, $x_1(t)$ and $x_2(t)$ are essentially sinusoidal functions with slowly varying amplitudes. Although only $x_1$ is initially different from zero, as time increases the amplitude of $x_1$ decreases slowly with time, and the amplitude of $x_2$ increases slowly from zero. Hence, energy is transferred from the first oscillator to the second. When $t=\pi/2\varepsilon\omega_0$, then $D\cos\varepsilon\omega_0t=0$, and all the energy has been transferred. As time increases further, energy is transferred back to the first oscillator. This is the familiar phenomenon of \emph{beats} and is illustrated in Figure~12-4. (In the case illustrated, $\varepsilon=0.08$.)
+
+\section{General Problem of Coupled Oscillations}
+
+In the preceding sections, we found that the effect of coupling in a simple system with two degrees of freedom produced two characteristic frequencies and two modes of oscillation. We now turn our attention to the general problem of coupled oscillations. Let us consider a conservative system described in terms of a set of generalized coordinates $q_k$ and the time $t$. If the system has $n$ degrees of freedom, then $k=1,2,\dots,n$. We specify that a configuration of stable equilibrium exists for the system and that at equilibrium the generalized coordinates have values $q_{k0}$. In such a configuration, Lagrange's equations are satisfied by
+\[
+q_k = q_{k0},\qquad \dot{q}_k = 0,\qquad \ddot{q}_k = 0,\qquad k = 1,2,\dots,n
+\]
+% Source PDF 492
+\origpage{476}%
+Every nonzero term of the form $(d/dt)(\partial L/\partial\dot{q}_k)$ must contain at least either $\dot{q}_k$ or $\ddot{q}_k$, so all such terms vanish at equilibrium. From Lagrange's equation, we therefore have
+\begin{equation}
+\left.\frac{\partial L}{\partial q_k}\right|_0 = \left.\frac{\partial T}{\partial q_k}\right|_0 - \left.\frac{\partial U}{\partial q_k}\right|_0 = 0
+\tag{12.27}
+\end{equation}
+where the subscript 0 designates that the quantity is evaluated at equilibrium.
+
+We assume that the equations connecting the generalized coordinates and the rectangular coordinates do not explicitly contain the time; that is, we have
+\[
+x_{\alpha,i} = x_{\alpha,i}(q_j)\quad\text{or}\quad q_j = q_j(x_{\alpha,i})
+\]
+The kinetic energy is thus a homogeneous quadratic function of the generalized velocities (see Equation 7.121):
+\begin{equation}
+T = \frac{1}{2}\sum_{j,k} m_{jk}\dot{q}_j\dot{q}_k
+\tag{12.28}
+\end{equation}
+Therefore, in general,
+\begin{equation}
+\left.\frac{\partial T}{\partial q_k}\right|_0 = 0,\quad k = 1,2,\dots,n
+\tag{12.29}
+\end{equation}
+and hence, from Equation 12.27, we have
+\begin{equation}
+\left.\frac{\partial U}{\partial q_k}\right|_0 = 0,\quad k = 1,2,\dots,n
+\tag{12.30}
+\end{equation}
+
+We may further specify that the generalized coordinates $q_k$ be measured from the equilibrium positions; that is, we choose $q_{k0}=0$. (If we originally had chosen a set of coordinates $q_k'$ such that $q_{k0}'\neq0$, we could always effect a simple linear transformation of the form $q_k=q_k'+\alpha_k$ such that $q_{k0}=0$.)
+
+The expansion of the potential energy in a Taylor series about the equilibrium configuration yields
+\begin{equation}
+U(q_1,q_2,\dots,q_n) = U_0 + \sum_k\left.\frac{\partial U}{\partial q_k}\right|_0 q_k + \frac{1}{2}\sum_{j,k}\left.\frac{\partial^2U}{\partial q_j\,\partial q_k}\right|_0 q_jq_k + \cdots
+\tag{12.31}
+\end{equation}
+The second term in the expansion vanishes in view of Equation 12.30, and---without loss of generality---we may choose to measure $U$ in such a way that $U_0\equiv0$. Then, if we restrict the motion of the generalized coordinates to be small, we may neglect all terms in the expansion containing products of the $q_k$ of degree higher than second. This is equivalent to restricting our attention to simple harmonic oscillations, in which case only terms quadratic in the coordinates appear. Thus,
+\begin{equation}
+U = \frac{1}{2}\sum_{j,k}A_{jk}q_jq_k
+\tag{12.32}
+\end{equation}
+where we define
+\begin{equation}
+A_{jk} \equiv \left.\frac{\partial^2U}{\partial q_j\,\partial q_k}\right|_0
+\tag{12.33}
+\end{equation}
+% Source PDF 493
+\origpage{477}%
+Because the order of differentiation is immaterial (if $U$ has continuous second partial derivatives), the quantity $A_{jk}$ is symmetrical; that is, $A_{jk}=A_{kj}$.
+
+We have specified that the motion of the system is to take place in the vicinity of the equilibrium configuration, and we have shown (Equation 12.30) that $U$ must have a minimum value when the system is in this configuration. Because we have chosen $U=0$ at equilibrium, we must have, in general, $U\geq0$. It should be clear that we must also have $T\geq0$.\fn{That is, both $U$ and $T$ are \emph{positive definite} quantities, in that they are always positive unless the coordinates (in the case of $U$) or the velocities (in the case of $T$) are zero, in which case they vanish.}
+
+Equations 12.28 and 12.32 are of a similar form:
+\begin{equation}
+\boxed{\begin{aligned}
+T &= \frac{1}{2}\sum_{j,k}m_{jk}\dot{q}_j\dot{q}_k\\
+U &= \frac{1}{2}\sum_{j,k}A_{jk}q_jq_k
+\end{aligned}}
+\tag{12.34}
+\end{equation}
+The quantities $A_{jk}$ are just numbers (see Equation 12.33); but the $m_{jk}$ may be functions of the coordinates (see Equation 7.119):
+\[
+m_{jk} = \sum_\alpha m_\alpha\sum_i\frac{\partial x_{\alpha,i}}{\partial q_j}\,\frac{\partial x_{\alpha,i}}{\partial q_k}
+\]
+
+We can expand the $m_{jk}$ about the equilibrium position with the result
+\begin{equation}
+m_{jk}(q_1,q_2,\dots,q_n) = m_{jk}(q_{l0}) + \sum_l\left.\frac{\partial m_{jk}}{\partial q_l}\right|_0 q_l + \cdots
+\tag{12.35}
+\end{equation}
+We wish to retain only the first nonvanishing term in this expansion; but, unlike the expansion of the potential energy (Equation 12.31), we cannot choose the constant term $m_{jk}(q_{l0})$ to be zero, so this leading term becomes the constant value of $m_{jk}$ in this approximation. This is the same order of approximation as that used for $U$, because the next higher order term in $T$ would involve the cubic quantity $\dot{q}_j\dot{q}_kq_l$ and the next higher order term in $U$ would contain $q_jq_kq_l$. In the small oscillation approximation, $T$ should be treated similarly to $U$, and just like $U$ is normally expanded to order $q^2$, one needs to expand $T$ to order $\dot{q}^2$, and $m_{jk}$ is evaluated at equilibrium. Thus, in Equation 12.34, the $m_{jk}$ and the $A_{jk}$ are $n\times n$ arrays of \emph{numbers} specifying the way the motions of the various coordinates are coupled. For example, if $m_{rs}\neq0$ for $r\neq s$, then the kinetic energy contains a term proportional to $\dot{q}_r\dot{q}_s$, and a coupling exists between the $r$th and $s$th coordinate. If, however, $m_{jk}$ is \emph{diagonal,} so that\fn{If a diagonal element of $m_{jk}$ (say, $m_{rr}$) vanishes, then the problem can be reduced to one of $n-1$ degrees of freedom.} $m_{jk}\neq0$ for $j=k$ but vanishes otherwise, then the kinetic energy is of the form
+\[
+T = \frac{1}{2}\sum_r m_r\dot{q}_r^2
+\]
+% Source PDF 494
+\origpage{478}%
+where $m_{rr}$ has been abbreviated to $m_r$. Thus, the kinetic energy is a simple sum of the kinetic energies associated with the various coordinates. As we see below, if, in addition, $A_{jk}$ is diagonal so that $U$ is also a simple sum of individual potential energies, then each coordinate behaves in an uncomplicated manner, undergoing oscillations with a single, well-defined frequency. The problem is therefore to find a coordinate transformation that simultaneously diagonalizes both $m_{jk}$ and $A_{jk}$ and thereby renders the system describable in the simplest possible terms. Such coordinates are the \emph{normal coordinates.}
+
+The equations of motion of the system with kinetic and potential energies given by Equation 12.34 are obtained from Lagrange's equation
+\[
+\frac{\partial L}{\partial q_k} - \frac{d}{dt}\frac{\partial L}{\partial\dot{q}_k} = 0
+\]
+But because $T$ is a function only of the generalized velocities and $U$ is a function only of the generalized coordinates, Lagrange's equation for the $k$th coordinate becomes
+\begin{equation}
+\frac{\partial U}{\partial q_k} + \frac{d}{dt}\frac{\partial T}{\partial\dot{q}_k} = 0
+\tag{12.36}
+\end{equation}
+From Equations 12.34, we evaluate the derivatives:
+\begin{equation}
+\left.\begin{aligned}
+\frac{\partial U}{\partial q_k} &= \sum_j A_{jk}q_j\\
+\frac{\partial T}{\partial\dot{q}_k} &= \sum_j m_{jk}\dot{q}_j
+\end{aligned}\right\}
+\tag{12.37}
+\end{equation}
+The equations of motion then become
+\begin{equation}
+\boxed{\sum_j(A_{jk}q_j + m_{jk}\ddot{q}_j) = 0}
+\tag{12.38}
+\end{equation}
+This is a set of $n$ second-order linear homogeneous differential equations with constant coefficients. Because we are dealing with an oscillatory system, we expect a solution of the form
+\begin{equation}
+q_j(t) = a_je^{i(\omega t-\delta)}
+\tag{12.39}
+\end{equation}
+where the $a_j$ are real amplitudes and where the phase $\delta$ has been included to give the two arbitrary constants ($a_j$ and $\delta$) required by the second-order nature of each of the differential equations.\fn{This is entirely equivalent to our previous procedure of writing $x(t)=B\exp(i\omega t)$ (see Equations 12.2) with $B$ allowed to be complex. In Equations 12.9, we exhibited the requisite arbitrary constants as real amplitudes by using $\exp(i\omega t)$ and $\exp(-i\omega t)$ rather than by incorporating a phase factor as in Equation 12.39.} (Only the real part of the right-hand side is to be considered.) The frequency $\omega$ and the phase $\delta$ are to be determined by the equations of motion. If $\omega$ is a real quantity, then the solution (Equation 12.39) represents oscillatory motion. That $\omega$ is indeed real may be seen by the following physical argument. Suppose that $\omega$ contains an imaginary part $i\omega_i$ (in which $\omega_i$ is real). This produces terms of the form $e^{\omega_it}$ and $e^{-\omega_it}$ in the expression
+% Source PDF 495
+\origpage{479}%
+of $q_j$. Thus, when the total energy of the system is computed, $T+U$ contains factors that increase or decrease monotonically with the time. But this violates the assumption that we are dealing with a conservative system: therefore, the frequency $\omega$ must be a real quantity.
+
+With a solution of the form given by Equation 12.39, the equations of motion become
+\begin{equation}
+\boxed{\sum_j (A_{jk} - \omega^2 m_{jk})\,a_j = 0}
+\tag{12.40}
+\end{equation}
+where the common factor $\exp[i(\omega t - \delta)]$ has been canceled. This is a set of $n$ linear, homogeneous, \emph{algebraic} equations that the $a_j$ must satisfy. For a nontrivial solution to exist, the determinant of the coefficients must vanish:
+\begin{equation}
+\lvert A_{jk} - \omega^2 m_{jk}\rvert = 0
+\tag{12.41}
+\end{equation}
+To be more explicit, this is an $n\times n$ determinant of the form
+\begin{equation}
+\begin{vmatrix}
+A_{11} - \omega^2 m_{11} & A_{12} - \omega^2 m_{12} & A_{13} - \omega^2 m_{13}\cdots \\
+A_{12} - \omega^2 m_{12} & A_{22} - \omega^2 m_{22} & A_{23} - \omega^2 m_{23}\cdots \\
+A_{13} - \omega^2 m_{13} & A_{23} - \omega^2 m_{23} & A_{33} - \omega^2 m_{33}\cdots \\
+\vdots & \vdots & \vdots
+\end{vmatrix} = 0
+\tag{12.42}
+\end{equation}
+where the symmetry of the $A_{jk}$ and $m_{jk}$ has been explicitly included.
+
+The equation represented by this determinant is called the \textbf{characteristic equation} or \textbf{secular equation} of the system and is an equation of degree $n$ in $\omega^2$. There are, in general, $n$ roots we may label $\omega_r^2$. The $\omega_r$ are called the \textbf{characteristic frequencies} or \textbf{eigenfrequencies} of the system. (In some situations, two or more of the $\omega_r$ can be equal; this is the phenomenon of \textbf{degeneracy} and is discussed later.) Just as in the procedure for determining the directions of the principal axes for a rigid body, each of the roots of the characteristic equation may be substituted into Equation 12.40 to determine the ratios $a_1{:}a_2{:}a_3{:}\cdots{:}a_n$ for each value of $\omega_r$. Because there are $n$ values of $\omega_r$, we can construct $n$ sets of ratios of the $a_j$. Each of the sets defines the components of the $n$-dimensional vector $\vect{a}_r$, called an \textbf{eigenvector} of the system. Thus $\vect{a}_r$ is the eigenvector associated with the eigenfrequency $\omega_r$. We designate by $a_{jr}$ the $j$th component of the $r$th eigenvector.
+
+Because the principle of superposition applies for the differential equation (Equation 12.38), we must write the general solution for $q_j$ as a linear combination of the solutions for each of the $n$ values of $r$:
+\begin{equation}
+q_j(t) = \sum_r a_{jr}\,e^{i(\omega_r t - \delta_r)}
+\tag{12.43}
+\end{equation}
+Because it is only the \emph{real} part of $q_j(t)$ that is physically meaningful, we actually have\fn{Notice here, unlike the example of weak coupling described in Section 12.3 (Equation 12.26), the real part of $q_j(t)$ has to be explicitly taken so that the $q_j(t)$ in Equation 12.44 is not the same as the $q_j(t)$ in Equation 12.43. But here and elsewhere, because of their close relationship, we use the same symbol (e.g., $q_j(t)$) for convenience.}
+\begin{equation}
+q_j(t) = \operatorname{Re}\sum_r a_{jr}\,e^{i(\omega_r t - \delta_r)} = \sum_r a_{jr}\cos(\omega_r t - \delta_r)
+\tag{12.44}
+\end{equation}
+% Source PDF 496
+\origpage{480}%
+The motion of the coordinate $q_j$ is therefore compounded of motions with each of the $n$ values of the frequencies $\omega_r$. The $q_j$ evidently are not the normal coordinates that simplify the problem. We continue the search for normal coordinates in Section~12.6.
+
+\begin{example}{12.1}
+Find the characteristic frequencies for the case of the two masses connected by springs of Section 12.2 by means of the general formalism just developed.
+\solution
+The situation is that shown in Figure~12-1. The potential energy of the system is
+\begin{equation}
+\begin{aligned}
+U &= \frac{1}{2}\kappa x_1^2 + \frac{1}{2}\kappa_{12}(x_2 - x_1)^2 + \frac{1}{2}\kappa x_2^2 \\
+&= \frac{1}{2}(\kappa + \kappa_{12})x_1^2 + \frac{1}{2}(\kappa + \kappa_{12})x_2^2 - \kappa_{12}x_1x_2
+\end{aligned}
+\tag{12.45}
+\end{equation}
+The term proportional to $x_1x_2$ is the factor that expresses the coupling in the system. Calculating the $A_{jk}$, we find
+\begin{equation}
+\left.\begin{aligned}
+A_{11} &= \left.\frac{\partial^2 U}{\partial x_1^2}\right|_0 = \kappa + \kappa_{12} \\[4pt]
+A_{12} &= \left.\frac{\partial^2 U}{\partial x_1\,\partial x_2}\right|_0 = -\kappa_{12} = A_{21} \\[4pt]
+A_{22} &= \left.\frac{\partial^2 U}{\partial x_2^2}\right|_0 = \kappa + \kappa_{12}
+\end{aligned}\right\}
+\tag{12.46}
+\end{equation}
+The kinetic energy of the system is
+\begin{equation}
+T = \frac{1}{2}M\dot{x}_1^2 + \frac{1}{2}M\dot{x}_2^2
+\tag{12.47}
+\end{equation}
+According to Equation 12.28,
+\begin{equation}
+T = \frac{1}{2}\sum_{j,k} m_{jk}\dot{x}_j\dot{x}_k
+\tag{12.48}
+\end{equation}
+Identifying terms between these two expressions for $T$, we find
+\begin{equation}
+\left.\begin{aligned}
+m_{11} &= m_{22} = M \\
+m_{12} &= m_{21} = 0
+\end{aligned}\right\}
+\tag{12.49}
+\end{equation}
+Thus, the secular determinant (Equation 12.42) becomes
+\begin{equation}
+\begin{vmatrix}
+\kappa + \kappa_{12} - M\omega^2 & -\kappa_{12} \\
+-\kappa_{12} & \kappa + \kappa_{12} - M\omega^2
+\end{vmatrix} = 0
+\tag{12.50}
+\end{equation}
+% Source PDF 497
+\origpage{481}%
+This is exactly Equation 12.5, so the solutions are the same (see Equations 12.7 and 12.8) as before:
+\[
+\omega = \sqrt{\frac{\kappa + \kappa_{12} \pm \kappa_{12}}{M}}
+\]
+The eigenfrequencies are
+\[
+\omega_1 = \sqrt{\frac{\kappa + 2\kappa_{12}}{M}}, \qquad \omega_2 = \sqrt{\frac{\kappa}{M}}
+\]
+The results of the two procedures are identical.
+\end{example}
+
+\section[Orthogonality of the Eigenvectors (Optional)]{Orthogonality of the Eigenvectors (Optional)\fn{Section 12.5 may be omitted without losing physical understanding. This highly mathematical section is included for completeness. The method used here is a generalization of the steps used in Section 11.6 for the inertia tensor.}}
+
+We now wish to show that the eigenvectors $\vect{a}_r$ form an orthonormal set. Rewriting Equation 12.40 for the $s$th root of the secular equation, we have
+\begin{equation}
+\omega_s^2 \sum_k m_{jk}a_{ks} = \sum_k A_{jk}a_{ks}
+\tag{12.51}
+\end{equation}
+Next, we write a comparable equation for the $r$th root by substituting $r$ for $s$ and interchanging $j$ and $k$:
+\begin{equation}
+\omega_r^2 \sum_j m_{jk}a_{jr} = \sum_j A_{jk}a_{jr}
+\tag{12.52}
+\end{equation}
+where we have used the symmetry of the $m_{jk}$ and $A_{jk}$. We now multiply Equation 12.51 by $a_{jr}$ and sum over $j$ and also multiply Equation 12.52 by $a_{ks}$ and sum over $k$:
+\begin{equation}
+\left.\begin{aligned}
+\omega_s^2 \sum_{j,k} m_{jk}a_{jr}a_{ks} &= \sum_{j,k} A_{jk}a_{jr}a_{ks} \\
+\omega_r^2 \sum_{j,k} m_{jk}a_{jr}a_{ks} &= \sum_{j,k} A_{jk}a_{jr}a_{ks}
+\end{aligned}\right\}
+\tag{12.53}
+\end{equation}
+The right-hand sides of Equations 12.53 are now equal, so subtracting the first of these equations from the second, we have
+\begin{equation}
+(\omega_r^2 - \omega_s^2)\sum_{j,k} m_{jk}a_{jr}a_{ks} = 0
+\tag{12.54}
+\end{equation}
+
+We now examine the two possibilities $r = s$ and $r \neq s$. For $r\neq s$, the term $(\omega_r^2 - \omega_s^2)$ is, in general, different from zero. (The case of degeneracy, or multiple roots, is discussed later.) Therefore the sum must vanish identically:
+\begin{equation}
+\sum_{j,k} m_{jk}a_{jr}a_{ks} = 0, \qquad r\neq s
+\tag{12.55}
+\end{equation}
+% Source PDF 498
+\origpage{482}%
+For the case $r = s$, the term $(\omega_r^2 - \omega_s^2)$ vanishes and the sum is indeterminate. The sum, however, cannot vanish identically. To show this, we write the kinetic energy for the system and substitute the expressions for $\dot{q}_j$ and $\dot{q}_k$ from Equation 12.44:
+\begin{align*}
+T &= \frac{1}{2}\sum_{j,k} m_{jk}\dot{q}_j\dot{q}_k \\
+&= \frac{1}{2}\sum_{j,k} m_{jk}\left[\sum_r \omega_r a_{jr}\sin(\omega_r t - \delta_r)\right]\left[\sum_s \omega_s a_{ks}\sin(\omega_s t - \delta_s)\right] \\
+&= \frac{1}{2}\sum_{r,s}\omega_r\omega_s\sin(\omega_r t - \delta_r)\sin(\omega_s t - \delta_s)\sum_{j,k} m_{jk}a_{jr}a_{ks}
+\end{align*}
+Thus, for $r = s$, the kinetic energy becomes
+\begin{equation}
+T = \frac{1}{2}\sum_r \omega_r^2\sin^2(\omega_r t - \delta_r)\sum_{j,k} m_{jk}a_{jr}a_{kr}
+\tag{12.56}
+\end{equation}
+We note first that
+\[
+\omega_r^2\sin^2(\omega_r t - \delta_r) \geq 0
+\]
+We also know that $T$ is positive and can become zero only if all the velocities vanish identically. Therefore,
+\[
+\sum_{j,k} m_{jk}a_{jr}a_{kr} \geq 0
+\]
+Thus, the sum is, in general, positive and can vanish only in the trivial instance that the system is not in motion---that is, that the velocities vanish identically and $T\equiv 0$.
+
+We previously remarked that only the ratios of the $a_{jr}$ are determined when the $\omega_r$ are substituted into Equation 12.40. We now remove this indeterminacy by imposing an additional condition on the $a_{jr}$. We require that
+\begin{equation}
+\sum_{j,k} m_{jk}a_{jr}a_{kr} = 1
+\tag{12.57}
+\end{equation}
+The $a_{jr}$ are then said to be \emph{normalized.} Combining Equations 12.55 and 12.57, we may write
+\begin{equation}
+\boxed{\sum_{j,k} m_{kj}a_{jr}a_{ks} = \delta_{rs}}
+\tag{12.58}
+\end{equation}
+Because $a_{jr}$ is the $j$th component of the $r$th eigenvector, we represent $\vect{a}_r$ by
+\begin{equation}
+\vect{a}_r = \sum_j a_{jr}\vect{e}_j
+\tag{12.59}
+\end{equation}
+The vectors $\vect{a}_r$ defined in this way constitute an \textbf{orthonormal} set; that is, they are \emph{orthogonal} according to the result given by Equation 12.55, and they have been \emph{normalized} by setting the sum in Equation 12.57 equal to unity.
+
+All the preceding discussion bears a striking resemblance to the procedure given in Chapter 11 for determining the principal moments of inertia and the principal axes for a rigid body. Indeed, the problems are mathematically identical, except that we are now dealing with a system with $n$ degrees of freedom.
+% Source PDF 499
+\origpage{483}%
+The quantities $m_{jk}$ and $A_{jk}$ are actually tensor elements, because $m$ and $A$ are two-dimensional arrays that relate different physical quantities,\fn{See the discussion in Section 11.7 concerning the mathematical definition of a tensor.} and as such, we write them as $\{\mat{m}\}$ and $\{\mat{A}\}$. The secular equation for determining the eigenfrequencies is the same as that for obtaining the principal moments of inertia, and the eigenvectors $\vect{a}_r$ correspond to the principal axes. Indeed, the proof of the orthogonality of the eigenvectors is merely a generalization of the proof given in Section 11.6 of the orthogonality of the principal axes. Although we have made a physical argument regarding the reality of the eigenfrequencies, we could carry out a mathematical proof using the same procedure used to show that the principal moments of inertia are real.
+
+\section{Normal Coordinates}
+
+As we have seen (Equation 12.43), the general solution for the motion of the coordinate $q_j$ must be a sum over terms, each of which depends on an individual eigenfrequency. In the previous section, we showed that the vectors $\vect{a}_r$ are orthogonal (Equation 12.55) and, as a matter of convenience, we even normalized their components $a_{jr}$ (Equation 12.57) to arrive at Equation 12.58; that is, we have removed all ambiguity in the solution for the $q_j$, so it is no longer possible to specify an arbitrary displacement for a particle. Because such a restriction is not physically meaningful, we must introduce a constant scale factor $\alpha_r$ (which depends on the initial conditions of the problem) to account for the loss of generality introduced by the arbitrary normalization. Thus,
+\begin{equation}
+q_j(t) = \sum_r \alpha_r a_{jr}\,e^{i(\omega_r t - \delta_r)}
+\tag{12.60}
+\end{equation}
+To simplify the notation, we write
+\begin{equation}
+q_j(t) = \sum_r \beta_r a_{jr}\,e^{i\omega_r t}
+\tag{12.61}
+\end{equation}
+where the quantities $\beta_r$ are new scale factors\fn{There is a certain advantage in normalizing the $a_{jr}$ to unity and introducing the scale factors $\alpha_r$ and $\beta_r$ rather than leaving the normalization unspecified. The $a_{jr}$ are then independent of the initial conditions, and a simple orthonormality equation results.} (now complex) that incorporate the phases of $\delta_r$.
+
+We now define a quantity $\eta_r$,
+\begin{equation}
+\boxed{\eta_r(t) \equiv \beta_r e^{i\omega_r t}}
+\tag{12.62}
+\end{equation}
+so that
+\begin{equation}
+\boxed{q_j(t) = \sum_r a_{jr}\eta_r(t)}
+\tag{12.63}
+\end{equation}
+The $\eta_r$, by definition, are quantities that undergo oscillation at only one frequency. They may be considered as new coordinates, called \emph{normal coordinates,} for the system. The $\eta_r$ satisfy equations of the form
+\begin{equation}
+\ddot{\eta}_r + \omega_r^2\eta_r = 0
+\tag{12.64}
+\end{equation}
+% Source PDF 500
+\origpage{484}%
+There are $n$ independent such equations, so the equations of motion expressed in normal coordinates become completely separable.
+
+\begin{example}{12.2}
+Derive Equation 12.64 directly by using Lagrange's equations of motion.
+\solution
+We note that from Equation 12.63
+\[
+\dot{q}_j = \sum_j a_{jr}\dot{\eta}_r
+\]
+and from Equation 12.34 we have, for the kinetic energy,
+\begin{align*}
+T &= \frac{1}{2}\sum_{j,k} m_{jk}\dot{q}_j\dot{q}_k \\
+&= \frac{1}{2}\sum_{j,k} m_{jk}\left(\sum_r a_{jr}\dot{\eta}_r\right)\left(\sum_s a_{ks}\dot{\eta}_s\right) \\
+&= \frac{1}{2}\sum_{r,s}\left(\sum_{j,k} m_{jk}a_{jr}a_{ks}\right)\dot{\eta}_r\dot{\eta}_s
+\end{align*}
+The sum in the parentheses is just $\delta_{rs}$, according to the orthonormality condition (Equation 12.58). Therefore,
+\begin{equation}
+T = \frac{1}{2}\sum_{r,s}\dot{\eta}_r\dot{\eta}_s\delta_{rs} = \frac{1}{2}\sum_r \dot{\eta}_r^2
+\tag{12.65}
+\end{equation}
+
+Similarly, from Equations 12.34 we have for the potential energy,
+\begin{align*}
+U &= \frac{1}{2}\sum_{j,k} A_{jk}q_jq_k \\
+&= \frac{1}{2}\sum_{r,s}\left(\sum_{j,k} A_{jk}a_{jr}a_{ks}\right)\eta_r\eta_s
+\end{align*}
+The first equation in Equation 12.53 is
+\begin{align*}
+\sum_{j,k} A_{jk}a_{jr}a_{ks} &= \omega_s^2\sum_{j,k} m_{jk}a_{jr}a_{ks} \\
+&= \omega_s^2\delta_{rs}
+\end{align*}
+so the potential energy becomes
+\begin{equation}
+U = \frac{1}{2}\sum_{r,s}\omega_s^2\eta_r\eta_s\delta_{rs} = \frac{1}{2}\sum_r \omega_r^2\eta_r^2
+\tag{12.66}
+\end{equation}
+Using Equations 12.65 and 12.66, the Lagrangian is
+\begin{equation}
+L = \frac{1}{2}\sum_r(\dot{\eta}_r^2 - \omega_r^2\eta_r^2)
+\tag{12.67}
+\end{equation}
+% Source PDF 501
+\origpage{485}%
+and Lagrange's equations are
+\[
+\frac{\partial L}{\partial \eta_r} - \frac{d}{dt}\frac{\partial L}{\partial \dot{\eta}_r} = 0
+\]
+or
+\[
+\ddot{\eta}_r + \omega_r^2\eta_r = 0
+\]
+as found in Equation 12.64.
+
+Thus, when the configuration of a system is expressed in normal coordinates, both the potential and kinetic energies become simultaneously diagonal. Because it is the off-diagonal elements of $\{\mat{m}\}$ and $\{\mat{A}\}$ that give rise to the coupling of the particles' motions, it should be evident that a choice of coordinates that renders these tensors diagonal uncouples the coordinates and makes the problem completely separable into the independent motions of the normal coordinates, each with its particular normal frequency.\fn{The German mathematician Karl Weierstrass (1815--1897) showed in 1858 that the motion of a dynamical system can always be expressed in terms of normal coordinates.}
+\end{example}
+
+The foregoing has been a mathematical description of the methods used to determine the characteristic frequencies $\omega_r$ and to describe the coordinates $\eta_r$ of the normal mode motion. The actual application of the method can be summarized by several statements:
+\begin{enumerate}
+\item Choose generalized coordinates and find $T$ and $U$ in the normal Lagrangian method. This corresponds to using Equations 12.34.
+\item Represent $A_{jk}$ and $m_{jk}$ as tensors in $n\times n$ arrays, and use Equation 12.42 to determine the $n$ values of eigenfrequencies $\omega_r$.
+\item For each value of $\omega_r$, determine the ratios $a_{1r}{:}\,a_{2r}{:}\,a_{3r}{:}\cdots{:}\,a_{nr}$ by substituting into Equation 12.40:
+\begin{equation}
+\sum_j (A_{jk} - \omega_r^2 m_{jk})\,a_{jr} = 0
+\tag{12.68}
+\end{equation}
+\item If needed, determine the scale factors $\beta_r$ (Equation 12.60) from the initial conditions.
+\item Determine the normal coordinates $\eta_r$ by appropriate linear combinations of the $q_j$ coordinates that display oscillations at the single eigenfrequency $\omega_r$. The description of motion for this single normal coordinate $\eta_r$ is called a normal mode. The general motion (Equation 12.63) of the system is a complicated superposition of the normal modes.
+
+We now apply these steps in several examples.
+\end{enumerate}
+
+\begin{example}{12.3}
+Determine the eigenfrequencies, eigenvectors, and normal coordinates of the mass--spring example in Section 12.2 by using the procedure just described. Assume $\kappa_{12}\approx\kappa$.
+% Source PDF 502
+\origpage{486}%
+\solution
+The eigenfrequencies were determined in Example 12.1, where we found $T$ and $U$ (step 1). We can find the components for $A_{jk}$ directly from Equation 12.46 or by inspection from Equation 12.45, making sure $A_{jk}$ is symmetrical.
+\begin{equation}
+\{\mat{A}\} = \left\{\begin{matrix}
+\kappa + \kappa_{12} & -\kappa_{12} \\
+-\kappa_{12} & \kappa + \kappa_{12}
+\end{matrix}\right\}
+\tag{12.69}
+\end{equation}
+The array $m_{jk}$ can easily be determined from Equation 12.47:
+\begin{equation}
+\{\mat{m}\} = \left\{\begin{matrix}
+M & 0 \\
+0 & M
+\end{matrix}\right\}
+\tag{12.70}
+\end{equation}
+We use Equation 12.42 to determine the eigenfrequencies $\omega_r$.
+\[
+\begin{vmatrix}
+\kappa + \kappa_{12} - M\omega^2 & -\kappa_{12} \\
+-\kappa_{12} & \kappa + \kappa_{12} - M\omega^2
+\end{vmatrix} = 0
+\]
+which is identical to Equation 12.50 with the results of Equation 12.8 for $\omega_1$ and $\omega_2$.
+
+We use Equation 12.68 to determine the eigenvector components $a_{jr}$. We have two equations for each value of $r$, but because we can determine only the ratios $a_{1r}/a_{2r}$, one equation for each $r$ is sufficient. For $r = 1$, $k = 1$, we have
+\begin{equation}
+(A_{11} - \omega_1^2 m_{11})\,a_{11} + (A_{21} - \omega_1^2 m_{21})\,a_{21} = 0
+\tag{12.71}
+\end{equation}
+or, inserting the values for $A_{11}$, $A_{21}$, $\omega_1^2$, and $m_{11}$, and using the simplification that $\kappa_{12}\approx\kappa$,
+\[
+\left(2\kappa - \frac{3\kappa}{M}\cdot M\right)a_{11} - \kappa a_{21} = 0
+\]
+with the result
+\begin{equation}
+a_{11} = -a_{21}
+\tag{12.72}
+\end{equation}
+For $r = 2$, $k = 1$, we have
+\[
+\left(2\kappa - \frac{\kappa}{M}\cdot M\right)a_{12} - \kappa a_{22} = 0
+\]
+with the result
+\begin{equation}
+a_{12} = a_{22}
+\tag{12.73}
+\end{equation}
+The general motion (Equation 12.63) becomes
+\begin{equation}
+\left.\begin{aligned}
+x_1 &= a_{11}\eta_1 + a_{12}\eta_2 \\
+x_2 &= a_{21}\eta_1 + a_{22}\eta_2
+\end{aligned}\right\}
+\tag{12.74}
+\end{equation}
+Using Equations 12.72 and 12.73, this becomes
+\begin{equation}
+\left.\begin{aligned}
+x_1 &= a_{11}\eta_1 + a_{22}\eta_2 \\
+x_2 &= -a_{11}\eta_1 + a_{22}\eta_2
+\end{aligned}\right\}
+\tag{12.75}
+\end{equation}
+% Source PDF 503
+\origpage{487}%
+Adding $x_1$ and $x_2$ gives
+\begin{equation}
+\eta_2 = \frac{1}{2a_{22}}(x_1 + x_2)
+\tag{12.76}
+\end{equation}
+Subtracting $x_2$ from $x_1$ gives
+\begin{equation}
+\eta_1 = \frac{1}{2a_{11}}(x_1 - x_2)
+\tag{12.77}
+\end{equation}
+
+The normal coordinate $\eta_2$ can be determined by finding the conditions when the other normal coordinate $\eta_1$ remains equal to zero. From Equation 12.77, $\eta_1 = 0$ when $x_1 = x_2$. Thus, for normal mode $2(\eta_2)$, the two masses oscillate \emph{in phase} (the symmetrical mode). The distance between the particles is always the same, and they oscillate as if the spring connecting them were a rigid, weightless rod.
+
+Similarly, we can find the conditions for the normal coordinate $\eta_1$ by determining when $\eta_2 = 0(x_2 = -x_1)$. In normal mode 1 $(\eta_1)$, the particles oscillate out of phase (the antisymmetrical mode).
+
+This analysis (summarized in Table 12-1) confirms our previous results (Section 12.2), and the particle motion is as shown in Figure~12-2. Such motions for atoms in molecules are common. Remember that we let $\kappa = \kappa_{12}$ during this example.
+
+We may determine the components of the eigenvectors (Equation 12.59),
+\begin{equation}
+\left.\begin{aligned}
+\omega_1\colon\quad \vect{a}_1 &= a_{11}\vect{e}_1 + a_{21}\vect{e}_2 \\
+\omega_2\colon\quad \vect{a}_2 &= a_{12}\vect{e}_1 + a_{22}\vect{e}_2
+\end{aligned}\right\}
+\tag{12.78}
+\end{equation}
+by using Equations 12.72 and 12.73.
+\begin{equation}
+\left.\begin{aligned}
+\vect{a}_1 &= a_{11}(\vect{e}_1 - \vect{e}_2) \\
+\vect{a}_2 &= a_{22}(\vect{e}_1 + \vect{e}_2)
+\end{aligned}\right\}
+\tag{12.79}
+\end{equation}
+Although normally not required, we may determine the values of $a_{11}$ and $a_{22}$ from the orthonormality condition of Equation 12.58 with the result
+\begin{equation}
+\left.\begin{aligned}
+a_{11} &= -a_{21} = \frac{1}{\sqrt{2M}} \\
+a_{12} &= a_{22} = \frac{1}{\sqrt{2M}}
+\end{aligned}\right\}
+\tag{12.80}
+\end{equation}
+% Source PDF 504
+\origpage{488}%
+In this example, it was not necessary to determine the scale factors $\beta_r$ nor to write down the complete solution, because the initial conditions were not given.
+\end{example}
+
+\begin{table}[htbp]
+  \renewcommand{\tablename}{Table}\renewcommand{\thetable}{12-1}%
+  \caption{Normal Mode Motions}\label{tab:12-1}
+  \centering\small
+  \begin{tabular}{@{}l@{\hspace{3em}}c@{\hspace{3em}}c@{\hspace{3em}}c@{}}
+    \toprule
+    \textbf{Normal} & & \textbf{Particle} & \\
+    \textbf{mode} & \textbf{Eigenfrequency} & \textbf{oscillation} & \textbf{Particle velocities}\\
+    \midrule
+    1 & $\omega_1 = \sqrt{\dfrac{3\kappa}{M}}$ & Out of phase & Equal but opposite\\[10pt]
+    2 & $\omega_2 = \sqrt{\dfrac{\kappa}{M}}$ & In phase & Equal\\[4pt]
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{example}{12.4}
+Determine the eigenfrequencies and describe the normal mode motion for two pendula of equal lengths $b$ and equal masses $m$ connected by a spring of force constant $\kappa$ as shown in Figure~12-5. The spring is unstretched in the equilibrium position.
+\solution
+We choose $\theta_1$ and $\theta_2$ (Figure~12-5) as the generalized coordinates. The potential energy is chosen to be zero in the equilibrium position. The kinetic and potential energies of the system are, for small angles,
+\begin{gather}
+T = \frac{1}{2}m(b\dot{\theta}_1)^2 + \frac{1}{2}m(b\dot{\theta}_2)^2
+\tag{12.81}\\
+U = mgb(1 - \cos\theta_1) + mgb(1 - \cos\theta_2) + \frac{1}{2}\kappa(b\sin\theta_1 - b\sin\theta_2)^2
+\tag{12.82}
+\end{gather}
+Using the small oscillation assumption $\sin\theta\approx\theta$ and $\cos\theta\approx 1 - \theta^2/2$, we can write
+\begin{equation}
+U = \frac{mgb}{2}(\theta_1^2 + \theta_2^2) + \frac{\kappa b^2}{2}(\theta_1 - \theta_2)^2
+\tag{12.83}
+\end{equation}
+The components of $\{\mat{A}\}$ and $\{\mat{m}\}$ are
+\begin{gather}
+\{\mat{m}\} = \left\{\begin{matrix}
+mb^2 & 0 \\
+0 & mb^2
+\end{matrix}\right\}
+\tag{12.84}\\[4pt]
+\{\mat{A}\} = \left\{\begin{matrix}
+mgb + \kappa b^2 & -\kappa b^2 \\
+-\kappa b^2 & mgb + \kappa b^2
+\end{matrix}\right\}
+\tag{12.85}
+\end{gather}
+The determinant needed to find the eigenfrequencies $\omega$ is
+\begin{equation}
+\begin{vmatrix}
+mgb + \kappa b^2 - \omega^2 mb^2 & -\kappa b^2 \\
+-\kappa b^2 & mgb + \kappa b^2 - \omega^2 mb^2
+\end{vmatrix} = 0
+\tag{12.86}
+\end{equation}
+which gives the characteristic equation
+\begin{align*}
+b^2(mg + \kappa b - \omega^2 mb)^2 - (\kappa b^2)^2 &= 0 \\
+(mg + \kappa b - \omega^2 mb)^2 &= (\kappa b)^2
+\end{align*}
+or
+\begin{equation}
+mg + \kappa b - \omega^2 mb = \pm\kappa b
+\tag{12.87}
+\end{equation}
+% Source PDF 505
+\origpage{489}%
+Taking the plus sign, $\omega = \omega_1$,
+\begin{align}
+mg + \kappa b - \omega_1^2 mb &= \kappa b \notag\\
+\omega_1^2 &= \frac{g}{b}
+\tag{12.88}
+\end{align}
+Taking the minus sign in Equation 12.87, $\omega = \omega_2$,
+\begin{align}
+mg + \kappa b - \omega_2^2 mb &= -\kappa b \notag\\
+\omega_2^2 &= \frac{g}{b} + \frac{2\kappa}{m}
+\tag{12.89}
+\end{align}
+Putting the values of $\omega_1$ and $\omega_2$ into Equation 12.40 gives, for $k = 1$,
+\begin{equation}
+(mgb + \kappa b^2 - \omega_r^2 mb^2)\,a_{1r} - \kappa b^2 a_{2r} = 0
+\tag{12.90}
+\end{equation}
+If $r = 1$, then
+\[
+\left(mgb + \kappa b^2 - \frac{g}{b}mb^2\right)a_{11} - \kappa b^2 a_{21} = 0
+\]
+and
+\begin{equation}
+a_{11} = a_{21}
+\tag{12.91}
+\end{equation}
+If $r = 2$, then
+\[
+\left(mgb + \kappa b^2 - \frac{g}{b}mb^2 - \frac{2\kappa}{m}mb^2\right)a_{12} - \kappa b^2 a_{22} = 0
+\]
+and
+\begin{equation}
+a_{12} = -a_{22}
+\tag{12.92}
+\end{equation}
+We write the coordinates $\theta_1$ and $\theta_2$ in terms of the normal coordinates by
+\begin{equation}
+\left.\begin{aligned}
+\theta_1 &= a_{11}\eta_1 + a_{12}\eta_2 \\
+\theta_2 &= a_{21}\eta_1 + a_{22}\eta_2
+\end{aligned}\right\}
+\tag{12.93}
+\end{equation}
+% Source PDF 506
+\origpage{490}%
+Using Equations 12.91 and 12.92, Equations 12.93 become
+\begin{equation}
+\left.\begin{aligned}
+\theta_1 &= a_{11}\eta_1 - a_{22}\eta_2 \\
+\theta_2 &= a_{11}\eta_1 + a_{22}\eta_2
+\end{aligned}\right\}
+\tag{12.94}
+\end{equation}
+The normal modes are easily determined, by adding and subtracting $\theta_1$ and $\theta_2$, to be
+\begin{equation}
+\left.\begin{aligned}
+\eta_1 &= \frac{1}{2a_{11}}(\theta_1 + \theta_2) \\
+\eta_2 &= \frac{1}{2a_{22}}(\theta_2 - \theta_1)
+\end{aligned}\right\}
+\tag{12.95}
+\end{equation}
+Because normal coordinate $\eta_1$ occurs when $\eta_2 = 0$, then $\theta_2 = \theta_1$ for normal mode 1 (symmetrical). Similarly, normal coordinate $\eta_2$ occurs when $\eta_1 = 0$ $(\theta_1 = -\theta_2)$, and normal mode 2 is antisymmetrical. The normal mode motions are shown in Figure~12-6. Notice that for mode 1, the spring is neither compressed nor extended. The two pendula merely oscillate in unison with their natural frequencies $(\omega_1 = \omega_0 = \sqrt{g/b})$. These motions can be easily demonstrated in the laboratory or classroom. The higher frequency of normal mode 2 is easily displayed for a stiff spring.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-05}
+  \figcaption{12-5}{Example 12.4. Two pendula of equal lengths having equal masses are connected by a spring.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-06}
+  \figcaption{12-6}{Example 12.4. The two normal mode motions are shown.}
+\end{figure}
+
+\section{Molecular Vibrations}
+
+We mentioned previously that molecular vibrations are good examples of the applications of the small oscillations discussed in this chapter. A molecule containing $n$ atoms generally has $3n$ degrees of freedom. Three of these degrees of freedom are needed to describe the translational motion, and, generally, three are needed to describe rotations. Thus, there are $3n - 6$ vibrational degrees of freedom. For molecules with collinear atoms, only two possible rotational degrees of
+% Source PDF 507
+\origpage{491}%
+freedom exist, because rotation about the axis through the atoms is insignificant. In this case, there are $3n - 5$ degrees of freedom for vibrations.
+
+We want to consider here only the vibrations occurring in a plane. We eliminate the translational and rotational degrees of freedom by appropriate transformations and choice of coordinate systems. For motion in a plane, there are $2n$ degrees of freedom. Because two are translational and one is rotational, generally $2n - 3$ normal vibrations occur in the plane [leaving $(3n - 6) - (2n - 3) = n - 3$ degrees of freedom for vibrations of the atoms out of the plane].
+
+Linear molecules may have both longitudinal and transverse vibrations. The longitudinal vibrations occur along the line of the atoms. For $n$ atoms, there are $n$ degrees of freedom along the line, but one of them corresponds to translation. Thus, there are $n - 1$ possible vibrations in the longitudinal direction for $n$ atoms in a linear molecule. If a total of $3n - 5$ vibrational degrees of freedom exist for a linear molecule, there must be $(3n - 5) - (n - 1) = 2n - 4$ transverse vibrations causing the atoms to vibrate perpendicular to the line of atoms. But from symmetry, any two mutually perpendicular directions suffice---so there are really only half the number of transverse frequencies, or $n - 2$.
+
+\begin{example}{12.5}
+Determine the eigenfrequencies and describe the normal mode motion of a symmetrical linear triatomic molecule (Figure~12-7) similar to CO$_2$. The central atom (carbon) has mass $M$, and the symmetrical atoms (oxygen) have masses $m$. Both longitudinal and transverse vibrations are possible.
+\solution
+For three atoms, the preceding analysis indicates that we have two longitudinal and one transverse vibrational degrees of freedom if we eliminate the translational and rotational degrees of freedom.
+
+% Source PDF 508
+\origpage{492}%
+We can solve the longitudinal and transverse motions separately, because they are independent. In Figure~12-7b, we represent the atomic displacements from equilibrium by $x_1$, $x_2$, $x_3$. The elastic forces between atoms are represented by springs of force constant $\kappa_1$. We have three longitudinal variables but only two degrees of freedom. We must eliminate the translational possibility by requiring the center of mass to be constant during the vibrations. This is satisfied if
+\begin{equation}
+m(x_1 + x_3) + M(x_2) = 0 \tag{12.96}
+\end{equation}
+Therefore, we can eliminate the variable $x_2$:
+\begin{equation}
+x_2 = -\frac{m}{M}(x_1 + x_3) \tag{12.97}
+\end{equation}
+The kinetic energy becomes
+\begin{align}
+T &= \frac{1}{2}m\dot{x}_1^2 + \frac{1}{2}m\dot{x}_3^2 + \frac{1}{2}M\dot{x}_2^2 \notag\\
+&= \frac{1}{2}\,m\dot{x}_1^2 + \frac{1}{2}\,m\dot{x}_3^2 + \frac{1}{2}\frac{m^2}{M}\,(\dot{x}_3^2 + \dot{x}_1^2 + 2\dot{x}_3\dot{x}_1) \tag{12.98}
+\end{align}
+Having the $\dot{x}_3\dot{x}_1$ coupling term in the kinetic energy (called ``dynamic coupling'') can be inconvenient when solving Equation~12.42 for the eigenfrequencies. We use a transformation to eliminate the dynamic coupling. Let
+\begin{equation}
+\left.\begin{aligned}
+q_1 &= x_3 + x_1\\
+q_2 &= x_3 - x_1
+\end{aligned}\right\} \tag{12.99a}
+\end{equation}
+Then
+\begin{equation}
+\left.\begin{aligned}
+x_3 &= \frac{1}{2}(q_1 + q_2)\\
+x_1 &= \frac{1}{2}(q_1 - q_2)\\[1ex]
+\llap{\text{and}\hspace{12em}}x_2 &= -\frac{m}{M}q_1
+\end{aligned}\right\} \tag{12.99b}
+\end{equation}
+and the kinetic energy (Equation~12.98) becomes
+\begin{equation}
+T = \frac{m}{4}\,\dot{q}_2^2 + \frac{(mM + 2m^2)}{4M}\,\dot{q}_1^2 \tag{12.100}
+\end{equation}
+The potential energy is
+\begin{equation}
+U = \frac{1}{2}\,\kappa_1(x_2 - x_1)^2 + \frac{1}{2}\,\kappa_1(x_3 - x_2)^2 \tag{12.101}
+\end{equation}
+% Source PDF 509
+\origpage{493}%
+and with the transformations, Equations~12.99, the potential energy becomes (after considerable reduction)
+\begin{equation}
+U = \left(\frac{2m + M}{2M}\right)^{\!2}\kappa_1 q_1^2 + \frac{1}{4}\,\kappa_1 q_2^2 \tag{12.102}
+\end{equation}
+
+The eigenfrequencies are determined by inspection, using Equation~12.42
+\begin{equation}
+\begin{vmatrix}
+\dfrac{1}{2}\left(\dfrac{2m + M}{M}\right)^{\!2}\kappa_1 - \omega^2\left(\dfrac{mM + 2m^2}{2M}\right) & 0\\[3ex]
+0 & \dfrac{\kappa_1}{2} - \omega^2\,\dfrac{m}{2}
+\end{vmatrix} = 0 \tag{12.103}
+\end{equation}
+to be
+\begin{equation}
+\left.\begin{aligned}
+\omega_1^2 &= \frac{(2m + M)}{mM}\,\kappa_1\\
+\omega_2^2 &= \frac{\kappa_1}{m}
+\end{aligned}\right\} \tag{12.104}
+\end{equation}
+Because the tensor formed by the coefficients of Equation~12.40 is already diagonal, the variables $q_1$ and $q_2$ represent the normal coordinates (unnormalized).
+\begin{equation}
+\left.\begin{aligned}
+q_1 &= a_{11}\eta_1 + a_{12}\eta_2\\
+q_2 &= a_{21}\eta_1 + a_{22}\eta_2
+\end{aligned}\right\} \tag{12.105}
+\end{equation}
+But
+\begin{align*}
+a_{12} &= 0 \quad\text{and}\quad a_{21} = 0\\
+q_1 &= a_{11}\eta_1\\
+q_2 &= a_{22}\eta_2
+\end{align*}
+As usual, we determine the motion of one normal mode when the other is zero. The descriptions of the longitudinal normal mode motion are given in Table~12-2. Normal mode~1 has the end atoms in symmetrical motion, but the central atom (from Equation~12.97) moves opposite to $x_1$ and $x_3$. Normal mode~2 has the end atoms vibrating antisymmetrically, but the central atom is at rest. This motion is displayed in Figure~12-7c.
+
+% Source PDF 510
+\origpage{494}%
+Because we have eliminated rotations in our system, the transverse vibrations must be as shown in Figure~12-7d, with the end atoms moving in phase ($y_1 = y_3$) opposite to that of $y_2$. An equation similar to Equation~12.97 relates $y_2$ to $y_1$ and $y_3$ to keep the center of mass constant.
+\begin{gather}
+m(y_1 + y_3) + M(y_2) = 0 \tag{12.106}\\
+y_2 = -\frac{m}{M}(y_1 + y_3) \tag{12.107}
+\end{gather}
+We represent the single degree of freedom for the transverse vibration by the angle $\alpha$ representing the bending of the line of atoms. We assume $\alpha$ is small.
+\[
+\alpha = \frac{(y_1 - y_2) + (y_3 - y_2)}{b}
+\]
+The kinetic energy for the transverse mode is
+\[
+T = \frac{1}{2}m(\dot{y}_1^2 + \dot{y}_3^2) + \frac{1}{2}M\dot{y}_2^2
+\]
+Because $y_1 = y_3$ and using Equation~12.107, $\alpha$ and $T$ become
+\begin{align}
+\alpha &= \frac{2y_1}{bM}\,(2m + M) \tag{12.108}\\
+T &= \frac{m}{M}(M + 2m)\dot{y}_1^2 \notag\\
+T &= \frac{mMb^2}{4(2m + M)}\,\dot{\alpha}^2 \tag{12.109}
+\end{align}
+The potential energy represents the binding of the line of atoms. We assume the restoring force to be proportional to the total deviation from a straight line ($b\alpha$), so the potential energy is
+\begin{equation}
+U = \frac{1}{2}\,\kappa_2(b\alpha)^2 \tag{12.110}
+\end{equation}
+Equations~12.109 and 12.110 are similar to those for the mass--spring, with the vibrational frequency determined to be
+\begin{equation}
+\omega_3^2 = \frac{2(M + 2m)}{mM}\,\kappa_2 \tag{12.111}
+\end{equation}
+The transverse normal mode is represented by
+\begin{gather}
+y_1 = y_3 \tag{12.112}\\
+y_2 = -\frac{m}{M}(y_1 + y_3) \tag{12.113}
+\end{gather}
+as already discussed and shown in Figure~12-7d.
+
+% Source PDF 511
+\origpage{495}%
+The CO$_2$ molecule is an example of the symmetrical linear molecule just discussed. Electromagnetic radiation resulting from the first and third normal modes is observed, because the electrical center of the molecule deviates from the center of mass ($m$: O$^-$; $M$: C$^{++}$). But no radiation emanates from normal mode~2, because the electrical center is coincident with the center of mass and thus the system has no dipole moment.\fn{For an interesting discussion of polyatomic molecules, see D.~M. Dennison, \emph{Rev. Mod. Phys.} \textbf{3}, 280 (1931).}
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-07}
+  \figcaption{12-7}{Example 12.5. (a) A linear triatomic molecule (for example, CO$_2$ with central mass $M$ and symmetrical masses $m$. (b) The elastic forces between atoms are represented by springs; the atomic displacements from equilibrium are $x_1$, $x_2$, and $x_3$. (c) The two longitudinal normal modes. (d) The transverse normal mode.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\thetable}{12-2}
+\caption{Longitudinal Normal Mode Motions}
+\begin{tabular}{llll}
+\toprule
+\textbf{Mode} & \textbf{Eigenfrequencies} & \textbf{Variable} & \textbf{Motion}\\
+\midrule
+1 & $\sqrt{\dfrac{(2m + M)}{mM}\,\kappa_1}$ & $q_1 = x_3 + x_1$ & $x_3 = x_1 \quad (q_2 = 0)$\\[1ex]
+  & & & $x_2 = -\dfrac{2m}{M}x_1$\\[3ex]
+2 & $\sqrt{\dfrac{\kappa_1}{m}}$ & $q_2 = x_3 - x_1$ & $x_3 = -x_1 \quad (q_1 = 0)$\\
+  & & & $x_2 = 0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section[Three Linearly Coupled Plane Pendula]{Three Linearly Coupled Plane Pendula---an Example of Degeneracy}
+
+\begin{example}{12.6}
+Consider three identical pendula suspended from a slightly yielding support. Because the support is not rigid, a coupling occurs between the pendula, and energy can be transferred from one pendulum to the other. Find the eigenfrequencies and eigenvectors and describe the normal mode motion. Figure~12-8 shows the geometry of the problem.
+\solution
+To simplify the notation, we adopt a system of units (sometimes called \emph{natural units}) in which all lengths are measured in units of the length of the pendula $l$, all masses in units of the pendula masses $M$, and accelerations in units of $g$. Therefore, in our equations the values of the quantities $M$, $l$, and $g$ are numerically equal to unity. If the coupling between each pair of the pendula is the same, we have
+\begin{equation}
+\left.\begin{aligned}
+T &= \frac{1}{2}(\dot{\theta}_1^2 + \dot{\theta}_2^2 + \dot{\theta}_3^2)\\
+U &= \frac{1}{2}(\theta_1^2 + \theta_2^2 + \theta_3^2 - 2\varepsilon\theta_1\theta_2 - 2\varepsilon\theta_1\theta_3 - 2\varepsilon\theta_2\theta_3)
+\end{aligned}\right\} \tag{12.114}
+\end{equation}
+% Source PDF 512
+\origpage{496}%
+Thus, the tensor $\{\mat{m}\}$ is diagonal,
+\begin{equation}
+\{\mat{m}\} = \begin{Bmatrix} 1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1 \end{Bmatrix} \tag{12.115}
+\end{equation}
+but $\{\mat{A}\}$ has the form
+\begin{equation}
+\{\mat{A}\} = \begin{Bmatrix} 1 & -\varepsilon & -\varepsilon\\ -\varepsilon & 1 & -\varepsilon\\ -\varepsilon & -\varepsilon & 1 \end{Bmatrix} \tag{12.116}
+\end{equation}
+
+The secular determinant is
+\begin{equation}
+\begin{vmatrix}
+1 - \omega^2 & -\varepsilon & -\varepsilon\\
+-\varepsilon & 1 - \omega^2 & -\varepsilon\\
+-\varepsilon & -\varepsilon & 1 - \omega^2
+\end{vmatrix} = 0 \tag{12.117}
+\end{equation}
+Expanding, we have
+\[
+(1 - \omega^2)^3 - 2\varepsilon^3 - 3\varepsilon^2(1 - \omega^2) = 0
+\]
+which can be factored to
+\[
+(\omega^2 - 1 - \varepsilon)^2(\omega^2 - 1 + 2\varepsilon) = 0
+\]
+and hence the roots are
+\begin{equation}
+\left.\begin{aligned}
+\omega_1 &= \sqrt{1 + \varepsilon}\\
+\omega_2 &= \sqrt{1 + \varepsilon}\\
+\omega_3 &= \sqrt{1 - 2\varepsilon}
+\end{aligned}\right\} \tag{12.118}
+\end{equation}
+Notice that we have a \emph{double root}: $\omega_1 = \omega_2 = \sqrt{1 + \varepsilon}$. The normal modes corresponding to these frequencies are therefore \emph{degenerate}---that is, these two modes are indistinguishable.
+
+We now evaluate the quantities $a_{jr}$, beginning with $a_{j3}$. Again we note that, because the equations of motion determine only the ratios, we need consider only two of the three available equations; the third equation is automatically satisfied. Using the equation
+\[
+\sum_j (A_{jk} - \omega_3^2 m_{jk})\,a_{j3} = 0
+\]
+we find
+\begin{equation}
+\left.\begin{aligned}
+2\varepsilon a_{13} - \varepsilon a_{23} - \varepsilon a_{33} &= 0\\
+-\varepsilon a_{13} + 2\varepsilon a_{23} - \varepsilon a_{33} &= 0
+\end{aligned}\right\} \tag{12.119}
+\end{equation}
+Equations~12.119 yield
+\begin{equation}
+a_{13} = a_{23} = a_{33} \tag{12.120}
+\end{equation}
+and from the normalization condition we have
+\[
+a_{13}^2 + a_{23}^2 + a_{33}^2 = 1
+\]
+% Source PDF 513
+\origpage{497}%
+or
+\begin{equation}
+a_{13} = a_{23} = a_{33} = \frac{1}{\sqrt{3}} \tag{12.121}
+\end{equation}
+
+Thus, we find that for $r = 3$ there is no problem in evaluating the components of the eigenvector $\vect{a}_3$. (This is a general rule: There is no indefiniteness in evaluating the eigenvector components for a nondegenerate mode.) Because all the components of $\vect{a}_3$ are equal, this corresponds to the mode in which all three pendula oscillate in phase.
+
+Let us now attempt to evaluate the $a_{j1}$ and $a_{j2}$. From the six possible equations of motion (three values of $j$ and two values of $r$), we obtain only two different relations:
+\begin{align}
+\varepsilon(a_{11} + a_{21} + a_{31}) &= 0 \tag*{*(12.122)}\\
+\varepsilon(a_{12} + a_{22} + a_{32}) &= 0 \tag*{*(12.123)}
+\end{align}
+The orthogonality equation is
+\[
+\sum_{j,k} m_{jk}a_{jr}a_{ks} = 0, \qquad r \neq s
+\]
+but, because $m_{jk} = \delta_{jk}$, this becomes
+\begin{equation}
+\sum_j a_{jr}a_{js} = 0, \qquad r \neq s \tag{12.124}
+\end{equation}
+which leads to only one new equation:
+\begin{equation}
+a_{11}a_{12} + a_{21}a_{22} + a_{31}a_{32} = 0 \tag*{*(12.125)}
+\end{equation}
+(The other two possible equations are identical with Equations~12.122 and 12.123 above.) Finally, the normalization conditions yield
+\begin{align}
+a_{11}^2 + a_{21}^2 + a_{31}^2 &= 1 \tag*{*(12.126)}\\
+a_{12}^2 + a_{22}^2 + a_{32}^2 &= 1 \tag*{*(12.127)}
+\end{align}
+
+Thus, we have a total of only \emph{five} (starred,*) equations for the six unknowns $a_{j1}$ and $a_{j2}$. This indeterminacy in the eigenvectors corresponding to a double root is exactly the same as that encountered in constructing the principal axes for a rigid body with an axis of symmetry; the two equivalent principal axes may be placed in any direction as long as the set of three axes is orthogonal. Therefore, we are at liberty to arbitrarily specify the eigenvectors $\vect{a}_1$ and $\vect{a}_2$, as long as the orthogonality and normalizing relations are satisfied. For a simple system such as we are discussing, it should not be difficult to construct these vectors, so we do not give any general rules here.
+
+If we arbitrarily choose $a_{31} = 0$, the indeterminacy is removed. We then find
+\begin{equation}
+\vect{a}_1 = \frac{1}{\sqrt{2}}(1, -1, 0), \quad \vect{a}_2 = \frac{1}{\sqrt{6}}\,(1, 1, -2) \tag{12.128}
+\end{equation}
+from which we can verify that the starred relations are all satisfied.
+
+% Source PDF 514
+\origpage{498}%
+Recall that the nondegenerate mode corresponds to the in-phase oscillation of all three pendula:
+\begin{equation}
+\vect{a}_3 = \frac{1}{\sqrt{3}}\,(1, 1, 1) \tag{12.129}
+\end{equation}
+We now see that the degenerate modes each correspond to out-of-phase oscillation. For example, $\vect{a}_2$ in Equation~12.128 represents two pendula oscillating together with a certain amplitude, whereas the third is out of phase and has twice the amplitude. Similarly, $\vect{a}_1$ in Equation~12.128 represents one pendulum stationary and the other two in out-of-phase oscillation. The eigenvectors $\vect{a}_1$ and $\vect{a}_2$ already given are only one set of an infinity of sets satisfying the conditions of the problem. But all such eigenvectors represent some sort of out-of-phase oscillation. (Further details of this example are examined in Problems 12-19 and 12-20.)
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-08}
+  \figcaption{12-8}{Example 12.6. Three identical pendula are suspended from a slightly yielding support that allows energy to be transferred between pendula. Such an experiment is easy to set up and demonstrate.}
+\end{figure}
+
+\section[The Loaded String]{The Loaded String\fn{The first attack on the problem of the loaded string (or one-dimensional lattice) was by Newton (in the \emph{Principia}, 1687). The work was continued by Johann Bernoulli and his son Daniel, starting in 1727 and culminating in the latter's formulation of the principle of superposition in 1753. It is from this point that the theoretical treatment of the physics of \emph{systems} (as distinct from \emph{particles}) begins.}}
+
+We now consider a more complex system consisting of an elastic string (or a spring) on which a number of identical particles are placed at regular intervals. The ends of the string are constrained to remain stationary. Let the mass of each of the $n$ particles be $m$, and let the spacing between particles at equilibrium be $d$. Thus, the length of the string is $L = (n + 1)d$. The equilibrium situation is shown in Figure~12-9.
+
+We wish to treat the case of small transverse oscillations of the particles about their equilibrium positions. First, we consider the vertical displacements of the masses numbered $j - 1$, $j$, and $j + 1$ (Figure~12-10). If the vertical displacements $q_{j-1}$, $q_j$, and $q_{j+1}$ are small, then the tension $\tau$ in the string is approximately constant and equal to its value at equilibrium. For small displacements, the string section between any pair of particles makes only small angles with the equilibrium line. Approximating the sines of these angles by the tangents, the expression for the force that tends to restore the $j$th particle to its equilibrium position is
+\begin{equation}
+F_j = -\frac{\tau}{d}(q_j - q_{j-1}) - \frac{\tau}{d}(q_j - q_{j+1}) \tag{12.130}
+\end{equation}
+The force $F_j$ is, according to Newton's law, equal to $m\ddot{q}_j$; Equation~12.130 can therefore be written as
+\begin{equation}
+\ddot{q}_j = \frac{\tau}{md}(q_{j-1} - 2q_j + q_{j+1}) \tag{12.131}
+\end{equation}
+% Source PDF 515
+\origpage{499}%
+which is the equation of motion for the $j$th particle. The system is coupled, because the force on the $j$th particle depends on the positions of the $(j - 1)$th and $(j + 1)$th particles; this is therefore an example of \emph{nearest neighbor} interaction, in which the coupling is only to the adjacent particles. It is not necessary that the interaction be confined to nearest neighbors. If the force between pairs of particles were electrostatic, for example, then each particle would be coupled to \emph{all} the other particles. The problem can then become quite complicated. But even if the force is electrostatic, the $1/r^2$ dependence on distance frequently permits us to neglect interactions at distances greater than one interparticle spacing, so that the simple expression for the force given in Equation~12.130 is approximately correct.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-09}
+  \figcaption{12-9}{A schematic of the loaded string. In equilibrium, identical masses are spaced equidistantly. The ends of the string are fixed.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-10}
+  \figcaption{12-10}{Vertical displacements ($q_{j-1}$, $q_j$, and $q_{j+1}$) of masses on the loaded string.}
+\end{figure}
+
+We have considered only the motion perpendicular to the line of the string: transverse oscillations. It is easy to show that exactly the same form for the equations of motion results if we consider longitudinal vibrations---that is, motions along the line of the string. In this case, the factor $\tau/d$ is replaced by $\kappa$, the force constant of the string (see Problem 12-24).
+
+Although we used Newton's equation to obtain the equations of motion (Equation~12.131), we may equally well use the Lagrangian method. The potential energy arises from the work done to stretch the $n + 1$ string segments\fn{We consider the potential energy to be only the elastic energy in the string; that is, we do not consider the individual masses to have any gravitational (or any other) potential energy.}:
+\begin{equation}
+U = \frac{\tau}{2d}\sum_{j=1}^{n+1}(q_{j-1} - q_j)^2 \tag{12.132}
+\end{equation}
+where $q_0$ and $q_{n+1}$ are identically zero, because these positions correspond to the fixed ends of the string. We note that Equation~12.132 yields an expression for the force on the $j$th particle that is the same as the previous result (Equation~12.130):
+% Source PDF 516
+\origpage{500}%
+\begin{align}
+F_j = -\frac{\partial U}{\partial q_j} &= -\frac{\tau}{2d}\frac{\partial}{\partial q_j}\,[(q_{j-1} - q_j)^2 + (q_j - q_{j+1})^2] \notag\\
+&= \frac{\tau}{d}(q_{j-1} - 2q_j + q_{j+1}) \tag{12.133}
+\end{align}
+The kinetic energy is given by the sum of the kinetic energies of the $n$ individual particles:
+\begin{equation}
+T = \frac{1}{2}\,m\sum_{j=1}^{n}\dot{q}_j^2 \tag{12.134}
+\end{equation}
+Because $\dot{q}_{n+1} \equiv 0$, we may extend the sum in Equation~12.134 to $j = n + 1$ so that the range of $j$ is the same as that in the expression for the potential energy. Then, the Lagrangian becomes
+\begin{equation}
+L = \frac{1}{2}\sum_{j=1}^{n+1}\left[m\dot{q}_j^2 - \frac{\tau}{d}(q_{j-1} - q_j)^2\right] \tag{12.135}
+\end{equation}
+
+It should be obvious that the equation of motion for the $j$th particle must arise from only those terms in the Lagrangian containing $q_j$ or $\dot{q}_j$. If we expand the sum in $L$, we find
+\begin{equation}
+L = \cdots + \frac{1}{2}m\dot{q}_j^2 - \frac{1}{2}\frac{\tau}{d}(q_{j-1} - q_j)^2 - \frac{1}{2}\frac{\tau}{d}(q_j - q_{j+1})^2 - \cdots \tag{12.136}
+\end{equation}
+where we have written only those terms that contain either $q_j$ or $\dot{q}_j$. Applying Lagrange's equation for the coordinate $q_j$, we have
+\begin{equation}
+m\ddot{q}_j - \frac{\tau}{d}(q_{j-1} - 2q_j + q_{j+1}) = 0 \tag{12.137}
+\end{equation}
+Thus, the result is the same as that obtained by using the Newtonian method.
+
+To solve the equations of motion, we substitute, as usual,
+\begin{equation}
+q_j(t) = a_j e^{i\omega t} \tag{12.138}
+\end{equation}
+where $a_j$ can be \emph{complex}. Substituting this expression for $q_j(t)$ into Equation~12.137, we find
+\begin{equation}
+-\frac{\tau}{d}a_{j-1} + \left(2\frac{\tau}{d} - m\omega^2\right)a_j - \frac{\tau}{d}a_{j+1} = 0 \tag{12.139}
+\end{equation}
+where $j = 1, 2, \ldots, n$, but because the ends of the string are fixed, we must have $a_0 = a_{n+1} = 0$.
+
+Equation~12.139 represents a \textbf{linear difference equation} that can be solved for the eigenfrequencies $\omega_r$ by setting the determinant of the coefficients equal to zero. We therefore have the following secular determinant:
+
+% Source PDF 517
+\origpage{501}%
+\begin{equation}
+\begin{vmatrix}
+\lambda & -\dfrac{\tau}{d} & 0 & 0 & 0 & \cdots\\[2ex]
+-\dfrac{\tau}{d} & \lambda & -\dfrac{\tau}{d} & 0 & 0 & \cdots\\[2ex]
+0 & -\dfrac{\tau}{d} & \lambda & -\dfrac{\tau}{d} & 0 & \cdots\\[2ex]
+0 & 0 & -\dfrac{\tau}{d} & \lambda & -\dfrac{\tau}{d} & \cdots\\[2ex]
+0 & 0 & 0 & \cdot & \cdot & \\
+\vdots & \vdots & \vdots & \vdots & \vdots &
+\end{vmatrix} = 0
+\tag{12.140}
+\end{equation}
+where we have used
+\begin{equation}
+\lambda \equiv 2\frac{\tau}{d} - m\omega^2
+\tag{12.141}
+\end{equation}
+This secular determinant is a special case of the general determinant (Equation 12.42) that results if the tensor $\mat{m}$ is diagonal and the tensor $\mat{A}$ involves a coupling only between adjacent particles. Thus, Equation 12.140 consists only of diagonal elements plus elements once-removed from the diagonal.
+
+For the case $n = 1$ (i.e., a single mass suspended between two identical springs), we have $\lambda = 0$, or
+\[
+\omega = \sqrt{\frac{2\tau}{md}}
+\]
+We may adapt this result to the case of longitudinal motion by replacing $\tau/d$ by $\kappa$; we then obtain the familiar expression,
+\[
+\omega = \sqrt{\frac{2\kappa}{m}}
+\]
+
+For the case $n = 2$, and with $\tau/d$ replaced by $\kappa$, we have $\lambda^2 = \kappa^2$, or
+\[
+\omega = \sqrt{\frac{2\kappa \pm \kappa}{m}}
+\]
+which are the same frequencies as those found in Section 12.2 for two coupled masses (Equation 12.8).
+
+The secular equation should be relatively easy to solve directly for small values of $n$, but the solution becomes quite complicated for large $n$. In such cases, it is simpler to use the following method. We try a solution of the form
+\begin{equation}
+a_j = a e^{i(j\gamma - \delta)}
+\tag{12.142}
+\end{equation}
+where $a$ is \emph{real}. The use of this device is justified if we can find a quantity $\gamma$ and a phase $\delta$ such that the conditions of the problem are all satisfied. Substituting $a_j$ in this form into Equation 12.139 and canceling the phase factor, we find
+\[
+-\frac{\tau}{d}e^{-i\gamma} + \left(2\frac{\tau}{d} - m\omega^2\right) - \frac{\tau}{d}e^{i\gamma} = 0
+\]
+% Source PDF 518
+\origpage{502}%
+Solving for $\omega^2$, we obtain
+\begin{equation}
+\left.\begin{aligned}
+\omega^2 &= \frac{2\tau}{md} - \frac{\tau}{md}\left(e^{i\gamma} + e^{-i\gamma}\right)\\
+&= \frac{2\tau}{md}(1 - \cos\gamma)\\
+&= \frac{4\tau}{md}\sin^2\frac{\gamma}{2}
+\end{aligned}\right\}
+\tag{12.143}
+\end{equation}
+Because we know that the secular determinant is of order $n$ and therefore yields exactly $n$ values for $\omega^2$, we can write
+\begin{equation}
+\omega_r = 2\sqrt{\frac{\tau}{md}}\,\sin\frac{\gamma_r}{2},\qquad r = 1, 2, \ldots, n
+\tag{12.144}
+\end{equation}
+
+We now evaluate the quantity $\gamma_r$ and the phase $\delta_r$ by applying the boundary condition that the ends of the string remain fixed. Thus, we have
+\begin{equation}
+a_{jr} = a_r e^{i(j\gamma_r - \delta_r)}
+\tag{12.145}
+\end{equation}
+or, because it is only the real part that is physically meaningful,
+\begin{equation}
+a_{jr} = a_r \cos(j\gamma_r - \delta_r)
+\tag{12.146}
+\end{equation}
+The boundary condition is
+\begin{equation}
+a_{0r} = a_{(n+1)r} \equiv 0
+\tag{12.147}
+\end{equation}
+For Equation 12.146 to yield $a_{jr} = 0$ for $j = 0$, it should be clear that $\delta_r$ must be $\pi/2$ (or some odd integer multiple thereof). Hence,
+\begin{align}
+a_{jr} &= a_r\cos\left(j\gamma_r - \frac{\pi}{2}\right) \notag\\
+&= a_r \sin j\gamma_r \tag{12.148}
+\end{align}
+For $j = n + 1$, we have
+\[
+a_{(n+1)r} = 0 = a_r\sin(n+1)\gamma_r
+\]
+Therefore,
+\[
+(n+1)\gamma_r = s\pi,\qquad s = 1, 2, \ldots
+\]
+or
+\[
+\gamma_r = \frac{s\pi}{n+1},\qquad s = 1, 2, \ldots
+\]
+But there are just $n$ distinct values of $\gamma_r$ because Equation 12.144 requires $n$ distinct values of $\omega_r$. Therefore, the index $s$ runs from 1 to $n$. Because there is a one-to-one correspondence between the values of $s$ and the values of $r$, we can simply replace $s$ in this last expression by the index $r$:
+\begin{equation}
+\gamma_r = \frac{r\pi}{n+1},\qquad r = 1, 2, \ldots, n
+\tag{12.149}
+\end{equation}
+The $a_{jr}$ (Equation 12.148) then becomes
+\begin{equation}
+\boxed{a_{jr} = a_r\sin\left(j\frac{r\pi}{n+1}\right)}
+\tag{12.150}
+\end{equation}
+% Source PDF 519
+\origpage{503}%
+The general solution for $q_j$ (see Equation 12.61) is
+\begin{align}
+q_j &= \sum_r \beta_r' a_{jr} e^{i\omega_r t} \notag\\
+&= \sum_r \beta_r' a_r \sin\left(j\frac{r\pi}{n+1}\right) e^{i\omega_r t} \notag\\
+&= \sum_r \beta_r \sin\left(j\frac{r\pi}{n+1}\right) e^{i\omega_r t} \tag{12.151}
+\end{align}
+where we have written $\beta_r \equiv \beta_r' a_r$. Furthermore, for the frequency we have
+\begin{equation}
+\boxed{\omega_r = 2\sqrt{\frac{\tau}{md}}\,\sin\left(\frac{r\pi}{2(n+1)}\right)}
+\tag{12.152}
+\end{equation}
+
+We note that this expression yields the same results found for the case of two coupled oscillators (Equations 12.8) when we insert $n = 2$, $r = 1, 2$ and replace $\tau/d$ by $\kappa\,({}= \kappa_{12})$.
+
+Notice also that if either $r = 0$ or $r = n + 1$ is substituted into Equation 12.150, then all the amplitude factors $a_{jr}$ vanish identically. These values of $r$ therefore refer to \emph{null modes}. Moreover, if $r$ takes on the values $n + 2$, $n + 3, \ldots, 2n + 1$, then the $a_{jr}$ are the same (except for a trivial sign change and in reverse order) as for $r = 1, 2, \ldots, n$; also, $r = 2n + 2$ yields the next null mode. We conclude, therefore, that there are indeed only $n$ distinct modes and that increasing $r$ beyond $n$ merely duplicates the modes for smaller $n$. (A similar argument applies for $r < 0$.) These conclusions are illustrated in Figure~12-11 for the case $n = 3$. The distinct modes are specified by $r = 1, 2, 3$; $r = 4$ is a null mode. The displacement patterns are duplicated for $r = 7, 6, 5, 8$, but with a change in sign. In Figure~12-11, the dashed curves merely represent the sinusoidal behavior of the amplitude factors $a_{jr}$ for various values of $r$; the only physically meaningful features of these curves are the values at the positions occupied by the particles ($j = 1, 2, 3$). The ``high frequency'' of the sine curves for $r = 5, 6, 7, 8$ is thus not at all related to the frequency of the particles' motions; these latter frequencies are the same as for $r = 1, 2, 3, 4$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-11}
+  \figcaption{12-11}{The normal mode motion for the case of $n = 3$ masses. Only $r = 1, 2, 3$ are distinct modes, because $r = 4$ is a null mode, and $r = 7, 6, 5, 8$ are duplicates of 1, 2, 3, and 4, respectively, with a change in sign. The dashed curves represent the sinusoidal behavior of the amplitude factors $a_{jr}$ and are not physically meaningful features of the motion.}
+\end{figure}
+
+The normal coordinates of the system (Equation 12.62) are
+\begin{equation}
+\eta_r(t) \equiv \beta_r e^{i\omega_r t}
+\tag{12.153}
+\end{equation}
+so that
+\begin{equation}
+q_j(t) = \sum_r \eta_r\sin\left(j\frac{r\pi}{n+1}\right)
+\tag{12.154}
+\end{equation}
+This equation for $q_j$ is similar to the previous expression (Equation 12.63) except that the quantities $a_{jr}$ are now replaced by $\sin\,[j(r\pi)/(n+1)]$.
+
+Because $\beta_r$ may be complex, we write for the real part of $q_j$,
+\begin{equation}
+\textit{real:}\quad q_j(t) = \sum_r \sin\left(j\frac{r\pi}{n+1}\right)(\mu_r\cos\omega_r t - \nu_r\sin\omega_r t)
+\tag{12.155}
+\end{equation}
+% Source PDF 520 (figure only: Figure 12-11)
+\origpage{504}%
+% Source PDF 521
+\origpage{505}%
+where
+\begin{equation}
+\beta_r = \mu_r + i\nu_r
+\tag{12.156}
+\end{equation}
+The initial value of $q_j(t)$ can be obtained from Equation 12.155:
+\begin{align}
+q_j(0) &= \sum_r \mu_r\sin\left(j\frac{r\pi}{n+1}\right) \tag{12.157}\\
+\dot{q}_j(0) &= -\sum_r \omega_r\nu_r\sin\left(j\frac{r\pi}{n+1}\right) \tag{12.158}
+\end{align}
+If we multiply Equation 12.157 by $\sin\,[j(s\pi)/(n+1)]$ and sum over $j$, we find
+\begin{equation}
+\sum_j q_j(0)\sin\left(j\frac{s\pi}{n+1}\right) = \sum_{j,r}\mu_r\sin\left(j\frac{r\pi}{n+1}\right)\sin\left(j\frac{s\pi}{n+1}\right)
+\tag{12.159}
+\end{equation}
+A relationship in the form of a trigonometric identity is available for the sine terms:
+\begin{equation}
+\sum_{j=1}^{n}\sin\left(j\frac{r\pi}{n+1}\right)\sin\left(j\frac{s\pi}{n+1}\right) = \frac{n+1}{2}\,\delta_{rs},\qquad r, s = 1, 2, \ldots, n
+\tag{12.160}
+\end{equation}
+so that Equation 12.159 becomes
+\begin{align*}
+\sum_j q_j(0)\sin\left(j\frac{s\pi}{n+1}\right) &= \sum_r \mu_r\frac{n+1}{2}\,\delta_{rs}\\
+&= \frac{n+1}{2}\mu_s
+\end{align*}
+or
+\begin{equation}
+\mu_s = \frac{2}{n+1}\sum_j q_j(0)\sin\left(j\frac{s\pi}{n+1}\right)
+\tag{12.161a}
+\end{equation}
+A similar procedure for $\nu_s$ yields
+\begin{equation}
+\nu_s = -\frac{2}{\omega_s(n+1)}\sum_j \dot{q}_j(0)\sin\left(j\frac{s\pi}{n+1}\right)
+\tag{12.161b}
+\end{equation}
+
+Thus, we have evaluated all the necessary quantities, and the description of the vibrations of a loaded string is therefore complete.
+
+We should note the following point regarding the normalization procedures used here. First, in Equation 12.57 we arbitrarily normalized the $a_{jr}$ to unity. Thus, the $a_{jr}$ are \emph{required} to be independent of the initial conditions imposed on the system. The scale factors $\alpha_r$ and $\beta_r$ then allowed the magnitude of the oscillations to be varied by the selection of the initial conditions. Next, in the problem of the loaded string, we found that instead of the quantities $a_{jr}$, there arose the sine functions $\sin\,[j(r\pi)/(n+1)]$, and these functions possess a normalization property (Equation 12.160) that is specified by trigonometric identities. Therefore, in this case it is not possible arbitrarily to impose a normalization condition; we are automatically presented with the condition. But this is no restriction; it means only that the scale factors $\beta_r$ for this case have a slightly different form. Thus, there are
+% Source PDF 522
+\origpage{506}%
+certain constants that occur in the two problems that, for convenience, are separated in different ways in the two cases.
+
+\begin{example}{12.7}
+Consider a loaded string consisting of three particles regularly spaced on the string. At $t = 0$ the center particle (only) is displaced a distance $a$ and released from rest. Describe the subsequent motion.
+\solution
+The initial conditions are
+\begin{equation}
+\left.\begin{aligned}
+q_2(0) = a,\quad q_1(0) = q_3(0) &= 0\\
+\dot{q}_1(0) = \dot{q}_2(0) = \dot{q}_3(0) &= 0
+\end{aligned}\right\}
+\tag{12.162}
+\end{equation}
+Because the initial velocities are zero, the $v_r$ vanish.\ednote{Printed $v_r$; the coefficients $\nu_r$ of Equation 12.156 are meant.} The $\mu_r$ are given by (Equation 12.161a):
+\begin{align}
+\mu_r &= \frac{2}{n+1}\sum_j q_j(0)\sin\left(j\frac{r\pi}{n+1}\right) \notag\\
+&= \frac{1}{2}a\sin\left(\frac{r\pi}{2}\right) \tag{12.163}
+\end{align}
+because only the term $j = 2$ contributes to the sum. Thus,
+\begin{equation}
+\mu_1 = \frac{1}{2}a,\qquad \mu_2 = 0,\qquad \mu_3 = -\frac{1}{2}a
+\tag{12.164}
+\end{equation}
+The quantities $\sin[j(r\pi)/(n+1)]$ that appear in the expression for $q_j(t)$ (Equation 12.155) are
+\begin{equation}
+\begin{array}{r|ccc}
+\multicolumn{1}{l}{{}_{j\,=}\diagdown^{r\,=}} & 1 & 2 & 3\\ \hline
+1 & \dfrac{\sqrt{2}}{2} & 1 & \dfrac{\sqrt{2}}{2}\\[2.5ex]
+2 & 1 & 0 & -1\\[1.5ex]
+3 & \dfrac{\sqrt{2}}{2} & -1 & \dfrac{\sqrt{2}}{2}
+\end{array}
+\tag{12.165}
+\end{equation}
+The displacements of the three particles therefore are
+\begin{equation}
+\left.\begin{aligned}
+q_1(t) &= \frac{\sqrt{2}}{4}a(\cos\omega_1 t - \cos\omega_3 t)\\
+q_2(t) &= \frac{1}{2}a(\cos\omega_1 t + \cos\omega_3 t)\\
+q_3(t) &= \frac{\sqrt{2}}{4}a(\cos\omega_1 t - \cos\omega_3 t) = q_1(t)
+\end{aligned}\right\}
+\tag{12.166}
+\end{equation}
+% Source PDF 523
+\origpage{507}%
+where the characteristic frequencies are given by Equation 12.152:
+\begin{equation}
+\omega_r = 2\sqrt{\frac{\tau}{md}}\,\sin\left(\frac{r\pi}{8}\right),\qquad r = 1, 2, 3
+\tag{12.167}
+\end{equation}
+Notice that because the \emph{middle} particle was initially displaced, no vibration mode occurs in which this particle is at rest; that is, mode 2 with frequency $\omega_2$ (see Figure~12-11) is absent.
+\end{example}
+
+\problems
+
+\problem{12-1} Reconsider the problem of two coupled oscillators discussed in Section 12.2 in the event that the three springs all have different force constants. Find the two characteristic frequencies, and compare the magnitudes with the natural frequencies of the two oscillators in the absence of coupling.
+
+\problem{12-2} Continue Problem 12-1, and investigate the case of weak coupling: $\kappa_{12} \ll \kappa_1, \kappa_2$. Show that the phenomenon of beats occurs but that the energy-transfer process is incomplete.
+
+\problem{12-3} Two identical harmonic oscillators (with masses $M$ and natural frequencies $\omega_0$) are coupled such that by adding to the system a mass $m$ common to both oscillators the equations of motion become
+\begin{gather*}
+\ddot{x}_1 + (m/M)\ddot{x}_2 + \omega_0^2 x_1 = 0\\
+\ddot{x}_2 + (m/M)\ddot{x}_1 + \omega_0^2 x_2 = 0
+\end{gather*}
+Solve this pair of coupled equations, and obtain the frequencies of the normal modes of the system.
+
+\problem{12-4} Refer to the problem of the two coupled oscillators discussed in Section 12.2. Show that the total energy of the system is constant. (Calculate the kinetic energy of each of the particles and the potential energy stored in each of the three springs, and sum the results.) Notice that the kinetic and potential energy terms that have $\kappa_{12}$ as a coefficient depend on $C_1$ and $\omega_1$ but not on $C_2$ or $\omega_2$. Why is such a result to be expected?
+
+\problem{12-5} Find the normal coordinates for the problem discussed in Section 12.2 and in Example 12.1 if the two masses are different, $m_1 \neq m_2$. You may again assume all the $\kappa$ are equal.
+
+\problem{12-6} Two identical harmonic oscillators are placed such that the two masses slide against one another, as in Figure~12-A. The frictional force provides a coupling of the motions proportional to the instantaneous relative velocity. Discuss the coupled oscillations of the system.
+% Source PDF 524
+\origpage{508}%
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-A}
+  \figcaption{12-A}{Problem 12-6.}
+\end{figure}
+
+\problem{12-7} A particle of mass $m$ is attached to a rigid support by a spring with force constant $\kappa$. At equilibrium, the spring hangs vertically downward. To this mass--spring combination is attached an identical oscillator, the spring of the latter being connected to the mass of the former. Calculate the characteristic frequencies for one-dimensional vertical oscillations, and compare with the frequencies when one or the other of the particles is held fixed while the other oscillates. Describe the normal modes of motion for the system.
+
+\problem{12-8} A simple pendulum consists of a bob of mass $m$ suspended by an inextensible (and massless) string of length $l$. From the bob of this pendulum is suspended a second, identical pendulum. Consider the case of small oscillations (so that $\sin\theta \cong \theta$), and calculate the characteristic frequencies. Describe also the normal modes of the system (refer to Problem 7-7).
+
+\problem{12-9} The motion of a pair of coupled oscillators may be described by using a method similar to that used in constructing a phase diagram for a single oscillator (Section 3.4). For coupled oscillators, the two positions $x_1(t)$ and $x_2(t)$ may be represented by a point (the \emph{system point}) in the two-dimensional \emph{configuration space} $x_1$--$x_2$. As $t$ increases, the locus of all such points defines a certain curve. The loci of the projection of the system points onto the $x_1$- and $x_2$-axes represent the motions of $m_1$ and $m_2$, respectively. In the general case, $x_1(t)$ and $x_2(t)$ are complicated functions, and so the curve is also complicated. But it is always possible to rotate the $x_1$--$x_2$ axes to a new set $x_1'$--$x_2'$ in such a way that the projection of the system point onto each of the new axes is \emph{simple harmonic}. The projected motions along the new axes take place with the characteristic frequencies and correspond to the normal modes of the system. The new axes are called \emph{normal axes}. Find the normal axes for the problem discussed in Section 12.2 and verify the preceding statements regarding the motion relative to this coordinate system.
+
+\problem{12-10} Consider two identical, coupled oscillators (as in Figure~12-1). Let each of the oscillators be damped, and let each have the same damping parameter $\beta$. A force $F_0\cos\omega t$ is applied to $m_1$. Write down the pair of coupled differential equations that describe the motion. Obtain the solution by expressing the differential equations in terms of the normal coordinates given by Equation 12.11 and by comparing these equations with Equation 3.53. Show that the normal coordinates $\eta_1$ and $\eta_2$ exhibit resonance peaks at the characteristic frequencies $\omega_1$ and $\omega_2$, respectively.
+
+\problem{12-11} Consider the electrical circuit in Figure~12-B. Use the developments in Section 12.2 to find the characteristic frequencies in terms of the capacitance $C$, inductance $L$,
+% Source PDF 525
+\origpage{509}%
+and mutual inductance $M$. The Kirchhoff circuit equations are
+\begin{gather*}
+L\dot{I}_1 + \frac{q_1}{C} + M\dot{I}_2 = 0\\
+L\dot{I}_2 + \frac{q_2}{C} + M\dot{I}_1 = 0
+\end{gather*}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-B}
+  \figcaption{12-B}{Problem 12-11.}
+\end{figure}
+
+\problem{12-12} Show that the equations in Problem 12-11 can be put into the same form as Equation 12.1 by solving the second equation above for $\ddot{I}_2$ and substituting the result into the first equation. Similarly, substitute for $\ddot{I}_1$ in the second equation. The characteristic frequencies may then be written down immediately in analogy with Equation 12.8.
+
+\problem{12-13} Find the characteristic frequencies of the coupled circuits of Figure~12-C.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-C}
+  \figcaption{12-C}{Problem 12-13.}
+\end{figure}
+
+\problem{12-14} Discuss the normal modes of the system shown in Figure~12-D.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-D}
+  \figcaption{12-D}{Problem 12-14.}
+\end{figure}
+
+\problem{12-15} In Figure~12-C, replace $L_{12}$ by a resistor and analyze the oscillations.
+% Source PDF 526
+\origpage{510}%
+
+\problem{12-16} A thin hoop of radius $R$ and mass $M$ oscillates in its own plane hanging from a single fixed point. Attached to the hoop is a small mass $M$ constrained to move (in a frictionless manner) along the hoop. Consider only small oscillations, and show that the eigenfrequencies are
+\[
+\omega_1 = \sqrt{2}\sqrt{\frac{g}{R}},\qquad \omega_2 = \frac{\sqrt{2}}{2}\sqrt{\frac{g}{R}}
+\]
+Find the two sets of initial conditions that allow the system to oscillate in its normal modes. Describe the physical situation for each mode.
+
+\problem{12-17} Find the eigenfrequencies and describe the normal modes for a system such as the one discussed in Section 12.2 but with three equal masses $m$ and four springs (all with equal force constants) with the system fixed at the ends.
+
+\problem{12-18} A mass $M$ moves horizontally along a smooth rail. A pendulum is hung from $M$ with a weightless rod and mass $m$ at its end. Find the eigenfrequencies and describe the normal modes.
+
+\problem{12-19} In the problem of the three coupled pendula, consider the three coupling constants as distinct, so that the potential energy may be written as
+\[
+U = \frac{1}{2}\left(\theta_1^2 + \theta_2^2 + \theta_3^2 - 2\varepsilon_{12}\theta_1\theta_2 - 2\varepsilon_{13}\theta_1\theta_3 - 2\varepsilon_{23}\theta_2\theta_3\right)
+\]
+with $\varepsilon_{12}$, $\varepsilon_{13}$, $\varepsilon_{23}$ all different. Show that no degeneracy occurs in such a system. Show also that degeneracy can occur \emph{only} if $\varepsilon_{12} = \varepsilon_{13} = \varepsilon_{23}$.
+
+\problem{12-20} Construct the possible eigenvectors for the degenerate modes in the case of the three coupled pendula by requiring $a_{11} = 2a_{21}$. Interpret this situation physically.
+
+\problem{12-21} Three oscillators of equal mass $m$ are coupled such that the potential energy of the system is given by
+\[
+U = \frac{1}{2}\left[\kappa_1(x_1^2 + x_3^2) + \kappa_2 x_2^2 + \kappa_3(x_1x_2 + x_2x_3)\right]
+\]
+where $\kappa_3 = \sqrt{2\kappa_1\kappa_2}$. Find the eigenfrequencies by solving the secular equation. What is the physical interpretation of the zero-frequency mode?
+
+\problem{12-22} Consider a thin homogeneous plate of mass $M$ that lies in the $x_1$--$x_2$ plane with its center at the origin. Let the length of the plate be $2A$ (in the $x_2$-direction) and let the width be $2B$ (in the $x_1$-direction). The plate is suspended from a fixed support by four springs of equal force constant $\kappa$ at the four corners of the plate. The plate is free to oscillate but with the constraint that its center must remain on the $x_3$-axis. Thus, we have three degrees of freedom: (1) vertical motion, with the center of the plate moving along the $x_3$-axis; (2) a tipping motion lengthwise, with the $x_1$-axis serving as an axis of rotation (choose an angle $\theta$ to describe this motion); and (3) a tipping motion sidewise, with the $x_2$-axis serving as an axis of rotation (choose an angle $\phi$ to describe this motion). Assume only small oscillations and show that the secular equation has a double root, and hence that the system is degenerate. Discuss the normal modes of the system. (In evaluating the $a_{jk}$ for the degenerate
+% Source PDF 527
+\origpage{511}%
+modes, arbitrarily set one of the $a_{jk}$ equal to zero to remove the indeterminacy.) Show that the degeneracy can be removed by adding to the plate a thin bar of mass $m$ and length $2A$ situated (at equilibrium) along the $x_2$-axis. Find the new eigenfrequencies for the system.
+
+\problem{12-23} Evaluate the total energy associated with a normal mode, and show that it is constant in time. Show this explicitly for the case of Example 12.3.
+
+\problem{12-24} Show that the equations of motion for \emph{longitudinal} vibrations of a loaded string are of exactly the same form as the equations for transverse motion (Equation 12.131), except that the factor $\tau/d$ must be replaced by $\kappa$, the force constant of the string.
+
+\problem{12-25} Rework the problem in Example 12.7, assuming that all three particles are displaced a distance $a$ and released from rest.
+
+\problem{12-26} Consider three identical pendula instead of the two shown in Figure~12-5 with a spring of constant 0.20~N/m between the center pendulum and each of the side ones. The mass bobs are 250~g, and the pendula lengths are 47~cm. Find the normal frequencies.
+
+\problem{12-27} Consider the case of a double pendulum shown in Figure~12-E where the top pendulum has length $L_1$ and the bottom length is $L_2$, and similarly, the bob masses are $m_1$ and $m_2$. The motion is only in the plane. Find and describe the normal modes and coordinates. Assume small osillations.\ednote{Sic: ``osillations'' in the original.}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig12-E}
+  \figcaption{12-E}{Problem 12-27.}
+\end{figure}
+
+\problem{12-28} Find the normal modes for the coupled pendulums in Figure~12-5 when the pendulum on the left has mass bob $m_1 = 300$~g and the right has mass bob $m_2 = 500$~g. The length of both pendula is 40~cm, and the spring constant is 0.020~N/m. When the left pendulum is initially pulled back to $\theta_1 = -7^\circ$ and released from rest when $\theta_2 = \dot{\theta}_2 = 0$, what is the maximum angle that $\theta_2$ reaches? Use the small angle approximation.
+

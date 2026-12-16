@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=0.27cm,y=1.9cm,>=Latex]
+  % axes: t in units of 1/omega_0, x in units of a/omega_0^2
+  \draw[thin] (0,0) -- (31,0) node[right] {$t$};
+  \draw[thin] (0,0) -- (0,2.25) node[above] {$x(t)$};
+  \node[left] at (0,0) {$0$};
+  \node[left] at (0,1) {$a/\omega_0^2$};
+  \node[left] at (0,2) {$2a/\omega_0^2$};
+  \draw[thin,dashed] (0,1) -- (31,1);
+  % beta = 0 (dashed)
+  \draw[thin,dashed,samples=400,domain=0:29.2] plot (\x,{1-cos(\x r)});
+  % beta = 0.2 omega_0
+  \draw[line width=1pt,samples=400,domain=0:29.2]
+    plot (\x,{1-exp(-0.2*\x)*(cos(0.9798*\x r)+0.2/0.9798*sin(0.9798*\x r))});
+  % labels
+  \node[above] at (4.4,2.15) {$\beta = 0.2\omega_0$};
+  \draw[thin,->] (4.0,2.15) -- (3.25,1.45);
+  \node[above] at (11.5,2.15) {$\beta = 0$};
+  \draw[thin,->] (11.2,2.15) -- (9.7,1.78);
+\end{tikzpicture}

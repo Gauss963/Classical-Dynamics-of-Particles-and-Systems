@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Latex,scale=0.9]
+  \coordinate (O) at (0,0);
+  \coordinate (M1) at (1.56,1.8);
+  \coordinate (M2) at (-1.56,-1.8);
+  % rotation circles (back halves first)
+  \draw[thin] (0,1.8) ellipse (1.56 and 0.55);
+  \draw[thin] (0,-1.8) ellipse (1.56 and 0.55);
+  % omega axis
+  \draw[vector] (0,-3.5) -- (0,3.3) node[left=1pt] {$\bvec{\omega}$};
+  % shaft
+  \draw[line width=1.6pt] (M2) -- (M1);
+  \fill (M1) circle (2.6pt) node[below right=1pt] {$m_1$};
+  \fill (M2) circle (2.6pt) node[below left=1pt] {$m_2$};
+  \node at (0.95,0.95) [right=2pt] {$\vect{r}_1$};
+  \node at (-0.95,-1.05) [left=2pt] {$\vect{r}_2$};
+  \node[right=1pt] at (O) {$O$};
+  % angular momentum (perpendicular to shaft)
+  \draw[vector] (O) -- (-1.0,0.87) node[left=1pt] {$\vect{L}$};
+  \node at (-0.5,0.2) {$\vect{e}_2$};
+  % velocities and e3
+  \draw[vector] (M1) -- (0.8,2.85) node[right=1pt,pos=1] {$\vect{v}_1$};
+  \draw[vector] (M2) -- (-0.8,-2.85) node[left=1pt,pos=1] {$\vect{v}_2$};
+  \draw[vector,thin] (1.95,2.25) -- (2.55,2.95) node[right=1pt] {$\vect{e}_3$};
+  % angle alpha
+  \draw[angle arc,->] (0,0.95) arc[start angle=90,end angle=49.1,radius=0.95];
+  \node at (0.25,1.25) {$\alpha$};
+\end{tikzpicture}

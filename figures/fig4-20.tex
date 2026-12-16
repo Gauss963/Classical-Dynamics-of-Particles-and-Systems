@@ -1,0 +1,41 @@
+\begin{tikzpicture}[x=0.0115cm,y=-0.0115cm,>=Latex]
+  % (a) planes
+  \draw[thin] (465,128) rectangle (660,472);
+  \fill[Shade] (388,210) rectangle (585,555);
+  \draw[thin] (388,266) |- (585,210) -- (585,555) -- (505,555);
+  \draw[dashed,thin] (388,266) -- (388,555) -- (505,555);
+  \draw[dashed,thin] (465,210) -- (465,266);
+  \draw[dashed,thin] (465,472) -- (585,472);
+  \fill[gray!70] (465,266) rectangle (510,472);
+  \draw[thin] (312,266) rectangle (510,612);
+  % axes
+  \draw[thin] (570,310) -- (570,60) node[above,font=\small] {$y\left(=\dfrac{dx}{dt'}\right)$};
+  \draw[thin] (570,310) -- (775,310) node[right,font=\small] {$x\ (=\theta)$};
+  \draw[thin] (570,310) -- (200,575) node[below left,font=\small,inner sep=1pt] {$z\ (=\omega t')$};
+  % phase path
+  \draw[line width=1.3pt] (275,380) .. controls (320,375) and (355,345) .. (368,295)
+     .. controls (380,250) and (355,240) .. (345,255) .. controls (325,280) and (370,320) .. (420,318)
+     .. controls (470,318) and (520,310) .. (535,280) .. controls (550,250) and (520,205) .. (500,225)
+     .. controls (485,240) and (500,255) .. (520,255) .. controls (570,252) and (615,215) .. (630,180)
+     .. controls (640,150) and (652,100) .. (655,60);
+  \fill (368,295) circle[radius=5] (490,240) circle[radius=5] (630,182) circle[radius=5];
+  \node[left,font=\small] at (362,302) {$A_3$};
+  \node[above left,font=\small,inner sep=1pt] at (490,240) {$A_2$};
+  \node[left,font=\small] at (624,180) {$A_1$};
+  \draw[->,thin] (695,90) node[right,align=left,font=\small] {Phase\\path} -- (660,98);
+  \node[align=center,font=\small] at (375,140) {Poincar\'e\\sections};
+  \draw[->,thin] (425,120) -- (463,128);
+  \draw[->,thin] (395,165) -- (420,205);
+  \draw[->,thin] (360,165) -- (322,262);
+  \draw[<->,thin] (590,425) -- (657,372);
+  \node[right,font=\small] at (625,418) {Interval};
+  \node[font=\small] at (450,655) {(a)};
+  % (b)
+  \draw[thin] (875,530) -- (1170,530) node[right,font=\small] {$x$};
+  \draw[thin] (1000,390) node[above,font=\small] {$y$} -- (1000,635);
+  \fill (965,432) circle[radius=5] (1035,428) circle[radius=5] (1073,415) circle[radius=5];
+  \node[below,font=\small] at (965,440) {$A_3$};
+  \node[below,font=\small] at (1035,436) {$A_2$};
+  \node[below,font=\small] at (1075,423) {$A_1$};
+  \node[font=\small] at (1005,655) {(b)};
+\end{tikzpicture}

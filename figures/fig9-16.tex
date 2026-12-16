@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Latex]
+  \tikzset{ball/.style={draw=black,thin,ball color=gray!25}}
+  % before collision
+  \draw[vector] (0,0) -- (1.5,0) node[pos=0.55,above] {$\vect{u}_1$};
+  \shade[ball] (1.68,0) circle (0.18);
+  \node[below] at (1.68,-0.2) {$m_1$};
+  \shade[ball] (3.1,0) circle (0.35);
+  \draw[vector] (3.45,0) -- (4.1,0) node[pos=0.65,above] {$\vect{u}_2$};
+  \node[below] at (3.1,-0.37) {$m_2$};
+  \node at (2.3,-1.25) {Before collision};
+  % after collision
+  \begin{scope}[shift={(2.6,-2.3)}]
+    \shade[ball] (1.68,0) circle (0.18);
+    \node[below] at (1.68,-0.2) {$m_1$};
+    \shade[ball] (3.1,0) circle (0.35);
+    \draw[vector] (3.45,0) -- (4.95,0) node[pos=0.8,above] {$\vect{v}_2$};
+    \node[below] at (3.1,-0.37) {$m_2$};
+    \node at (3.3,-1.25) {After collision};
+  \end{scope}
+\end{tikzpicture}

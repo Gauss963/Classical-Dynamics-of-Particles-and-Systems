@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=Latex]
+  % pivot at origin, theta = 22 deg, R = 1.7
+  \coordinate (P) at (0,0);
+  \coordinate (C) at ({1.7*sin(22)},{-1.7*cos(22)});
+  % sphere
+  \draw[profile] (C) circle (1.7);
+  % vertical through pivot and displaced line through center
+  \draw[construction] (P) -- (0,-4.0);
+  \draw[construction] (C) -- ($(P)!4.1cm!(C)$);
+  % theta arc
+  \draw[angle arc,->] (-90:3.75) arc (-90:-68:3.75);
+  \node at (0.67,-4.0) {$\theta$};
+  % R vector and gravitational force
+  \draw[vector,-{Latex[length=3mm,width=2mm]},line width=.6pt] (P) -- (C);
+  \node at (0.53,-0.70) {$\vect{R}$};
+  \draw[load arrow,line width=1.6pt,-{Latex[length=3mm,width=2.2mm]}] (C) -- ++(0,-1.08);
+  \node at ($(C)+(0.13,-1.25)$) {$\vect{F}$};
+  % pivot
+  \fill (P) circle (1.6pt);
+  \draw[->] (0.37,0.46) -- (0.06,0.09);
+  \node[above right,inner sep=1pt] at (0.37,0.44) {\small Pivot};
+\end{tikzpicture}

@@ -1,0 +1,39 @@
+\begin{tikzpicture}[>=Latex]
+  % ---------- (a) ----------
+  \begin{scope}
+    \shade[ball color=BodyBlue!35] (0,0) circle (1.5);
+    \draw[thin] (0,0) circle (1.5);
+    \node[font=\small,align=center] at (0.15,0.25) {Polar\\[-2pt]axis};
+    \node[font=\small] at (0,-0.75) {Earth};
+    % tidal forces F = (2 cos t, -sin t) at the surface
+    \foreach \t in {0,45,135,180,225,315}{
+      \fill (\t:1.5) circle (0.05);
+      \draw[vector] (\t:1.5) -- ++({0.42*2*cos(\t)},{-0.42*sin(\t)});
+    }
+    \fill (0,1.5) circle (0.05) (0,-1.5) circle (0.05);
+    \draw[vector] (0,1.95) -- (0,1.53);
+    \draw[vector] (0,-1.95) -- (0,-1.53);
+    \node[right] at (2.35,0.18) {$a$};
+    \node[left] at (-2.35,0.18) {$b$};
+    \node[above] at (0,1.95) {$c$};
+    \node[below] at (0,-1.95) {$d$};
+    \node[align=center,font=\small] (tf) at (-1.9,1.75) {Tidal\\[-2pt]force};
+    \draw[thin] (tf.east) -- ++(0.2,0) -- ($(135:1.5)+(-0.3,-0.12)$);
+    \node[align=center,font=\small] at (-4,0) {\Large$\Leftarrow$\\To\\[-2pt]Moon};
+    \node at (0,-2.75) {(a)};
+  \end{scope}
+  % ---------- (b) ----------
+  \begin{scope}[yshift=-6.6cm]
+    \fill[Shade] (0,0) ellipse (2.3 and 1.45);
+    \shade[ball color=BodyBlue!35] (0,0) circle (1.5);
+    \draw[thin] (0,0) circle (1.5);
+    \draw[thin,dashed] (0,0) circle (1.85);
+    \node[font=\small] at (0,-0.75) {Earth};
+    \node[font=\small,right] (sp) at (1.2,2.0) {Sphere};
+    \draw[thin] (sp.west) -- (60:1.85);
+    \node[font=\small,right] (oc) at (1.1,-2.1) {Ocean};
+    \draw[thin] (oc.north west) -- (-55:1.75);
+    \node[align=center,font=\small] at (-4,0) {\Large$\Leftarrow$\\To\\[-2pt]Moon};
+    \node at (0,-2.55) {(b)};
+  \end{scope}
+\end{tikzpicture}

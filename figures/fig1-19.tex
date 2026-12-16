@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.75]
+  % origin, centre of the circle of motion, and the two positions
+  \coordinate (O) at (0,0);
+  \coordinate (C) at (0,4.75);
+  \coordinate (P1) at ({2.25*cos(-70)},{4.75+1.08*sin(-70)});
+  \coordinate (P2) at ({2.25*cos(-14)},{4.75+1.08*sin(-14)});
+  % circle (seen obliquely)
+  \draw[thin] (C) ellipse[x radius=2.25,y radius=1.08];
+  % rotation axis with the vector delta theta
+  \draw[vector] (O) -- (0,8.1) node[above] {$\delta\bvec{\theta}$};
+  % radii to the two positions
+  \draw[thin] (C) -- (P1);
+  \draw[thin] (C) -- (P2);
+  % small rotation angle
+  \draw[thin,-{Latex[length=1.4mm]}] ($(C)!0.62!(P1)$) to[bend right=20] ($(C)!0.5!(P2)$);
+  \node[font=\scriptsize] at (0.62,4.05) {$\delta\theta$};
+  % position vectors
+  \draw[vector] (O) -- (P1) node[pos=0.68,left=-1pt] {$\vect{r}$};
+  \draw[vector] (O) -- (P2) node[pos=0.5,right] {$\vect{r}+\delta\vect{r}$};
+  \draw[vector] (P1) -- (P2) node[pos=0.75,above left=-1pt,font=\small] {$\delta\vect{r}$};
+\end{tikzpicture}

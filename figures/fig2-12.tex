@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>={Latex[length=2mm]}]
+  % axes (oblique projection): z up, y to the right, x toward the viewer
+  \draw (0,0) -- (0,5.2) node[above] {$z$};
+  \draw (0,0) -- (5.0,0) node[right] {$y$};
+  \draw (0,0) -- (-2.9,-2.9) node[below left] {$x$};
+  % incoming velocity
+  \draw[vector] (0.45,4.0) -- (0.55,3.35);
+  \node[right] at (0.55,3.9) {$\vect{v}_0$};
+  % helix drifting along y
+  \draw[thick,->] plot[domain=90:1260,samples=400,smooth]
+     ({0.95+0.0025*\x - 0.5*sin(\x)},{2.4 + 0.5*cos(\x)});
+  % field direction
+  \draw[vector] (3.75,1.45) -- (4.65,1.45);
+  \node[below] at (4.2,1.4) {$\vect{B}$};
+  % label
+  \node[align=left,anchor=south west] at (4.15,3.75) {Subsequent\\particle motion};
+  \draw[->] (4.2,3.9) -- (3.55,3.0);
+\end{tikzpicture}

@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=0.75]
+  % key points (oblique projection of a quarter cylinder in the first octant)
+  \coordinate (O) at (0,0);
+  \coordinate (Bx) at (-2.13,-1.37);
+  \coordinate (Tx) at (-2.13,1.96);
+  \coordinate (By) at (1.85,0);
+  \coordinate (Ty) at (1.85,3.33);
+  \coordinate (Tz) at (0,3.33);
+  \coordinate (P) at (0.95,2.36);
+  \coordinate (Pb) at (0.95,-0.97);
+  % shaded faces
+  \fill[Shade] plot[smooth,tension=0.6] coordinates {(-2.13,1.96) (-1.1,1.80) (0,1.98) (0.95,2.36) (1.5,2.8) (1.85,3.33)}
+     -- (By) -- plot[smooth,tension=0.6] coordinates {(1.85,0) (1.5,-0.55) (0.95,-0.97) (0,-1.43) (-1.1,-1.54) (-2.13,-1.37)} -- cycle;
+  \fill[Shade] (Tz) -- (P) -- plot[smooth,tension=0.6] coordinates {(0.95,2.36) (1.5,2.8) (1.85,3.33)} -- cycle;
+  % hidden axes
+  \draw[construction,color=black] (O) -- (Tz);
+  \draw[construction,color=black] (O) -- (Bx);
+  \draw[construction,color=black] (O) -- (By);
+  % visible axes
+  \draw[thin] (Tz) -- (0,4.55) node[above] {$z$};
+  \draw[thin] (Bx) -- (-3.3,-2.22) node[below left] {$x$};
+  \draw[thin] (By) -- (3.5,0) node[right] {$y$};
+  % outline of the quarter cylinder
+  \draw[line width=1.1pt] (Tx) -- (Tz) -- (Ty);
+  \draw[line width=1.1pt] plot[smooth,tension=0.6] coordinates {(-2.13,1.96) (-1.1,1.80) (0,1.98) (0.95,2.36) (1.5,2.8) (1.85,3.33)};
+  \draw[line width=1.1pt] plot[smooth,tension=0.6] coordinates {(-2.13,-1.37) (-1.1,-1.54) (0,-1.43) (0.95,-0.97) (1.5,-0.55) (1.85,0)};
+  \draw[line width=1.1pt] (Tx) -- (Bx);
+  \draw[line width=1.1pt] (Ty) -- (By);
+  \draw[thin] (P) -- (Pb);
+  \draw[thin] (Tz) -- (P);
+  % unit vectors
+  \draw[vector,line width=1.3pt] (P) -- (1.75,1.51) node[below right=-2pt] {$\vect{e}_r$};
+  \draw[vector,line width=1.3pt] (P) -- (0.95,3.5) node[above] {$\vect{e}_z$};
+  \draw[vector,line width=1.3pt] (P) -- (1.95,2.93) node[right] {$\vect{e}_\phi$};
+\end{tikzpicture}

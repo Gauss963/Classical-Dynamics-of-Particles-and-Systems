@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+  % curved surface S
+  \coordinate (L) at (0,3.56);
+  \coordinate (T) at (1.94,5.65);
+  \coordinate (R) at (6.94,3.63);
+  \coordinate (B) at (4.88,0.06);
+  \path[shading=axis,top color=gray!45,bottom color=gray!45,middle color=white,shading angle=55]
+    (L) to[bend left=8] (T) to[bend left=6] (R) to[bend left=12] (B) to[bend left=10] (L) -- cycle;
+  \draw[thin] (L) to[bend left=8] (T) to[bend left=6] (R) to[bend left=12] (B) to[bend left=10] (L);
+  % element of area da
+  \filldraw[thin,fill=white] (2.94,3.69) to[bend left=8] (3.16,4.15) to[bend left=8] (4.13,3.85)
+    to[bend left=8] (3.75,3.31) to[bend right=8] cycle;
+  \coordinate (Q) at (3.4,3.94);
+  \draw[line width=1.2pt,-{Latex[length=2.2mm]}] (Q) -- (3.2,4.56);
+  \draw[line width=1.2pt,-{Latex[length=2.2mm]}] (Q) -- (5.6,4.84);
+  \node[font=\small] at (3.38,4.92) {$d\vect{a}=\vect{n}\,da$};
+  \node at (5.92,4.82) {$\vect{A}$};
+  \node[font=\small] at (4.0,3.12) {$da$};
+  \node at (4.69,0.75) {$S$};
+\end{tikzpicture}

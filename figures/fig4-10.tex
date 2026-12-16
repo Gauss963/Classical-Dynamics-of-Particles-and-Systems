@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=Latex]
+  \pgfmathsetmacro{\s}{1.85/pi}
+  % ---------- force ----------
+  \draw (-2.7,0) -- (2.7,0) node[right] {$\theta$};
+  \draw (0,-1.8) -- (0,2.4) node[above] {$F(\theta)$};
+  \draw[dashed,thin] (-1.40,2.20) -- (0.95,-1.63);
+  \draw[line width=1.1pt,domain=-pi:pi,samples=80] plot ({\s*\x},{-1.0*sin(\x r)});
+  \node[align=center,anchor=south] at (-2.0,2.25) {Linear\\approximation};
+  \node[below] at (-1.85,0) {$-\pi$};
+  \node[above] at (1.85,0) {$\pi$};
+  % ---------- potential ----------
+  \begin{scope}[yshift=-5.2cm]
+    \draw (-2.7,0) -- (2.7,0) node[right] {$\theta$};
+    \draw (0,-0.1) -- (0,2.6) node[above] {$U(\theta)$};
+    \draw[construction] (-1.85,0) -- (-1.85,2.1);
+    \draw[construction] (1.85,0) -- (1.85,2.1);
+    \draw[line width=1.1pt,domain=-pi:pi,samples=80] plot ({\s*\x},{1.05*(1-cos(\x r))});
+    \node[below] at (-1.85,0) {$-\pi$};
+    \node[below] at (0,0) {$0$};
+    \node[below] at (1.85,0) {$\pi$};
+  \end{scope}
+\end{tikzpicture}

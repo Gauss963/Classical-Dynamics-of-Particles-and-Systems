@@ -1,0 +1,28 @@
+\begin{tikzpicture}[scale=1.25,>={Latex[length=1.8mm]}]
+  % wall and ground
+  \draw (0,0) -- (0,3.2);
+  \draw (-0.45,0) -- (4.45,0);
+  % block at the top of the track
+  \filldraw[fill=Shade,draw=black] (0,2.5) rectangle (0.28,2.78);
+  % track: smooth descent into a circular loop of radius R centred at C
+  \coordinate (C) at (3.3,1.13);
+  \draw[line width=1.8pt] (0,2.5) .. controls (1.5,2.5) and (1.5,1.33) .. (2.501,0.331)
+        arc[start angle=225,end angle=315,radius=1.13];
+  % radius lines and angle
+  \draw[construction] (C) -- (2.62,0.45);
+  \draw[construction] (C) -- (4.10,0.33);
+  \draw[construction] (C) -- (3.3,0);
+  \draw[construction,->] (3.3,0.75) -- (C);
+  \draw[->] (3.3,0.6) arc[start angle=270,end angle=315,radius=0.53];
+  \node[font=\small] at (3.42,0.25) {$45^\circ$};
+  \node at (2.78,0.92) {$R$};
+  \node[right] at (4.08,0.33) {$B$};
+  \node[below] at (3.3,-0.05) {$A$};
+  % height h
+  \draw (-0.45,2.5) -- (0,2.5);
+  \draw[<->] (-0.25,2.5) -- (-0.25,0);
+  \node[left] at (-0.25,1.25) {$h$};
+  % x direction
+  \draw (0,-0.12) -- (0,-0.38);
+  \draw[->] (0,-0.25) -- (0.5,-0.25) node[right] {$x$};
+\end{tikzpicture}

@@ -1,0 +1,2123 @@
+% Thornton & Marion, Classical Dynamics of Particles and Systems, 5th ed.
+% Chapter 11 (book pages 411--467, source PDF 427--483)
+% Source PDF 427
+\chapter{Dynamics of Rigid Bodies}
+\origpage{411}%
+
+\section{Introduction}
+
+We define a rigid body as a collection of particles whose relative distances are constrained to remain absolutely fixed. Such bodies do not exist in nature, because the ultimate component particles composing every body (the atoms) are always undergoing some relative motion like vibrations. This motion, however, is microscopic, and it therefore usually may be ignored when describing the macroscopic motion of the body. However, macroscopic displacement within the body (such as elastic deformations) can take place. For many bodies of interest, we can safely neglect the changes in size and shape caused by such deformations and obtain equations of motion valid to a high degree of accuracy.
+
+We use here the idealized concept of a rigid body as a collection of discrete particles or as a continuous distribution of matter interchangeably. The only change is the replacement of summations over particles by integrations over mass density distributions. The equations of motion are equally valid for either viewpoint.
+
+We have studied rigid bodies in introductory physics and have already seen examples in this book of hoops and cylinders rolling down inclined planes. We also know how to find the center of mass of various rigid objects (Section~9.2). Such problems can be handled with concepts already presented including rotational inertia, angular velocity and momentum, and torque. We can use these techniques to solve many problems, such as some simple examples of planar motion in Section~11.2. When we allow complete three-dimensional motion, the mathematical complexity considerably escalates. The classic example, of course, is of the cat, who invariably lands on its feet after being dropped (under a carefully controlled experimental situation) with its feet initially pointing upwards.
+
+% Source PDF 428
+\origpage{412}%
+We have learned to describe the motion of a body by the sum of two independent motions---a linear translation of some point of the body plus a rotation about that point.\fn{\emph{Chasles' Theorem,} which is even more general than this statement (it says that the line of translation and the axis of rotation can be made to coincide), was proven by the French mathematician Michel Chasles (1793--1880) in 1830. The proof is given, e.g., by E.~T. Whittaker (Wh37, p.~4).} If the point is chosen to be the center of mass of the body, then such a separation of the motion into two parts allows the use of the development in Chapter~9, which indicates that the angular momentum (see Equation 9.39) can be separated into portions relating to the motion \emph{of} the center of mass and to the motion \emph{around} the center of mass.
+
+It is the general rotation that increases the complexity. We will find it useful to have two coordinate systems, one an inertial coordinate system (fixed) and the other a coordinate system fixed with respect to the body. Six quantities must be specified to denote the position of the body. We normally use three coordinates to describe the position of the center of mass (which can often conveniently be made to coincide with the origin of the body coordinate system) and three independent angles that give the orientation of the body coordinate system with respect to the fixed (or inertial) system.\fn{In this chapter, we use the designation \emph{body system} in place of the term \emph{rotating system} used in the preceding chapter. The term \emph{fixed system} will be retained.} The three independent angles are normally taken to be the \textbf{Eulerian angles,} described in Section~11.8.
+
+Unfortunately, the mathematical level increases in this chapter. We will find it prudent to introduce tensor and matrix algebra in order to describe the complete motion of simple looking dynamical systems like rotating tops (either free or in a gravitational field), dumbbells, gyroscopes, flywheels, and automobile wheels out-of-balance. We will use the dumbbell, because of its simplicity, as our system of interest as we introduce the needed mathematics.
+
+\section{Simple Planar Motion}
+
+We have already solved the problem of a disk rolling down an inclined plane (see Examples 6.5 and 7.9, and Figure~6-7). Several end-of-chapter problems in Chapter~7 concerned simple rigid bodies. We discussed center of mass in Section~9.2, angular momentum of a system of particles in Section~9.4, and the energy of the system in Section~9.5. We restrict ourselves in this section to the motion of a rigid body in a plane and present examples as a review of our introductory physics.
+
+\begin{example}{11.1}
+A string attached to the ceiling is wrapped around a homogenous cylinder of mass $M$ and radius $R$ (see Figure~11-1). At time $t = 0$, the cylinder is dropped from rest and rotates as the string unwinds. Find the tension $T$ in the string, the linear and angular accelerations of the cylinder, and the angular velocity about the cylinder's center.
+% Source PDF 429
+\origpage{413}%
+\solution
+The center of mass moves due to the sum of the forces, which are all in the vertical direction. We let $y$ point downward.
+\begin{equation}
+M\ddot{y} = F_g - T = Mg - T,
+\tag{11.1}
+\end{equation}
+where the center of mass acceleration is $\ddot{y}$, and we have used $F_g = Mg$. The rotation about the cylinder's center of mass at $O$ is due to the tension $T$.
+\begin{equation}
+\tau = RT = I\ddot{\theta}
+\tag{11.2}
+\end{equation}
+where $\tau$ is the torque about $O$, and $I$ is the rotational inertia of the cylinder $(MR^2/2)$. We let $y = 0$ and $\theta = 0$ at $t = 0$ when the cylinder is released. Then we have $y = R\theta$, $\dot{y} = V = R\dot{\theta}$, and $\ddot{y} = R\ddot{\theta}$. We can combine these relations with Equations 11.1 and 11.2 to determine the acceleration.
+\[
+\ddot{y} = g - \frac{T}{M} = g - \frac{I\ddot{\theta}}{MR} = g - \frac{MR^2\ddot{y}}{2MR^2} = g - \frac{\ddot{y}}{2}
+\]
+which gives $\ddot{y} = 2g/3$ for the acceleration, and the angular acceleration, $\alpha = \ddot{\theta} = \ddot{y}/R = 2g/3R$.
+
+The tension $T$ is then found from Equation 11.2 to be
+\begin{equation}
+T = \frac{I\ddot{\theta}}{R} = \frac{MR^2\ddot{y}}{2R^2} = \frac{M}{2}\frac{2g}{3} = Mg/3
+\tag{11.3}
+\end{equation}
+The angular velocity is $\omega = \dot{\theta} = V/R$. We integrate $\ddot{y}$ to obtain $V = \dot{y} = 2gt/3$ and $\omega = 2gt/3R$.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-01}
+  \figcaption{11-1}{Example 11-1. A string attached to the ceiling is wrapped around a cylinder. The cylinder is released from rest.}
+\end{figure}
+
+\begin{example}{11.2}
+A \emph{physical} or \emph{compound} pendulum is a rigid body that oscillates due to its own weight about a horizontal axis that does not pass through the center of mass of the body (Figure~11-2). For small oscillations, find the frequency and period of oscillation if the mass of the body is $M$ and the \emph{radius of gyration} is $k$.
+% Source PDF 430
+\origpage{414}%
+\solution
+We use the Lagrangian method to solve this example, although we could just as easily solve for the torque to find the equation of motion. The rotation axis passes through the point $O$ of the body. The radius of gyration is defined such that the rotational inertia $I$ about the given axis of rotation ($O$ in this case) is given by $I = Mk^2$.
+
+The kinetic energy of rotation and the potential energy is
+\begin{align*}
+T &= \frac{1}{2}I\dot{\theta}^2\\
+U &= -MgL\cos\theta = -MgL\left(1 - \frac{\theta^2}{2}\right)
+\end{align*}
+where we have defined the zero of the potential energy to be at point $O$ and have used the small angle approximation for $\cos\theta$. We find the Lagrangian function and take the appropriate derivatives to form the Lagrange equation of motion. The generalized coordinate is clearly $\theta$.
+\begin{align*}
+L &= T - U = \frac{1}{2}I\dot{\theta}^2 + MgL\left(1 - \frac{\theta^2}{2}\right)\\[1ex]
+\frac{\partial L}{\partial\theta} &= -MgL\theta\\[1ex]
+\frac{\partial L}{\partial\dot{\theta}} &= I\dot{\theta}\\[1ex]
+\frac{d}{dt}\frac{\partial L}{\partial\dot{\theta}} &= I\ddot{\theta}
+\end{align*}
+% Source PDF 431
+\origpage{415}%
+The Lagrange equation of motion is
+\[
+\ddot{\theta} + \frac{MgL}{I}\theta = 0
+\]
+We have seen this equation several times, and the angular frequency is given by $\omega^2 = MgL/I$. From this we find the frequency $\nu$ and period $T$,
+\begin{align*}
+\nu &= \frac{\omega}{2\pi} = \frac{1}{2\pi}\sqrt{\frac{MgL}{I}} = \frac{1}{2\pi}\sqrt{\frac{MgL}{Mk^2}} = \frac{1}{2\pi}\sqrt{\frac{gL}{k^2}}\\
+T &= \frac{1}{\nu} = 2\pi\sqrt{\frac{k^2}{gL}}
+\end{align*}
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-02}
+  \figcaption{11-2}{Example 11-2. The physical or compound pendulum. The body rotates about an axis passing through $O$. The body rotates due to the gravitational force acting at the center of mass.}
+\end{figure}
+
+Now that we have briefly reviewed our previous study of rigid body motion, let's proceed to the more general cases. For this we will need the \emph{inertia tensor.}
+
+\section{Inertia Tensor}
+
+We now direct our attention to a rigid body composed of $n$ particles of masses $m_\alpha$, $\alpha = 1, 2, 3, \ldots, n$. If the body rotates with an instantaneous angular velocity $\bvec{\omega}$ about some point fixed with respect to the body coordinate system and if this point moves with an instantaneous linear velocity $\vect{V}$ with respect to the fixed coordinate system, then the instantaneous velocity of the $\alpha$th particle in the fixed system can be obtained by using Equation 10.17. But we are now considering a rigid body, so
+\[
+\vect{v}_r = \left(\frac{d\vect{r}}{dt}\right)_{\text{rotating}} \equiv 0
+\]
+Therefore,
+\begin{equation}
+\boxed{\vect{v}_\alpha = \vect{V} + \bvec{\omega}\times\vect{r}_\alpha}
+\tag{11.4}
+\end{equation}
+where the subscript $f$, denoting the fixed coordinate system, has been deleted from the velocity $\vect{v}_\alpha$, it now being understood that all velocities are measured in the fixed system. All velocities with respect to the rotating or body system now vanish because the body is \emph{rigid.}
+
+Because the kinetic energy of the $\alpha$th particle is given by
+\[
+T_\alpha = \frac{1}{2}m_\alpha v_\alpha^2
+\]
+we have, for the total kinetic energy,
+\[
+T = \frac{1}{2}\sum_\alpha m_\alpha(\vect{V} + \bvec{\omega}\times\vect{r}_\alpha)^2
+\]
+% Source PDF 432
+\origpage{416}%
+Expanding the squared term, we find
+\begin{equation}
+T = \frac{1}{2}\sum_\alpha m_\alpha V^2 + \sum_\alpha m_\alpha\vect{V}\cdot\bvec{\omega}\times\vect{r}_\alpha + \frac{1}{2}\sum_\alpha m_\alpha(\bvec{\omega}\times\vect{r}_\alpha)^2
+\tag{11.5}
+\end{equation}
+This is a general expression for the kinetic energy and is valid for any choice of the origin from which the vectors $\vect{r}_\alpha$ are measured. But if we make the origin of the body coordinate system coincide with the center of mass of the object, a considerable simplification results. First, we note that in the second term on the right-hand side of this equation neither $\vect{V}$ nor $\bvec{\omega}$ is characteristic of the $\alpha$th particle, and therefore, these quantities may be taken outside the summation:
+\[
+\sum_\alpha m_\alpha\vect{V}\cdot\bvec{\omega}\times\vect{r}_\alpha = \vect{V}\cdot\bvec{\omega}\times\left(\sum_\alpha m_\alpha\vect{r}_\alpha\right)
+\]
+But now the term
+\[
+\sum_\alpha m_\alpha\vect{r}_\alpha = M\vect{R}
+\]
+is the center-of-mass vector (see Equation 9.3), which vanishes in the body system because the vectors $\vect{r}_\alpha$ are measured from the center of mass. The kinetic energy can then be written as
+\[
+T = T_{\text{trans}} + T_{\text{rot}}
+\]
+where
+\begin{equation*}
+\boxed{\begin{aligned}
+T_{\text{trans}} &= \frac{1}{2}\sum_\alpha m_\alpha V^2 = \frac{1}{2}MV^2\\[1ex]
+T_{\text{rot}} &= \frac{1}{2}\sum_\alpha m_\alpha(\bvec{\omega}\times\vect{r}_\alpha)^2
+\end{aligned}}
+\tag*{$\begin{aligned}&\vphantom{\frac{1}{2}\sum_\alpha m_\alpha V^2}\text{(11.6a)}\\[1ex]
+&\vphantom{\frac{1}{2}\sum_\alpha m_\alpha(\bvec{\omega}\times\vect{r}_\alpha)^2}\text{(11.6b)}\end{aligned}$}
+\end{equation*}
+$T_{\text{trans}}$ and $T_{\text{rot}}$ designate the translational and rotational kinetic energies, respectively. Thus, the kinetic energy separates into two independent parts.
+
+The rotational kinetic energy term can be evaluated by noting that
+\begin{align*}
+(\vect{A}\times\vect{B})^2 &= (\vect{A}\times\vect{B})\cdot(\vect{A}\times\vect{B})\\
+&= A^2B^2 - (\vect{A}\cdot\vect{B})^2
+\end{align*}
+Therefore,
+\begin{equation}
+T_{\text{rot}} = \frac{1}{2}\sum_\alpha m_\alpha\bigl[\omega^2r_\alpha^2 - (\bvec{\omega}\cdot\vect{r}_\alpha)^2\bigr]
+\tag{11.7}
+\end{equation}
+
+We now express $T_{\text{rot}}$ by using the components $\omega_i$ and $r_{\alpha,i}$ of the vectors $\bvec{\omega}$ and $\vect{r}_\alpha$. We also note that $\vect{r}_\alpha = (x_{\alpha,1}, x_{\alpha,2}, x_{\alpha,3})$ in the body system, so we can write $r_{\alpha,i} = x_{\alpha,i}$. Thus,
+\begin{equation}
+T_{\text{rot}} = \frac{1}{2}\sum_\alpha m_\alpha\left[\left(\sum_i\omega_i^2\right)\left(\sum_k x_{\alpha,k}^2\right) - \left(\sum_i\omega_ix_{\alpha,i}\right)\left(\sum_j\omega_jx_{\alpha,j}\right)\right]
+\tag{11.8}
+\end{equation}
+% Source PDF 433
+\origpage{417}%
+Now, we can write $\omega_i = \sum_j\omega_j\delta_{ij}$, so that
+\begin{align}
+T_{\text{rot}} &= \frac{1}{2}\sum_\alpha\sum_{i,j}m_\alpha\left[\omega_i\omega_j\delta_{ij}\left(\sum_k x_{\alpha,k}^2\right) - \omega_i\omega_jx_{\alpha,i}x_{\alpha,j}\right] \notag\\
+&= \frac{1}{2}\sum_{i,j}\omega_i\omega_j\sum_\alpha m_\alpha\left(\delta_{ij}\sum_k x_{\alpha,k}^2 - x_{\alpha,i}x_{\alpha,j}\right)
+\tag{11.9}
+\end{align}
+If we define the $ij$th element of the sum over $\alpha$ to be $I_{ij}$,
+\begin{equation}
+\boxed{I_{ij} \equiv \sum_\alpha m_\alpha\left(\delta_{ij}\sum_k x_{\alpha,k}^2 - x_{\alpha,i}x_{\alpha,j}\right)}
+\tag{11.10}
+\end{equation}
+then we have
+\begin{equation}
+\boxed{T_{\text{rot}} = \frac{1}{2}\sum_{i,j}I_{ij}\omega_i\omega_j}
+\tag{11.11}
+\end{equation}
+This equation in its most restricted form becomes
+\begin{equation}
+T_{\text{rot}} = \frac{1}{2}I\omega^2
+\tag{11.12}
+\end{equation}
+where $I$ is the (scalar) rotational inertia (moment of inertia) about the axis of rotation. This equation will be recognized as the familiar expression for the rotational kinetic energy given in elementary treatments.
+
+The nine terms $I_{ij}$ constitute the elements of a quantity we designated by $\{\mat{I}\}$. In form, $\{\mat{I}\}$ is similar to a $3\times3$ matrix. It is the proportionality factor between the rotational kinetic energy and the angular velocity and has the dimensions $(\text{mass})\times(\text{length})^2$. Because $\{\mat{I}\}$ relates two quite different physical quantities, we expect that it is a member of a somewhat higher class of functions than has heretofore been encountered. Indeed, $\{\mat{I}\}$ is a tensor and is known as the \textbf{inertia tensor.}\fn{The true test of a tensor lies in its behavior under a coordinate transformation (see Section~11.7).} Note, however, that $T_{\text{rot}}$ can be calculated without regard to any of the special properties of tensors, by using Equation 11.9, which completely specifies the necessary operations.
+
+The elements of $\{\mat{I}\}$ can be obtained directly from Equation 11.10. We write the elements in a $3\times3$ array for clarity:
+\begin{equation}
+\{\mat{I}\} = \left\{\begin{matrix}
+\displaystyle\sum_\alpha m_\alpha(x_{\alpha,2}^2 + x_{\alpha,3}^2) & \displaystyle-\sum_\alpha m_\alpha x_{\alpha,1}x_{\alpha,2} & \displaystyle-\sum_\alpha m_\alpha x_{\alpha,1}x_{\alpha,3}\\[3ex]
+\displaystyle-\sum_\alpha m_\alpha x_{\alpha,2}x_{\alpha,1} & \displaystyle\sum_\alpha m_\alpha(x_{\alpha,1}^2 + x_{\alpha,3}^2) & \displaystyle-\sum_\alpha m_\alpha x_{\alpha,2}x_{\alpha,3}\\[3ex]
+\displaystyle-\sum_\alpha m_\alpha x_{\alpha,3}x_{\alpha,1} & \displaystyle-\sum_\alpha m_\alpha x_{\alpha,3}x_{\alpha,2} & \displaystyle\sum_\alpha m_\alpha(x_{\alpha,1}^2 + x_{\alpha,2}^2)
+\end{matrix}\right\}
+\tag{11.13a}
+\end{equation}
+% Source PDF 434
+\origpage{418}%
+Equation 11.10 is a compact way to write the inertia tensor components, but Equation 11.13a is an imposing equation. By using components $(x_\alpha, y_\alpha, z_\alpha)$ instead of $(x_{\alpha,1}, x_{\alpha,2}, x_{\alpha,3})$ and letting $r_\alpha^2 = x_\alpha^2 + y_\alpha^2 + z_\alpha^2$, Equation 11.13a can be written as
+\begin{equation}
+\{\mat{I}\} = \left\{\begin{matrix}
+\displaystyle\sum_\alpha m_\alpha(r_\alpha^2 - x_\alpha^2) & \displaystyle-\sum_\alpha m_\alpha x_\alpha y_\alpha & \displaystyle-\sum_\alpha m_\alpha x_\alpha z_\alpha\\[3ex]
+\displaystyle-\sum_\alpha m_\alpha y_\alpha x_\alpha & \displaystyle\sum_\alpha m_\alpha(r_\alpha^2 - y_\alpha^2) & \displaystyle-\sum_\alpha m_\alpha y_\alpha z_\alpha\\[3ex]
+\displaystyle-\sum_\alpha m_\alpha z_\alpha x_\alpha & \displaystyle-\sum_\alpha m_\alpha z_\alpha y_\alpha & \displaystyle\sum_\alpha m_\alpha(r_\alpha^2 - z_\alpha^2)
+\end{matrix}\right\}
+\tag{11.13b}
+\end{equation}
+which is less imposing and more recognizable. We continue, however, with the $x_{\alpha,i}$ notation because of its utility.
+
+The diagonal elements, $I_{11}$, $I_{22}$, and $I_{33}$, are called the \textbf{moments of inertia} about the $x_1$-, $x_2$-, and $x_3$-axes, respectively, and the negatives of the off-diagonal elements $I_{12}$, $I_{13}$, and so forth, are termed the \textbf{products of inertia.}\fn{Introduced by Huygens in 1673; Euler coined the name.} It should be clear that the inertia tensor is symmetric; that is,
+\begin{equation}
+I_{ij} = I_{ji}
+\tag{11.14}
+\end{equation}
+and, therefore, that there are only six independent elements in $\{\mat{I}\}$. Furthermore, the inertia tensor is composed of additive elements; the inertia tensor for a body can be considered to be the sum of the tensors for the various portions of the body. Therefore, if we consider a body as a continuous distribution of matter with mass density $\rho = \rho(\vect{r})$, then
+\begin{equation}
+\boxed{I_{ij} = \int_V\rho(\vect{r})\left(\delta_{ij}\sum_k x_k^2 - x_ix_j\right)dv}
+\tag{11.15}
+\end{equation}
+where $dv = dx_1\,dx_2\,dx_3$ is the element of volume at the position defined by the vector $\vect{r}$, and where $V$ is the volume of the body.
+
+\begin{example}{11.3}
+Calculate the inertia tensor of a homogeneous cube of density $\rho$, mass $M$, and side of length $b$. Let one corner be at the origin, and let three adjacent edges lie along the coordinate axes (Figure~11-3). (For this choice of the coordinate axes, it should be obvious that the origin does not lie at the center of mass; we return to this point later.)
+\solution
+According to Equation 11.15, we have
+\begin{align*}
+I_{11} &= \rho\int_0^b dx_3\int_0^b dx_2(x_2^2 + x_3^2)\int_0^b dx_1\\
+&= \frac{2}{3}\rho b^5 = \frac{2}{3}Mb^2
+\end{align*}
+% Source PDF 435
+\origpage{419}%
+\begin{align*}
+I_{12} &= -\rho\int_0^b x_1\,dx_1\int_0^b x_2\,dx_2\int_0^b dx_3\\
+&= -\frac{1}{4}\rho b^5 = -\frac{1}{4}Mb^2
+\end{align*}
+It should be easy to see that all the diagonal elements are equal and, furthermore, that all the off-diagonal elements are equal. If we define $\beta \equiv Mb^2$, we have
+\[
+\left.\begin{aligned}
+I_{11} = I_{22} = I_{33} &= \frac{2}{3}\beta\\[1ex]
+I_{12} = I_{13} = I_{23} &= -\frac{1}{4}\beta
+\end{aligned}\right\}
+\]
+The moment-of-inertia tensor then becomes
+\[
+\{\mat{I}\} = \left\{\begin{matrix}
+\dfrac{2}{3}\beta & -\dfrac{1}{4}\beta & -\dfrac{1}{4}\beta\\[2ex]
+-\dfrac{1}{4}\beta & \dfrac{2}{3}\beta & -\dfrac{1}{4}\beta\\[2ex]
+-\dfrac{1}{4}\beta & -\dfrac{1}{4}\beta & \dfrac{2}{3}\beta
+\end{matrix}\right\}
+\]
+We shall continue the investigation of the moment-of-inertia tensor for the cube in later sections.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-03}
+  \figcaption{11-3}{Example 11-3. A homogeneous cube of sides $b$ with the origin at one corner.}
+\end{figure}
+
+\section{Angular Momentum}
+
+With respect to some point $O$ fixed in the body coordinate system, the angular momentum of the body is
+\begin{equation}
+\vect{L} = \sum_\alpha\vect{r}_\alpha\times\vect{p}_\alpha
+\tag{11.16}
+\end{equation}
+% Source PDF 436
+\origpage{420}%
+The most convenient choice for the position of the point $O$ depends on the particular problem. Only two choices are important: (a) if one or more points of the body are fixed (in the fixed coordinate system), $O$ is chosen to coincide with one such point (as in the case of the rotating top, Section~11.11); (b) if no point of the body is fixed, $O$ is chosen to be the center of mass.
+
+Relative to the body coordinate system, the linear momentum $\vect{p}_\alpha$ is
+\[
+\vect{p}_\alpha = m_\alpha\vect{v}_\alpha = m_\alpha\bvec{\omega}\times\vect{r}_\alpha
+\]
+Hence, the angular momentum of the body is
+\begin{equation}
+\vect{L} = \sum_\alpha m_\alpha\vect{r}_\alpha\times(\bvec{\omega}\times\vect{r}_\alpha)
+\tag{11.17}
+\end{equation}
+
+The vector identity
+\[
+\vect{A}\times(\vect{B}\times\vect{A}) = A^2\vect{B} - \vect{A}(\vect{A}\cdot\vect{B})
+\]
+can be used to express $\vect{L}$:
+\begin{equation}
+\boxed{\vect{L} = \sum_\alpha m_\alpha\bigl[r_\alpha^2\bvec{\omega} - \vect{r}_\alpha(\vect{r}_\alpha\cdot\bvec{\omega})\bigr]}
+\tag{11.18}
+\end{equation}
+
+The same technique we used to write $T_{\text{rot}}$ in tensor form can now be applied here. But the angular momentum is a vector, so for the $i$th component, we write
+\begin{align}
+L_i &= \sum_\alpha m_\alpha\left(\omega_i\sum_k x_{\alpha,k}^2 - x_{\alpha,i}\sum_j x_{\alpha,j}\omega_j\right) \notag\\
+&= \sum_\alpha m_\alpha\sum_j\left(\omega_j\delta_{ij}\sum_k x_{\alpha,k}^2 - \omega_jx_{\alpha,i}x_{\alpha,j}\right) \notag\\
+&= \sum_j\omega_j\sum_\alpha m_\alpha\left(\delta_{ij}\sum_k x_{\alpha,k}^2 - x_{\alpha,i}x_{\alpha,j}\right)
+\tag{11.19}
+\end{align}
+The summation over $\alpha$ can be recognized (see Equation 11.10) as the $ij$th element of the inertia tensor. Therefore,
+\begin{equation}
+\boxed{L_i = \sum_j I_{ij}\omega_j}
+\tag{11.20a}
+\end{equation}
+or, in tensor notation,
+\begin{equation}
+\vect{L} = \{\mat{I}\}\cdot\bvec{\omega}
+\tag{11.20b}
+\end{equation}
+Thus, the inertia tensor relates a \emph{sum} over the components of the angular velocity vector to the $i$th component of the angular momentum vector. This may at first seem a somewhat unexpected result; for, if we consider a rigid body for which the inertia tensor has nonvanishing off-diagonal elements, then even if $\bvec{\omega}$ is directed along, say, the $x_1$-direction, $\bvec{\omega} = (\omega_1, 0, 0)$, the angular momentum vector in general has nonvanishing components in all three directions: $\vect{L} = (L_1, L_2, L_3)$; that is, the angular momentum vector does not in general have the same direction as the angular velocity vector. (It should be emphasized that this statement depends on $I_{ij} \neq 0$ for $i \neq j$; we return to this point in the next section.)
+
+% Source PDF 437
+\origpage{421}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-04}
+  \figcaption{11-4}{A dumbbell connected by masses $m_1$ and $m_2$ at the ends of its shaft. Note that $\bvec{\omega}$ is not along the shaft, and that $\bvec{\omega}$ and $\vect{L}$ are not collinear.}
+\end{figure}
+
+As an example of $\bvec{\omega}$ and $\vect{L}$ not being collinear, consider the rotating dumbbell in Figure~11-4. (We consider the shaft connecting $m_1$ and $m_2$ to be weightless and extensionless.) The relation connecting $\vect{r}_\alpha$, $\vect{v}_\alpha$, and $\bvec{\omega}$ is
+\[
+\vect{v}_\alpha = \bvec{\omega}\times\vect{r}_\alpha
+\]
+and the relation connecting $\vect{r}_\alpha$, $\vect{v}_\alpha$, and $\vect{L}$ is
+\[
+\vect{L} = \sum_\alpha m_\alpha\vect{r}_\alpha\times\vect{v}_\alpha
+\]
+It should be clear that $\bvec{\omega}$ is directed along the axis of rotation and that $\vect{L}$ is perpendicular to the line connecting $m_1$ and $m_2$.
+
+We note, for this example, that the angular-momentum vector $\vect{L}$ does not remain constant in time but rotates with an angular velocity $\omega$ in such a way that it traces out a cone whose axis is the axis of rotation. Therefore $\dot{\vect{L}} \neq 0$. But Equation 9.31 states that
+\begin{equation}
+\dot{\vect{L}} = \vect{N}
+\tag{11.21}
+\end{equation}
+where $\vect{N}$ is the external torque applied to the body. Thus, to keep the dumbbell rotating as in Figure~11-4, we must constantly apply a torque.
+
+We can obtain another result from Equation 11.20a by multiplying $L_i$ by $\frac{1}{2}\omega_i$ and summing over $i$:
+\begin{equation}
+\frac{1}{2}\sum_i\omega_iL_i = \frac{1}{2}\sum_{i,j}I_{ij}\omega_i\omega_j = T_{\text{rot}}
+\tag{11.22a}
+\end{equation}
+% Source PDF 438
+\origpage{422}%
+where the second equality is just Equation 11.11. Thus,
+\begin{equation}
+\boxed{T_{\text{rot}} = \frac{1}{2}\bvec{\omega}\cdot\vect{L}}
+\tag{11.22b}
+\end{equation}
+
+Equations 11.20b and 11.22b illustrate two important properties of tensors. The product of a tensor and a vector yields a vector, as in
+\[
+\vect{L} = \{\mat{I}\}\cdot\bvec{\omega}
+\]
+and the product of a tensor and two vectors yields a scalar, as in
+\[
+T_{\text{rot}} = \frac{1}{2}\bvec{\omega}\cdot\vect{L} = \frac{1}{2}\bvec{\omega}\cdot\{\mat{I}\}\cdot\bvec{\omega}
+\]
+We shall not, however, have occasion to use tensor equations in this form. We use only the summation (or integral) expressions as in Equations 11.11, 11.15, and 11.20a.
+
+\begin{example}{11.4}
+Consider the pendulum shown in Figure~11-5 composed of a rigid rod of length $b$ with a mass $m_1$ at its end. Another mass $(m_2)$ is placed halfway down the rod. Find the frequency of small oscillations if the pendulum swings in a plane.
+\solution
+We use the methods of this chapter to analyze the system. Let the fixed and body systems have their origin at the pendulum pivot point. Let $\vect{e}_1$ be along the rod, $\vect{e}_2$ be in the plane, and $\vect{e}_3$ be out of the plane (Figure~11-5). The angular velocity is
+\begin{equation}
+\bvec{\omega} = \omega_3\vect{e}_3 = \dot{\theta}\vect{e}_3
+\tag{11.23}
+\end{equation}
+We use Equation 11.10 to find the inertia tensor. All the mass is along $\vect{e}_1$, with $x_{1,1} = b$ and $x_{2,1} = b/2$. All other components of $x_{\alpha,k}$ equal zero.
+\begin{equation}
+I_{ij} = m_1(\delta_{ij}x_{1,1}^2 - x_{1,i}x_{1,j}) + m_2(\delta_{ij}x_{2,1}^2 - x_{2,i}x_{2,j})
+\tag{11.24}
+\end{equation}
+The inertia tensor, Equation 11.13a, becomes
+% Source PDF 439
+\origpage{423}%
+\begin{equation}
+\{\mat{I}\} = \left\{\begin{matrix}
+0 & 0 & 0\\[1ex]
+0 & m_1b^2 + m_2\dfrac{b^2}{4} & 0\\[2ex]
+0 & 0 & m_1b^2 + m_2\dfrac{b^2}{4}
+\end{matrix}\right\}
+\tag{11.25}
+\end{equation}
+We determine the angular momentum from Equation 11.20a:
+\begin{equation}
+\left.\begin{aligned}
+L_1 &= 0\\
+L_2 &= 0\\
+L_3 &= I_{33}\,\omega_3 = \left(m_1b^2 + m_2\frac{b^2}{4}\right)\dot{\theta}
+\end{aligned}\right\}
+\tag{11.26}
+\end{equation}
+The only external force is gravity, which causes a torque $\vect{N}$ on the system. Because $\dot{\vect{L}} = \vect{N}$, we have
+\begin{equation}
+\left(m_1b^2 + m_2\frac{b^2}{4}\right)\ddot{\theta}\vect{e}_3 = \sum_\alpha\vect{r}_\alpha\times\vect{F}_\alpha
+\tag{11.27}
+\end{equation}
+Because the gravitational force is down,
+\[
+\vect{g} = g\cos\theta\,\vect{e}_1 - g\sin\theta\,\vect{e}_2
+\]
+Thus,
+\begin{align*}
+\vect{r}_1\times\vect{F}_1 &= b\vect{e}_1\times(\cos\theta\vect{e}_1 - \sin\theta\vect{e}_2)m_1g = -m_1gb\sin\theta\vect{e}_3\\
+\vect{r}_2\times\vect{F}_2 &= \frac{b}{2}\vect{e}_1\times(\cos\theta\vect{e}_1 - \sin\theta\vect{e}_2)m_2g = -m_2g\frac{b}{2}\sin\theta\vect{e}_3
+\end{align*}
+Equation 11.27 becomes
+\begin{equation}
+b^2\left(m_1 + \frac{m_2}{4}\right)\ddot{\theta} = -bg\sin\theta\left(m_1 + \frac{m_2}{2}\right)
+\tag{11.28}
+\end{equation}
+and the frequency of small oscillations is
+\begin{equation}
+\omega_0^2 = \frac{m_1 + \dfrac{m_2}{2}}{m_1 + \dfrac{m_2}{4}}\,\frac{g}{b}
+\tag{11.29}
+\end{equation}
+We can check Equation 11.29 by noting that $\omega_0^2 \approx g/b$ for $m_1 \gg m_2$ and $\omega_0^2 \approx 2g/b$ for $m_2 \gg m_1$ as it should.
+
+This example could have just as easily been solved by finding the kinetic energy from Equation 11.22a and using Lagrange's equations of motion. We
+% Source PDF 440
+\origpage{424}%
+would then have
+\begin{align}
+T_{\text{rot}} &= \frac{1}{2}\omega_3L_3 = \frac{1}{2}\omega_3^2I_{33} \notag\\
+&= \frac{1}{2}\left(m_1b^2 + m_2\frac{b^2}{4}\right)\dot{\theta}^2
+\tag{11.30}\\[1ex]
+U &= -m_1gb\cos\theta - m_2g\frac{b}{2}\cos\theta
+\tag{11.31}
+\end{align}
+Where $U = 0$ at the origin. The equation of motion (Equation 11.28) follows directly from a straightforward application of the Lagrangian technique.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-05}
+  \figcaption{11-5}{Example 11.4. A rigid rod rotating as a pendulum has a mass $m_1$ at its end and another mass $m_2$ halfway.}
+\end{figure}
+
+\section[Principal Axes of Inertia]{Principal Axes of Inertia\fn{Discovered by Euler in 1750.}}
+
+It should be clear that a considerable simplification in the expressions for $T$ and $\vect{L}$ would result if the inertia tensor consisted only of diagonal elements. If we could write
+\begin{equation}
+I_{ij} = I_i\delta_{ij}
+\tag{11.32}
+\end{equation}
+then the inertia tensor would be
+\begin{equation}
+\{\mat{I}\} = \begin{Bmatrix} I_1 & 0 & 0\\ 0 & I_2 & 0\\ 0 & 0 & I_3\end{Bmatrix}
+\tag{11.33}
+\end{equation}
+We would then have
+\begin{equation}
+L_i = \sum_j I_i\delta_{ij}\omega_j = I_i\omega_i
+\tag{11.34}
+\end{equation}
+and
+\begin{equation}
+T_{\text{rot}} = \frac{1}{2}\sum_{i,j} I_i\delta_{ij}\omega_i\omega_j = \frac{1}{2}\sum_i I_i\omega_i^2
+\tag{11.35}
+\end{equation}
+
+Thus, the condition that $\{\mat{I}\}$ have only diagonal elements provides quite simple expressions for the angular momentum and the rotational kinetic energy. We now determine the conditions under which Equation 11.32 becomes the description of the inertia tensor. This involves finding a set of body axes for which the products of inertia (i.e., the off-diagonal elements of $\{\mat{I}\}$) vanish. We call such axes the \textbf{principal axes of inertia.}
+
+If a body rotates around a principal axis, both the angular velocity and the angular momentum are, according to Equation 11.34, directed along this axis.
+% Source PDF 441
+\origpage{425}%
+Then, if $I$ is the rotational inertia (moment of inertia) about this axis, we can write
+\begin{equation}
+\vect{L} = I\bvec{\omega}
+\tag{11.36}
+\end{equation}
+Equating the components of $\vect{L}$ in Equations 11.20a and 11.36, we have
+\begin{equation}
+\left.\begin{aligned}
+L_1 &= I\omega_1 = I_{11}\omega_1 + I_{12}\omega_2 + I_{13}\omega_3\\
+L_2 &= I\omega_2 = I_{21}\omega_1 + I_{22}\omega_2 + I_{23}\omega_3\\
+L_3 &= I\omega_3 = I_{31}\omega_1 + I_{32}\omega_2 + I_{33}\omega_3
+\end{aligned}\right\}
+\tag{11.37}
+\end{equation}
+Or, collecting terms, we obtain
+\begin{equation}
+\left.\begin{aligned}
+(I_{11}-I)\omega_1 + I_{12}\omega_2 + I_{13}\omega_3 &= 0\\
+I_{21}\omega_1 + (I_{22}-I)\omega_2 + I_{23}\omega_3 &= 0\\
+I_{31}\omega_1 + I_{32}\omega_2 + (I_{33}-I)\omega_3 &= 0
+\end{aligned}\right\}
+\tag{11.38}
+\end{equation}
+
+The condition that these equations have a nontrivial solution is that the determinant of the coefficients vanish:
+\begin{equation}
+\begin{vmatrix}
+(I_{11}-I) & I_{12} & I_{13}\\
+I_{21} & (I_{22}-I) & I_{23}\\
+I_{31} & I_{32} & (I_{33}-I)
+\end{vmatrix} = 0
+\tag{11.39}
+\end{equation}
+The expansion of this determinant leads to the \textbf{secular} or \textbf{characteristic equation}\fn{So called because a similar equation describes secular perturbations in celestial mechanics. The mathematical terminology is the \emph{characteristic polynomial.}} for $\vect{I}$, which is a cubic. Each of the three roots corresponds to a moment of inertia about one of the principal axes. These values, $I_1$, $I_2$, and $I_3$, are called the \textbf{principal moments of inertia.} If the body rotates about the axis corresponding to the principal moment $I_1$, then Equation 11.36 becomes $\vect{L} = I_1\bvec{\omega}$---that is, both $\bvec{\omega}$ and $\vect{L}$ are directed along this axis. The direction of $\bvec{\omega}$ with respect to the body coordinate system is then the same as the direction of the principal axis corresponding to $I_1$. Therefore, we can determine the direction of this principal axis by substituting $I_1$ for $I$ in Equation 11.38 and determining the ratios of the components of the angular-velocity vector: $\omega_1{:}\omega_2{:}\omega_3$. We thereby determine the direction cosines of the axis about which the moment of inertia is $I_1$. The directions corresponding to $I_2$ and $I_3$ can be found in a similar fashion. That the principal axes determined in this manner are indeed \emph{real} and \emph{orthogonal} is proved in Section~11.7; these results also follow from the more general considerations given in Section~12.4.
+
+The fact that the diagonalization procedure just described yields only the \emph{ratios} of the components of $\bvec{\omega}$ is no handicap, because the ratios completely determine the direction of each of the principal axes, and it is only the directions of these axes that are required. Indeed, we would not expect the \emph{magnitudes} of the $\omega_i$ to be determined, because the actual rate of the body's angular motion cannot be specified by the geometry alone. We are free to impress on the body any magnitude of the angular velocity we wish.
+
+% Source PDF 442
+\origpage{426}%
+For most of the problems encountered in rigid-body dynamics, the bodies are of some regular shape, so we can determine the principal axes merely by examining the symmetry of the body. For example, any body that is a solid of revolution (e.g., a cylindrical rod) has one principal axis that lies along the symmetry axis (e.g., the center line of the cylindrical rod), and the other two axes are in a plane perpendicular to the symmetry axis. It should be obvious that because the body is symmetrical, the choice of the angular placement of these other two axes is arbitrary. If the moment of inertia along the symmetry axis is $I_1$, then $I_2 = I_3$ for a solid of revolution---that is, the secular equation has a double root.
+
+If a body has $I_1 = I_2 = I_3$, it is termed a \textbf{spherical top;} if $I_1 = I_2 \neq I_3$, it is termed a \textbf{symmetric top;} if the principal moments of inertia are all distinct, it is termed an \textbf{asymmetric top.} If a body has $I_1 = 0$, $I_2 = I_3$, as, for example, two point masses connected by a weightless shaft, or a diatomic molecule, it is called a \textbf{rotor.}
+
+\begin{example}{11.5}
+Find the principal moments of inertia and the principal axes for the cube in Example~11.3.
+\solution
+In Example~11.3, we found that the moment-of-inertia tensor for a cube (with origin at one corner) had nonzero off-diagonal elements. Evidently, the coordinate axes chosen for that calculation were not principal axes. If, for example, the cube rotates about the $x_3$-axis, then $\bvec{\omega} = \omega_3\vect{e}_3$ and the angular momentum vector $\vect{L}$ (see Equation 11.37) has the components
+\begin{align*}
+L_1 &= -\frac{1}{4}\beta\omega_3\\[4pt]
+L_2 &= -\frac{1}{4}\beta\omega_3\\[4pt]
+L_3 &= \frac{2}{3}\beta\omega_3
+\end{align*}
+Thus,
+\[
+\vect{L} = Mb^2\omega_3\left(-\frac{1}{4}\vect{e}_1 - \frac{1}{4}\vect{e}_2 + \frac{2}{3}\vect{e}_3\right)
+\]
+which is not in the same direction as $\bvec{\omega}$.
+
+To find the principal moments of inertia, we must solve the secular equation
+\begin{equation}
+\begin{vmatrix}
+\dfrac{2}{3}\beta - I & -\dfrac{1}{4}\beta & -\dfrac{1}{4}\beta\\[10pt]
+-\dfrac{1}{4}\beta & \dfrac{2}{3}\beta - I & -\dfrac{1}{4}\beta\\[10pt]
+-\dfrac{1}{4}\beta & -\dfrac{1}{4}\beta & \dfrac{2}{3}\beta - I
+\end{vmatrix} = 0
+\tag{11.40}
+\end{equation}
+% Source PDF 443
+\origpage{427}%
+The value of a determinant is not affected by adding (or subtracting) any row (or column) from any other row (or column). Equation 11.40 can be solved more easily if we subtract the first row from the second:
+\[
+\begin{vmatrix}
+\dfrac{2}{3}\beta - I & -\dfrac{1}{4}\beta & -\dfrac{1}{4}\beta\\[10pt]
+-\dfrac{11}{12}\beta + I & \dfrac{11}{12}\beta - I & 0\\[10pt]
+-\dfrac{1}{4}\beta & -\dfrac{1}{4}\beta & \dfrac{2}{3}\beta - I
+\end{vmatrix} = 0
+\]
+We can factor $(\frac{11}{12}\beta - I)$ from the second row:
+\[
+\left(\frac{11}{12}\beta - I\right)
+\begin{vmatrix}
+\dfrac{2}{3}\beta - I & -\dfrac{1}{4}\beta & -\dfrac{1}{4}\beta\\[10pt]
+-1 & 1 & 0\\[4pt]
+-\dfrac{1}{4}\beta & -\dfrac{1}{4}\beta & \dfrac{2}{3}\beta - I
+\end{vmatrix} = 0
+\]
+Expanding, we have
+\[
+\left(\frac{11}{12}\beta - I\right)\left[\left(\frac{2}{3}\beta - I\right)^2 - \frac{1}{8}\beta^2 - \frac{1}{4}\beta\left(\frac{2}{3}\beta - I\right)\right] = 0
+\]
+which can be factored to obtain
+\[
+\left(\frac{1}{6}\beta - I\right)\left(\frac{11}{12}\beta - I\right)\left(\frac{11}{12}\beta - I\right) = 0
+\]
+Thus, we have the following roots, which give the principal moments of inertia:
+\[
+I_1 = \frac{1}{6}\beta,\quad I_2 = \frac{11}{12}\beta,\quad I_3 = \frac{11}{12}\beta
+\]
+The diagonalized moment-of-inertia tensor becomes
+\begin{equation}
+\{\mat{I}\} = \begin{Bmatrix}
+\dfrac{1}{6}\beta & 0 & 0\\[10pt]
+0 & \dfrac{11}{12}\beta & 0\\[10pt]
+0 & 0 & \dfrac{11}{12}\beta
+\end{Bmatrix}
+\tag{11.41}
+\end{equation}
+Because two of the roots are identical, $I_2 = I_3$, the principal axis associated with $I_1$ must be an axis of symmetry.
+
+% Source PDF 444
+\origpage{428}%
+To find the direction of the principal axis associated with $I_1$, we substitute for $I$ in Equation 11.38 the value $I = I_1 = \frac{1}{6}\beta$:
+\[
+\left.\begin{aligned}
+\left(\frac{2}{3}\beta - \frac{1}{6}\beta\right)\omega_{11} - \frac{1}{4}\beta\omega_{21} - \frac{1}{4}\beta\omega_{31} &= 0\\
+-\frac{1}{4}\beta\omega_{11} + \left(\frac{2}{3}\beta - \frac{1}{6}\beta\right)\omega_{21} - \frac{1}{4}\beta\omega_{31} &= 0\\
+-\frac{1}{4}\beta\omega_{11} - \frac{1}{4}\beta\omega_{21} + \left(\frac{2}{3}\beta - \frac{1}{6}\beta\right)\omega_{31} &= 0
+\end{aligned}\right\}
+\]
+where the second subscript 1 on the $\omega_i$ signifies that we are considering the principal axis associated with $I_1$. Dividing the first two of these equations by $\beta/4$, we have
+\begin{equation}
+\left.\begin{aligned}
+2\omega_{11} - \omega_{21} - \omega_{31} &= 0\\
+-\omega_{11} + 2\omega_{21} - \omega_{31} &= 0
+\end{aligned}\right\}
+\tag{11.42}
+\end{equation}
+Subtracting the second of these equations from the first, we find $\omega_{11} = \omega_{21}$. Using this result in either of the Equations 11.42, we obtain $\omega_{11} = \omega_{21} = \omega_{31}$, and the desired ratios are
+\[
+\omega_{11}{:}\omega_{21}{:}\omega_{31} = 1{:}1{:}1
+\]
+
+Therefore, when the cube rotates about an axis that has associated with it the moment of inertia $I_1 = \frac{1}{6}\beta = \frac{1}{6}Mb^2$, the projections of $\bvec{\omega}$ on the three coordinate axes are all equal. Hence, this principal axis corresponds to the diagonal of the cube.
+
+Because the moments $I_2$ and $I_3$ are equal, the orientation of the principal axes associated with these moments is arbitrary; they need only lie in a plane normal to the diagonal of the cube.
+\end{example}
+
+\section{Moments of Inertia for Different Body Coordinate Systems}
+
+For the kinetic energy to be separable into translational and rotational portions (see Equation 11.6), it is, in general, necessary to choose a body coordinate system whose origin is the center of mass of the body. For certain geometrical shapes, it may not always be convenient to compute the elements of the inertia tensor using such a coordinate system. We therefore consider some other set of coordinate axes $X_i$, also fixed with respect to the body and having the same orientation as the $x_i$-axes but with an origin $Q$ that does not correspond with the origin $O$ (located at the center of mass of the body coordinate system). Origin $Q$ may be located either within or outside the body under consideration.
+
+The elements of the inertia tensor relative to the $X_i$-axes can be written as
+\begin{equation}
+J_{ij} = \sum_\alpha m_\alpha\left(\delta_{ij}\sum_k X_{\alpha,k}^2 - X_{\alpha,i}X_{\alpha,j}\right)
+\tag{11.43}
+\end{equation}
+% Source PDF 445
+\origpage{429}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-06}
+  \figcaption{11-6}{The coordinate axes $X_i$ are fixed in the body and have the same orientation as the $x_i$-axes, but its origin $Q$ is not located at the origin $O$ (at center of mass of body system).}
+\end{figure}
+
+If the vector connecting $Q$ with $O$ is $\vect{a}$, then the general vector $\vect{R}$ (Figure~11-6) can be written as
+\begin{equation}
+\vect{R} = \vect{a} + \vect{r}
+\tag{11.44}
+\end{equation}
+with components
+\begin{equation}
+X_i = a_i + x_i
+\tag{11.45}
+\end{equation}
+Using Equation 11.45, the tensor element $J_{ij}$ becomes
+\begin{align}
+J_{ij} &= \sum_\alpha m_\alpha\left(\delta_{ij}\sum_k (x_{\alpha,k} + a_k)^2 - (x_{\alpha,i} + a_i)(x_{\alpha,j} + a_j)\right) \notag\\
+&= \sum_\alpha m_\alpha\left(\delta_{ij}\sum_k x_{\alpha,k}^2 - x_{\alpha,i}x_{\alpha,j}\right) \notag\\
+&\qquad + \sum_\alpha m_\alpha\left(\delta_{ij}\sum_k(2x_{\alpha,k}a_k + a_k^2) - (a_ix_{\alpha,j} + a_jx_{\alpha,i} + a_ia_j)\right)
+\tag{11.46}
+\end{align}
+Identifying the first summation as $I_{ij}$, we have, on regrouping,
+\begin{equation}
+J_{ij} = I_{ij} + \sum_\alpha m_\alpha\left(\delta_{ij}\sum_k a_k^2 - a_ia_j\right) + \sum_\alpha m_\alpha\left(2\delta_{ij}\sum_k x_{\alpha,k}a_k - a_ix_{\alpha,j} - a_jx_{\alpha,i}\right)
+\tag{11.47}
+\end{equation}
+But each term in the last summation involves a sum of the form
+\[
+\sum_\alpha m_\alpha x_{\alpha,k}
+\]
+We know, however, that because $O$ is located at the center of mass,
+\[
+\sum_\alpha m_\alpha\vect{r}_\alpha = 0
+\]
+% Source PDF 446
+\origpage{430}%
+or, for the $k$th component,
+\[
+\sum_\alpha m_\alpha x_{\alpha,k} = 0
+\]
+Therefore, all such terms in Equation 11.47 vanish and we have
+\begin{equation}
+J_{ij} = I_{ij} + \sum_\alpha m_\alpha\left(\delta_{ij}\sum_k a_k^2 - a_ia_j\right)
+\tag{11.48}
+\end{equation}
+But
+\[
+\sum_\alpha m_\alpha = M \quad\text{and}\quad \sum_k a_k^2 \equiv a^2
+\]
+Solving for $I_{ij}$, we have the result
+\begin{equation}
+\boxed{I_{ij} = J_{ij} - M(a^2\delta_{ij} - a_ia_j)}
+\tag{11.49}
+\end{equation}
+which allows the calculation of the elements $I_{ij}$ of the desired inertia tensor (with origin at the center of mass) once those with respect to the $X_i$-axes are known. The second term on the right-hand side of Equation 11.49 is the inertia tensor referred to the origin $Q$ for a point mass $M$.
+
+Equation 11.49 is the general form of \textbf{Steiner's parallel-axis theorem,}\fn{Jacob Steiner (1796--1863).} the simplified form of which is given in elementary treatments. Consider, for example, Figure~11-7. Element $I_{11}$ is
+\begin{align*}
+I_{11} &= J_{11} - M\bigl[(a_1^2 + a_2^2 + a_3^2)\delta_{11} - a_1^2\bigr]\\
+&= J_{11} - M(a_2^2 + a_3^2)
+\end{align*}
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-07}
+  \figcaption{11-7}{The elements $I_{ij}$ in the $x_i$-axes are related to those ($J_{ij}$) in the $X_{ij}$-axes by Equation 11.49. The vector $\vect{a}$ connects the origin $Q$ with the origin $O$.}
+\end{figure}
+% Source PDF 447
+\origpage{431}%
+which states that the difference between the elements is equal to the mass of the body multiplied by the square of the distance between the parallel axes (in this case, between the $x_1$- and $X_1$-axes).
+
+\begin{example}{11.6}
+Find the inertia tensor of the cube of Example~11.3 in a coordinate system with origin at the center of mass.
+\solution
+In Example~11.3, with the origin at the corner of the cube, we found the inertia tensor to be
+\begin{equation}
+\{\mat{J}\} = \begin{Bmatrix}
+\dfrac{2}{3}Mb^2 & -\dfrac{1}{4}Mb^2 & -\dfrac{1}{4}Mb^2\\[10pt]
+-\dfrac{1}{4}Mb^2 & \dfrac{2}{3}Mb^2 & -\dfrac{1}{4}Mb^2\\[10pt]
+-\dfrac{1}{4}Mb^2 & -\dfrac{1}{4}Mb^2 & \dfrac{2}{3}Mb^2
+\end{Bmatrix}
+\tag{11.50}
+\end{equation}
+We may now use Equation 11.49 to obtain the inertia tensor $\{\mat{I}\}$ referred to a coordinate system with origin at the center of mass. In keeping with the notation of this section, we call the new axes $x_i$ with origin $O$ and call the previous axes $X_i$ with origin $Q$ at one corner of the cube (Figure~11-8).
+
+The center of mass of the cube is at the point $(b/2, b/2, b/2)$ in the $X_i$ coordinate system, and the components of the vector $\vect{a}$ therefore are
+\[
+a_1 = a_2 = a_3 = b/2
+\]
+From Equation 11.50, we have
+\[
+\left.\begin{aligned}
+J_{11} &= J_{22} = J_{33} = \frac{2}{3}Mb^2\\[4pt]
+J_{12} &= J_{13} = J_{23} = -\frac{1}{4}Mb^2
+\end{aligned}\right\}
+\]
+% Source PDF 448
+\origpage{432}%
+And applying Equation 11.49, we find
+\begin{align*}
+I_{11} &= J_{11} - M(a^2 - a_1^2)\\
+&= J_{11} - M(a_2^2 + a_3^2)\\
+&= \frac{2}{3}Mb^2 - \frac{1}{2}Mb^2 = \frac{1}{6}Mb^2
+\end{align*}
+and
+\begin{align*}
+I_{12} &= J_{12} - M(-a_1a_2)\\
+&= -\frac{1}{4}Mb^2 + \frac{1}{4}Mb^2 = 0
+\end{align*}
+Altogether, we have
+\begin{align*}
+I_{11} &= I_{22} = I_{33} = \frac{1}{6}Mb^2\\
+I_{12} &= I_{13} = I_{23} = 0
+\end{align*}
+The inertia tensor is therefore diagonal:
+\begin{equation}
+\{\mat{I}\} = \begin{Bmatrix}
+\dfrac{1}{6}Mb^2 & 0 & 0\\[10pt]
+0 & \dfrac{1}{6}Mb^2 & 0\\[10pt]
+0 & 0 & \dfrac{1}{6}Mb^2
+\end{Bmatrix}
+\tag{11.51}
+\end{equation}
+If we factor out the common term $\frac{1}{6}Mb^2$ from this expression, we can write
+\begin{equation}
+\{\mat{I}\} = \frac{1}{6}Mb^2\{\mat{1}\}
+\tag{11.52}
+\end{equation}
+where $\{\mat{1}\}$ is the \textbf{unit tensor:}
+\begin{equation}
+\{\mat{1}\} \equiv \begin{Bmatrix} 1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1\end{Bmatrix}
+\tag{11.53}
+\end{equation}
+
+Thus, we find that, for the choice of the origin at the center of mass of the cube, the principal axes are perpendicular to the faces of the cube. Because, from a physical standpoint, nothing distinguishes any one of these axes from another, the principal moments of inertia are all equal for this case. We note further that, as long as we maintain the origin at the center of mass, then the inertia tensor is the same for \emph{any} orientation of the coordinate axes and these axes are equally valid principal axes.\fn{In this regard, the cube is similar to a sphere as far as the inertia tensor is concerned (i.e., for an origin at the center of mass, the structure of the inertia tensor elements is not sufficiently detailed to discriminate between a cube and a sphere).}
+\end{example}
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-08}
+  \figcaption{11-8}{Example 11.6. The $X_i$-axes have their origin $Q$ at one corner of a cube of sides $b$. The system $x_i$ has its origin $O$ at the cube's center of mass.}
+\end{figure}
+
+% Source PDF 449
+\origpage{433}%
+\section{Further Properties of the Inertia Tensor}
+
+Before attacking the problems of rigid-body dynamics by obtaining the general equations of motion, we should consider the fundamental importance of some of the operations we have been discussing. Let us begin by examining the properties of the inertia tensor under coordinate transformations.\fn{We confine our attention to rectangular coordinate systems so that we may ignore some of the more complicated properties of tensors that manifest themselves in general curvilinear coordinates.}
+
+We have already obtained the fundamental relation connecting the inertia tensor and the angular momentum and angular velocity vectors (Equation 11.20), which we can write as
+\begin{equation}
+L_k = \sum_l I_{kl}\omega_l
+\tag{11.54a}
+\end{equation}
+Because this is a vector equation, in a coordinate system rotated with respect to the system for which Equation 11.54a applies, we must have an entirely analogous relation,
+\begin{equation}
+L_i' = \sum_j I_{ij}'\omega_j'
+\tag{11.54b}
+\end{equation}
+where the primed quantities all refer to the rotated system. Both $\vect{L}$ and $\bvec{\omega}$ obey the standard transformation equation for vectors (Equation 1.8):
+\[
+x_i = \sum_j \lambda_{ij}^{t}x_j' = \sum_j \lambda_{ji}x_j'
+\]
+We can therefore write
+\begin{equation}
+L_k = \sum_m \lambda_{mk}L_m'
+\tag{11.55a}
+\end{equation}
+and
+\begin{equation}
+\omega_l = \sum_j \lambda_{jl}\omega_j'
+\tag{11.55b}
+\end{equation}
+If we substitute Equations 11.55a and b into Equation 11.54a, we obtain
+\begin{equation}
+\sum_m \lambda_{mk}L_m' = \sum_l I_{kl}\sum_j \lambda_{jl}\omega_j'
+\tag{11.56}
+\end{equation}
+Next, we multiply both sides of this equation by $\lambda_{ik}$ and sum over $k$:
+\begin{equation}
+\sum_m\left(\sum_k \lambda_{ik}\lambda_{mk}\right)L_m' = \sum_j\left(\sum_{k,l}\lambda_{ik}\lambda_{jl}I_{kl}\right)\omega_j'
+\tag{11.57}
+\end{equation}
+The term in parentheses on the left-hand side is just $\delta_{im}$, so performing the summation over $m$ we obtain
+\begin{equation}
+L_i' = \sum_j\left(\sum_{k,l}\lambda_{ik}\lambda_{jl}I_{kl}\right)\omega_j'
+\tag{11.58}
+\end{equation}
+For this equation to be identical with Equation 11.54b, we must have
+\begin{equation}
+I_{ij}' = \sum_{k,l}\lambda_{ik}\lambda_{jl}I_{kl}
+\tag{11.59}
+\end{equation}
+This is therefore the rule that the inertia tensor must obey under a coordinate transformation. Equation 11.59 is, in fact, the \emph{general} rule specifying the manner
+% Source PDF 450
+\origpage{434}%
+in which any second-rank tensor must transform. For a tensor $\{\mat{T}\}$ of arbitrary rank, the statement is\fn{Note that a tensor of the \emph{first rank} transforms as
+\[
+T_a' = \sum_i \lambda_{ai}T_i
+\]
+Such a tensor is in fact a \emph{vector.} A tensor of zero rank implies that $T' = T$, or that such a tensor is a scalar. The properties of quantities that transform in this manner were first discussed by C. Niven in 1874. The application of the term \emph{tensor} to such quantities can be traced to J. Willard Gibbs.}
+\begin{equation}
+T_{abcd\ldots}' = \sum_{i,j,k,l,\ldots}\lambda_{ai}\lambda_{bj}\lambda_{ck}\lambda_{dl}\cdots T_{ijkl\ldots}
+\tag{11.60}
+\end{equation}
+
+Note that we can write Equation 11.59 as
+\begin{equation}
+\boxed{I_{ij}' = \sum_{k,l}\lambda_{ik}I_{kl}\lambda_{lj}^{t}}
+\tag{11.61}
+\end{equation}
+Although matrices and tensors are distinct types of mathematical objects, the manipulation of tensors is in many respects the same as for matrices. Thus, Equation 11.61 can be expressed as a matrix equation:
+\begin{equation}
+\mat{I}' = \bvec{\lambda}\mat{I}\bvec{\lambda}^{t}
+\tag{11.62}
+\end{equation}
+where we understand $\mat{I}$ to be the matrix consisting of the elements of the tensor $\{\mat{I}\}$. Because we are considering only orthogonal transformation matrices, the transpose of $\bvec{\lambda}$ is equal to its inverse, so we can express Equation 11.62 as
+\begin{equation}
+\boxed{\mat{I}' = \bvec{\lambda}\mat{I}\bvec{\lambda}^{-1}}
+\tag{11.63}
+\end{equation}
+A transformation of this general type is called a \textbf{similarity transformation} ($\mat{I}'$ is similar to $\mat{I}$).
+
+\begin{example}{11.7}
+Prove the assertion stated in Example~11.6 that the inertia tensor for a cube (with origin at the center of mass) is independent of the orientation of the axes.
+\solution
+The change in the inertia tensor under a rotation of the coordinate axes can be computed by making a similarity transformation. Thus, if the rotation is described by the matrix $\bvec{\lambda}$, we have
+\begin{equation}
+\mat{I}' = \bvec{\lambda}\mat{I}\bvec{\lambda}^{-1}
+\tag{11.64}
+\end{equation}
+But the matrix $\mat{I}$, which is derived from the elements of the tensor $\{\mat{I}\}$ (Equation 11.52 of Example~11.4), is just the identity matrix $\mat{1}$ multiplied by a constant:
+\begin{equation}
+\mat{I} = \frac{1}{6}Mb^2\begin{pmatrix} 1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1\end{pmatrix} = \frac{1}{6}Mb^2\,\mat{1}
+\tag{11.65}
+\end{equation}
+% Source PDF 451
+\origpage{435}%
+Therefore, the operations specified in Equation 11.64 are trivial:
+\begin{equation}
+\mat{I}' = \frac{1}{6}Mb^2\bvec{\lambda}\mat{1}\bvec{\lambda}^{-1} = \frac{1}{6}Mb^2\bvec{\lambda}\bvec{\lambda}^{-1} = \frac{1}{6}Mb^2\,\mat{1} = \mat{I}
+\tag{11.66}
+\end{equation}
+Thus, the transformed inertia tensor is identical to the original tensor, independent of the details of the rotation.
+\end{example}
+
+Let us next determine what condition must be satisfied if we take an arbitrary inertia tensor and perform a coordinate rotation in such a way that the transformed inertia tensor is diagonal. Such an operation implies that the quantity $I'_{ij}$ in Equation 11.59 must satisfy (see Equation 11.32) the relation
+\begin{equation}
+I'_{ij} = I_i\delta_{ij}
+\tag{11.67}
+\end{equation}
+Thus,
+\begin{equation}
+I_i\delta_{ij} = \sum_{k,l}\lambda_{ik}\lambda_{jl}I_{kl}
+\tag{11.68}
+\end{equation}
+If we multiply both sides of this equation by $\lambda_{im}$ and sum over $i$, we obtain
+\begin{equation}
+\sum_i I_i\lambda_{im}\delta_{ij} = \sum_{k,l}\biggl(\sum_i\lambda_{im}\lambda_{ik}\biggr)\lambda_{jl}I_{kl}
+\tag{11.69}
+\end{equation}
+The term in parentheses is just $\delta_{mk}$, so the summation over $i$ on the left-hand side of the equation and the summation over $k$ on the right-hand side yield
+\begin{equation}
+I_j\lambda_{jm} = \sum_l\lambda_{jl}I_{ml}
+\tag{11.70}
+\end{equation}
+Now the left-hand side of this equation can be written as
+\begin{equation}
+I_j\lambda_{jm} = \sum_l I_j\lambda_{jl}\delta_{ml}
+\tag{11.71}
+\end{equation}
+so Equation 11.70 becomes
+\begin{equation}
+\sum_l I_j\lambda_{jl}\delta_{ml} = \sum_l\lambda_{jl}I_{ml}
+\tag{11.72a}
+\end{equation}
+or
+\begin{equation}
+\sum_l(I_{ml} - I_j\delta_{ml})\lambda_{jl} = 0
+\tag{11.72b}
+\end{equation}
+This is a set of simultaneous linear algebraic equations; for each value of $j$ there are three such equations, one for each of the three possible values of $m$. For a nontrivial solution to exist, the determinant of the coefficients must vanish, so the principal moments of inertia, $I_1$, $I_2$, and $I_3$, are obtained as roots of the secular determinant for $I$:
+\begin{equation}
+\boxed{\lvert I_{ml} - I\delta_{ml}\rvert = 0}
+\tag{11.73}
+\end{equation}
+This equation is just Equation 11.39; it is a cubic equation that yields the principal moments of inertia.
+
+% Source PDF 452
+\origpage{436}%
+Thus, for any inertia tensor, the elements of which are computed for a given origin, it is possible to perform a rotation of the coordinate axes about that origin in such a way that the inertia tensor becomes diagonal. The new coordinate axes are then the principal axes of the body, and the new moments are the principal moments of inertia. Thus, for any body and for any choice of origin, there always exists a set of principal axes.
+
+\begin{example}{11.8}
+For the cube of Example 11.3, diagonalize the inertia tensor by rotating the coordinate axes.
+\solution
+We choose the origin to lie at one corner and perform the rotation in such a manner that the $x_1$-axis is rotated to the original diagonal of the cube. Such a rotation can conveniently be made in two steps: first, we rotate through an angle of $45^\circ$ about the $x_3$-axis; second, we rotate through an angle of $\cos^{-1}\bigl(\sqrt{\frac{2}{3}}\bigr)$ about the $x_2'$-axis. The first rotation matrix is
+\begin{equation}
+\bvec{\lambda}_1 = \begin{pmatrix}
+\dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{2}} & 0\\[2ex]
+-\dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{2}} & 0\\[2ex]
+0 & 0 & 1
+\end{pmatrix}
+\tag{11.74}
+\end{equation}
+and the second rotation matrix is
+\begin{equation}
+\bvec{\lambda}_2 = \begin{pmatrix}
+\sqrt{\dfrac{2}{3}} & 0 & \dfrac{1}{\sqrt{3}}\\[2ex]
+0 & 1 & 0\\[1ex]
+-\dfrac{1}{\sqrt{3}} & 0 & \sqrt{\dfrac{2}{3}}
+\end{pmatrix}
+\tag{11.75}
+\end{equation}
+The complete rotation matrix is
+\begin{equation}
+\bvec{\lambda} = \bvec{\lambda}_2\bvec{\lambda}_1 = \begin{pmatrix}
+\dfrac{1}{\sqrt{3}} & \dfrac{1}{\sqrt{3}} & \dfrac{1}{\sqrt{3}}\\[2ex]
+-\dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{2}} & 0\\[2ex]
+-\dfrac{1}{\sqrt{6}} & -\dfrac{1}{\sqrt{6}} & \sqrt{\dfrac{2}{3}}
+\end{pmatrix}
+= \frac{1}{\sqrt{3}}\begin{pmatrix}
+1 & 1 & 1\\[1ex]
+-\sqrt{\dfrac{3}{2}} & \sqrt{\dfrac{3}{2}} & 0\\[2ex]
+-\dfrac{1}{\sqrt{2}} & -\dfrac{1}{\sqrt{2}} & \sqrt{2}
+\end{pmatrix}
+\tag{11.76}
+\end{equation}
+The matrix form of the transformed inertia tensor (see Equation 11.62) is
+\begin{equation}
+\mat{I}' = \bvec{\lambda}\mat{I}\bvec{\lambda}^{t}
+\tag{11.77}
+\end{equation}
+% Source PDF 453
+\origpage{437}%
+or, factoring $\beta$ out of $\mat{I}$,
+\begin{align}
+\mat{I}' &= \frac{\beta}{3}\begin{pmatrix}
+1 & 1 & 1\\[1ex]
+-\sqrt{\dfrac{3}{2}} & \sqrt{\dfrac{3}{2}} & 0\\[2ex]
+-\dfrac{1}{\sqrt{2}} & -\dfrac{1}{\sqrt{2}} & \sqrt{2}
+\end{pmatrix}
+\begin{pmatrix}
+\dfrac{2}{3} & -\dfrac{1}{4} & -\dfrac{1}{4}\\[2ex]
+-\dfrac{1}{4} & \dfrac{2}{3} & -\dfrac{1}{4}\\[2ex]
+-\dfrac{1}{4} & -\dfrac{1}{4} & \dfrac{2}{3}
+\end{pmatrix}
+\begin{pmatrix}
+1 & -\sqrt{\dfrac{3}{2}} & -\dfrac{1}{\sqrt{2}}\\[2ex]
+1 & \sqrt{\dfrac{3}{2}} & -\dfrac{1}{\sqrt{2}}\\[2ex]
+1 & 0 & \sqrt{2}
+\end{pmatrix} \notag\\[2ex]
+\mat{I}' &= \frac{\beta}{3}\begin{pmatrix}
+1 & 1 & 1\\[1ex]
+-\sqrt{\dfrac{3}{2}} & \sqrt{\dfrac{3}{2}} & 0\\[2ex]
+-\dfrac{1}{\sqrt{2}} & -\dfrac{1}{\sqrt{2}} & \sqrt{2}
+\end{pmatrix}
+\begin{pmatrix}
+\dfrac{1}{6} & -\dfrac{11}{12}\sqrt{\dfrac{3}{2}} & -\dfrac{11}{12}\dfrac{\sqrt{2}}{2}\\[2ex]
+\dfrac{1}{6} & \dfrac{11}{12}\sqrt{\dfrac{3}{2}} & -\dfrac{11}{12}\dfrac{\sqrt{2}}{2}\\[2ex]
+\dfrac{1}{6} & 0 & \dfrac{11}{12}\sqrt{2}
+\end{pmatrix} \notag\\[2ex]
+&= \begin{pmatrix}
+\dfrac{1}{6}\beta & 0 & 0\\[2ex]
+0 & \dfrac{11}{12}\beta & 0\\[2ex]
+0 & 0 & \dfrac{11}{12}\beta
+\end{pmatrix}
+\tag{11.78}
+\end{align}
+Equation 11.78 is just the matrix form of the inertia tensor found by the diagonalization procedure using the secular determinant (Equation 11.41 of Example 11.5).
+\end{example}
+
+We have demonstrated two general procedures to diagonalize the inertia tensor. We previously pointed out that these methods are not limited to the inertia tensor but are generally valid. Either procedure can be very complicated. For example, if we wish to use the rotation procedure in the most general case, we must first construct a matrix that describes an arbitrary rotation. This entails three separate rotations, one about each of the coordinate axes. This rotation matrix must then be applied to the tensor in a similarity transformation. The off-diagonal elements of the resulting matrix\fn{A \emph{large} sheet of paper should be used!} must then be examined and values of the rotation angles determined so that these off-diagonal elements vanish. The actual use of such a procedure can tax the limits of human patience, but in some simple situations, this method of diagonalization can be used with profit. This is particularly true if the geometry of the problem indicates that only a simple rotation about one of the coordinate axes is necessary; the rotation angle can then be evaluated without difficulty (see, for example, Problems 11-16, 11-18, and 11-19).
+
+% Source PDF 454
+\origpage{438}%
+In practice, there are systematic procedures for finding principal moments and principal axes of any inertia tensor. Standard computer programs and hand-calculator methods are available to find the $n$ roots of an $n$th-order polynomial and to diagonalize a matrix. When the principal moments are known, the principal axes are easily found.
+
+The example of the cube illustrates the important point that the elements of the inertia tensor, the values of the principal moments of inertia, and the orientation of the principal axes for a rigid body all depend on the choice of origin for the system. Recall, however, that for the kinetic energy to be separable into translational and rotational portions, the origin of the body coordinate system must, in general, be taken to coincide with the center of mass of the body. However, for \emph{any} choice of the origin for \emph{any} body, there always exists an orientation of the axes that diagonalizes the inertia tensor. Hence, these axes become principal axes for that particular origin.
+
+Next, we seek to prove that the principal axes actually form an orthogonal set. Let us assume that we have solved the secular equation and have determined the principal moments of inertia, all of which are distinct. We know that for each principal moment there exists a corresponding principal axis with the property that, if the angular velocity vector $\bvec{\omega}$ lies along this axis, then the angular momentum vector $\vect{L}$ is similarly oriented; that is, to each $I_j$ there corresponds an angular velocity $\bvec{\omega}_j$ with components $\omega_{1j}$, $\omega_{2j}$, $\omega_{3j}$. (We use the subscript on the vector $\bvec{\omega}$ and the second subscript on the components of $\bvec{\omega}$ to designate the principal moment with which we are concerned.) For the $m$th principal moment, we have
+\begin{equation}
+L_{im} = I_m\omega_{im}
+\tag{11.79}
+\end{equation}
+In terms of the elements of the moment-of-inertia tensor, we also have
+\begin{equation}
+L_{im} = \sum_k I_{ik}\omega_{km}
+\tag{11.80}
+\end{equation}
+Combining these two relations, we have
+\begin{equation}
+\sum_k I_{ik}\omega_{km} = I_m\omega_{im}
+\tag{11.81a}
+\end{equation}
+Similarly, we can write for the $n$th principal moment:
+\begin{equation}
+\sum_i I_{ki}\omega_{in} = I_n\omega_{kn}
+\tag{11.81b}
+\end{equation}
+If we multiply Equation 11.81a by $\omega_{in}$ and sum over $i$ and then multiply Equation 11.81b by $\omega_{km}$ and sum over $k$, we have
+\begin{equation}
+\left.\begin{aligned}
+\sum_{i,k}I_{ik}\omega_{km}\omega_{in} &= \sum_i I_m\omega_{im}\omega_{in}\\
+\sum_{i,k}I_{ki}\omega_{in}\omega_{km} &= \sum_k I_n\omega_{kn}\omega_{km}
+\end{aligned}\right\}
+\tag{11.82}
+\end{equation}
+The left-hand sides of these equations are identical, because the inertia tensor is symmetrical ($I_{ik} = I_{ki}$). Therefore, on subtracting the second equation from the
+% Source PDF 455
+\origpage{439}%
+first, we have
+\begin{equation}
+I_m\sum_i\omega_{im}\omega_{in} - I_n\sum_k\omega_{km}\omega_{kn} = 0
+\tag{11.83}
+\end{equation}
+Because $i$ and $k$ are both dummy indices, we can replace them by $l$, say, and obtain
+\begin{equation}
+(I_m - I_n)\sum_l\omega_{lm}\omega_{ln} = 0
+\tag{11.84}
+\end{equation}
+By hypothesis, the principal moments are distinct, so that $I_m \neq I_n$. Therefore, Equation 11.84 can be satisfied only if
+\begin{equation}
+\sum_l\omega_{lm}\omega_{ln} = 0
+\tag{11.85}
+\end{equation}
+But this summation is just the definition of the scalar product of the vectors $\bvec{\omega}_m$ and $\bvec{\omega}_n$. Hence,
+\begin{equation}
+\bvec{\omega}_m\cdot\bvec{\omega}_n = 0
+\tag{11.86}
+\end{equation}
+Because the principal moments $I_m$ and $I_n$ were picked arbitrarily from the set of three moments, we conclude that each pair of principal axes is perpendicular; the three principal axes therefore constitute an orthogonal set.
+
+If a double root of the secular equation exists, so that the principal moments are $I_1$, $I_2 = I_3$, then the preceding analysis shows that the angular velocity vectors satisfy the relations
+\[
+\bvec{\omega}_1\perp\bvec{\omega}_2,\qquad \bvec{\omega}_1\perp\bvec{\omega}_3
+\]
+but that nothing may be said regarding the angle between $\bvec{\omega}_2$ and $\bvec{\omega}_3$. But the fact that $I_2 = I_3$ implies that the body possesses an axis of symmetry. Therefore, $\bvec{\omega}_1$ lies along the symmetry axis, and $\bvec{\omega}_2$ and $\bvec{\omega}_3$ are required only to lie in the plane perpendicular to $\bvec{\omega}_1$. Consequently, there is no loss of generality if we also choose $\bvec{\omega}_2\perp\bvec{\omega}_3$. Thus, the principal axes for a rigid body with an axis of symmetry can also be chosen to be an orthogonal set.
+
+We have previously shown that the principal moments of inertia are obtained as the roots of the secular equation---a cubic equation. Mathematically, at least one of the roots of a cubic equation must be real, but there may be two imaginary roots. If the diagonalization procedures for the inertia tensor are to be physically meaningful, we must always obtain only real values for the principal moments. We can show in the following way that this is a general result. First, we assume the roots to be complex and use a procedure similar to that used in the preceding proof. But now we must also allow the quantities $\omega_{km}$ to become complex. There is no mathematical reason why we cannot do this, and we are not concerned with any physical interpretation of these quantities. We therefore write Equation 11.81a as before, but we take the complex conjugate of Equation 11.81b:
+\begin{equation}
+\left.\begin{aligned}
+\sum_k I_{ik}\omega_{km} &= I_m\omega_{im}\\
+\sum_i I_{ki}^{*}\omega_{in}^{*} &= I_n^{*}\omega_{kn}^{*}
+\end{aligned}\right\}
+\tag{11.87}
+\end{equation}
+Next, we multiply the first of these equations by $\omega_{in}^{*}$ and sum over $i$ and multiply the second by $\omega_{km}$ and sum over $k$. The inertia tensor is symmetrical, and its
+% Source PDF 456
+\origpage{440}%
+elements are all real, so that $I_{ik} = I_{ki}^{*}$. Therefore, subtracting the second of these equations from the first, we find
+\begin{equation}
+(I_m - I_n^{*})\sum_l\omega_{lm}\omega_{ln}^{*} = 0
+\tag{11.88}
+\end{equation}
+For the case $m = n$, we have
+\begin{equation}
+(I_m - I_m^{*})\sum_l\omega_{lm}\omega_{lm}^{*} = 0
+\tag{11.89}
+\end{equation}
+The sum is just the definition of the scalar product of $\bvec{\omega}_m$ and $\bvec{\omega}_m^{*}$:
+\begin{equation}
+\bvec{\omega}_m\cdot\bvec{\omega}_m^{*} = \lvert\bvec{\omega}_m\rvert^2 \geq 0
+\tag{11.90}
+\end{equation}
+
+Therefore, because the squared magnitude of $\bvec{\omega}_m$ is in general positive, it must be true that $I_m - I_m^{*}$\ednote{Evidently $I_m = I_m^{*}$ is meant; the scan prints a minus sign.} for Equation 11.89 to be satisfied. If a quantity and its complex conjugate are equal, then the imaginary parts must vanish identically. Thus, the principal moments of inertia are all real. Because $\{\mat{I}\}$ is real, the vectors $\bvec{\omega}_m$ must also be real.
+
+If $m \neq n$ in Equation 11.88 and if $I_m \neq I_n$, then the equation can be satisfied only if $\bvec{\omega}_m\cdot\bvec{\omega}_n = 0$; that is, these vectors are orthogonal, as before.
+
+In all the proofs carried out in this section, we have referred to the inertia tensor. But examining these proofs reveals that the only properties of the inertia tensor that have actually been used are the facts that the tensor is symmetrical and that the elements are real. We may therefore conclude that \emph{any} real, symmetric tensor\fn{To be more precise, we require only that the elements of the tensor obey the relation $I_{ik} = I_{ki}^{*}$; thus we allow the possibility of complex quantities. Tensors (and matrices) with this property are said to be \textbf{Hermitean}.} has the following properties:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item Diagonalization may be accomplished by an appropriate rotation of axes, that is, a similarity transformation.
+\item The eigenvalues\fn{The terms \emph{eigenvalues} and \emph{eigenvectors} are the generic names of the quantities, which, in the case of the inertia tensor, are the principal moments and the principal axes, respectively. We shall encounter these terms again in the discussion of small oscillations in Chapter 12.} are obtained as roots of the secular determinant and are real.
+\item The eigenvectors\footnotemark[\value{footnote}] are real and orthogonal.
+\end{enumerate}
+
+\section{Eulerian Angles}
+
+The transformation from one coordinate system to another can be represented by a matrix equation of the form
+\[
+\mat{x} = \bvec{\lambda}\mat{x}'
+\]
+If we identify the fixed system with $\mat{x}'$ and the body system with $\mat{x}$, then the rotation matrix $\bvec{\lambda}$ completely describes the relative orientation of the two systems. The rotation matrix $\bvec{\lambda}$ contains three independent angles. There are many possible
+% Source PDF 457
+\origpage{441}%
+choices for these angles; we find it convenient to use the \textbf{Eulerian angles}\fn{The rotation scheme of Euler was first published in 1776.} $\phi$, $\theta$, and $\psi$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-09}
+  \figcaption{11-9}{The Eulerian angles are used to rotate from the $x_i'$ system to the $x_i$ system. (a) First rotation is counterclockwise through an angle $\phi$ about the $x_3'$-axis. (b) Second rotation is counterclockwise through an angle $\theta$ about the $x_1''$-axis. (c) Third rotation is counterclockwise through an angle $\psi$ about the $x_3'''$-axis.}
+\end{figure}
+
+The Eulerian angles are generated in the following series of rotations, which takes the $x_i'$ system into the $x_i$ system.\fn{The designations of the Euler angles and even the manner in which they are generated are not universally agreed upon. Therefore, some care must be taken in comparing any results from different sources. The notation used here is that most commonly found in modern texts.}
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item The first rotation is counterclockwise through an angle $\phi$ about the $x_3'$-axis (Figure~11-9a) to transform the $x_i'$ into the $x_i''$. Because the rotation takes place in the $x_1'$-$x_2'$ plane, the transformation matrix is
+\begin{equation}
+\bvec{\lambda}_\phi = \begin{pmatrix}
+\cos\phi & \sin\phi & 0\\
+-\sin\phi & \cos\phi & 0\\
+0 & 0 & 1
+\end{pmatrix}
+\tag{11.91}
+\end{equation}
+and
+\begin{equation}
+\mat{x}'' = \bvec{\lambda}_\phi\mat{x}'
+\tag{11.92}
+\end{equation}
+\item The second rotation is counterclockwise through an angle $\theta$ about the $x_1''$-axis (Figure~11-9b) to transform the $x_i''$ into the $x_i'''$. Because the rotation is now in the $x_2''$-$x_3''$ plane, the transformation matrix is
+\begin{equation}
+\bvec{\lambda}_\theta = \begin{pmatrix}
+1 & 0 & 0\\
+0 & \cos\theta & \sin\theta\\
+0 & -\sin\theta & \cos\theta
+\end{pmatrix}
+\tag{11.93}
+\end{equation}
+and
+\begin{equation}
+\mat{x}''' = \bvec{\lambda}_\theta\mat{x}''
+\tag{11.94}
+\end{equation}
+% Source PDF 458
+\origpage{442}%
+\item The third rotation is counterclockwise through an angle $\psi$ about the $x_3'''$-axis (Figure~11-9c) to transform the $x_i'''$ into the $x_i$. The transformation matrix is
+\begin{equation}
+\bvec{\lambda}_\psi = \begin{pmatrix}
+\cos\psi & \sin\psi & 0\\
+-\sin\psi & \cos\psi & 0\\
+0 & 0 & 1
+\end{pmatrix}
+\tag{11.95}
+\end{equation}
+and
+\begin{equation}
+\mat{x} = \bvec{\lambda}_\psi\mat{x}'''
+\tag{11.96}
+\end{equation}
+\end{enumerate}
+The line common to the planes containing the $x_1$- and $x_2$-axes and the $x_1'$- and $x_2'$-axes is called the \textbf{line of nodes}. The complete transformation from the $x_i'$ system to the $x_i$ system is given by
+\begin{align}
+\mat{x} = \bvec{\lambda}_\psi\mat{x}''' &= \bvec{\lambda}_\psi\bvec{\lambda}_\theta\mat{x}'' \notag\\
+&= \bvec{\lambda}_\psi\bvec{\lambda}_\theta\bvec{\lambda}_\phi\mat{x}'
+\tag{11.97}
+\end{align}
+and the rotation matrix $\bvec{\lambda}$ is
+\begin{equation}
+\bvec{\lambda} = \bvec{\lambda}_\psi\bvec{\lambda}_\theta\bvec{\lambda}_\phi
+\tag{11.98}
+\end{equation}
+The components of this matrix are
+\begin{equation}
+\left.\begin{aligned}
+&\lambda_{11} = \cos\psi\cos\phi - \cos\theta\sin\phi\sin\psi\\
+&\lambda_{21} = -\sin\psi\cos\phi - \cos\theta\sin\phi\cos\psi\\
+&\lambda_{31} = \sin\theta\sin\phi\\
+&\qquad\lambda_{12} = \cos\psi\sin\phi + \cos\theta\cos\phi\sin\psi\\
+&\qquad\lambda_{22} = -\sin\psi\sin\phi + \cos\theta\cos\phi\cos\psi\\
+&\qquad\lambda_{32} = -\sin\theta\cos\phi\\
+&\qquad\qquad\lambda_{13} = \sin\psi\sin\theta\\
+&\qquad\qquad\lambda_{23} = \cos\psi\sin\theta\\
+&\qquad\qquad\lambda_{33} = \cos\theta
+\end{aligned}\right\}
+\tag{11.99}
+\end{equation}
+(The components $\lambda_{ij}$ are offset in the preceding equation to assist in the visualization of the complete $\bvec{\lambda}$ matrix.)
+
+Because we can associate a vector with an infinitesimal rotation, we can associate the time derivatives of these rotation angles with the components of the angular velocity vector $\bvec{\omega}$. Thus,
+\begin{equation}
+\left.\begin{aligned}
+\omega_\phi &= \dot{\phi}\\
+\omega_\theta &= \dot{\theta}\\
+\omega_\psi &= \dot{\psi}
+\end{aligned}\right\}
+\tag{11.100}
+\end{equation}
+
+The rigid-body equations of motion are most conveniently expressed in the body coordinate system (i.e., the $x_i$ system), and therefore we must express the components of $\bvec{\omega}$ in this system. We note that in Figure~11-9 the angular velocities
+% Source PDF 459
+\origpage{443}%
+$\dot{\bvec{\phi}}$, $\dot{\bvec{\theta}}$, and $\dot{\bvec{\psi}}$ are directed along the following axes:
+\begin{align*}
+&\dot{\bvec{\phi}}\quad\text{along the $x_3'$- (fixed) axis}\\
+&\dot{\bvec{\theta}}\quad\text{along the line of nodes}\\
+&\dot{\bvec{\psi}}\quad\text{along the $x_3$- (body) axis}
+\end{align*}
+The components of these angular velocities along the body coordinate axes are
+\begin{gather}
+\left.\begin{aligned}
+\dot{\phi}_1 &= \dot{\phi}\sin\theta\sin\psi\\
+\dot{\phi}_2 &= \dot{\phi}\sin\theta\cos\psi\\
+\dot{\phi}_3 &= \dot{\phi}\cos\theta
+\end{aligned}\right\}
+\tag{11.101a}\\
+\left.\begin{aligned}
+\dot{\theta}_1 &= \dot{\theta}\cos\psi\\
+\dot{\theta}_2 &= -\dot{\theta}\sin\psi\\
+\dot{\theta}_3 &= 0
+\end{aligned}\right\}
+\tag{11.101b}\\
+\left.\begin{aligned}
+\dot{\psi}_1 &= 0\\
+\dot{\psi}_2 &= 0\\
+\dot{\psi}_3 &= \dot{\psi}
+\end{aligned}\right\}
+\tag{11.101c}
+\end{gather}
+Collecting the individual components of $\bvec{\omega}$, we have, finally,
+\begin{equation}
+\boxed{\begin{aligned}
+\omega_1 &= \dot{\phi}_1 + \dot{\theta}_1 + \dot{\psi}_1 = \dot{\phi}\sin\theta\sin\psi + \dot{\theta}\cos\psi\\
+\omega_2 &= \dot{\phi}_2 + \dot{\theta}_2 + \dot{\psi}_2 = \dot{\phi}\sin\theta\cos\psi - \dot{\theta}\sin\psi\\
+\omega_3 &= \dot{\phi}_3 + \dot{\theta}_3 + \dot{\psi}_3 = \dot{\phi}\cos\theta + \dot{\psi}
+\end{aligned}}
+\tag{11.102}
+\end{equation}
+These relations will be of use later in expressing the components of the angular momentum in the body coordinate system.
+
+\begin{example}{11.9}
+Using the Eulerian angles, find the transformation that moves the original $x_1'$-axis to the $x_2'$-$x_3'$ plane halfway between $x_2'$ and $x_3'$ and moves $x_2'$ perpendicular to the $x_2'$-$x_3'$ plane (Figure~11-10).
+\solution
+The key to transformations using Eulerian angles is the second rotation about the line of nodes, because this single rotation must move $x_3'$ to $x_3$. From the statement of the problem, $x_3$ must be in the $x_2'$-$x_3'$ plane, rotated $45^\circ$ from $x_3'$. The first rotation must move $x_1'$ to $x_1''$ to have the correct position to rotate $x_3' = x_3''$ to $x_3''' = x_3$.
+
+In this case, $x_3' = x_3''$ is rotated $\theta = 45^\circ$ about the original $x_1' = x_1''$-axis so that $\phi = 0$ and
+\begin{gather}
+\bvec{\lambda}_\phi = \mat{1}
+\tag{11.103}\\
+\bvec{\lambda}_\theta = \begin{pmatrix}
+1 & 0 & 0\\
+0 & 1/\sqrt{2} & 1/\sqrt{2}\\
+0 & -1/\sqrt{2} & 1/\sqrt{2}
+\end{pmatrix}
+\tag{11.104}
+\end{gather}
+% Source PDF 460
+\origpage{444}%
+The last rotation, $\psi = 90^\circ$, moves $x_1' = x_1'' = x_1'''$ to $x_1$ to the position desired in the original $x_2$-$x_3$ plane.
+\begin{equation}
+\bvec{\lambda}_\psi = \begin{pmatrix}
+0 & 1 & 0\\
+-1 & 0 & 0\\
+0 & 0 & 1
+\end{pmatrix}
+\tag{11.105}
+\end{equation}
+The transformation matrix $\bvec{\lambda}$ is $\bvec{\lambda} = \bvec{\lambda}_\psi\bvec{\lambda}_\theta\bvec{\lambda}_\phi = \bvec{\lambda}_\psi\bvec{\lambda}_\theta$:
+\begin{align}
+\bvec{\lambda} &= \begin{pmatrix}
+0 & 1 & 0\\
+-1 & 0 & 0\\
+0 & 0 & 1
+\end{pmatrix}
+\begin{pmatrix}
+1 & 0 & 0\\
+0 & 1/\sqrt{2} & 1/\sqrt{2}\\
+0 & -1/\sqrt{2} & 1/\sqrt{2}
+\end{pmatrix} \notag\\
+\bvec{\lambda} &= \begin{pmatrix}
+0 & 1/\sqrt{2} & 1/\sqrt{2}\\
+-1 & 0 & 0\\
+0 & -1/\sqrt{2} & 1/\sqrt{2}
+\end{pmatrix}
+\tag{11.106}
+\end{align}
+Direction comparison between the $x_i$- and $x_i'$-axes shows that $\bvec{\lambda}$ represents a single rotation describing the transformation.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-10}
+  \figcaption{11-10}{Example 11.9. We use Eulerian angles to rotate the $x_i'$ system into the $x_i$ system.}
+\end{figure}
+
+\section{Euler's Equations for a Rigid Body}
+
+Let us first consider the force-free motion of a rigid body. In such a case, the potential energy $U$ vanishes and the Lagrangian $L$ becomes identical with the rotational kinetic energy $T$.\fn{Because the motion is force free, the translational kinetic energy is unimportant for our purposes here. (We can always transform to a coordinate system in which the center of mass of the body is at rest.)} If we choose the $x_i$-axes to correspond to the principal
+% Source PDF 461
+\origpage{445}%
+axes of the body, then from Equation 11.35 we have
+\begin{equation}
+T = \frac{1}{2}\sum_i I_i\omega_i^2
+\tag{11.107}
+\end{equation}
+If we choose the Eulerian angles as the generalized coordinates, then Lagrange's equation for the coordinate $\psi$ is
+\begin{equation}
+\frac{\partial T}{\partial\psi} - \frac{d}{dt}\frac{\partial T}{\partial\dot{\psi}} = 0
+\tag{11.108}
+\end{equation}
+which can be expressed as
+\begin{equation}
+\sum_i\frac{\partial T}{\partial\omega_i}\frac{\partial\omega_i}{\partial\psi} - \frac{d}{dt}\sum_i\frac{\partial T}{\partial\omega_i}\frac{\partial\omega_i}{\partial\dot{\psi}} = 0
+\tag{11.109}
+\end{equation}
+If we differentiate the components of $\bvec{\omega}$ (Equation 11.102) with respect to $\psi$ and $\dot{\psi}$, we have
+\begin{equation}
+\left.\begin{aligned}
+\frac{\partial\omega_1}{\partial\psi} &= \dot{\phi}\sin\theta\cos\psi - \dot{\theta}\sin\psi = \omega_2\\
+\frac{\partial\omega_2}{\partial\psi} &= -\dot{\phi}\sin\theta\sin\psi - \dot{\theta}\cos\psi = -\omega_1\\
+\frac{\partial\omega_3}{\partial\psi} &= 0
+\end{aligned}\right\}
+\tag{11.110}
+\end{equation}
+and
+\begin{equation}
+\left.\begin{aligned}
+&\frac{\partial\omega_1}{\partial\dot{\psi}} = \frac{\partial\omega_2}{\partial\dot{\psi}} = 0\\
+&\frac{\partial\omega_3}{\partial\dot{\psi}} = 1
+\end{aligned}\right\}
+\tag{11.111}
+\end{equation}
+From Equation 11.107, we also have
+\begin{equation}
+\frac{\partial T}{\partial\omega_i} = I_i\omega_i
+\tag{11.112}
+\end{equation}
+Equation 11.109 therefore becomes
+\[
+I_1\omega_1\omega_2 + I_2\omega_2(-\omega_1) - \frac{d}{dt}I_3\omega_3 = 0
+\]
+or
+\begin{equation}
+(I_1 - I_2)\omega_1\omega_2 - I_3\dot{\omega}_3 = 0
+\tag{11.113}
+\end{equation}
+
+% Source PDF 462
+\origpage{446}%
+Because the designation of any particular principal axis as the $x_3$-axis is entirely arbitrary, Equation 11.113 can be permuted to obtain relations for $\dot{\omega}_1$ and $\dot{\omega}_2$:
+\begin{equation}
+\left.\begin{aligned}
+(I_2 - I_3)\omega_2\omega_3 - I_1\dot{\omega}_1 &= 0\\
+(I_3 - I_1)\omega_3\omega_1 - I_2\dot{\omega}_2 &= 0\\
+(I_1 - I_2)\omega_1\omega_2 - I_3\dot{\omega}_3 &= 0
+\end{aligned}\right\}
+\tag{11.114}
+\end{equation}
+Equations 11.114 are called \textbf{Euler's equations} for force-free motion.\fn{Leonard Euler, 1758.} It must be noted that, although Equation 11.113 for $\dot{\omega}_3$ is indeed the Lagrange equation for the coordinate $\psi$, the Euler equations for $\dot{\omega}_1$ and $\dot{\omega}_2$ are \emph{not} the Lagrange equations for $\theta$ and $\phi$.
+
+To obtain Euler's equations for motion in a force field, we may start with the fundamental relation (see Equation 2.83) for the torque $\vect{N}$:
+\begin{equation}
+\left(\frac{d\vect{L}}{dt}\right)_{\text{fixed}} = \vect{N}
+\tag{11.115}
+\end{equation}
+where the designation ``fixed'' has been explicitly appended to $\dot{\vect{L}}$ because this relation is derived from Newton's equation and is therefore valid only in an inertial frame of reference. From Equation 10.12 we have
+\begin{equation}
+\left(\frac{d\vect{L}}{dt}\right)_{\text{fixed}} = \left(\frac{d\vect{L}}{dt}\right)_{\text{body}} + \bvec{\omega}\times\vect{L}
+\tag{11.116}
+\end{equation}
+or
+\begin{equation}
+\left(\frac{d\vect{L}}{dt}\right)_{\text{body}} + \bvec{\omega}\times\vect{L} = \vect{N}
+\tag{11.117}
+\end{equation}
+The component of this equation along the $x_3$-axis (note that this is a \emph{body} axis) is
+\begin{equation}
+\dot{L}_3 + \omega_1L_2 - \omega_2L_1 = N_3
+\tag{11.118}
+\end{equation}
+But because we have chosen the $x_i$-axes to coincide with the principal axes of the body, we have, from Equation 11.34,
+\[
+L_i = I_i\omega_i
+\]
+so that
+\begin{equation}
+I_3\dot{\omega}_3 - (I_1 - I_2)\omega_1\omega_2 = N_3
+\tag{11.119}
+\end{equation}
+By permuting the subscripts, we can write all three components of $\vect{N}$:
+\begin{equation}
+\left.\begin{aligned}
+I_1\dot{\omega}_1 - (I_2 - I_3)\omega_2\omega_3 &= N_1\\
+I_2\dot{\omega}_2 - (I_3 - I_1)\omega_3\omega_1 &= N_2\\
+I_3\dot{\omega}_3 - (I_1 - I_2)\omega_1\omega_2 &= N_3
+\end{aligned}\right\}
+\tag{11.120}
+\end{equation}
+
+% Source PDF 463
+\origpage{447}%
+Using the permutation symbol, we can write, in general
+\begin{equation}
+\boxed{(I_i - I_j)\,\omega_i\omega_j - \sum_k (I_k\dot{\omega}_k - N_k)\,\varepsilon_{ijk} = 0}
+\tag{11.121}
+\end{equation}
+Equations 11.120 and 11.121 are the desired Euler equations for the motion of a rigid body in a force field.
+
+The motion of a rigid body depends on the structure of the body only through the three numbers $I_1$, $I_2$, and $I_3$---that is, the principal moments of inertia. Thus, any two bodies with the same principal moments move in exactly the same manner, regardless of the fact that they may have quite different shapes. (However, effects such as frictional retardation may depend on the shape of a body.) The simplest geometrical shape that a body having three given principal moments may possess is a homogeneous ellipsoid. The motion of any rigid body can therefore be represented by the motion of the \textbf{equivalent ellipsoid.}\fn{The momental ellipsoid was introduced by the French mathematician Baron Augustin Louis Cauchy (1789--1857) in 1827.} The treatment of rigid-body dynamics from this point of view was originated by Poinsot in 1834. The \textbf{Poinsot construction} is sometimes useful for depicting the motion of a rigid body geometrically.\fn{See, for example, Goldstein (Go80, p.~205).}
+
+\begin{example}{11.10}
+Consider the dumbbell of Section~11.4. Find the angular momentum of the system and the torque required to maintain the motion shown in Figures~11-4 and 11-11.
+% Source PDF 464
+\origpage{448}%
+\solution
+Let $\lvert\vect{r}_1\rvert = \lvert\vect{r}_2\rvert = b$. Let the body fixed coordinate system have its origin at $O$ and the symmetry axis $x_3$ be along the weightless shaft toward $m_1$.
+\begin{equation}
+\vect{L} = \sum_\alpha m_\alpha \vect{r}_\alpha \times \vect{v}_\alpha
+\tag{11.122}
+\end{equation}
+Because $\vect{L}$ is perpendicular to the shaft and $\vect{L}$ rotates around $\bvec{\omega}$ as the shaft rotates, let $\vect{e}_2$ be along $\vect{L}$:
+\begin{equation}
+\vect{L} = \vect{L}_2\vect{e}_2
+\tag{11.123}
+\end{equation}
+If $\alpha$ is the angle between $\bvec{\omega}$ and the shaft, the components of $\bvec{\omega}$ are
+\begin{equation}
+\left.\begin{aligned}
+\omega_1 &= 0\\
+\omega_2 &= \omega\sin\alpha\\
+\omega_3 &= \omega\cos\alpha
+\end{aligned}\right\}
+\tag{11.124}
+\end{equation}
+The principal axes are $x_1$, $x_2$, and $x_3$, and the principal moments of inertia are, from Equation~11.13a,
+\begin{equation}
+\left.\begin{aligned}
+I_1 &= (m_1 + m_2)\,b^2\\
+I_2 &= (m_1 + m_2)\,b^2\\
+I_3 &= 0
+\end{aligned}\right\}
+\tag{11.125}
+\end{equation}
+Combining Equations 11.124 and 11.125
+\begin{equation}
+\left.\begin{aligned}
+L_1 &= I_1\omega_1 = 0\\
+L_2 &= I_2\omega_2 = (m_1 + m_2)\,b^2\omega\sin\alpha\\
+L_3 &= I_3\omega_3 = 0
+\end{aligned}\right\}
+\tag{11.126}
+\end{equation}
+which agrees with Equation 11.123.
+
+Using Euler's equations (Equation 11.120) and $\dot{\omega} = 0$, the torque components are
+\begin{equation}
+\left.\begin{aligned}
+N_1 &= -(m_1 + m_2)\,b^2\omega^2\sin\alpha\cos\alpha\\
+N_2 &= 0\\
+N_3 &= 0
+\end{aligned}\right\}
+\tag{11.127}
+\end{equation}
+The torque required to maintain the motion if $\dot{\omega} = 0$ is directed along the $x_1$-axis.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-11}
+  \figcaption{11-11}{Example 11.10. The dumbbell with masses $m_1$ and $m_2$ at the ends of its shaft has its angular momentum $\vect{L}$ perpendicular to the shaft and $\vect{L}$ rotates around $\bvec{\omega}$. The shaft maintains an angle $\alpha$ with $\bvec{\omega}$.}
+\end{figure}
+
+\section{Force-Free Motion of a Symmetric Top}
+
+If we consider a symmetric top, that is, a rigid body with $I_1 = I_2 \neq I_3$, then the force-free Euler equations (Equation 11.114) become
+\begin{equation}
+\left.\begin{aligned}
+(I_1 - I_3)\,\omega_2\omega_3 - I_1\dot{\omega}_1 &= 0\\
+(I_3 - I_1)\,\omega_3\omega_1 - I_1\dot{\omega}_2 &= 0\\
+I_3\dot{\omega}_3 &= 0
+\end{aligned}\right\}
+\tag{11.128}
+\end{equation}
+% Source PDF 465
+\origpage{449}%
+where $I_1$ has been substituted for $I_2$. Because for force-free motion the center of mass of the body is either at rest or in uniform motion with respect to the fixed or inertial frame of reference, we can, without loss of generality, specify that the body's center of mass is at rest and located at the origin of the fixed coordinate system. We consider the case in which the angular velocity vector $\bvec{\omega}$ does not lie along a principal axis of the body, otherwise, the motion is trivial.
+
+The first result for the motion follows from the third part of Equations 11.128, $\dot{\omega}_3 = 0$, or
+\begin{equation}
+\omega_3(t) = \const
+\tag{11.129}
+\end{equation}
+The first two parts of Equation 11.128 can be written as
+\begin{equation}
+\left.\begin{aligned}
+\dot{\omega}_1 &= -\left(\frac{I_3 - I_1}{I_1}\,\omega_3\right)\omega_2\\[1ex]
+\dot{\omega}_2 &= \phantom{-}\left(\frac{I_3 - I_1}{I_1}\,\omega_3\right)\omega_1
+\end{aligned}\right\}
+\tag{11.130}
+\end{equation}
+Because the terms in the parentheses are identical and composed of constants, we may define
+\begin{equation}
+\varOmega \equiv \frac{I_3 - I_1}{I_1}\,\omega_3
+\tag{11.131}
+\end{equation}
+so that
+\begin{equation}
+\left.\begin{aligned}
+\dot{\omega}_1 + \varOmega\omega_2 &= 0\\
+\dot{\omega}_2 - \varOmega\omega_1 &= 0
+\end{aligned}\right\}
+\tag{11.132}
+\end{equation}
+These are coupled equations of familiar form, and we can effect a solution by multiplying the second equation by $i$ and adding to the first:
+\begin{equation}
+(\dot{\omega}_1 + i\dot{\omega}_2) - i\varOmega(\omega_1 + i\omega_2) = 0
+\tag{11.133}
+\end{equation}
+If we define
+\begin{equation}
+\eta \equiv \omega_1 + i\omega_2
+\tag{11.134}
+\end{equation}
+then
+\begin{equation}
+\dot{\eta} - i\varOmega\eta = 0
+\tag{11.135}
+\end{equation}
+with solution\fn{In general, the constant coefficient is complex, so we should properly write $A\exp(i\delta)$. For simplicity, however, we set the phase $\delta$ equal to zero; this can always be done by choosing an appropriate instant to call $t = 0$.}
+\begin{equation}
+\eta(t) = Ae^{i\varOmega t}
+\tag{11.136}
+\end{equation}
+Thus,
+\begin{equation}
+\omega_1 + i\omega_2 = A\cos\varOmega t + iA\sin\varOmega t
+\tag{11.137}
+\end{equation}
+% Source PDF 466
+\origpage{450}%
+and therefore
+\begin{equation}
+\left.\begin{aligned}
+\omega_1(t) &= A\cos\varOmega t\\
+\omega_2(t) &= A\sin\varOmega t
+\end{aligned}\right\}
+\tag{11.138}
+\end{equation}
+Because $\omega_3 = \text{constant}$, we note that the magnitude of $\bvec{\omega}$ is also constant:
+\begin{equation}
+\lvert\bvec{\omega}\rvert = \omega = \sqrt{\omega_1^2 + \omega_2^2 + \omega_3^2} = \sqrt{A^2 + \omega_3^2} = \text{constant}
+\tag{11.139}
+\end{equation}
+Equations 11.138 are the parametric equations of a circle, so the projection of the vector $\bvec{\omega}$ (which is of constant magnitude) onto the $x_1$-$x_2$ plane describes a circle with time (Figure~11-12).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-12}
+  \figcaption{11-12}{The angular velocity $\bvec{\omega}$ of a force free symmetric top precesses with constant angular velocity $\varOmega$ about the symmetric $x_3$-axis of the body. Thus $\bvec{\omega}$ traces out a cone around the body symmetric axis.}
+\end{figure}
+
+The $x_3$-axis is the symmetry axis of the body, so we find that the angular velocity vector $\bvec{\omega}$ revolves or \emph{precesses} about the body $x_3$-axis with a constant angular frequency $\varOmega$. Thus, to an observer in the body coordinate system, $\bvec{\omega}$ traces out a cone around the body symmetry axis, called the \textbf{body cone.}
+
+Because we are considering force-free motion, the angular-momentum vector $\vect{L}$ is stationary in the fixed coordinate system and is constant in time. An additional constant of the motion for the force-free case is the kinetic energy, or in particular, because the body's center of mass is fixed, the \emph{rotational} kinetic energy is constant:
+\begin{equation}
+T_{\text{rot}} = \frac{1}{2}\,\bvec{\omega}\cdot\vect{L} = \text{constant}
+\tag{11.140}
+\end{equation}
+But we have $\vect{L} = \text{constant}$, so $\bvec{\omega}$ must move such that its projection on the stationary angular-momentum vector is constant. Thus, $\bvec{\omega}$ precesses around and makes a constant angle with the vector $\vect{L}$. In such a case, $\vect{L}$, $\bvec{\omega}$, and the $x_3$- (body) axis (i.e., the unit vector $\vect{e}_3$) all lie in a \emph{plane.} We can show this by proving that $\vect{L}\cdot(\bvec{\omega}\times\vect{e}_3) = 0$. First, $\bvec{\omega}\times\vect{e}_3 = \omega_2\vect{e}_1 - \omega_1\vect{e}_2$. If we take the scalar product of
+% Source PDF 467
+\origpage{451}%
+this result with $\vect{L}$, we have $\vect{L}\cdot(\bvec{\omega}\times\vect{e}_3) = I_1\omega_1\omega_2 - I_2\omega_1\omega_2 = 0$, because $I_1 = I_2$ for the symmetric top. Therefore, if we designate the $x_3'$-axis in the fixed coordinate system to coincide with $\vect{L}$, then to an observer in the fixed system, $\bvec{\omega}$ traces out a cone around the fixed $x_3'$-axis, called the \textbf{space cone.} The situation is then described (Figure~11-13) by one cone rolling on another, such that $\bvec{\omega}$ precesses around the $x_3$-axis in the body system and around the $x_3'$-axis (or $\vect{L}$) in the space-fixed system.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-13}
+  \figcaption{11-13}{We let the angular momentum $\vect{L}$ be along the fixed $x_3'$-axis. The angular velocity $\bvec{\omega}$ traces out the \textbf{body cone} as it precesses about the $x_3$-axis in the body system, and it traces out the \textbf{space cone} as it precesses around the $x_3'$-axis in the space-fixed system. We can imagine the body cone rolling around the space cone.}
+\end{figure}
+
+The rate at which $\bvec{\omega}$ precesses around the body symmetry axis is given by Equation 11.131:
+\[
+\varOmega = \frac{I_3 - I_1}{I_1}\,\omega_3
+\]
+If $I_1 \cong I_3$, then $\varOmega$ becomes very small compared with $\omega_3$. Earth is slightly flattened near the poles,\fn{The flattening at the poles was shown by Newton to be caused by Earth's rotation; the resulting precessional motion was first calculated by Euler.} so its shape can be approximated by an oblate spheroid with $I_1 \cong I_3$, but with $I_3 > I_1$. If Earth is considered to be a rigid body, then the moments $I_1$ and $I_3$ are such that $\varOmega \cong \omega_3/300$. Because the period of Earth's rotation is $2\pi/\omega = 1$ day, and because $\omega_3 \cong \omega$, the period predicted for the precession of the axis of rotation is $1/\varOmega \cong 300$ days. The observed precession has an irregular period about 50 percent greater than that predicted on the basis of this simple theory; the deviation is ascribed to the facts that (1) Earth is not a \emph{rigid} body and (2) the shape is not exactly that of an oblate spheroid, but rather has a higher-order deformation and actually resembles a flattened pear.
+
+Earth's equatorial ``bulge'' together with the fact that Earth's rotational axis is inclined at an angle of approximately $23.5^\circ$ to the plane of Earth's orbit around the sun (the \textbf{plane of the ecliptic}) produces a gravitational torque (caused by both the Sun and the Moon), which produces a slow precession of
+% Source PDF 468
+\origpage{452}%
+Earth's axis. The period of this precessional motion is approximately 26,000 years. Thus, in different epochs, different stars become the ``pole star.''\fn{This precession of the equinoxes was apparently discovered by the Babylonian astronomer Cidenas in about 343 \textsc{b.c.}}
+
+\begin{example}{11.11}
+Show that the motion depicted in Figure~11-13 actually refers to the motion of a prolate object such as an elongated rod ($I_1 > I_3$), whereas for a flat disk ($I_3 > I_1$) the space cone would be inside the body cone rather than outside.
+\solution
+If $\vect{L}$ is along $x_3'$, then the Euler angle $\theta$ (between the $x_3$- and $x_3'$-axes) is the angle between $\vect{L}$ and the $x_3$-axis. At a given instant, we align $\vect{e}_2$ to be in the plane defined by $\vect{L}$, $\bvec{\omega}$, and $\vect{e}_3$. Then, at this same instant,
+\begin{equation}
+\left.\begin{aligned}
+L_1 &= 0\\
+L_2 &= L\sin\theta\\
+L_3 &= L\cos\theta
+\end{aligned}\right\}
+\tag{11.141}
+\end{equation}
+Let $\alpha$ be the angle between $\bvec{\omega}$ and the $x_3$-axis. Then, at this same instant, we have
+\begin{equation}
+\left.\begin{aligned}
+\omega_1 &= 0\\
+\omega_2 &= \omega\sin\alpha\\
+\omega_3 &= \omega\cos\alpha
+\end{aligned}\right\}
+\tag{11.142}
+\end{equation}
+We can also determine the components of $\vect{L}$ from Equation 11.34:
+\begin{equation}
+\left.\begin{aligned}
+L_1 &= I_1\omega_1 = 0\\
+L_2 &= I_1\omega_2 = I_1\omega\sin\alpha\\
+L_3 &= I_3\omega_3 = I_3\omega\cos\alpha
+\end{aligned}\right\}
+\tag{11.143}
+\end{equation}
+We can obtain the ratio $L_2/L_3$ from Equations 11.141 and 11.143,
+\begin{equation}
+\frac{L_2}{L_3} = \tan\theta = \frac{I_1}{I_3}\tan\alpha
+\tag{11.144}
+\end{equation}
+so we have
+
+\par\medskip\noindent\hspace*{2em}\textit{Prolate spheroid}\par
+\begin{equation}
+I_1 > I_3,\qquad \theta > \alpha
+\tag{11.145a}
+\end{equation}
+
+\par\medskip\noindent\hspace*{2em}\textit{Oblate spheroid}\par
+\begin{equation}
+I_3 > I_1,\qquad \alpha > \theta
+\tag{11.145b}
+\end{equation}
+
+The two cases are shown in Figure~11-14. From Equation 11.131, we determine that $\varOmega$ and $\omega_3$ have the same sign if $I_3 > I_1$ but have opposite signs if
+% Source PDF 469
+\origpage{453}%
+$I_1 > I_3$. Thus, the sense of precession is opposite for the two cases. This fact and Equation 11.145 can be reconciled only if the space cone is outside the body cone for the prolate case but inside the body cone for the oblate case. The angular velocity $\bvec{\omega}$ defines both cones as it rotates about $\vect{L}$ (space cone) and the symmetry axis $x_3$ (body cone). The line of contact between the space and body cones is the instantaneous axis of rotation (along $\bvec{\omega}$). At any instant, this axis is at rest, so that the body cone rolls around the space cone without slipping. In both cases, the space cone is fixed, because $\vect{L}$ is constant.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-14}
+  \figcaption{11-14}{Example 11.11. (a) When the body is prolate ($I_1 > I_3$), we have the situation here and in Figure~11-13. (b) When the body is oblate ($I_3 > I_1$), the inside of the body cone rotates around the outside of the space cone. The space cone is at rest in either case.}
+\end{figure}
+
+\begin{example}{11.12}
+With what angular velocity does the symmetry axis ($x_3$) and $\bvec{\omega}$ rotate about the fixed angular momentum $\vect{L}$?
+\solution
+Because $\vect{e}_3$, $\bvec{\omega}$, and $\vect{L}$ are in the same plane, $\vect{e}_3$ and $\bvec{\omega}$ precess about $\vect{L}$ with the same angular velocity. In Section~11.8 we learned that $\dot{\phi}$ is the angular velocity along the $x_3'$-axis. If we use the same instant of time considered in the previous example (when $\vect{e}_2$ was in the plane of $\vect{e}_3$, $\bvec{\omega}$, and $\vect{L}$), then the Euler angle $\psi = 0$, and from Equation 11.102
+\[
+\omega_2 = \dot{\phi}\sin\theta
+\]
+and
+\begin{equation}
+\dot{\phi} = \frac{\omega_2}{\sin\theta}
+\tag{11.146}
+\end{equation}
+Substituting for $\omega_2$ from Equation 11.142, we have
+\begin{equation}
+\dot{\phi} = \frac{\omega\sin\alpha}{\sin\theta}
+\tag{11.147}
+\end{equation}
+% Source PDF 470
+\origpage{454}%
+We can rewrite $\dot{\phi}$ by substituting $\sin\alpha$ from Equation 11.143 and $\sin\theta$ from Equation 11.141:
+\begin{equation}
+\dot{\phi} = \omega\,\frac{L_2}{I_1\omega}\,\frac{L}{L_2} = \frac{L}{I_1}
+\tag{11.148}
+\end{equation}
+\end{example}
+
+\section{Motion of a Symmetric Top with One Point Fixed}
+
+Consider a symmetric top with tip held fixed\fn{This problem was first solved in detail by Lagrange in \emph{M\'ecanique analytique.}} rotating in a gravitational field. In our previous development, we have been able to separate the kinetic energy into translational and rotational parts by taking the body's center of mass to be the origin of the rotating or body coordinate system. Alternatively, if we can choose the origins of the fixed and the body coordinate systems to coincide, then the translational kinetic energy vanishes, because $\vect{V} = \dot{\vect{R}} = 0$. Such a choice is quite convenient for discussing the top, because the stationary tip may then be taken as the origin for both coordinate systems. Figure~11-15 shows the Euler angles for this situation. The $x_3'$- (fixed) axis corresponds to the vertical, and we choose the $x_3$-(body) axis to be the symmetry axis of the top. The distance from the fixed tip to the center of mass is $h$, and the mass of the top is $M$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-15}
+  \figcaption{11-15}{A symmetric top with its bottom tip fixed rotates in a gravitational field. The Euler angles relate the $x_i'$- (fixed) axes with the $x_i$- (body) axes. The angle $\psi$ represents the rotation around the $x_3$ symmetry axis.}
+\end{figure}
+
+Because we have a symmetric top, the principal moments of inertia about the $x_1$- and $x_2$-axes are equal: $I_1 = I_2$. We assume $I_3 \neq I_1$. The kinetic energy is
+% Source PDF 471
+\origpage{455}%
+then given by
+\begin{equation}
+T = \frac{1}{2}\sum_i I_i\omega_i^2 = \frac{1}{2}\,I_1(\omega_1^2 + \omega_2^2) + \frac{1}{2}\,I_3\omega_3^2
+\tag{11.149}
+\end{equation}
+According to Equation 11.102, we have
+\begin{align*}
+\omega_1^2 &= (\dot{\phi}\sin\theta\sin\psi + \dot{\theta}\cos\psi)^2\\
+&= \dot{\phi}^2\sin^2\theta\sin^2\psi + 2\dot{\phi}\dot{\theta}\sin\theta\sin\psi\cos\psi + \dot{\theta}^2\cos^2\psi\\
+\omega_2^2 &= (\dot{\phi}\sin\theta\cos\psi - \dot{\theta}\sin\psi)^2\\
+&= \dot{\phi}^2\sin^2\theta\cos^2\psi - 2\dot{\phi}\dot{\theta}\sin\theta\sin\psi\cos\psi + \dot{\theta}^2\sin^2\psi
+\end{align*}
+so that
+\begin{equation}
+\omega_1^2 + \omega_2^2 = \dot{\phi}^2\sin^2\theta + \dot{\theta}^2
+\tag{11.150a}
+\end{equation}
+and
+\begin{equation}
+\omega_3^2 = (\dot{\phi}\cos\theta + \dot{\psi})^2
+\tag{11.150b}
+\end{equation}
+Therefore,
+\begin{equation}
+T = \frac{1}{2}\,I_1(\dot{\phi}^2\sin^2\theta + \dot{\theta}^2) + \frac{1}{2}\,I_3(\dot{\phi}\cos\theta + \dot{\psi})^2
+\tag{11.151}
+\end{equation}
+Because the potential energy is $Mgh\cos\theta$, the Lagrangian becomes
+\begin{equation}
+L = \frac{1}{2}\,I_1(\dot{\phi}^2\sin^2\theta + \dot{\theta}^2) + \frac{1}{2}\,I_3(\dot{\phi}\cos\theta + \dot{\psi})^2 - Mgh\cos\theta
+\tag{11.152}
+\end{equation}
+The Lagrangian is cyclic in both the $\phi$- and $\psi$-coordinates. The momenta conjugate to these coordinates are therefore constants of the motion:
+\begin{gather}
+p_\phi = \frac{\partial L}{\partial\dot{\phi}} = (I_1\sin^2\theta + I_3\cos^2\theta)\,\dot{\phi} + I_3\dot{\psi}\cos\theta = \text{constant}
+\tag{11.153}\\[1ex]
+p_\psi = \frac{\partial L}{\partial\dot{\psi}} = I_3(\dot{\psi} + \dot{\phi}\cos\theta) = \text{constant}
+\tag{11.154}
+\end{gather}
+
+Because the cyclic coordinates are \emph{angles,} the conjugate momenta are \emph{angular momenta}---the angular momenta along the axes for which $\phi$ and $\psi$ are the rotation angles, that is, the $x_3'$- (or vertical) axis and the $x_3$- (or body symmetry) axis, respectively. We note that this result is ensured by the construction shown in Figure~11-15, because the gravitational torque is directed along the line of nodes. Hence, the torque can have no component along either the $x_3'$- or the $x_3$-axis, both of which are perpendicular to the line of nodes. Thus, the angular momenta along these axes are constants of the motion.
+
+% Source PDF 472
+\origpage{456}%
+Equations 11.153 and 11.154 can be solved for $\dot{\phi}$ and $\dot{\psi}$ in terms of $\theta$. From Equation 11.154, we can write
+\begin{equation}
+\dot{\psi} = \frac{p_\psi - I_3\dot{\phi}\cos\theta}{I_3}
+\tag{11.155}
+\end{equation}
+and substituting this result into Equation 11.153, we find
+\[
+(I_1\sin^2\theta + I_3\cos^2\theta)\,\dot{\phi} + (p_\psi - I_3\dot{\phi}\cos\theta)\cos\theta = p_\phi
+\]
+or
+\[
+(I_1\sin^2\theta)\,\dot{\phi} + p_\psi\cos\theta = p_\phi
+\]
+so that
+\begin{equation}
+\dot{\phi} = \frac{p_\phi - p_\psi\cos\theta}{I_1\sin^2\theta}
+\tag{11.156}
+\end{equation}
+Using this expression for $\dot{\phi}$ in Equation 11.155, we have
+\begin{equation}
+\dot{\psi} = \frac{p_\psi}{I_3} - \frac{(p_\phi - p_\psi\cos\theta)\cos\theta}{I_1\sin^2\theta}
+\tag{11.157}
+\end{equation}
+
+By hypothesis, the system we are considering is conservative; we therefore have the further property that the total energy is a constant of the motion:
+\begin{equation}
+E = \frac{1}{2}\,I_1(\dot{\phi}^2\sin^2\theta + \dot{\theta}^2) + \frac{1}{2}\,I_3\omega_3^2 + Mgh\cos\theta = \text{constant}
+\tag{11.158}
+\end{equation}
+Using the expression for $\omega_3$ (e.g., see Equation 11.102), we note that Equation 11.154 can be written as
+\begin{equation}
+p_\psi = I_3\omega_3 = \text{constant}
+\tag{11.159a}
+\end{equation}
+or
+\begin{equation}
+I_3\omega_3^2 = \frac{p_\psi^2}{I_3} = \text{constant}
+\tag{11.159b}
+\end{equation}
+Therefore, not only is $E$ a constant of the motion, but so is $E - \frac{1}{2}I_3\omega_3^2$; we let this quantity be $E'$:
+\begin{equation}
+E' \equiv E - \frac{1}{2}\,I_3\omega_3^2 = \frac{1}{2}\,I_1(\dot{\phi}^2\sin^2\theta + \dot{\theta}^2) + Mgh\cos\theta = \text{constant}
+\tag{11.160}
+\end{equation}
+Substituting into this equation the expression for $\dot{\phi}$ (Equation 11.156), we have
+\begin{equation}
+E' = \frac{1}{2}\,I_1\dot{\theta}^2 + \frac{(p_\phi - p_\psi\cos\theta)^2}{2I_1\sin^2\theta} + Mgh\cos\theta
+\tag{11.161}
+\end{equation}
+which we can write as
+\begin{equation}
+E' = \frac{1}{2}\,I_1\dot{\theta}^2 + V(\theta)
+\tag{11.162}
+\end{equation}
+% Source PDF 473
+\origpage{457}%
+where $V(\theta)$ is an ``effective potential'' given by
+\begin{equation}
+V(\theta) \equiv \frac{(p_\phi - p_\psi\cos\theta)^2}{2I_1\sin^2\theta} + Mgh\cos\theta
+\tag{11.163}
+\end{equation}
+
+Equation 11.162 can be solved to yield $t(\theta)$:
+\begin{equation}
+t(\theta) = \int\frac{d\theta}{\sqrt{(2/I_1)\,[E' - V(\theta)]}}
+\tag{11.164}
+\end{equation}
+This integral can (formally, at least) be inverted to obtain $\theta(t)$, which, in turn, can be substituted into Equations 11.156 and 11.157 to yield $\phi(t)$ and $\psi(t)$. Because the Euler angles $\theta$, $\phi$, $\psi$ completely specify the orientation of the top, the results for $\theta(t)$, $\phi(t)$, and $\psi(t)$ constitute a complete solution for the problem. It should be clear that such a procedure is complicated and not very illuminating. But we can obtain some qualitative features of the motion by examining the preceding equations in a manner analogous to that used for treating the motion of a particle in a central-force field (see Section~8.6).
+
+Figure~11-16 shows the form of the effective potential $V(\theta)$ in the range $0 \leq \theta \leq \pi$, which clearly is the physically limited region for $\theta$. This energy diagram indicates that for any general values of $E'$ (e.g., the value represented by $E_1'$) the motion is limited by two extreme values of $\theta$---that is, $\theta_1$ and $\theta_2$, which correspond to the turning points of the central-force problem and are roots of the denominator in Equation 11.164. Thus we find that the inclination of the rotating top is,
+% Source PDF 474
+\origpage{458}%
+in general, confined to the region $\theta_1 \leq \theta \leq \theta_2$. For the case that $E' = E_2' = V_{\text{min}}$, $\theta$ is limited to the single value $\theta_0$, and the motion is a steady precession at a fixed angle of inclination. Such motion is similar to the occurrence of circular orbits in the central-force problem.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-16}
+  \figcaption{11-16}{The effective potential $V(\theta)$ for the rotating top of Figure~11-15 is plotted versus the angle $\theta$. We can study the angular limits of the inclination of the top by knowing the modified energy $E'$.}
+\end{figure}
+
+The value of $\theta_0$ can be obtained by setting the derivative of $V(\theta)$ equal to zero. Thus,
+\begin{equation}
+\left.\frac{\partial V}{\partial\theta}\right|_{\theta=\theta_0}=\frac{-\cos\theta_0(p_\phi-p_\psi\cos\theta_0)^2+p_\psi\sin^2\theta_0(p_\phi-p_\psi\cos\theta_0)}{I_1\sin^3\theta_0}-Mgh\sin\theta_0=0
+\tag{11.165}
+\end{equation}
+If we define
+\begin{equation}
+\beta\equiv p_\phi-p_\psi\cos\theta_0
+\tag{11.166}
+\end{equation}
+then Equation~11.165 becomes
+\begin{equation}
+(\cos\theta_0)\beta^2-(p_\psi\sin^2\theta_0)\beta+(MghI_1\sin^4\theta_0)=0
+\tag{11.167}
+\end{equation}
+This is a quadratic in $\beta$ and can be solved with the result
+\begin{equation}
+\beta=\frac{p_\psi\sin^2\theta_0}{2\cos\theta_0}\left(1\pm\sqrt{1-\frac{4MghI_1\cos\theta_0}{p_\psi^2}}\right)
+\tag{11.168}
+\end{equation}
+Because $\beta$ must be a real quantity, the radicand in Equation~11.168 must be positive. If $\theta_0<\pi/2$, we have
+\begin{equation}
+p_\psi^2\geq 4MghI_1\cos\theta_0
+\tag{11.169}
+\end{equation}
+But from Equation~11.159a, $p_\psi=I_3\omega_3$; thus,
+\begin{equation}
+\omega_3\geq\frac{2}{I_3}\sqrt{MghI_1\cos\theta_0}
+\tag{11.170}
+\end{equation}
+We therefore conclude that a steady precession can occur at the fixed angle of inclination $\theta_0$ only if the angular velocity of spin is larger than the limiting value given by Equation~11.170.
+
+From Equation~11.156, we note that we can write (for $\theta=\theta_0$)
+\begin{equation}
+\dot{\phi}_0=\frac{\beta}{I_1\sin^2\theta_0}
+\tag{11.171}
+\end{equation}
+We therefore have two possible values of the precessional angular velocity $\dot{\phi}_0$, one for each of the values of $\beta$ given by Equation~11.168:
+\[
+\dot{\phi}_{0(+)}\longrightarrow\text{Fast precession}
+\]
+and
+\[
+\dot{\phi}_{0(-)}\longrightarrow\text{Slow precession}
+\]
+If $\omega_3$ (or $p_\psi$) is large (a fast top), then the second term in the radicand of Equation~11.168 is small, and we may expand the radical. Retaining only the first
+% Source PDF 475
+\origpage{459}%
+nonvanishing term in each case, we find
+\begin{equation}
+\left.\begin{aligned}
+\dot{\phi}_{0(+)}&\cong\frac{I_3\omega_3}{I_1\cos\theta_0}\\
+\dot{\phi}_{0(-)}&\cong\frac{Mgh}{I_3\omega_3}
+\end{aligned}\right\}
+\tag{11.172}
+\end{equation}
+It is the slower of the two possible precessional angular velocities, $\dot{\phi}_{0(-)}$, that is usually observed.
+
+The preceding results apply if $\theta_0<\pi/2$; but if\fn{If $\theta_0>\pi/2$, the fixed tip of the top is at a position \emph{above} the center of mass. Such motion is possible, for example, with a gyroscopic top whose tip is actually a ball and rests in a cup that is fixed atop a pedestal.} $\theta_0>\pi/2$, the radicand in Equation~11.168 is always positive and there is no limiting condition on $\omega_3$. Because the radical is greater than unity in such a case, the values of $\dot{\phi}_0$ for fast and slow precession have opposite signs; that is, for $\theta_0>\pi/2$, the fast precession is in the same direction as that for $\theta_0<\pi/2$, but the slow precession takes place in the opposite sense.
+
+For the general case, in which $\theta_1<\theta<\theta_2$, Equation~11.156 indicates that $\dot{\phi}$ may or may not change sign as $\theta$ varies between its limits---depending on the values of $p_\phi$ and $p_\psi$. If $\dot{\phi}$ does not change sign, the top precesses monotonically around the $x_3'$-axis (see Figure~11-15), and the $x_3$- (or symmetry) axis oscillates between $\theta=\theta_1$ and $\theta=\theta_2$. This phenomenon is called \textbf{nutation;} the path described by the projection of the body symmetry axis on a unit sphere in the fixed system is shown in Figure~11-17a.
+
+If $\dot{\phi}$ does change sign between the limiting values of $\theta$, the precessional angular velocity must have opposite signs at $\theta=\theta_1$ and $\theta=\theta_2$. Thus, the nutational-%
+% Source PDF 476
+\origpage{460}%
+precessional motion produces the looping motion of the symmetry axis depicted in Figure~11-17b.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig11-17}
+  \figcaption{11-17}{The rotating top also nutates between the limit angles $\theta_1$ and $\theta_2$. In (a) $\dot{\phi}$ does not change sign. In (b) $\dot{\phi}$ does change sign, and we see looping motion. In (c) the initial conditions include $\dot{\theta}=\dot{\phi}=0$; this is the normal cusp-like motion when we spin a top and release it.}
+\end{figure}
+
+Finally, if the values of $p_\phi$ and $p_\psi$ are such that
+\begin{equation}
+(p_\phi-p_\psi\cos\theta)|_{\theta=\theta_1}=0
+\tag{11.173}
+\end{equation}
+then
+\begin{equation}
+\dot{\phi}|_{\theta=\theta_1}=0,\qquad\dot{\theta}|_{\theta=\theta_1}=0
+\tag{11.174}
+\end{equation}
+Figure~11-17c shows the resulting cusplike motion. It is just this case that corresponds to the usual method of starting a top. First, the top is spun around its axis, then it is given a certain initial tilt and released. Thus, initial conditions are $\theta=\theta_1$ and $\dot{\theta}=0=\dot{\phi}$. Because the first motion of the top is to begin to fall in the gravitational field, the conditions are exactly those of Figure~11-17c, and the cusplike motion ensues. Figures~11-17a and 11-17b correspond to the motion in the event that there is an initial angular velocity $\dot{\phi}$ either in the direction of or opposite to the direction of precession.
+
+\section{Stability of Rigid-Body Rotations}
+
+We now consider a rigid body undergoing force-free rotation around one of its principal axes and inquire whether such motion is stable. ``Stability'' here means, as before (see Section~8.10), that if a small perturbation is applied to the system, the motion will either return to its former mode or will perform small oscillations about it.
+
+We choose for our discussion a general rigid body for which all the principal moments of inertia are distinct, and we label them such that $I_3>I_2>I_1$. We let the body axes coincide with the principal axes, and we start with the body rotating around the $x_1$-axis---that is, around the principal axis associated with the moment of inertia $I_1$. Then,
+\begin{equation}
+\bvec{\omega}=\omega_1\vect{e}_1
+\tag{11.175}
+\end{equation}
+If we apply a small perturbation, the angular velocity vector assumes the form
+\begin{equation}
+\bvec{\omega}=\omega_1\vect{e}_1+\lambda\vect{e}_2+\mu\vect{e}_3
+\tag{11.176}
+\end{equation}
+where $\lambda$ and $\mu$ are small quantities and correspond to the parameters used previously in other perturbation expansions. ($\lambda$ and $\mu$ are sufficiently small so that their product can be neglected compared with all other quantities of interest to the discussion.)
+
+The Euler equations (see Equation~11.114) become
+\begin{equation}
+\left.\begin{aligned}
+(I_2-I_3)\lambda\mu-I_1\dot{\omega}_1&=0\\
+(I_3-I_1)\mu\omega_1-I_2\dot{\lambda}&=0\\
+(I_1-I_2)\lambda\omega_1-I_3\dot{\mu}&=0
+\end{aligned}\right\}
+\tag{11.177}
+\end{equation}
+% Source PDF 477
+\origpage{461}%
+Because $\lambda\mu\approx0$, the first of these equations requires $\dot{\omega}_1=0$, or $\omega_1=\text{constant}$. Solving the other two equations for $\dot{\lambda}$ and $\dot{\mu}$, we find
+\begin{gather}
+\dot{\lambda}=\left(\frac{I_3-I_1}{I_2}\,\omega_1\right)\mu
+\tag{11.178}\\[1ex]
+\dot{\mu}=\left(\frac{I_1-I_2}{I_3}\,\omega_1\right)\lambda
+\tag{11.179}
+\end{gather}
+where the terms in parentheses are both constants. These are coupled equations, but they cannot be solved by the method used in Section~11.10, because the constants in the two equations are different. The solution can be obtained by first differentiating the equation for $\dot{\lambda}$:
+\begin{equation}
+\ddot{\lambda}=\left(\frac{I_3-I_1}{I_2}\,\omega_1\right)\dot{\mu}
+\tag{11.180}
+\end{equation}
+The expression for $\dot{\mu}$ can now be substituted in this equation:
+\begin{equation}
+\ddot{\lambda}+\left(\frac{(I_1-I_3)(I_1-I_2)}{I_2I_3}\,\omega_1^2\right)\lambda=0
+\tag{11.181}
+\end{equation}
+The solution to this equation is
+\begin{equation}
+\lambda(t)=Ae^{i\Omega_{1\lambda}t}+Be^{-i\Omega_{1\lambda}t}
+\tag{11.182}
+\end{equation}
+where
+\begin{equation}
+\Omega_{1\lambda}\equiv\omega_1\sqrt{\frac{(I_1-I_3)(I_1-I_2)}{I_2I_3}}
+\tag{11.183}
+\end{equation}
+and where the subscripts 1 and $\lambda$ indicate that we are considering the solution for $\lambda$ when the rotation is around the $x_1$-axis.
+
+By hypothesis, $I_1<I_3$ and $I_1<I_2$, so $\Omega_{1\lambda}$ is real. The solution for $\lambda(t)$ therefore represents oscillatory motion with a frequency $\Omega_{1\lambda}$. We can similarly investigate $\mu(t)$, with the result that $\Omega_{1\mu}=\Omega_{1\lambda}\equiv\Omega_1$. Thus, the small perturbations introduced by forcing small $x_2$- and $x_3$-components on $\bvec{\omega}$ do not increase with time but oscillate around the equilibrium values $\lambda=0$ and $\mu=0$. Consequently, the rotation around the $x_1$-axis is stable.
+
+If we consider rotations around the $x_2$- and $x_3$-axes, we can obtain expressions for $\Omega_2$ and $\Omega_3$ from Equation~11.183 by permutation:
+\begin{gather}
+\Omega_1=\omega_1\sqrt{\frac{(I_1-I_3)(I_1-I_2)}{I_2I_3}}
+\tag{11.184a}\\[1ex]
+\Omega_2=\omega_2\sqrt{\frac{(I_2-I_1)(I_2-I_3)}{I_1I_3}}
+\tag{11.184b}\\[1ex]
+\Omega_3=\omega_3\sqrt{\frac{(I_3-I_2)(I_3-I_1)}{I_1I_2}}
+\tag{11.184c}
+\end{gather}
+% Source PDF 478
+\origpage{462}%
+But because $I_1<I_2<I_3$, we have
+\[
+\Omega_1,\ \Omega_3\ \text{real},\qquad\Omega_2\ \text{imaginary}
+\]
+Thus, when the rotation takes place around either the $x_1$- or $x_3$-axes, the perturbation produces oscillatory motion and the rotation is stable. When the rotation takes place around $x_2$, however, the fact that $\Omega_2$ is imaginary results in the perturbation increasing with time without limit; such motion is unstable.
+
+Because we have assumed a completely arbitrary rigid body for this discussion, we conclude that rotation around the principal axis corresponding to either the greatest or smallest moment of inertia is stable and that rotation around the principal axis corresponding to the intermediate moment is unstable. We can demonstrate this effect with, say, a book (kept closed by tape or a rubber band). If we toss the book into the air with an angular velocity around one of the principal axes, the motion is unstable for rotation around the intermediate axis and stable for the other two axes.
+
+If two of the moments of inertia are equal ($I_1=I_2$, say), then the coefficient of $\lambda$ in Equation~11.179 vanishes, and we have $\dot{\mu}=0$ or $\mu(t)=\text{constant}$. Equation~11.178 for $\lambda$ can therefore be integrated to yield
+\begin{equation}
+\lambda(t)=C+Dt
+\tag{11.185}
+\end{equation}
+and the perturbation increases linearly with the time; the motion around the $x_1$-axis is therefore unstable. We find a similar result for motion around the $x_2$-axis. Stability exists only for the $x_3$-axis, independent of whether $I_3$ is greater or less than $I_1=I_2$.
+
+A good example of the stability of rotating objects is seen by the satellites put into space by the space shuttle orbiter. When the satellites are ejected from the payload bay, they are normally spinning in a stable configuration. In May 1992, when the astronauts attempted to grab in space the \emph{Intelsat} satellite (which originally had failed to go into its designed orbit) to attach a rocket that would insert it into geosynchronous orbit, the spinning satellite was slowed down and stopped before the astronaut attempted to attach a grappling fixture to bring it into the payload bay. After each futile attempt, when the grappling fixture failed, the satellite tumbled even more. After spending two unsuccessful days trying to attach the grappling fixture, the astronauts had to abort their attempts because of the increased tumbling. Ground controllers required a few hours to restabilize the satellite using jet thrusters. The satellite was left in a stable configuration of spinning slowly about its cyclindrical symmetry axis (a principal axis) until the next recovery attempt. Finally, on the third day, three astronauts went outside the orbiter, grabbed the slightly rotating satellite, stopped it, and put it into the payload bay where the rocket skirt was attached. The \emph{Intelsat} satellite was finally successfully placed into orbit in time to broadcast the 1992 Barcelona Olympic summer games.
+
+% Source PDF 479
+\origpage{463}%
+\problems
+
+\problem{11-1} Calculate the moments of inertia $I_1$, $I_2$, and $I_3$ for a homogeneous sphere of radius $R$ and mass $M$. (Choose the origin at the center of the sphere.)
+
+\problem{11-2} Calculate the moments of inertia $I_1$, $I_2$, and $I_3$ for a homogeneous cone of mass $M$ whose height is $h$ and whose base has a radius $R$. Choose the $x_3$-axis along the axis of symmetry of the cone. Choose the origin at the apex of the cone, and calculate the elements of the inertia tensor. Then make a transformation such that the center of mass of the cone becomes the origin, and find the principal moments of inertia.
+
+\problem{11-3} Calculate the moments of inertia $I_1$, $I_2$, and $I_3$ for a homogeneous ellipsoid of mass $M$ with axes' lengths $2a>2b>2c$.
+
+\problem{11-4} Consider a thin rod of length $l$ and mass $m$ pivoted about one end. Calculate the moment of inertia. Find the point at which, if all the mass were concentrated, the moment of inertia about the pivot axis would be the same as the real moment of inertia. The distance from this point to the pivot is called the \textbf{radius of gyration.}
+
+\problem{11-5} \textbf{(a)} Find the height at which a billiard ball should be struck so that it will roll with no initial slipping. \textbf{(b)} Calculate the optimum height of the rail of a billiard table. On what basis is the calculation predicated?
+
+\problem{11-6} Two spheres are of the same diameter and same mass, but one is solid and the other is a hollow shell. Describe in detail a nondestructive experiment to determine which is solid and which is hollow.
+
+\problem{11-7} A homogeneous disk of radius $R$ and mass $M$ rolls without slipping on a horizontal surface and is attracted to a point a distance $d$ below the plane. If the force of attraction is proportional to the distance from the disk's center of mass to the force center, find the frequency of oscillations around the position of equilibrium.
+
+\problem{11-8} A door is constructed of a thin homogeneous slab of material: it has a width of 1~m. If the door is opened through $90^\circ$, it is found that on release it closes itself in 2~s. Assume that the hinges are frictionless, and show that the line of hinges must make an angle of approximately $3^\circ$ with the vertical.
+
+\problem{11-9} A homogeneous slab of thickness $a$ is placed atop a fixed cylinder of radius $R$ whose axis is horizontal. Show that the condition for stable equilibrium of the slab, assuming no slipping, is $R>a/2$. What is the frequency of small oscillations? Sketch the potential energy $U$ as a function of the angular displacement $\theta$. Show that there is a minimum at $\theta=0$ for $R>a/2$ but not for $R<a/2$.
+
+\problem{11-10} A solid sphere of mass $M$ and radius $R$ rotates freely in space with an angular velocity $\omega$ about a fixed diameter. A particle of mass $m$, initially at one pole, moves with a constant velocity $v$ along a great circle of the sphere. Show that, when the particle has reached the other pole, the rotation of the sphere will have been retarded
+% Source PDF 480
+\origpage{464}%
+by an angle
+\[
+\alpha=\omega T\left(1-\sqrt{\frac{2M}{2M+5m}}\right)
+\]
+where $T$ is the total time required for the particle to move from one pole to the other.
+
+\problem{11-11} A homogeneous cube, each edge of which has a length $l$, is initially in a position of unstable equilibrium with one edge in contact with a horizontal plane. The cube is then given a small displacement and allowed to fall. Show that the angular velocity of the cube when one face strikes the plane is given by
+\[
+\omega^2=A\,\frac{g}{l}\left(\sqrt{2}-1\right)
+\]
+where $A=3/2$ if the edge cannot slide on the plane and where $A=12/5$ if sliding can occur without friction.
+
+\problem{11-12} Show that none of the principal moments of inertia can exceed the sum of the other two.
+
+\problem{11-13} A three-particle system consists of masses $m_i$ and coordinates $(x_1,x_2,x_3)$ as follows:
+\begin{align*}
+m_1&=3m,\quad(b,0,b)\\
+m_2&=4m,\quad(b,b,-b)\\
+m_3&=2m,\quad(-b,b,0)
+\end{align*}
+Find the inertia tensor, principal axes, and principal moments of inertia.
+
+\problem{11-14} Determine the principal axes and principal moments of inertia of a uniformly solid hemisphere of radius $b$ and mass $m$ about its center of mass.
+
+\problem{11-15} If a physical pendulum has the same period of oscillation when pivoted about either of two points of unequal distances from the center of mass, show that the length of the simple pendulum with the same period is equal to the sum of separations of the pivot points from the center of mass. Such a physical pendulum, called \textbf{Kater's reversible pendulum,} at one time provided the most accurate way (to about 1 part in $10^5$) to measure the acceleration of gravity.\fn{First used in 1818 by Captain Henry Kater (1777--1835), but the method was apparently suggested somewhat earlier by Bohnenberger. The theory of Kater's pendulum was treated in detail by Friedrich Wilhelm Bessel (1784--1846) in 1826.} Discuss the advantages of Kater's pendulum over a simple pendulum for such a purpose.
+
+\problem{11-16} Consider the following inertia tensor:
+\[
+\{\mat{I}\}=\left\{\begin{matrix}
+\dfrac{1}{2}(A+B) & \dfrac{1}{2}(A-B) & 0\\[2ex]
+\dfrac{1}{2}(A-B) & \dfrac{1}{2}(A+B) & 0\\[2ex]
+0 & 0 & C
+\end{matrix}\right\}
+\]
+% Source PDF 481
+\origpage{465}%
+Perform a rotation of the coordinate system by an angle $\theta$ about the $x_3$-axis. Evaluate the transformed tensor elements, and show that the choice $\theta=\pi/4$ renders the inertia tensor diagonal with elements $A$, $B$, and $C$.
+
+\problem{11-17} Consider a thin homogeneous plate that lies in the $x_1$-$x_2$ plane. Show that the inertia tensor takes the form
+\[
+\{\mat{I}\}=\left\{\begin{matrix}
+A & -C & 0\\
+-C & B & 0\\
+0 & 0 & A+B
+\end{matrix}\right\}
+\]
+
+\problem{11-18} If, in the previous problem, the coordinate axes are rotated through an angle $\theta$ about the $x_3$-axis, show that the new inertia tensor is
+\[
+\{\mat{I}\}=\left\{\begin{matrix}
+A' & -C' & 0\\
+-C' & B' & 0\\
+0 & 0 & A'+B'
+\end{matrix}\right\}
+\]
+where
+\begin{align*}
+A'&=A\cos^2\theta-C\sin2\theta+B\sin^2\theta\\[1ex]
+B'&=A\sin^2\theta+C\sin2\theta+B\cos^2\theta\\[1ex]
+C'&=C\cos2\theta-\frac{1}{2}\,(B-A)\sin2\theta
+\end{align*}
+and hence show that the $x_1$- and $x_2$-axes become principal axes if the angle of rotation is
+\[
+\theta=\frac{1}{2}\tan^{-1}\left(\frac{2C}{B-A}\right)
+\]
+
+\problem{11-19} Consider a plane homogeneous plate of density $\rho$ bounded by the logarithmic spiral $r=ke^{\alpha\theta}$ and the radii $\theta=0$ and $\theta=\pi$. Obtain the inertia tensor for the origin at $r=0$ if the plate lies in the $x_1$-$x_2$ plane. Perform a rotation of the coordinate axes to obtain the principal moments of inertia, and use the results of the previous problem to show that they are
+\[
+I_1'=\rho k^4P(Q-R),\quad I_2'=\rho k^4P(Q+R),\quad I_3'=I_1'+I_2'
+\]
+where
+\[
+P=\frac{e^{4\pi\alpha}-1}{16(1+4\alpha^2)},\quad Q=\frac{1+4\alpha^2}{2\alpha},\quad R=\sqrt{1+4\alpha^2}
+\]
+
+\problem{11-20} A uniform rod of length $b$ stands vertically upright on a rough floor and then tips over. What is the rod's angular velocity when it hits the floor?
+
+\problem{11-21} The proof represented by Equations~11.54--11.61 is expressed entirely in the summation convention. Rewrite this proof in matrix notation.
+
+% Source PDF 482
+\origpage{466}%
+\problem{11-22} The \textbf{trace} of a tensor is defined as the sum of the diagonal elements:
+\[
+\operatorname{tr}\{\mat{I}\}\equiv\sum_k I_{kk}
+\]
+Show, by performing a similarity transformation, that the trace is an invariant quantity. In other words, show that
+\[
+\operatorname{tr}\{\mat{I}\}=\operatorname{tr}\{\mat{I}'\}
+\]
+where $\{\mat{I}\}$ is the tensor in one coordinate system and $\{\mat{I}\}'$ is the tensor in a coordinate system rotated with respect to the first system. Verify this result for the different forms of the inertia tensor for a cube given in several examples in the text.
+
+\problem{11-23} Show by the method used in the previous problem that the \emph{determinant} of the elements of a tensor is an invariant quantity under a similarity transformation. Verify this result also for the case of the cube.
+
+\problem{11-24} Find the frequency of small oscillations for a thin homogeneous plate if the motion takes place in the plane of the plate and if the plate has the shape of an equilateral triangle and is suspended \textbf{(a)} from the midpoint of one side and \textbf{(b)} from one apex.
+
+\problem{11-25} Consider a thin disk composed of two homogeneous halves connected along a diameter of the disk. If one half has density $\rho$ and the other has density $2\rho$, find the expression for the Lagrangian when the disk rolls without slipping along a horizontal surface. (The rotation takes place in the plane of the disk.)
+
+\problem{11-26} Obtain the components of the angular velocity vector $\bvec{\omega}$ (see Equation~11.102) directly from the transformation matrix $\bvec{\lambda}$ (Equation~11.99).
+
+\problem{11-27} A symmetric body moves without the influence of forces or torques. Let $x_3$ be the symmetry axis of the body and $\vect{L}$ be along $x_3'$. The angle between $\bvec{\omega}$ and $x_3$ is $\alpha$. Let $\bvec{\omega}$ and $\vect{L}$ initially be in the $x_2$-$x_3$ plane. What is the angular velocity of the symmetry axis about $\vect{L}$ in terms of $I_1$, $I_3$, $\omega$, and $\alpha$?
+
+\problem{11-28} Show from Figure~11-9c that the components of $\bvec{\omega}$ along the fixed $(x_i')$ axes are
+\begin{align*}
+\omega_1'&=\dot{\theta}\cos\phi+\dot{\psi}\sin\theta\sin\phi\\[1ex]
+\omega_2'&=\dot{\theta}\sin\phi-\dot{\psi}\sin\theta\cos\phi\\[1ex]
+\omega_3'&=\dot{\psi}\cos\theta+\dot{\phi}
+\end{align*}
+
+\problem{11-29} Investigate the motion of the symmetric top discussed in Section~11.11 for the case in which the axis of rotation is vertical (i.e., the $x_3'$- and $x_3$-axes coincide). Show that the motion is either stable or unstable depending on whether the quantity $4I_1Mhg/I_3^2\omega_3^2$ is less than or greater than unity. Sketch the effective potential $V(\theta)$ for the two cases, and point out the features of these curves that determine whether the motion is stable. If the top is set spinning in the stable configuration, what is the effect as friction gradually reduces the value of $\omega_3$? (This is the case of the ``sleeping top.'')
+
+% Source PDF 483
+\origpage{467}%
+\problem{11-30} Refer to the discussion of the symmetric top in Section~11.11. Investigate the equation for the turning points of the nutational motion by setting $\dot{\theta}=0$ in Equation~11.162. Show that the resulting equation is a cubic in $\cos\theta$ and has two real roots and one imaginary root for $\theta$.
+
+\problem{11-31} Consider a thin homogeneous plate with principal momenta of inertia
+\begin{align*}
+I_1&\quad\text{along the principal axis }x_1\\[1ex]
+I_2>I_1&\quad\text{along the principal axis }x_2\\[1ex]
+I_3=I_1+I_2&\quad\text{along the principal axis }x_3
+\end{align*}
+Let the origins of the $x_i$ and $x_i'$ systems coincide and be located at the center of mass $O$ of the plate. At time $t=0$, the plate is set rotating in a force-free manner with an angular velocity $\Omega$ about an axis inclined at an angle $\alpha$ from the plane of the plate and perpendicular to the $x_2$-axis. If $I_1/I_2\equiv\cos2\alpha$, show that at time $t$ the angular velocity about the $x_2$-axis is
+\[
+\omega_2(t)=\Omega\cos\alpha\tanh(\Omega\,t\sin\alpha)
+\]
+
+\problem{11-32} Solve Example~11.2 for the case when the physical pendulum does not undergo small oscillations. The pendulum is released from rest at $67^\circ$ at time $t=0$. Find the angular velocity when the pendulum angle is at $1^\circ$. The mass of the pendulum is 340~g, the distance $L$ is 13~cm, and the radius of gyration $k$ is 17~cm.
+
+\problem{11-33} Do a literature search and explain how a cat can always land on its feet when dropped from a position at rest with its feet pointing upward. Estimate the minimum height a cat needs to fall in order to execute such a maneuver.
+
+\problem{11-34} Consider a symmetrical rigid body rotating freely about its center of mass. A frictional torque $(N_f=-b\omega)$ acts to slow down the rotation. Find the component of the angular velocity along the symmetry axis as a function of time.
+

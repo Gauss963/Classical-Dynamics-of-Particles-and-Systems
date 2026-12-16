@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Latex,scale=1.25]
+  % differential strip
+  \fill[Shade,draw=black,thin] (-0.75,0) rectangle (-0.60,1.86);
+  % axes
+  \draw (-3.4,0) -- (3.3,0) node[right] {$x$};
+  \draw (0,-0.55) -- (0,2.6) node[above] {$y$};
+  \draw (-2.51,0) -- (-2.51,0.15);
+  \node[below] at (-2.51,-0.05) {$-a$};
+  \node[below] at (2.52,-0.05) {$a$};
+  % the curve y(x)
+  \draw[thick,
+    decoration={markings,
+      mark=at position 0.11 with {\coordinate (t1); \draw[thin] (0,-0.09) -- (0,0.09);},
+      mark=at position 0.15 with {\coordinate (t2); \draw[thin] (0,-0.09) -- (0,0.09);}},
+    postaction={decorate}]
+    plot[smooth,tension=0.6] coordinates {(-2.51,0) (-1.93,0.86) (-1.23,1.53) (-0.68,1.84) (-0.28,1.89) (0,1.78) (0.32,1.61) (0.97,1.54) (1.77,1.48) (2.17,1.26) (2.45,0.66) (2.52,0)};
+  \draw[line width=2.2pt] (t1) -- (t2);
+  % labels
+  \node[above] at (-0.675,1.86) {$dx$};
+  \node[right] at (-0.6,0.95) {$y$};
+  \node[above left] at ($(t1)!0.5!(t2)+(0,0.02)$) {$d\ell$};
+  \draw[thin] (1.80,1.52) .. controls (1.95,1.75) .. (2.15,1.82) node[right] {$y(x)$};
+\end{tikzpicture}

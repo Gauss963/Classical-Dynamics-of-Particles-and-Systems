@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=0.012cm,y=-0.012cm]
+  % body outline
+  \draw[profile] plot[smooth cycle,tension=0.6] coordinates {(365,115) (440,110) (520,168) (600,210) (636,255) (628,302) (598,345) (578,392) (520,406) (440,390) (370,350) (330,292) (340,240) (366,200) (370,160)};
+  % particles
+  \fill (368,248) circle (2.2pt);
+  \fill (600,248) circle (2.2pt);
+  \node[left] at (362,246) {$\alpha$};
+  \node[below right] at (600,250) {$\beta$};
+  % forces
+  \draw[load arrow] (368,248) -- (445,248);
+  \draw[construction] (445,248) -- (515,248);
+  \draw[load arrow] (600,248) -- (515,248);
+  \node[below] at (402,252) {$\vect{f}_{\alpha\beta}$};
+  \node[below] at (566,252) {$\vect{f}_{\beta\alpha}$};
+\end{tikzpicture}

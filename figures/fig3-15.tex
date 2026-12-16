@@ -1,0 +1,52 @@
+\begin{tikzpicture}[>=Latex]
+  % x_p = cos(omega t), x_c = -e^{-beta t}(cos w1 t + (beta/w1) sin w1 t), x = x_p + x_c (omega_1 = 1)
+  % ---------- (a) beta = 0.15, omega = omega_1/7 ----------
+  \begin{scope}[x=0.1cm,y=0.75cm]
+    \def\b{0.15}
+    % upper panel
+    \begin{scope}[yshift=1.6cm]
+      \draw[thin] (0,-1.2) -- (0,1.15);
+      \foreach \j in {-4,...,4} \draw[thin] (0,{0.25*\j}) -- (1.2,{0.25*\j});
+      \draw[thin] (0,0) -- (57,0) node[right] {$t$};
+      \draw[thick] plot[domain=0:55,samples=160] (\x,{cos(\x/7 r)});
+      \draw[thin,dashed] plot[domain=0:25,samples=200] (\x,{-exp(-\b*\x)*(cos(\x r)+\b*sin(\x r))});
+      \node[right] at (5,0.75) {$x_p(t)$};
+      \node[right] at (0.3,-0.75) {$x_c(t)$};
+      \node[right,align=left] at (28,-0.75) {$\beta = 0.15$\\$\omega = \omega_1/7$};
+    \end{scope}
+    % lower panel
+    \begin{scope}[yshift=-1.6cm]
+      \draw[thin] (0,-1.4) -- (0,1.5);
+      \foreach \j in {-5,...,5} \draw[thin] (0,{0.25*\j}) -- (1.2,{0.25*\j});
+      \draw[thin] (0,0) -- (57,0) node[right] {$t$};
+      \draw[thick] plot[domain=0:55,samples=300] (\x,{cos(\x/7 r)-exp(-\b*\x)*(cos(\x r)+\b*sin(\x r))});
+      \node[right] at (5,0.85) {$x(t)$};
+    \end{scope}
+    \node at (28,-4.6) {(a)};
+  \end{scope}
+  % ---------- (b) beta = 0.30, omega = 5 omega_1 ----------
+  \begin{scope}[xshift=7.6cm,x=0.5cm,y=0.75cm]
+    \def\b{0.30}
+    % upper panel
+    \begin{scope}[yshift=1.6cm]
+      \draw[thin] (0,-1.2) -- (0,1.15);
+      \foreach \j in {-4,...,4} \draw[thin] (0,{0.25*\j}) -- (0.25,{0.25*\j});
+      \draw[thin] (0,0) -- (12.2,0) node[right] {$t$};
+      \draw[thick] plot[domain=0:11.6,samples=400] (\x,{cos(5*\x r)});
+      \draw[thin,dashed] plot[domain=0:11.6,samples=200] (\x,{-exp(-\b*\x)*(cos(\x r)+\b*sin(\x r))});
+      \node[above] at (3.9,1.05) {$x_p(t)$};
+      \node[below right] at (0.3,-1.05) {$x_c(t)$};
+      \draw[thin,->] (0.9,-1.15) -- (1.05,-0.55);
+      \node[right,align=left] at (7.6,-1.45) {$\beta = 0.30$\\$\omega = 5\omega_1$};
+    \end{scope}
+    % lower panel
+    \begin{scope}[yshift=-1.6cm]
+      \draw[thin] (0,-2.0) -- (0,1.5);
+      \foreach \j in {-8,...,5} \draw[thin] (0,{0.25*\j}) -- (0.25,{0.25*\j});
+      \draw[thin] (0,0) -- (12.2,0) node[right] {$t$};
+      \draw[thick] plot[domain=0:11.6,samples=500] (\x,{cos(5*\x r)-exp(-\b*\x)*(cos(\x r)+\b*sin(\x r))});
+      \node[right] at (0.2,1.0) {$x(t)$};
+    \end{scope}
+    \node at (5.8,-4.6) {(b)};
+  \end{scope}
+\end{tikzpicture}

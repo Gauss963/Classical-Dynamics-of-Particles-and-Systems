@@ -1,0 +1,69 @@
+\begin{tikzpicture}[>=Latex,x=0.0143cm,y=0.0143cm,font=\small,
+    otimes/.style={insert path={circle (8) ++(-5.7,-5.7) -- ++(11.4,11.4) ++(-11.4,0) -- ++(11.4,-11.4)}},
+    planet/.style={insert path={circle (10)}},
+    sun/.style={insert path={circle (8) (0,0) circle (1.6)}},
+    path/.style={dashed,postaction={decorate},decoration={markings,
+       mark=at position #1 with {\arrow[solid]{Latex[length=2mm]}}}},
+    path2/.style 2 args={dashed,postaction={decorate},decoration={markings,
+       mark=at position #1 with {\arrow[solid]{Latex[length=2mm]}},
+       mark=at position #2 with {\arrow[solid]{Latex[length=2mm]}}}},
+    kick/.style={line width=1.1pt,-{Latex[length=2mm]}}]
+  % ---------------- (a) Hohmann round trip ----------------
+  \begin{scope}[shift={(457,-268)}]
+    \draw (0,0) circle (133);
+    \draw (0,0) circle (183);
+    \draw (0,0) [sun]; \fill (0,0) circle (1.6);
+    \draw[path=0.55,domain=0:153,samples=60,variable=\t] plot (\t:{155.5/(1+0.169*cos(\t))});
+    \draw[path=0.5,domain=52:223,samples=60,variable=\t] plot (\t:{183-25*(1-cos((\t-52)*1.05263))});
+    \draw[fill=white] (0:133) [otimes] node[right=4pt] {1};
+    \draw[fill=white] (222.9:133) [otimes] node[left=4pt] {4};
+    \draw[kick] (153.6:183) -- ++(25:38);
+    \draw[thick,fill=white] (153.6:183) [planet] node[left=5pt] {2};
+    \draw[kick] (52.2:183) -- ++(62:42);
+    \draw[thick,fill=white] (52.2:183) [planet] node[right=6pt] {3};
+    \node at (0,-222) {(a)};
+  \end{scope}
+  % legend for (a) and (b)
+  \node[anchor=north west,align=left] at (630,-30) {1. Earth departure\\2. Mars arrival\\3. Mars departure\\4. Earth arrival};
+  % ---------------- (b) faster mission ----------------
+  \begin{scope}[shift={(997,-263)}]
+    \draw (0,0) circle (133);
+    \draw (0,0) circle (186);
+    \draw (0,0) [sun]; \fill (0,0) circle (1.6);
+    % outbound 1 -> 2
+    \draw[path=0.33] plot[smooth] coordinates {(-67:130) (-30:126) (10:128) (50:140) (90:150) (120:160) (149.7:184)};
+    % return 3 -> 4
+    \draw[path2={0.16}{0.6}]
+      plot[smooth] coordinates {(181.5:186) (220:160) (258:132) (300:112) (350:95) (20:97) (60:108) (95:125) (127:131)};
+    \draw[fill=white] (-67.4:130) [otimes] node[below right=2pt] {1};
+    \draw[fill=white] (127:131) [otimes] node[left=4pt] {4};
+    \draw[kick] (149.7:184) -- ++(32:36);
+    \draw[thick,fill=white] (149.7:184) [planet] node[left=5pt] {2};
+    \draw[kick] (181.5:186) -- ++(35:36);
+    \draw[thick,fill=white] (181.5:186) [planet] node[left=5pt] {3};
+    \node at (0,-227) {(b)};
+  \end{scope}
+  % ---------------- (c) Venus flyby ----------------
+  \node[anchor=north west,align=left] at (420,-635) {1. Earth departure\\2. Mars arrival\\3. Mars departure\\4. Venus passage\\5. Earth arrival};
+  \begin{scope}[shift={(828,-708)}]
+    \draw (0,0) circle (77);
+    \draw (0,0) circle (132);
+    \draw (0,0) circle (189);
+    \draw (0,0) [sun]; \fill (0,0) circle (1.6);
+    % outbound 1 -> 2
+    \draw[path=0.4] plot[smooth] coordinates {(121:131) (150:140) (180:148) (200:152) (225:162) (250:174) (267:182)};
+    % return 3 -> 4 -> 5
+    \draw[path2={0.13}{0.55}]
+      plot[smooth] coordinates {(295:181) (320:166) (340:146) (0:130) (22:110) (42:79) (70:68) (110:68) (143:72) (180:78) (210:88) (238:108) (258:130)};
+    \draw[fill=white] (121:131) [otimes] node[left=4pt] {1};
+    \draw[fill=white] (258:130) [otimes] node[above right=2pt] {5};
+    \draw[thick,fill=white] (42:77) [planet] node[above right=3pt] {4};
+    \draw ($(42:77)+(0,-11)$) -- ++(0,-9) ($(42:77)+(-4,-15)$) -- ++(8,0);
+    \draw[kick] (267:182) -- ++(40:36);
+    \draw[thick,fill=white] (267:182) [planet];
+    \node at ($(267:182)+(45,8)$) {2};
+    \draw[kick] (295:181) -- ++(50:36);
+    \draw[thick,fill=white] (295:181) [planet] node[below right=3pt] {3};
+    \node at (0,-225) {(c)};
+  \end{scope}
+\end{tikzpicture}

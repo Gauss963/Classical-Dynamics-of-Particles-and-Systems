@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.75]
+  \coordinate (O) at (0,0);
+  \coordinate (C) at (0,3.6);
+  \coordinate (M) at ({2.05*cos(-25)},{3.6+1.18*sin(-25)});
+  % axis of rotation
+  \draw[thin] (0,-0.7) -- (0,5.65);
+  % circular path (seen obliquely), counterclockwise as seen from above
+  \draw[thin,postaction={decorate},
+    decoration={markings,
+      mark=at position 0.17 with {\arrow{Latex[length=1.8mm]}},
+      mark=at position 0.33 with {\arrow{Latex[length=1.8mm]}},
+      mark=at position 0.62 with {\arrow{Latex[length=1.8mm]}}}]
+    (C) ++(0:2.05 and 1.18) arc[start angle=0,end angle=360,x radius=2.05,y radius=1.18];
+  % angular velocity
+  \draw[vector] (C) -- (0,5.2) node[right] {$\bvec{\omega}$};
+  % radius and position vector
+  \draw[thin] (C) -- (M) node[pos=0.55,above right=-1pt] {$R$};
+  \draw[vector] (O) -- (M);
+  \fill (M) circle (1.6pt);
+  \draw[vector] (M) -- ++(25:1.25) node[pos=0.55,below right] {$\vect{v}$};
+  % angle alpha
+  \draw[angle arc] (0,0.95) arc[start angle=90,end angle={atan2(2.77,1.86)},radius=0.95];
+  \node at (0.28,1.32) {$\alpha$};
+  \node at (0.95,1.32) {$\vect{r}$};
+  \node[left] at (0,0) {O};
+\end{tikzpicture}

@@ -1,0 +1,51 @@
+\begin{tikzpicture}[>=Latex,scale=1.0,font=\small]
+  % R2 = 2, R1 = 0.4, psi = 40 deg, alpha = psi/2 = 20 deg, beta = 70 deg
+  \coordinate (D) at (0,0);
+  \coordinate (M) at ({-2.4*sin(20)},{2.4*cos(20)}); % (-0.821, 2.255)
+  % dust particle and molecule
+  \draw (D) circle (2);
+  \draw (M) circle (0.4);
+  \draw[dashed] (-4.3,2.255) circle (0.4);
+  % horizontal reference lines
+  \draw[dashed] (-4.9,0) -- (3.0,0);
+  \draw[dashed] (M) -- (0.75,2.255);
+  % incident path
+  \draw[postaction={decorate},
+        decoration={markings,mark=at position 0.35 with {\arrow{Latex[length=2.2mm]}},
+                    mark=at position 0.7 with {\arrow{Latex[length=2.2mm]}}}]
+    (-4.9,2.255) -- (M);
+  % scattered path
+  \draw[postaction={decorate},
+        decoration={markings,mark=at position 0.3 with {\arrow{Latex[length=2.2mm]}},
+                    mark=at position 0.75 with {\arrow{Latex[length=2.2mm]}}}]
+    (M) -- ++(40:2.2);
+  % line of centers, extended
+  \draw[dashed] (D) -- ($(D)!1.45!(M)$);
+  % vertical through M
+  \draw[dashed] (M) -- (-0.821,-0.7);
+  % radii in the dust particle
+  \draw[dashed] (D) -- (40:2);
+  \draw[dashed] (D) -- (-52:2);
+  \node at ($(D)+(-52:1.45)+(0.22,0.1)$) {$R_2$};
+  % R1 label
+  \draw ($(M)+(-0.85,-0.3)$) .. controls ($(M)+(-0.55,-0.3)$) .. ($(M)+(-0.2,-0.22)$);
+  \node[left] at ($(M)+(-0.82,-0.32)$) {$R_1$};
+  % angles at M
+  \draw[angle arc,<->] ($(M)+(180:0.9)$) arc (180:110:0.9);
+  \node at ($(M)+(150:1.12)$) {$\beta$};
+  \draw[angle arc,<->] ($(M)+(110:0.9)$) arc (110:40:0.9);
+  \node at ($(M)+(78:1.12)$) {$\beta$};
+  \draw[angle arc,->] ($(M)+(0:1.2)$) arc (0:40:1.2);
+  \node at ($(M)+(22:1.42)$) {$\psi$};
+  % angle alpha below M
+  \draw[angle arc,->] ($(M)+(-90:0.85)$) arc (-90:-70:0.85);
+  \node at ($(M)+(-82:1.1)$) {$\alpha$};
+  % angles at D
+  \draw[angle arc,<->] ($(D)+(110:0.75)$) arc (110:40:0.75);
+  \node at ($(D)+(88:0.98)$) {$\beta$};
+  \draw[angle arc,->] ($(D)+(0:0.95)$) arc (0:40:0.95);
+  \node at ($(D)+(22:1.15)$) {$\psi$};
+  % impact parameter
+  \draw[<->] (-4.9,0.03) -- (-4.9,2.225);
+  \node[left] at (-4.9,1.13) {$b$};
+\end{tikzpicture}

@@ -1,0 +1,38 @@
+\begin{tikzpicture}[>=Latex,scale=3.0]
+  % oblique projection: x' -> (-0.48,-0.68), y' -> (1,0), z' -> (0,1)
+  \def\ax{-0.48}\def\ay{-0.68}
+  % octant of the sphere (shaded)
+  \fill[Shade]
+    plot[domain=0:90,samples=40,variable=\t] ({\ax*cos(\t)+sin(\t)},{\ay*cos(\t)})
+    -- plot[domain=0:90,samples=40,variable=\t] ({cos(\t)},{sin(\t)})
+    -- plot[domain=90:0,samples=40,variable=\t] ({\ax*cos(\t)},{\ay*cos(\t)+sin(\t)}) -- cycle;
+  \draw[thin] plot[domain=0:90,samples=40,variable=\t] ({\ax*cos(\t)+sin(\t)},{\ay*cos(\t)});
+  \draw[thin] plot[domain=0:90,samples=40,variable=\t] ({cos(\t)},{sin(\t)});
+  \draw[thin] plot[domain=0:90,samples=40,variable=\t] ({\ax*cos(\t)},{\ay*cos(\t)+sin(\t)});
+  % meridian through O (longitude 65 deg)
+  \def\mx{0.703}\def\my{-0.287}
+  \draw[thin] plot[domain=0:90,samples=40,variable=\t] ({\mx*cos(\t)},{\my*cos(\t)+sin(\t)});
+  % O at latitude 45 deg on that meridian
+  \coordinate (Op) at (0,0);
+  \coordinate (O) at ({\mx*cos(45)},{\my*cos(45)+sin(45)});
+  \coordinate (Of) at ({\mx*cos(45)},{\my*cos(45)});
+  \draw[construction,black] (Op) -- (\mx,\my);
+  \draw[construction,black] (O) -- (Of);
+  % fixed axes
+  \draw[thin] (Op) -- (0,1.38) node[left=1pt] {$z'$};
+  \draw[thin] (Op) -- (1.4,0) node[right=1pt] {$y'$};
+  \draw[thin] (Op) -- ({1.42*\ax},{1.42*\ay}) node[below left=-2pt] {$x'$};
+  % moving axes at O
+  \draw[thin] (O) -- ($(O)+(0,0.45)$) node[right=1pt] {$z$};
+  \draw[thin] (O) -- ($(O)+(0.75,0)$) node[right=1pt] {$y$};
+  \draw[thin] (O) -- ($(O)+(-0.22,-0.27)$) node[below left=-2pt] {$x$};
+  % vectors
+  \coordinate (P) at ($(O)+(0.24,-0.15)$);
+  \draw[vector] (Op) -- (O) node[pos=0.55,right=0pt] {$\vect{R}$};
+  \draw[vector] (Op) -- (P) node[pos=0.45,below right=-2pt] {$\vect{r}'$};
+  \draw[vector] (O) -- (P) node[pos=0.5,above right=-2pt] {$\vect{r}$};
+  \draw[vector] (Op) -- ($(Op)!0.3!(O)$);
+  \node[above left=0pt] at ($(Op)!0.24!(O)$) {$\vect{e}_R$};
+  \node[left=1pt] at (Op) {O$'$};
+  \node[left=1pt] at (O) {O};
+\end{tikzpicture}

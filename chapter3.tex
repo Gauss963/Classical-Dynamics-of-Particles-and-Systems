@@ -1,0 +1,1355 @@
+% Thornton & Marion, Classical Dynamics of Particles and Systems, 5th ed.
+% Chapter 3 (book pages 99--143, source PDF 115--159)
+% Source PDF 115
+\chapter{Oscillations}
+\origpage{99}%
+
+\section{Introduction}
+
+We begin by considering the oscillatory motion of a particle constrained to move in one dimension. We assume that a position of stable equilibrium exists for the particle, and we designate this point as the origin (see Section 2.6). If the particle is displaced from the origin (in either direction), a certain force tends to restore the particle to its original position. An example is an atom in a long molecular chain. The restoring force is, in general, some complicated function of the displacement and perhaps of the particle's velocity or even of some higher time derivative of the position coordinate. We consider here only cases in which the restoring force $F$ is a function only of the displacement: $F = F(x)$.
+
+We assume that the function $F(x)$ that describes the restoring force possesses continuous derivatives of all orders so that the function can be expanded in a Taylor series:
+\begin{equation}
+F(x) = F_0 + x\left(\frac{dF}{dx}\right)_0 + \frac{1}{2!}\,x^2\left(\frac{d^2F}{dx^2}\right)_0 + \frac{1}{3!}\,x^3\left(\frac{d^3F}{dx^3}\right)_0 + \cdots
+\tag{3.1}
+\end{equation}
+where $F_0$ is the value of $F(x)$ at the origin ($x = 0$), and $(d^nF/dx^n)_0$ is the value of the $n$th derivative at the origin. Because the origin is defined to be the equilibrium point, $F_0$ must vanish, because otherwise the particle would move away from the equilibrium point and not return. If, then, we confine our attention to displacements of the particle that are sufficiently small, we can normally neglect all terms involving $x^2$ and higher powers of $x$. We have, therefore, the approximate relation
+\begin{equation}
+\boxed{F(x) = -kx}
+\tag{3.2}
+\end{equation}
+% Source PDF 116
+\origpage{100}%
+where we have substituted $k \equiv -(dF/dx)_0$. Because the restoring force is always directed toward the equilibrium position (the origin), the derivative $(dF/dx)_0$ is negative, and therefore $k$ is a positive constant. Only the first power of the displacement occurs in $F(x)$, so the restoring force in this approximation is a \emph{linear} force.
+
+Physical systems described in terms of Equation 3.2 obey \textbf{Hooke's Law.}\fn{Robert Hooke (1635--1703). The equivalent of this force law was originally announced by Hooke in 1676 in the form of a Latin cryptogram: CEIIINOSSSTTUV. Hooke later provided a translation: \emph{ut tensio sic vis} [the stretch is proportional to the force].} One of the classes of physical processes that can be treated by applying Hooke's Law is that involving elastic deformations. As long as the displacements are small and the elastic limits are not exceeded, a linear restoring force can be used for problems of stretched springs, elastic springs, bending beams, and the like. But we must emphasize that such calculations are only approximate, because essentially every real restoring force in nature is more complicated than the simple Hooke's Law force. Linear forces are only useful approximations, and their validity is limited to cases in which the amplitudes of the oscillations are small (but see Problem 3-8).
+
+Damped oscillations, usually resulting from friction, are almost always the type of oscillations that occur in nature. We learn in this chapter how to design an efficiently damped system. This damping of the oscillations may be counteracted if some mechanism supplies the system with energy from an external source at a rate equal to that absorbed by the damping medium. Motions of this type are called \textbf{driven} (or \textbf{forced}) \textbf{oscillations.} Normally sinusoidal, they have important applications in mechanical vibrations as well as in electrical systems.
+
+The extensive discussion of linear oscillatory systems is warranted by the great importance of oscillatory phenomena in many areas of physics and engineering. It is frequently permissible to use the linear approximation in the analysis of such systems. The usefulness of these analyses is due in large measure to the fact that we can usually use \emph{analytical} methods.
+
+When we look more carefully at physical systems, we find that a large number of them are \emph{nonlinear} in general. We will discuss nonlinear systems in Chapter 4.
+
+\section{Simple Harmonic Oscillator}
+
+The equation of motion for the simple harmonic oscillator may be obtained by substituting the Hooke's Law force into the Newtonian equation $F = ma$. Thus
+\begin{equation}
+-kx = m\ddot{x}
+\tag{3.3}
+\end{equation}
+If we define
+\begin{equation}
+\omega_0^2 \equiv k/m
+\tag{3.4}
+\end{equation}
+Equation 3.3 becomes
+\begin{equation}
+\boxed{\ddot{x} + \omega_0^2x = 0}
+\tag{3.5}
+\end{equation}
+% Source PDF 117
+\origpage{101}%
+According to the results of Appendix C, the solution of this equation can be expressed in either of the forms
+\begin{align}
+x(t) &= A\sin(\omega_0t - \delta) \tag{3.6a}\\
+x(t) &= A\cos(\omega_0t - \phi) \tag{3.6b}
+\end{align}
+where the phases\fn{The symbol $\delta$ is often used to represent phase angle, and its value is either assigned or determined within the context of an application. Be careful when using equations within this chapter because $\delta$ in one application may not be the same as the $\delta$ in another. It might be prudent to assign subscripts, for example, $\delta_1$ and $\delta_2$, when using different equations.} $\delta$ and $\phi$ differ by $\pi/2$. (An alteration of the phase angle corresponds to a change of the instant that we designate $t = 0$, the origin of the time scale.) Equations 3.6a and b exhibit the well-known sinusoidal behavior of the displacement of the simple harmonic oscillator.
+
+We can obtain the relationship between the total energy of the oscillator and the amplitude of its motion as follows. Using Equation 3.6a for $x(t)$, we find for the kinetic energy,
+\begin{align}
+T = \frac{1}{2}\,m\dot{x}^2 &= \frac{1}{2}\,m\omega_0^2A^2\cos^2(\omega_0t - \delta) \notag\\
+&= \frac{1}{2}\,kA^2\cos^2(\omega_0t - \delta) \tag{3.7}
+\end{align}
+
+The potential energy may be obtained by calculating the work required to displace the particle a distance $x$. The incremental amount of work $dW$ necessary to move the particle by an amount $dx$ against the restoring force $F$ is
+\begin{equation}
+dW = -F\,dx = kx\,dx
+\tag{3.8}
+\end{equation}
+Integrating from 0 to $x$ and setting the work done on the particle equal to the potential energy, we have
+\begin{equation}
+U = \frac{1}{2}\,kx^2
+\tag{3.9}
+\end{equation}
+Then
+\begin{equation}
+U = \frac{1}{2}\,kA^2\sin^2(\omega_0t - \delta)
+\tag{3.10}
+\end{equation}
+Combining the expressions for $T$ and $U$ to find the total energy $E$, we have
+\begin{gather}
+E = T + U = \frac{1}{2}\,kA^2[\cos^2(\omega_0t - \delta) + \sin^2(\omega_0t - \delta)] \notag\\
+\boxed{E = T + U = \frac{1}{2}\,kA^2} \tag{3.11}
+\end{gather}
+so that the total energy is proportional to the \emph{square of the amplitude;} this is a general result for linear systems. Notice also that $E$ is independent of the time; that is,
+% Source PDF 118
+\origpage{102}%
+energy is conserved. (Energy conservation is guaranteed, because we have been considering a system without frictional losses or other external forces.)
+
+The period $\tau_0$ of the motion is defined to be the time interval between successive repetitions of the particle's position and direction of motion. Such an interval occurs when the argument of the sine in Equation 3.6a increases by $2\pi$:
+\begin{equation}
+\omega_0\tau_0 = 2\pi
+\tag{3.12}
+\end{equation}
+or
+\begin{equation}
+\tau_0 = 2\pi\sqrt{\frac{m}{k}}
+\tag{3.13}
+\end{equation}
+From this expression, as well as from Equation 3.6, it should be clear that $\omega_0$ represents the \textbf{angular frequency} of the motion, which is related to the \textbf{frequency} $\nu_0$ by\fn{Henceforth we shall denote angular frequencies by $\omega$ (units: radians per unit time) and frequencies by $\nu$ (units: vibrations per unit time or Hertz, Hz). Sometimes $\omega$ will be referred to as a ``frequency'' for brevity, although ``angular frequency'' is to be understood.}
+\begin{gather}
+\boxed{\omega_0 = 2\pi\nu_0 = \sqrt{\frac{k}{m}}} \tag{3.14}\\[1ex]
+\boxed{\nu_0 = \frac{1}{\tau_0} = \frac{1}{2\pi}\sqrt{\frac{k}{m}}} \tag{3.15}
+\end{gather}
+Note that the period of the simple harmonic oscillator is independent of the amplitude (or total energy); a system exhibiting this property is said to be \textbf{isochronous.}
+
+For many problems, of which the simple pendulum is the best example, the equation of motion results in $\ddot{\theta} + \omega_0^2\sin\theta = 0$, where $\theta$ is the displacement angle from equilibrium, and $\omega_0 = \sqrt{g/\ell}$, where $\ell$ is the length of the pendulum arm. We can make this differential equation describe simple harmonic motion by invoking the \textbf{small oscillation} assumption. If the oscillations about the equilibrium are small, we expand $\sin\theta$ and $\cos\theta$ in power series (see Appendix A) and keep only the lowest terms of importance. This often means $\sin\theta \simeq \theta$ and $\cos\theta \simeq 1 - \theta^2/2$, where $\theta$ is measured in radians. If we use the small oscillation approximation for the simple pendulum, the equation of motion above becomes $\ddot{\theta} + \omega_0^2\theta = 0$, an equation that does represent simple harmonic motion. We shall often invoke this assumption throughout this text and in its problems.
+
+% Source PDF 119
+\origpage{103}%
+\begin{example}{3.1}
+Find the angular velocity and period of oscillation of a solid sphere of mass $m$ and radius $R$ about a point on its surface. See Figure~3-1.
+\solution
+Let the rotational inertia of the sphere be $I$ about the pivot point. In elementary physics we learn that the value of the rotational inertia about an axis through the sphere's center is $2/5\ mR^2$. If we use the parallel-axis theorem, the rotational inertia about the pivot point on the surface is $2/5\ mR^2 + mR^2 = 7/5\ mR^2$. The equilibrium position of the sphere occurs when the center of mass (center of sphere) is hanging directly below the pivot point. The gravitational force $F = mg$ pulls the sphere back towards the equilibrium position as the sphere swings back and forth with angle $\theta$. The torque on the sphere is $N = I\alpha$, where $\alpha = \ddot{\theta}$ is the angular acceleration. The torque is also $\vect{N} = \vect{R}\times\vect{F}$, with $N = RF\sin\theta = Rmg\sin\theta$. For small oscillations, we have $N = Rmg\theta$. We must have $I\ddot{\theta} = -Rmg\,\theta$ for the equation of motion in this case, because as $\theta$ increases, $\ddot{\theta}$ is negative. We need to solve the equation of motion for $\theta$.
+\[
+\ddot{\theta} + \frac{Rmg}{I}\,\theta = 0
+\]
+This equation is similar to Equation 3.5 and has solutions for the angular frequency and period from Equations 3.14 and 3.15,
+\[
+\omega = \sqrt{\frac{Rmg}{I}} = \sqrt{\frac{Rmg}{\dfrac{7}{5}\,mR^2}} = \sqrt{\frac{5g}{7R}}
+\]
+and
+\[
+\tau = 2\pi\sqrt{\frac{I}{Rmg}} = 2\pi\sqrt{\frac{\dfrac{7}{5}\,mR^2}{Rmg}} = 2\pi\sqrt{\frac{7R}{5g}}
+\]
+% Source PDF 120
+\origpage{104}%
+Note that the mass $m$ does not enter. Only the distance $R$ to the center of mass determines the oscillation frequency.
+\end{example}
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-01}
+  \figcaption{3-1}{Example 3.1. The physical pendulum (sphere).}
+\end{figure}
+
+\section{Harmonic Oscillations in Two Dimensions}
+
+We next consider the motion of a particle that is allowed two degrees of freedom. We take the restoring force to be proportional to the distance of the particle from a force center located at the origin and to be directed toward the origin:
+\begin{equation}
+\vect{F} = -k\vect{r}
+\tag{3.16}
+\end{equation}
+which can be resolved in polar coordinates into the components
+\begin{equation}
+\left.\begin{aligned}
+F_x &= -kr\cos\theta = -kx\\
+F_y &= -kr\sin\theta = -ky
+\end{aligned}\right\}
+\tag{3.17}
+\end{equation}
+The equations of motion are
+\begin{equation}
+\left.\begin{aligned}
+\ddot{x} + \omega_0^2x &= 0\\
+\ddot{y} + \omega_0^2y &= 0
+\end{aligned}\right\}
+\tag{3.18}
+\end{equation}
+where, as before, $\omega_0^2 = k/m$. The solutions are
+\begin{equation}
+\left.\begin{aligned}
+x(t) &= A\cos(\omega_0t - \alpha)\\
+y(t) &= B\cos(\omega_0t - \beta)
+\end{aligned}\right\}
+\tag{3.19}
+\end{equation}
+Thus, the motion is one of simple harmonic oscillation in each of the two directions, both oscillations having the same frequency but possibly differing in amplitude and in phase. We can obtain the equation for the path of the particle by eliminating the time $t$ between the two equations (Equation 3.19). First we write
+\begin{align}
+y(t) &= B\cos[\omega_0t - \alpha + (\alpha - \beta)] \notag\\
+&= B\cos(\omega_0t - \alpha)\cos(\alpha - \beta) - B\sin(\omega_0t - \alpha)\sin(\alpha - \beta) \tag{3.20}
+\end{align}
+Defining $\delta \equiv \alpha - \beta$ and noting that $\cos(\omega_0t - \alpha) = x/A$, we have
+\[
+y = \frac{B}{A}\,x\cos\delta - B\sqrt{1 - \left(\frac{x^2}{A^2}\right)}\,\sin\delta
+\]
+or
+\begin{equation}
+Ay - Bx\cos\delta = -B\sqrt{A^2 - x^2}\,\sin\delta
+\tag{3.21}
+\end{equation}
+On squaring, this becomes
+\[
+A^2y^2 - 2ABxy\cos\delta + B^2x^2\cos^2\delta = A^2B^2\sin^2\delta - B^2x^2\sin^2\delta
+\]
+so that
+\begin{equation}
+B^2x^2 - 2ABxy\cos\delta + A^2y^2 = A^2B^2\sin^2\delta
+\tag{3.22}
+\end{equation}
+% Source PDF 121
+\origpage{105}%
+If $\delta$ is set equal to $\pm\pi/2$, this equation reduces to the easily recognized equation for an ellipse:
+\begin{equation}
+\frac{x^2}{A^2} + \frac{y^2}{B^2} = 1, \qquad \delta = \pm\pi/2
+\tag{3.23}
+\end{equation}
+If the amplitudes are equal, $A = B$, and if $\delta = \pm\pi/2$, we have the special case of circular motion:
+\begin{equation}
+x^2 + y^2 = A^2, \quad \text{for } A = B \text{ and } \delta = \pm\pi/2
+\tag{3.24}
+\end{equation}
+Another special case results if the phase $\delta$ vanishes; then we have
+\[
+B^2x^2 - 2ABxy + A^2y^2 = 0, \qquad \delta = 0
+\]
+Factoring,
+\[
+(Bx - Ay)^2 = 0
+\]
+which is the equation of a straight line:
+\begin{equation}
+y = \frac{B}{A}\,x, \qquad \delta = 0
+\tag{3.25}
+\end{equation}
+Similarly, the phase $\delta = \pm\pi$ yields the straight line of opposite slope:
+\begin{equation}
+y = -\frac{B}{A}\,x, \qquad \delta = \pm\pi
+\tag{3.26}
+\end{equation}
+
+The curves of Figure~3-2 illustrate Equation 3.22 for the case $A = B$; $\delta = 90^\circ$ or $270^\circ$ yields a circle, and $\delta = 180^\circ$ or $360^\circ (0^\circ)$ yields a straight line. All other values of $\delta$ yield ellipses.
+
+In the \emph{general} case of two-dimensional oscillations, the angular frequencies for the motions in the $x$- and $y$-directions need not be equal, so that Equation 3.19 becomes
+\begin{equation}
+\left.\begin{aligned}
+x(t) &= A\cos(\omega_xt - \alpha)\\
+y(t) &= B\cos(\omega_yt - \beta)
+\end{aligned}\right\}
+\tag{3.27}
+\end{equation}
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-02}
+  \figcaption{3-2}{Two-dimensional harmonic oscillation motion for various phase angles $\delta = \alpha - \beta$.}
+\end{figure}%
+% Source PDF 122
+\origpage{106}%
+The path of the motion is no longer an ellipse but a \textbf{Lissajous curve.}\fn{The French physicist Jules Lissajous (1822--1880) demonstrated this in 1857 and is generally given credit, although Nathaniel Bowditch seems to have reported in 1815 two mutually orthogonal oscillations displaying the same motion (Cr81).} Such a curve will be \emph{closed} if the motion repeats itself at regular intervals of time. This will be possible only if the angular frequencies $\omega_x$ and $\omega_y$ are \emph{commensurable,} that is, if $\omega_x/\omega_y$ is a rational fraction. Such a case is shown in Figure~3-3, in which $\omega_y = \frac{3}{4}\,\omega_x$ (also $\alpha = \beta$). If the ratio of the angular frequencies is not a rational fraction, the curve will be \emph{open;} that is, the moving particle will never pass twice through the same point with the same velocity. In such a case, after a sufficiently long time has elapsed, the curve will pass arbitrarily close to any given point lying within the rectangle $2A \times 2B$ and will therefore ``fill'' the rectangle.\fn{A proof is given, for example, by Haag (Ha62, p.~36).}
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-03}
+  \figcaption{3-3}{Closed two-dimensional oscillatory motion (called \emph{Lissajous curves}) occurs under certain conditions for the $x$ and $y$ coordinates.}
+\end{figure}
+
+The two-dimensional oscillator is an example of a system in which an infinitesimal change can result in a qualitatively different type of motion. The motion will be along a closed path if the two angular frequencies are commensurable. But if the angular frequency ratio deviates from a rational fraction by even an infinitesimal amount, then the path will no longer be closed and it will ``fill'' the rectangle. For the path to be closed, the angular frequency ratio must be known to be a rational fraction with infinite precision.
+
+If the angular frequencies for the motions in the $x$- and $y$-directions are different, the shape of the resulting Lissajous curve strongly depends on the phase difference $\delta \equiv \alpha - \beta$. Figure~3-4 shows the results for the case $\omega_y = 2\omega_x$ for phase differences of 0, $\pi/3$, and $\pi/2$.
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-04}
+  \figcaption{3-4}{Lissajous curves depend strongly on the phase differences of the angle $\delta$.}
+\end{figure}
+
+\section{Phase Diagrams}
+
+The state of motion of a one-dimensional oscillator, such as that discussed in Section 3.2, will be completely specified as a function of time if \emph{two} quantities
+% Source PDF 123
+\origpage{107}%
+are given at one instant of time, that is, the initial conditions $x(t_0)$ and $\dot{x}(t_0)$. (Two quantities are needed because the differential equation for the motion is of second order.) We may consider the quantities $x(t)$ and $\dot{x}(t)$ to be the coordinates of a point in a two-dimensional space, called \textbf{phase space.} (In two dimensions, the phase space is a phase \emph{plane.} But for a general oscillator with $n$ degrees of freedom, the phase space is a $2n$-dimensional space.) As the time varies, the point $P(x, \dot{x})$ describing the state of the oscillating particle will move along a certain phase path in the phase plane. For different initial conditions of the oscillator, the motion will be described by different phase paths. Any given path represents the complete time history of the oscillator for a certain set of initial conditions. The totality of all possible phase paths constitutes the \textbf{phase portrait} or the \textbf{phase diagram} of the oscillator.\fn{These considerations are not restricted to oscillating particles or oscillating systems. The concept of phase space is applied extensively in various fields of physics, particularly in statistical mechanics.}
+
+According to the results of the preceding section, we have, for the simple harmonic oscillator,
+\begin{align}
+x(t) &= A\sin(\omega_0t - \delta) \tag{3.28a}\\
+\dot{x}(t) &= A\omega_0\cos(\omega_0t - \delta) \tag{3.28b}
+\end{align}
+If we eliminate $t$ from these equations, we find for the equation of the path
+\begin{equation}
+\frac{x^2}{A^2} + \frac{\dot{x}^2}{A^2\omega_0^2} = 1
+\tag{3.29}
+\end{equation}
+This equation represents a family of ellipses,\fn{The ordinate of the phase plane is sometimes chosen to be $\dot{x}/\omega_0$ instead of $\dot{x}$; the phase paths are then circles.} several of which are shown in Figure~3-5. We know that the total energy $E$ of the oscillator is $\frac{1}{2}kA^2$ (Equation 3.11), and because $\omega_0^2 = k/m$, Equation 3.29 can be written as
+\begin{equation}
+\frac{x^2}{2E/k} + \frac{\dot{x}^2}{2E/m} = 1
+\tag{3.30}
+\end{equation}
+Each phase path, then, corresponds to a definite total energy of the oscillator. This result is expected because the system is conservative (i.e., $E = \text{const.}$).
+
+No two phase paths of the oscillator can cross. If they could cross, this would imply that for a given set of initial conditions $x(t_0)$, $\dot{x}(t_0)$ (i.e., the coordinates of the
+% Source PDF 124
+\origpage{108}%
+crossing point), the motion could proceed along different phase paths. But this is impossible because the solution of the differential equation is unique.
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-05}
+  \figcaption{3-5}{Phase diagram for a simple harmonic oscillator for a variety of total energies $E$.}
+\end{figure}
+
+If the coordinate axes of the phase plane are chosen as in Figure~3-5, the motion of the \textbf{representative point} $P(x, \dot{x})$ will always be in a clockwise direction, because for $x > 0$ the velocity $\dot{x}$ is always decreasing and for $x < 0$ the velocity is always increasing.
+
+To obtain Equations 3.28 for $x(t)$ and $\dot{x}(t)$, we must integrate Equation 3.5, a second-order differential equation:
+\begin{equation}
+\frac{d^2x}{dt^2} + \omega_0^2x = 0
+\tag{3.31}
+\end{equation}
+We can obtain the equation for the phase path, however, by a simpler procedure, because Equation 3.31 can be replaced by the pair of equations
+\begin{equation}
+\frac{dx}{dt} = \dot{x}, \qquad \frac{d\dot{x}}{dt} = -\omega_0^2x
+\tag{3.32}
+\end{equation}
+If we divide the second of these equations by the first, we obtain
+\begin{equation}
+\frac{d\dot{x}}{dx} = -\omega_0^2\,\frac{x}{\dot{x}}
+\tag{3.33}
+\end{equation}
+This is a first-order differential equation for $\dot{x} = \dot{x}(x)$, the solution to which is just Equation 3.29. For the simple harmonic oscillator, there is no difficulty in obtaining the general solution for the motion by solving the second-order equation. But in more complicated situations, it is sometimes considerably easier to directly find the equation of the phase path $\dot{x} = \dot{x}(x)$ without proceeding through the calculation of $x(t)$.
+
+\section{Damped Oscillations}
+
+The motion represented by the simple harmonic oscillator is termed a \textbf{free oscillation;} once set into oscillation, the motion would never cease. This oversimplifies the actual physical case, in which dissipative or frictional forces would eventually damp the motion to the point that the oscillations would no longer occur. We can analyze the motion in such a case by incorporating into the differential equation a
+% Source PDF 125
+\origpage{109}%
+term representing the damping force. It does not seem reasonable that the damping force should, in general, depend on the displacement, but it could be a function of the velocity or perhaps of some higher time derivative of the displacement. It is frequently assumed that the damping force is a linear function of the velocity,\fn{See Section 2.4 for a discussion of the dependence of resisting forces on velocity.} $\vect{F}_d = \alpha\vect{v}$. We consider here only one-dimensional damped oscillations so that we can represent the damping term by $-b\dot{x}$. The parameter $b$ must be \emph{positive} in order that the force indeed be \emph{resisting.} (A force $-b\dot{x}$ with $b < 0$ would act to \emph{increase} the speed instead of decreasing it as any resisting force must.) Thus, if a particle of mass $m$ moves under the combined influence of a linear restoring force $-kx$ and a resisting force $-b\dot{x}$, the differential equation describing the motion is
+\begin{equation}
+m\ddot{x} + b\dot{x} + kx = 0
+\tag{3.34}
+\end{equation}
+which we can write as
+\begin{equation}
+\boxed{\ddot{x} + 2\beta\dot{x} + \omega_0^2x = 0}
+\tag{3.35}
+\end{equation}
+Here $\beta \equiv b/2m$ is the \textbf{damping parameter} and $\omega_0 = \sqrt{k/m}$ is the characteristic angular frequency in the absence of damping. The roots of the auxiliary equation are (cf. Equation C.8, Appendix C)
+\begin{equation}
+\left.\begin{aligned}
+r_1 &= -\beta + \sqrt{\beta^2 - \omega_0^2}\\[1ex]
+r_2 &= -\beta - \sqrt{\beta^2 - \omega_0^2}
+\end{aligned}\right\}
+\tag{3.36}
+\end{equation}
+The general solution of Equation 3.35 is therefore
+\begin{equation}
+\boxed{x(t) = e^{-\beta t}\Bigl[A_1\exp\bigl(\sqrt{\beta^2 - \omega_0^2}\,t\bigr) + A_2\exp\bigl(-\sqrt{\beta^2 - \omega_0^2}\,t\bigr)\Bigr]}
+\tag{3.37}
+\end{equation}
+
+There are three general cases of interest:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+Underdamping: & $\omega_0^2 > \beta^2$\\
+Critical damping: & $\omega_0^2 = \beta^2$\\
+Overdamping: & $\omega_0^2 < \beta^2$
+\end{tabular}
+\end{center}
+The motion of the three cases is shown schematically in Figure~3-6 for specific initial conditions. We shall see that only the case of underdamping results in oscillatory motion. These three cases are discussed separately.
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-06}
+  \figcaption{3-6}{Damped oscillator motion for three cases of damping.}
+\end{figure}
+
+\par\bigskip\noindent{\large\bfseries Underdamped Motion}\par\nobreak\smallskip\noindent
+For the case of underdamped motion, it is convenient to define
+\begin{equation}
+\omega_1^2 \equiv \omega_0^2 - \beta^2
+\tag{3.38}
+\end{equation}
+% Source PDF 126
+\origpage{110}%
+where $\omega_1^2 > 0$; then the exponents in the brackets of Equation 3.37 are imaginary, and the solution becomes
+\begin{equation}
+x(t) = e^{-\beta t}\bigl[A_1e^{i\omega_1t} + A_2e^{-i\omega_1t}\bigr]
+\tag{3.39}
+\end{equation}
+Equation 3.39 can be rewritten as\fn{See Exercise D-6, Appendix D.}
+\begin{equation}
+x(t) = Ae^{-\beta t}\cos(\omega_1t - \delta)
+\tag{3.40}
+\end{equation}
+
+We call the quantity $\omega_1$ the \emph{angular frequency} of the damped oscillator. Strictly speaking, we cannot define a frequency when damping is present, because the motion is not periodic---that is, the oscillator never passes twice through a given point with the same velocity. However, because $\omega_1 = 2\pi/(2T_1)$, where $T_1$ is the time between adjacent zero $x$-axis crossings, the angular frequency $\omega_1$ has meaning for a given time period. Note that $2T_1$ would be the ``period'' in this case, not $T_1$. For simplicity, we refer to $\omega_1$ as the ``angular frequency'' of the damped oscillator, and we note that this quantity is less than the frequency of the oscillator in the absence of damping (i.e., $\omega_1 < \omega_0$). If the damping is small, then
+\[
+\omega_1 = \sqrt{\omega_0^2 - \beta^2} \cong \omega_0
+\]
+so the term angular \emph{frequency} may be used. But the meaning is not precise unless $\beta = 0$.
+
+The maximum amplitude of the motion of the damped oscillator decreases with time because of the factor $\exp(-\beta t)$, where $\beta > 0$, and the envelope of the displacement \emph{versus} time curve is given by
+\begin{equation}
+x_{\text{en}} = \pm Ae^{-\beta t}
+\tag{3.41}
+\end{equation}
+This envelope and the displacement curve are shown in Figure~3-7 for the case $\delta = 0$. The sinusoidal curve for undamped motion ($\beta = 0$) is also shown in this figure. A close comparison of the two curves indicates that the frequency for the damped case is \emph{less} (i.e., that the period is \emph{longer}) than that for the undamped case.
+
+% Source PDF 127
+\origpage{111}%
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-07}
+  \figcaption{3-7}{The underdamped motion (solid line) is an oscillatory motion (short dashes) that decreases within the exponential envelope (long dashes).}
+\end{figure}
+
+The ratio of the amplitudes of the oscillation at two successive maxima is
+\begin{equation}
+\frac{Ae^{-\beta T}}{Ae^{-\beta(T+\tau_1)}} = e^{\beta\tau_1}
+\tag{3.42}
+\end{equation}
+where the first of any pair of maxima occurs at $t = T$ and where $\tau_1 = 2\pi/\omega_1$. The quantity $\exp(\beta\tau_1)$ is called the \textbf{decrement} of the motion; the logarithm of $\exp(\beta\tau_1)$---that is, $\beta\tau_1$---is known as the \textbf{logarithmic decrement} of the motion.
+
+Unlike the simple harmonic oscillator discussed previously, the energy of the damped oscillator is not constant in time; rather, energy is continually given up to the damping medium and dissipated as heat (or, perhaps, as radiation in the form of fluid waves). The rate of energy loss is proportional to the square of the velocity (see Problem 3-11), so the decrease of energy does not take place uniformly. The loss rate will be a maximum when the particle attains its maximum velocity near (but not exactly at) the equilibrium position, and it will instantaneously vanish when the particle is at maximum amplitude and has zero velocity. Figure~3-8 shows the total energy and the rate of energy loss for the damped oscillator.
+
+\begin{example}{3.2}
+Construct a general phase diagram analytically for the damped oscillator. Then, using a computer, make a plot for $x$ and $\dot{x}$ versus $t$ and a phase diagram for the following values: $A = 1$~cm, $\omega_0 = 1$~rad/s, $\beta = 0.2~\text{s}^{-1}$, and $\delta = \pi/2$~rad.
+
+\solution First, we write the expressions for the displacement and the velocity:
+\begin{align*}
+x(t) &= Ae^{-\beta t}\cos(\omega_1 t - \delta)\\
+\dot{x}(t) &= -Ae^{-\beta t}[\beta\cos(\omega_1 t - \delta) + \omega_1\sin(\omega_1 t - \delta)]
+\end{align*}
+These equations can be coverted into a more easily recognized form by introducing a change of variables according to the following linear transformations:
+\[
+u = \omega_1 x, \qquad w = \beta x + \dot{x}
+\]
+Then
+\begin{align*}
+u &= \omega_1 Ae^{-\beta t}\cos(\omega_1 t - \delta)\\
+w &= -\omega_1 Ae^{-\beta t}\sin(\omega_1 t - \delta)
+\end{align*}
+% Source PDF 128
+\origpage{112}%
+If we represent $u$ and $w$ in polar coordinates (Figure~3-9), then
+\[
+\rho = \sqrt{u^2 + w^2}, \qquad \phi = \omega_1 t
+\]
+Thus
+\[
+\rho = \omega_1 Ae^{-(\beta/\omega_1)\phi}
+\]
+which is the equation of a logarithmic spiral. Because the transformation from $x$, $\dot{x}$ to $u$, $w$ is linear, the phase path has basically the same shape in the $u$-$w$ plane (Figure~3-10a) and $\dot{x}$-$x$ plane (Figure~3-10b). They both show a spiral phase path of the underdamped oscillator. The continually decreasing magnitude of the radius vector for a representative point in the phase plane always indicates damped motion of the oscillator.
+
+% Source PDF 129
+\origpage{113}%
+The actual calculation using numbers can be done by various means with a computer. We chose to use one of the commercially available numerical programs that has good graphics output. We chose the values $A = 1$, $\beta = 0.2$, $k = 1$, $m = 1$, and $\delta = \pi/2$ in the appropriate units to produce Figure~3-10. For the particular value of $\delta$ chosen, the amplitude has $x = 0$ at $t = 0$, but $\dot{x}$ has a large positive value, which causes $x$ to rise to a maximum value of about 0.7~m at 2~s (Figure~3-10c). The weak damping parameter $\beta$ allows the system to oscillate about zero several times (Figure~3-10c) before the system finally spirals down to zero. The system crosses the $x = 0$ line eleven times before $x$ decreases finally to less than $10^{-3}$ of its maximum amplitude. The phase diagram of Figure~3-10b displays the actual path.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-08}
+  \figcaption{3-8}{The total energy and rate of energy loss for the damped oscillator.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-09}
+  \figcaption{3-9}{Example 3.2.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-10}
+  \figcaption{3-10}{Results for Example 3.2. The phase path (a) of the $w$, $u$ coordinates and (b) of the $\dot{x}$, $x$ coordinates, and (c) a numerical calculation of position and speed versus time. The spiral path is characteristic of the underdamped oscillator.}
+\end{figure}
+
+% Source PDF 130
+\origpage{114}%
+\par\bigskip\noindent{\large\bfseries Critically Damped Motion}\par\nobreak\smallskip\noindent
+If the damping force is sufficiently large (i.e., if $\beta^2 > \omega_0^2$), the system is prevented from undergoing oscillatory motion. If zero initial velocity occurs, the displacement decreases monotonically from its initial value to the equilibrium position ($x = 0$). The case of \textbf{critical damping} occurs when $\beta^2$ is just equal to $\omega_0^2$. The roots of the auxiliary equation are then equal, and the function $x$ must be written as (cf., Equation C.11, Appendix C)
+\begin{equation}
+x(t) = (A + Bt)e^{-\beta t}
+\tag{3.43}
+\end{equation}
+This displacement curve for critical damping is shown in Figure~3-6 for the case in which the initial velocity is zero. For a given set of initial conditions, a critically damped oscillator will approach equilibrium at a rate more rapid than that for either an overdamped or an underdamped oscillator. This is important in designing certain practical oscillatory systems (e.g., galvanometers) when the system must return to equilibrium as rapidly as possible. A pneumatic-tube screen-door closure system is a good example of a device that should be critically damped. If the closure were underdamped, the door would slam shut as other doors with springs always seem to do. If it were overdamped, it might take an unreasonably long time to close.
+
+\par\bigskip\noindent{\large\bfseries Overdamped Motion}\par\nobreak\smallskip\noindent
+If the damping parameter $\beta$ is even larger than $\omega_0$, then overdamping results. Because $\beta^2 > \omega_0^2$, the exponents in the brackets of Equation 3.37 become real quantities:
+\begin{equation}
+x(t) = e^{-\beta t}[A_1e^{\omega_2 t} + A_2e^{-\omega_2 t}]
+\tag{3.44}
+\end{equation}
+where
+\begin{equation}
+\omega_2 = \sqrt{\beta^2 - \omega_0^2}
+\tag{3.45}
+\end{equation}
+Note that $\omega_2$ does not represent an angular frequency, because the motion is not periodic. The displacement asymptotically approaches the equilibrium position (Figure~3-6).
+
+Overdamping results in a decrease of the amplitude to zero that may have some strange behavior as shown in the phase space diagram of Figure~3-11. Notice that for all the phase paths of the initial positions shown, the asymptotic paths at longer times are along the dashed curve $\dot{x} = -(\beta - \omega_2)x$. Only a special case (see Problem 3-22) has a phase path along the other dashed curve. Depending on the initial values of the position and the velocity, a change in sign of both $x$ and $\dot{x}$ may occur; for example, see the phase path labeled III in Figure~3-11. Figure~3-12 displays $x$ and $\dot{x}$ as a function of time for the three phase paths labeled I, II, and III in Figure~3-11. All three cases have initial positive displacements, $x(0) \equiv x_0 > 0$. Each of the three phase paths has interesting behavior depending on the initial value, $\dot{x}(0) \equiv \dot{x}_0$, of the velocity:
+\begin{enumerate}[label=\textbf{\Roman*.},leftmargin=2.2em]
+\item $\dot{x}_0 > 0$, so that $x(t)$ reaches a maximum at some $t > 0$ before approaching zero. The velocity $\dot{x}$ decreases, becomes negative, and then approaches zero.
+% Source PDF 131
+\origpage{115}%
+\item $\dot{x}_0 < 0$, with $x(t)$ and $\dot{x}(t)$ monotonically approaching zero.
+\item $\dot{x}_0 < 0$, but below the curve $\dot{x} = -(\beta + \omega_2)x$, so that $x(t)$ goes negative before approaching zero, and $\dot{x}(t)$ goes positive before approaching zero. The motion in this case could be considered oscillatory.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-11}
+  \figcaption{3-11}{The phase paths for overdamped motion are shown for several initial values of $(x, \dot{x})$. We examine more closely the paths labeled I, II, and III.}
+\end{figure}
+
+The initial points lying between the two dashed curves in Figure~3-11 seem to have phase paths decreasing monotonically to zero, whereas those lying outside those two lines do not. Critical damping has phase paths similar to the overdamping curves shown in Figure~3-11 (see Problem 3-21), rather than the spiral paths of Figure~3-10b.
+
+\begin{example}{3.3}
+Consider a pendulum of length $\ell$ and a bob of mass $m$ at its end (Figure~3-13) moving through oil with $\theta$ decreasing. The massive bob undergoes small oscillations, but the oil retards the bob's motion with a resistive force proportional to the speed with $F_{\text{res}} = 2m\sqrt{g/\ell}\,(\ell\dot{\theta})$. The bob is initially pulled back at $t = 0$ with $\theta = \alpha$ and $\dot{\theta} = 0$. Find the angular displacement $\theta$ and velocity $\dot{\theta}$ as a function of time. Sketch the phase diagram if $\sqrt{g/\ell} = 10~\text{s}^{-1}$ and $\alpha = 10^{-2}$~rad.
+
+\solution Gravity produces the restoring force, and the component pulling the bob back to equilibrium is $mg\sin\theta$. Newton's Second Law becomes
+\begin{align}
+\text{Force} &= m(\ell\ddot{\theta}) = \text{Restoring force} + \text{Resistive force} \notag\\
+m\ell\ddot{\theta} &= -mg\sin\theta - 2m\sqrt{g/\ell}\,(\ell\dot{\theta})
+\tag{3.46}
+\end{align}
+% Source PDF 132
+\origpage{116}%
+Check that the force direction is correct, depending on the signs of $\theta$ and $\dot{\theta}$. For small oscillations $\sin\theta \approx \theta$, and Equation 3.46 becomes
+\begin{equation}
+\ddot{\theta} + 2\sqrt{g/\ell}\,\dot{\theta} + \frac{g}{\ell}\theta = 0
+\tag{3.47}
+\end{equation}
+Comparing this equation with Equation 3.35 reveals that $\omega_0^2 = g/\ell$, and $\beta^2 = g/\ell$. Therefore, $\omega_0^2 = \beta^2$ and the pendulum is critically damped. After being initially pulled back and released, the pendulum accelerates and then decelerates as $\theta$ goes to zero. The pendulum moves only in one direction as it returns to its equilibrium position.
+
+% Source PDF 133
+\origpage{117}%
+The solution of Equation 3.47 is Equation 3.43. We can determine the values of $A$ and $B$ by substituting Equation 3.43 into Equation 3.47 using the initial conditions.
+\begin{align}
+\theta(t) &= (A + Bt)e^{-\beta t} \notag\\
+\theta(t = 0) &= \alpha = A \tag{3.43}\\
+\dot{\theta}(t) &= Be^{-\beta t} - \beta(A + Bt)e^{-\beta t} \notag\\[0.5ex]
+\dot{\theta}(t = 0) &= 0 = B - \beta A \notag\\[0.5ex]
+B &= \beta A = \beta\alpha \tag{3.48}\\
+\theta(t) &= \alpha\bigl(1 + \sqrt{g/\ell}\;t\bigr)e^{-\sqrt{g/\ell}\,t} \tag{3.49}\\[0.5ex]
+\dot{\theta}(t) &= \frac{-\alpha g}{\ell}\,te^{-\sqrt{g/\ell}\,t} \tag{3.50}
+\end{align}
+If we calculate $\theta(t)$ and $\dot{\theta}(t)$ for several values of time up to about 0.5~s, we can sketch the phase diagram of Figure~3-14. Notice that Figure~3-14 is consistent with the typical paths shown in Figure~3-11. The angular velocity is always negative after the bob starts until it returns to equilibrium. The bob speeds up quickly and then slows down.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-12}
+  \figcaption{3-12}{The position and velocity as functions of time for the three phase paths labeled I, II, and III shown in Figure~3-11.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.46\linewidth}
+    \centering\input{figures/fig3-13}
+    \figcaption{3-13}{Example 3.3. The bob is moving with decreasing $\theta$.}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering\input{figures/fig3-14}
+    \figcaption{3-14}{Phase diagram for Example 3.3.}
+  \end{minipage}
+\end{figure}
+
+\section{Sinusoidal Driving Forces}
+
+The simplest case of driven oscillation is that in which an external driving force varying harmonically with time is applied to the oscillator. The total force on the particle is then
+\begin{equation}
+F = -kx - b\dot{x} + F_0\cos\omega t
+\tag{3.51}
+\end{equation}
+% Source PDF 134
+\origpage{118}%
+where we consider a linear restoring force and a viscous damping force in addition to the driving force. The equation of motion becomes
+\begin{equation}
+m\ddot{x} + b\dot{x} + kx = F_0\cos\omega t
+\tag{3.52}
+\end{equation}
+or, using our previous notation,
+\begin{equation}
+\boxed{\ddot{x} + 2\beta\dot{x} + \omega_0^2 x = A\cos\omega t}
+\tag{3.53}
+\end{equation}
+where $A = F_0/m$ and where $\omega$ is the angular frequency of the driving force. The solution of Equation 3.53 consists of two parts, a \textbf{complementary function} $x_c(t)$, which is the solution of Equation 3.53 with the right-hand side set equal to zero, and a \textbf{particular solution} $x_p(t)$, which reproduces the right-hand side. The complementary solution is the same as that given in Equation 3.37 (see Appendix C):
+\begin{equation}
+x_c(t) = e^{-\beta t}\Bigl[A_1\exp\Bigl(\sqrt{\beta^2 - \omega_0^2}\;t\Bigr) + A_2\exp\Bigl(-\sqrt{\beta^2 - \omega_0^2}\;t\Bigr)\Bigr]
+\tag{3.54}
+\end{equation}
+For the particular solution, we try
+\begin{equation}
+x_p(t) = D\cos(\omega t - \delta)
+\tag{3.55}
+\end{equation}
+Substituting $x_p(t)$ in Equation 3.53 and expanding $\cos(\omega t - \delta)$ and $\sin(\omega t - \delta)$, we obtain
+\begin{multline}
+\bigl\{A - D\bigl[(\omega_0^2 - \omega^2)\cos\delta + 2\omega\beta\sin\delta\bigr]\bigr\}\cos\omega t\\
+-\bigl\{D\bigl[(\omega_0^2 - \omega^2)\sin\delta - 2\omega\beta\cos\delta\bigr]\bigr\}\sin\omega t = 0
+\tag{3.56}
+\end{multline}
+Because $\sin\omega t$ and $\cos\omega t$ are linearly independent functions, this equation can be satisfied in general only if the coefficient of each term vanishes identically. From the $\sin\omega t$ term, we have
+\begin{equation}
+\tan\delta = \frac{2\omega\beta}{\omega_0^2 - \omega^2}
+\tag{3.57}
+\end{equation}
+so we can write
+\begin{equation}
+\left.\begin{aligned}
+\sin\delta &= \frac{2\omega\beta}{\sqrt{(\omega_0^2 - \omega^2)^2 + 4\omega^2\beta^2}}\\[1ex]
+\cos\delta &= \frac{\omega_0^2 - \omega^2}{\sqrt{(\omega_0^2 - \omega^2)^2 + 4\omega^2\beta^2}}
+\end{aligned}\right\}
+\tag{3.58}
+\end{equation}
+And from the coefficient of the $\cos\omega t$ term, we have
+\begin{equation}
+\begin{aligned}
+D &= \frac{A}{(\omega_0^2 - \omega^2)\cos\delta + 2\omega\beta\sin\delta}\\[0.5ex]
+&= \frac{A}{\sqrt{(\omega_0^2 - \omega^2)^2 + 4\omega^2\beta^2}}
+\end{aligned}
+\tag{3.59}
+\end{equation}
+% Source PDF 135
+\origpage{119}%
+Thus, the particular integral is
+\begin{equation}
+\boxed{x_p(t) = \frac{A}{\sqrt{(\omega_0^2 - \omega^2)^2 + 4\omega^2\beta^2}}\cos(\omega t - \delta)}
+\tag{3.60}
+\end{equation}
+with
+\begin{equation}
+\boxed{\delta = \tan^{-1}\left(\frac{2\omega\beta}{\omega_0^2 - \omega^2}\right)}
+\tag{3.61}
+\end{equation}
+
+The quantity $\delta$ represents the phase difference between the driving force and the resultant motion; a real delay occurs between the action of the driving force and the response of the system. For a fixed $\omega_0$, as $\omega$ increases from 0, the phase increases from $\delta = 0$ at $\omega = 0$ to $\delta = \pi/2$ at $\omega = \omega_0$ and to $\pi$ as $\omega \to \infty$. The variation of $\delta$ with $\omega$ is shown later in Figure~3-16.
+
+The general solution is
+\begin{equation}
+x(t) = x_c(t) + x_p(t)
+\tag{3.62}
+\end{equation}
+But $x_c(t)$ here represents \emph{transient} effects (i.e., effects that die out), and the terms contained in this solution damp out with time because of the factor $\exp(-\beta t)$. The term $x_p(t)$ represents the steady-state effects and contains all the information for $t$ large compared with $1/\beta$. Thus,
+\[
+x(t \gg 1/\beta) = x_p(t)
+\]
+The steady-state solution is important in many applications and problems (see Section~3.7).
+
+The details of the motion during the period before the transient effects have disappeared (i.e., $t \lesssim 1/\beta$) strongly depend on the oscillator's conditions at the time that the driving force is first applied and also on the relative magnitudes of the driving frequency $\omega$ and the damping frequency $\sqrt{\omega_0^2 - \beta^2}$ in the case of underdamped, undriven oscillations. This can be shown by numerically calculating $x_p(t)$, $x_c(t)$, and the sum $x(t)$ (see Equation 3.62) for different values of $\beta$ and $\omega$ as we have done for Figure~3-15. The student may profit from solving Problems 3-24 (underdamped) and 3-25 (critically damped) where such a procedure is suggested. Figure~3-15 illustrates the transient motion of an underdamped oscillator when driving frequencies less than and greater than $\omega_1 = \sqrt{\omega_0^2 - \beta^2}$ are applied. If $\omega < \omega_1$ (Figure~3-15a), the transient response of the oscillator greatly distorts the sinusoidal shape of the forcing function during the time interval immediately after the application of the driving force, whereas if $\omega > \omega_1$ (Figure~3-15b), the effect is a modulation of the forcing function with little distortion of the high-frequency sinusoidal oscillations.
+
+The steady-state solution ($x_p$) is widely studied in many applications and problems (see Section~3.7). The transient effects ($x_c$), although perhaps not as important overall, must be understood and accounted for in many cases, especially in certain types of electrical circuits.
+
+% Source PDF 136
+\origpage{120}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-15}
+  \figcaption{3-15}{Examples of sinusoidal driven oscillatory motion with damping. The steady-state solution $x_p$, transient solution $x_c$, and sum $x$ are shown in (a) for driving frequency $\omega$ greater than the damping frequency $\omega_1 (\omega > \omega_1)$ and in (b) for $\omega < \omega_1$.}
+\end{figure}
+
+\par\bigskip\noindent{\large\bfseries Resonance Phenomena}\par\nobreak\smallskip\noindent
+To find the angular frequency $\omega_R$ at which the amplitude $D$ (Equation 3.59) is a maximum (i.e., the \textbf{amplitude resonance frequency}), we set
+\[
+\left.\frac{dD}{d\omega}\right|_{\omega=\omega_R} = 0
+\]
+Performing the differentiation, we find
+\begin{equation}
+\omega_R = \sqrt{\omega_0^2 - 2\beta^2}
+\tag{3.63}
+\end{equation}
+Thus, the resonance frequency $\omega_R$ is lowered as the damping coefficient $\beta$ is increased. No resonance occurs if $\beta > \omega_0/2$, for then $\omega_R$ is imaginary and $D$ decreases monotonically with increasing $\omega$.
+
+We may now compare the oscillation frequencies for the various cases we have considered:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item Free oscillations, no damping (Equation 3.4):
+\[
+\omega_0^2 = \frac{k}{m}
+\]
+\item Free oscillations, damping (Equation 3.38):
+\[
+\omega_1^2 = \omega_0^2 - \beta^2
+\]
+% Source PDF 137
+\origpage{121}%
+\item Driven oscillations, damping (Equation 3.63):
+\[
+\omega_R^2 = \omega_0^2 - 2\beta^2
+\]
+\end{enumerate}
+\noindent and we note that $\omega_0 > \omega_1 > \omega_R$.
+
+We customarily describe the degree of damping in an oscillating system in terms of the ``quality factor'' $Q$ of the system:
+\begin{equation}
+Q \equiv \frac{\omega_R}{2\beta}
+\tag{3.64}
+\end{equation}
+If little damping occurs, then $Q$ is very large and the shape of the resonance curve approaches that for an undamped oscillator. But the resonance can be completely destroyed if the damping is large and $Q$ is very small. Figure~3-16 shows the resonance and phase curves for several different values of $Q$. These curves indicate the lowering of the resonance frequency with a decrease in $Q$ (i.e., with an increase of the damping coefficient $\beta$). The effect is not large, however; the frequency shift is less than 3\% even for $Q$ as small as 3 and is about 18\% for $Q = 1$.
+
+For a lightly damped oscillator, we can show (see Problem 3-19) that
+\begin{equation}
+Q \cong \frac{\omega_0}{\Delta\omega}
+\tag{3.65}
+\end{equation}
+where $\Delta\omega$ represents the frequency interval between the points on the amplitude resonance curve that are $1/\sqrt{2} = 0.707$ of the maximum amplitude.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-16}
+  \figcaption{3-16}{(a) The amplitude $D$ is displayed as a function of the driving frequency $\omega$ for various values of the quality factor $Q$. Also shown is (b) the phase angle $\delta$, which is the phase angle between the driving force and the resultant motion.}
+\end{figure}
+
+% Source PDF 138
+\origpage{122}%
+The values of $Q$ found in real physical situations vary greatly. In rather ordinary mechanical systems (e.g., loudspeakers), the values may be in the range from a few to 100 or so. Quartz crystal oscillators or tuning forks may have $Q$s of $10^4$. Highly tuned electrical circuits, including resonant cavities, may have values of $10^4$ to $10^5$. We may also define $Q$s for some atomic systems. According to the classical picture, the oscillation of electrons within atoms leads to optical radiation. The sharpness of spectral lines is limited by the damping due to the loss of energy by radiation (\textbf{radiation damping}). The minimum width of a line can be calculated classically and is\fn{See Marion and Heald (Ma80).} $\Delta\omega \cong 2\times 10^{-8}\omega$. The $Q$ of such an oscillator is therefore approximately $5\times 10^7$. Resonances with the largest known $Q$s occur in the radiation from gas lasers. Measurements with such devices have yielded $Q$s of approximately $10^{14}$.
+
+Equation 3.63 gives the frequency for \emph{amplitude} resonance. We now calculate the frequency for \emph{kinetic energy} resonance---that is, the value of $\omega$ for which $T$ is a maximum. The kinetic energy is given by $T = \frac{1}{2}m\dot{x}^2$, and computing $\dot{x}$ from Equation 3.60, we have
+\begin{equation}
+\dot{x} = \frac{-A\omega}{\sqrt{(\omega_0^2-\omega^2)^2 + 4\omega^2\beta^2}}\,\sin(\omega t - \delta)
+\tag{3.66}
+\end{equation}
+so that the kinetic energy becomes
+\begin{equation}
+T = \frac{mA^2}{2}\cdot\frac{\omega^2}{(\omega_0^2-\omega^2)^2 + 4\omega^2\beta^2}\,\sin^2(\omega t - \delta)
+\tag{3.67}
+\end{equation}
+To obtain a value of $T$ independent of the time, we compute the average of $T$ over one complete period of oscillation:
+\begin{equation}
+\langle T\rangle = \frac{mA^2}{2}\cdot\frac{\omega^2}{(\omega_0^2-\omega^2)^2 + 4\omega^2\beta^2}\,\langle\sin^2(\omega t - \delta)\rangle
+\tag{3.68}
+\end{equation}
+The average value of the square of the sine function taken over one period is\fn{The reader should prove the important result that the average over a complete period of $\sin^2\omega t$ or $\cos^2\omega t$ is equal to $\frac{1}{2}$: $\langle\sin^2\omega t\rangle = \langle\cos^2\omega t\rangle = \frac{1}{2}$.}
+\begin{equation}
+\langle\sin^2(\omega t - \delta)\rangle = \frac{\omega}{2\pi}\int_0^{2\pi/\omega}\sin^2(\omega t - \delta)\,dt = \frac{1}{2}
+\tag{3.69}
+\end{equation}
+Therefore,
+\begin{equation}
+\langle T\rangle = \frac{mA^2}{4}\cdot\frac{\omega^2}{(\omega_0^2-\omega^2)^2 + 4\omega^2\beta^2}
+\tag{3.70}
+\end{equation}
+The value of $\omega$ for $\langle T\rangle$ a maximum is labeled $\omega_E$ and is obtained from
+\begin{equation}
+\left.\frac{d\langle T\rangle}{d\omega}\right|_{\omega=\omega_E} = 0
+\tag{3.71}
+\end{equation}
+% Source PDF 139
+\origpage{123}%
+Differentiating Equation 3.70 and equating the result to zero, we find
+\begin{equation}
+\omega_E = \omega_0
+\tag{3.72}
+\end{equation}
+so the kinetic energy resonance occurs at the natural frequency of the system for undamped oscillations.
+
+We see therefore that the amplitude resonance occurs at a frequency $\sqrt{\omega_0^2 - 2\beta^2}$, whereas the kinetic energy resonance occurs at $\omega_0$. Because the potential energy is proportional to the square of the amplitude, the potential energy resonance must also occur at $\sqrt{\omega_0^2 - 2\beta^2}$. That the kinetic and potential energies resonate at different frequencies is a result of the fact that the damped oscillator is not a conservative system. Energy is continually exchanged with the driving mechanism, and energy is being transferred to the damping medium.
+
+\section{Physical Systems}
+
+We stated in the introduction to this chapter that linear oscillations apply to more systems than just the small oscillations of the mass--spring and the simple pendulum. The same mathematical formulation applies to a whole host of physical systems. Mechanical systems include the torsion pendulum, vibrating string or membrane, and elastic vibrations of bars or plates. These systems may have overtones, and each overtone can be treated much the same as we did in the previous discussion.
+
+We can apply our mechanical system analog to acoustic systems. In this case, the air molecules vibrate. We can have resonances that depend on the properties and dimensions of the medium. Several factors cause the damping, including friction and sound-wave radiation. The driving force can be a tuning fork or vibrating string, among many sources of sound.
+
+Atomic systems can also be represented classically as linear oscillators. When light (consisting of electromagnetic radiation of high frequency) falls on matter, it causes the atoms and molecules to vibrate. When light having one of the resonant frequencies of the atomic or molecular system falls on the material, electromagnetic energy is absorbed, causing the atoms or molecules to oscillate with large amplitude. Large electromagnetic fields of the same frequency are produced by the oscillating electric charges. Wave mechanics (or quantum mechanics) uses linear oscillator theory to explain many of the phenomena associated with light absorption, dispersion, and radiation.
+
+Even to describe nuclei, linear oscillator theory is used. One of the modes of excitation of nuclei is collective excitation. Neutrons and protons vibrate in various collective motions. Resonances occur, and damping exists. The classical mechanical analog is very useful in describing the motion.
+
+Electrical circuits are, however, the most noted examples of nonmechanical oscillations. Indeed, because of its great practical importance, the electrical example has been so thoroughly investigated that the situation is frequently reversed, and mechanical vibrations are analyzed in terms of the ``equivalent electrical circuit.'' We devote two examples to electrical circuits.
+
+% Source PDF 140
+\origpage{124}%
+\begin{example}{3.4}
+Find the equivalent electrical circuit for the hanging mass--spring shown in Figure 3-17a and determine the time dependence of the charge $q$ in the system.
+\solution Let us first consider the analogous quantities in mechanical and electrical systems. The force $F$ ($= mg$ in the mechanical case) is analogous to the emf $\mathcal{E}$. The damping parameter $b$ has the electrical analog resistance $R$, which is not present in this case. The displacement $x$ has the electrical analog charge $q$. We show other quantities in Table 3-1. If we examine Figure 3-17a, we have $1/k \to C$, $m\to L$, $F\to\mathcal{E}$, $x\to q$, and $\dot{x}\to I$. Without the weight of the mass, the equilibrium position would be at $x = 0$; the addition of the gravitational force extends the spring by an amount $h = mg/k$ and displaces the equilibrium position to $x = h$. The equation of motion becomes
+\begin{equation}
+m\ddot{x} + k(x-h) = 0
+\tag{3.73}
+\end{equation}
+or
+\[
+m\ddot{x} + kx = kh
+\]
+with solution
+\begin{equation}
+x(t) = h + A\cos\omega_0 t
+\tag{3.74}
+\end{equation}
+where we have chosen the initial conditions $x(t=0) = h + A$ and $\dot{x}(t=0) = 0$.
+
+We draw the equivalent electrical circuit in Figure 3-17b. Kirchhoff's equation around the circuit becomes
+\begin{equation}
+L\frac{dI}{dt} + \frac{1}{C}\int I\,dt = \mathcal{E} = \frac{q_1}{C}
+\tag{3.75}
+\end{equation}
+% Source PDF 141
+\origpage{125}%
+where $q_1$ represents the charge that must be applied to $C$ to produce a voltage $\mathcal{E}$. If we use $I = \dot{q}$, we have
+\begin{equation}
+L\ddot{q} + \frac{q}{C} = \frac{q_1}{C}
+\tag{3.76}
+\end{equation}
+If $q = q_0$ and $I = 0$ at $t = 0$, the solution is
+\begin{equation}
+q(t) = q_1 + (q_0 - q_1)\cos\omega_0 t
+\tag{3.77}
+\end{equation}
+which is the exact electrical analog of Equation 3.74.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-17}
+  \figcaption{3-17}{Example 3.4 (a) hanging mass--spring system; (b) equivalent electrical circuit.}
+\end{figure}
+
+\begin{table}[htbp]
+  \renewcommand{\tablename}{Table}\renewcommand{\thetable}{3-1}%
+  \caption{Analogous Mechanical and Electrical Quantities}\label{tab:3-1}
+  \centering\small
+  \begin{tabular}{@{}l@{\hspace{1.2em}}l@{\hspace{3em}}l@{\hspace{1.2em}}l@{}}
+    \toprule
+    \multicolumn{2}{c}{\textbf{Mechanical}} & \multicolumn{2}{c}{\textbf{Electrical}}\\
+    \midrule
+    $x$ & Displacement & $q$ & Charge\\
+    $\dot{x}$ & Velocity & $\dot{q} = I$ & Current\\
+    $m$ & Mass & $L$ & Inductance\\
+    $b$ & Damping resistance & $R$ & Resistance\\
+    $1/k$ & Mechanical compliance & $C$ & Capacitance\\
+    $F$ & Amplitude of impressed force & $\mathcal{E}$ & Amplitude of impressed emf\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{example}{3.5}
+Consider the series RLC circuit shown in Figure 3-18 driven by an alternating emf of value $E_0\sin\omega t$. Find the current, the voltage $V_L$ across the inductor, and the angular frequency $\omega$ at which $V_L$ is a maximum.
+\solution The voltage across each of the circuit elements in Figure 3-18 are
+\begin{gather*}
+V_L = L\frac{dI}{dt} = L\ddot{q}\\
+V_R = LI = L\frac{dq}{dt} = L\dot{q}\\
+V_C = \frac{q}{C}
+\end{gather*}
+so the voltage drops around the circuit become\ednote{The second line is printed as $V_R = LI = L\,dq/dt = L\dot{q}$; the voltage across the resistor is $V_R = RI = R\dot{q}$, as used in the next equation.}
+\[
+L\ddot{q} + R\dot{q} + \frac{q}{C} = E_0\sin\omega t
+\]
+% Source PDF 142
+\origpage{126}%
+We identify this equation as similar to Equation 3.53, which we have already solved. In addition to the relationships in Table 3-1, we also have $\beta = b/2m \to R/2L$, $\omega_0 = \sqrt{k/m}\to 1/\sqrt{LC}$, and $A = F_0/m \to E_0/L$. The solution for the charge $q$ is given by transcribing Equation 3.60, and the equation for the current $I$ is given by transcribing Equation 3.66, which allows us to write
+\[
+I = \frac{-E_0}{\sqrt{R^2 + \left(\dfrac{1}{\omega C} - \omega L\right)^2}}\,\sin(\omega t - \delta)
+\]
+where $\delta$ can be found by transcribing Equation 3.61.
+
+The voltage across the inductor is found from the time derivative of the current.
+\begin{align*}
+V_L = L\frac{dI}{dt} &= \frac{-\omega L E_0}{\sqrt{R^2 + \left(\dfrac{1}{\omega C} - \omega L\right)^2}}\,\cos(\omega t - \delta)\\
+&= V(\omega)\cos(\omega t - \delta)
+\end{align*}
+To find the driving frequency $\omega_{\text{max}}$, which makes $V_L$ a maximum, we must take the derivative of $V_L$ with respect to $\omega$ and set the result equal to zero. We only need to consider the amplitude $V(\omega)$ and not the time dependence.
+\[
+\frac{dV(\omega)}{d\omega} = \frac{LE_0\left(R^2 - \dfrac{2L}{C} + \dfrac{2}{\omega^2C^2}\right)}{\left[R^2 + \left(\dfrac{1}{\omega C} - \omega L\right)^2\right]^{3/2}}
+\]
+We have skipped a few intermediate steps to arrive at this result. We determine the value $\omega_{\text{max}}$ sought by setting the term in parentheses in the numerator equal to zero. By doing so and solving for $\omega_{\text{max}}$ gives
+\[
+\omega_{\text{max}} = \frac{1}{\sqrt{LC - \dfrac{R^2C^2}{2}}}
+\]
+which is the result we need. Note the difference between this frequency and those given by the natural frequency, $\omega_0 = 1/\sqrt{LC}$, and the charge resonance frequency (given by transcribing Equation 3.63), $\omega_R = \sqrt{1/LC - 2R^2/L^2}$.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-18}
+  \figcaption{3-18}{Example 3.5. RLC circuit with an alternating emf.}
+\end{figure}
+
+\section{Principle of Superposition---Fourier Series}
+
+The oscillations we have been discussing obey a differential equation of the form
+\begin{equation}
+\left(\frac{d^2}{dt^2} + a\frac{d}{dt} + b\right)x(t) = A\cos\omega t
+\tag{3.78}
+\end{equation}
+% Source PDF 143
+\origpage{127}%
+The quantity in parentheses on the left-hand side is a \textbf{linear operator,} which we may represent by $\mat{L}$. If we generalize the time-dependent forcing function on the right-hand side, we can write the equation of motion as
+\begin{equation}
+\mat{L}x(t) = F(t)
+\tag{3.79}
+\end{equation}
+An important property of linear operators is that they obey the \textbf{principle of superposition.} This property results from the fact that linear operators are distributive, that is,
+\begin{equation}
+\mat{L}(x_1 + x_2) = \mat{L}(x_1) + \mat{L}(x_2)
+\tag{3.80}
+\end{equation}
+Therefore, if we have two solutions, $x_1(t)$ and $x_2(t)$, for two different forcing functions, $F_1(t)$ and $F_2(t)$,
+\begin{equation}
+\mat{L}x_1 = F_1(t),\qquad \mat{L}x_2 = F_2(t)
+\tag{3.81}
+\end{equation}
+we can add these equations (multiplied by arbitrary constants $\alpha_1$ and $\alpha_2$) and obtain
+\begin{equation}
+\mat{L}(\alpha_1x_1 + \alpha_2x_2) = \alpha_1F_1(t) + \alpha_2F_2(t)
+\tag{3.82}
+\end{equation}
+We can extend this argument to a set of solutions $x_n(t)$, each of which is appropriate for a given $F_n(t)$:
+\begin{equation}
+\mat{L}\left(\sum_{n=1}^N \alpha_nx_n(t)\right) = \sum_{n=1}^N \alpha_nF_n(t)
+\tag{3.83}
+\end{equation}
+This equation is just Equation 3.79 if we identify the linear combinations as
+\begin{equation}
+\begin{aligned}
+x(t) &= \sum_{n=1}^N \alpha_nx_n(t)\\
+F(t) &= \sum_{n=1}^N \alpha_nF_n(t)
+\end{aligned}
+\tag{3.84}
+\end{equation}
+If each of the individual functions $F_n(t)$ has a simple harmonic dependence on time, such as $\cos\omega_nt$, we know that the corresponding solution $x_n(t)$ is given by Equation 3.60. Thus, if $F(t)$ has the form
+\begin{equation}
+F(t) = \sum_n \alpha_n\cos(\omega_nt - \phi_n)
+\tag{3.85}
+\end{equation}
+the steady-state solution is
+\begin{equation}
+x(t) = \frac{1}{m}\sum_n \frac{\alpha_n}{\sqrt{(\omega_0^2-\omega_n^2)^2 + 4\omega_n^2\beta^2}}\,\cos(\omega_nt - \phi_n - \delta_n)
+\tag{3.86}
+\end{equation}
+where
+\begin{equation}
+\delta_n = \tan^{-1}\left(\frac{2\omega_n\beta}{\omega_0^2 - \omega_n^2}\right)
+\tag{3.87}
+\end{equation}
+
+We can write down similar solutions where $F(t)$ is represented by a series of terms, $\sin(\omega_nt - \phi_n)$. We therefore arrive at the important conclusion that if some arbitrary forcing function $F(t)$ can be expressed as a series (finite or infinite) of
+% Source PDF 144
+\origpage{128}%
+harmonic terms, the complete solution can also be written as a similar series of harmonic terms. This is an extremely useful result, because, according to Fourier's theorem, \emph{any} arbitrary periodic function (subject to certain conditions that are not very restrictive) can be represented by a series of harmonic terms. Thus, in the usual physical case in which $F(t)$ is periodic with period $\tau = 2\pi/\omega$,
+\begin{equation}
+F(t+\tau) = F(t)
+\tag{3.88}
+\end{equation}
+we then have
+\begin{equation}
+F(t) = \frac{1}{2}a_0 + \sum_{n=1}^\infty (a_n\cos n\omega t + b_n\sin n\omega t)
+\tag{3.89}
+\end{equation}
+where
+\begin{equation}
+\left.\begin{aligned}
+a_n &= \frac{2}{\tau}\int_0^\tau F(t')\cos n\omega t'\,dt'\\
+b_n &= \frac{2}{\tau}\int_0^\tau F(t')\sin n\omega t'\,dt'
+\end{aligned}\right\}
+\tag{3.90}
+\end{equation}
+or, because $F(t)$ has a period $\tau$, we can replace the integral limits 0 and $\tau$ by the limits $-\frac{1}{2}\tau = -\pi/\omega$ and $+\frac{1}{2}\tau = +\pi/\omega$:
+\begin{equation}
+\left.\begin{aligned}
+a_n &= \frac{\omega}{\pi}\int_{-\pi/\omega}^{+\pi/\omega} F(t')\cos n\omega t'\,dt'\\
+b_n &= \frac{\omega}{\pi}\int_{-\pi/\omega}^{+\pi/\omega} F(t')\sin n\omega t'\,dt'
+\end{aligned}\right\}
+\tag{3.91}
+\end{equation}
+
+Before we discuss the response of damped systems to arbitrary forcing functions (in the following section), we give an example of the Fourier representation of periodic functions.
+
+\begin{example}{3.6}
+A sawtooth driving force function is shown in Figure 3-19. Find the coefficients $a_n$ and $b_n$, and express $F(t)$ as a Fourier series.
+\solution In this case, $F(t)$ is an \emph{odd} function, $F(-t) = -F(t)$, and is expressed by
+\begin{equation}
+F(t) = A\cdot\frac{t}{\tau} = \frac{\omega A}{2\pi}\,t,\qquad -\tau/2 < t < \tau/2
+\tag{3.92}
+\end{equation}
+% Source PDF 145
+\origpage{129}%
+Because $F(t)$ is odd, the coefficients $a_n$ all vanish identically. The $b_n$ are given by
+\begin{align}
+b_n &= \frac{\omega^2A}{2\pi^2}\int_{-\pi/\omega}^{+\pi/\omega} t'\sin n\omega t'\,dt' \notag\\
+&= \frac{\omega^2A}{2\pi^2}\left[-\frac{t'\cos n\omega t'}{n\omega} + \frac{\sin n\omega t'}{n^2\omega^2}\right]\Biggr|_{-\pi/\omega}^{+\pi/\omega} \notag\\
+&= \frac{\omega^2A}{2\pi^2}\cdot\frac{2\pi}{n\omega^2}\cdot(-1)^{n+1} = \frac{A}{n\pi}(-1)^{n+1}
+\tag{3.93}
+\end{align}
+where the term $(-1)^{n+1}$ takes account of the fact that
+\begin{equation}
+-\cos n\pi = \begin{cases} +1, & n \text{ odd}\\ -1, & n \text{ even}\end{cases}
+\tag{3.94}
+\end{equation}
+Therefore we have
+\begin{equation}
+F(t) = \frac{A}{\pi}\left[\sin\omega t - \frac{1}{2}\sin 2\omega t + \frac{1}{3}\sin 3\omega t - \cdots\right]
+\tag{3.95}
+\end{equation}
+
+Figure 3-20 shows the results for two terms, five terms, and eight terms of this expansion. The convergence toward the sawtooth function is none too rapid.
+
+We should note two features of the expansion. At the points of discontinuity ($t = \pm\tau/2$) the series yields the mean value (zero), and in the region immediately adjacent to the points of discontinuity, the expansion ``overshoots'' the original function. This latter effect, known as the \textbf{Gibbs phenomenon,}\fn{Josiah Willard Gibbs (1839--1903) discovered this effect empirically in 1898. A detailed discussion is given, for example, by Davis (Da63, pp.~113--118). The amount of overshoot is actually $8.9490\cdots\%$.} occurs in all orders of approximation. The Gibbs overshoot amounts to about 9\% on each side of \emph{any} discontinuity, even in the limit of an infinite series.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-19}
+  \figcaption{3-19}{Example 3.6. A sawtooth driving force function.}
+\end{figure}
+
+\section{The Response of Linear Oscillators to Impulsive Forcing Functions (Optional)}
+
+In the previous discussions, we have mainly considered steady-state oscillations. For many types of physical problems (particularly those involving oscillating electrical circuits), the transient effects are quite important. Indeed, the transient solution may be of dominating interest in such cases. In this section, we investigate the transient behavior of a linear oscillator subjected to a driving force that acts discontinuously. Of course, a ``discontinuous'' force is an idealization, because it always takes a finite time to apply a force. But if the application time is small compared with the natural period of the oscillator, the result of the ideal case is a close approximation to the actual physical situation.
+
+% Source PDF 146
+\origpage{130}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-20}
+  \figcaption{3-20}{Results of Example 3.6. Fourier series representation of sawtooth driving force function.}
+\end{figure}
+
+The differential equation describing the motion of a damped oscillator is
+\begin{equation}
+\ddot{x} + 2\beta\dot{x} + \omega_0^2x = \frac{F(t)}{m}
+\tag{3.96}
+\end{equation}
+The general solution is composed of the complementary and particular solutions:
+\begin{equation}
+x(t) = x_c(t) + x_p(t)
+\tag{3.97}
+\end{equation}
+We can write the complementary solution as
+\begin{equation}
+x_c(t) = e^{-\beta t}(A_1\cos\omega_1t + A_2\sin\omega_1t)
+\tag{3.98}
+\end{equation}
+where
+\begin{equation}
+\omega_1 \equiv \sqrt{\omega_0^2 - \beta^2}
+\tag{3.99}
+\end{equation}
+The particular solution $x_p(t)$ depends on the nature of the forcing function $F(t)$.
+
+Two types of idealized discontinuous forcing functions are of considerable interest. These are the \textbf{step function} (or \textbf{Heaviside function}) and the \textbf{impulse function,} shown in Figures 3-21a and b, respectively. The step function $H$ is given by
+\begin{equation}
+H(t_0) = \begin{cases} 0, & t < t_0\\ a, & t > t_0\end{cases}
+\tag{3.100}
+\end{equation}
+% Source PDF 147
+\origpage{131}%
+where $a$ is a constant with the dimensions of acceleration and where the argument $t_0$ indicates that the time of application of the force is $t = t_0$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-21}
+  \figcaption{3-21}{(a) Step function; (b) impulse function.}
+\end{figure}
+
+The impulse function $I$ is a positive step function applied at $t = t_0$, followed by a negative step function applied at some later time $t_1$. Thus
+\begin{align}
+I(t_0, t_1) &= H(t_0) - H(t_1) \notag\\
+I(t_0, t_1) &= \begin{cases} 0, & t < t_0\\ a, & t_0 < t < t_1\\ 0, & t > t_1\end{cases}
+\tag{3.101}
+\end{align}
+Although we write the Heaviside and impulse functions as $H(t_0)$ and $I(t_0, t_1)$ for simplicity, these functions depend on the time $t$ and are more properly written as $H(t;\,t_0)$ and $I(t;\,t_0, t_1)$.
+
+\par\bigskip\noindent{\large\bfseries Response to a Step Function}\par\nobreak\smallskip\noindent
+For step functions, the differential equation that describes the motion for $t > t_0$ is
+\begin{equation}
+\ddot{x} + 2\beta\dot{x} + \omega_0^2x = a,\qquad t > t_0
+\tag{3.102}
+\end{equation}
+We consider the initial conditions to be $x(t_0) = 0$ and $\dot{x}(t_0) = 0$. The particular solution is just a constant, and examination of Equation 3.102 shows that it must be $a/\omega_0^2$. Thus, the general solution for $t > t_0$ is
+\begin{equation}
+x(t) = e^{-\beta(t-t_0)}[A_1\cos\omega_1(t-t_0) + A_2\sin\omega_1(t-t_0)] + \frac{a}{\omega_0^2}
+\tag{3.103}
+\end{equation}
+Applying the initial conditions yields
+\begin{equation}
+A_1 = -\frac{a}{\omega_0^2},\qquad A_2 = -\frac{\beta a}{\omega_1\omega_0^2}
+\tag{3.104}
+\end{equation}
+Therefore, for $t > t_0$, we have
+\begin{equation}
+x(t) = \frac{a}{\omega_0^2}\left[1 - e^{-\beta(t-t_0)}\cos\omega_1(t-t_0) - \frac{\beta e^{-\beta(t-t_0)}}{\omega_1}\sin\omega_1(t-t_0)\right]
+\tag{3.105}
+\end{equation}
+and $x(t) = 0$ for $t < t_0$.
+
+% Source PDF 148
+\origpage{132}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-22}
+  \figcaption{3-22}{Response function solution to the step force function.}
+\end{figure}
+
+If, for simplicity, we take $t_0 = 0$, the solution can be expressed as
+\begin{equation}
+x(t) = \frac{H(0)}{\omega_0^2}\left[1 - e^{-\beta t}\cos\omega_1t - \frac{\beta e^{-\beta t}}{\omega_1}\sin\omega_1t\right]
+\tag{3.106}
+\end{equation}
+This response function is shown in Figure 3-22 for the case $\beta = 0.2\omega_0$. It should be clear that the ultimate condition of the oscillator (i.e., the steady-state condition) is simply a displacement by an amount $a/\omega_0^2$.
+
+If no damping occurs, $\beta = 0$ and $\omega_1 = \omega_0$. Then, for $t_0 = 0$, we have
+\begin{equation}
+x(t) = \frac{H(0)}{\omega_0^2}[1 - \cos\omega_0t],\qquad \beta = 0
+\tag{3.107}
+\end{equation}
+The oscillation is thus sinusoidal with amplitude extremes $x = 0$ and $x = 2a/\omega_0^2$ (see Figure 3-22).
+
+\par\bigskip\noindent{\large\bfseries Response to an Impulse Function}\par\nobreak\smallskip\noindent
+If we consider the impulse function as the difference between two step functions separated by a time $t_1 - t_0 = \tau$, then, because the system is linear, the general solution for $t > t_1$ is given by the superposition of the solutions (Equation 3.105) for the two step functions taken individually:
+\begin{align}
+x(t) ={}& \frac{a}{\omega_0^2}\left[1 - e^{-\beta(t-t_0)}\cos\omega_1(t-t_0) - \frac{\beta e^{-\beta(t-t_0)}}{\omega_1}\sin\omega_1(t-t_0)\right] \notag\\
+&-\frac{a}{\omega_0^2}\left[1 - e^{-\beta(t-t_0-\tau)}\cos\omega_1(t-t_0-\tau) - \frac{\beta e^{-\beta(t-t_0-\tau)}}{\omega_1}\sin\omega_1(t-t_0-\tau)\right] \notag\\
+={}& \frac{ae^{-\beta(t-t_0)}}{\omega_0^2}\biggl[e^{\beta\tau}\cos\omega_1(t-t_0-\tau) - \cos\omega_1(t-t_0) \notag\\
+&+ \frac{\beta e^{\beta\tau}}{\omega_1}\sin\omega_1(t-t_0-\tau) - \frac{\beta}{\omega_1}\sin\omega_1(t-t_0)\biggr],\qquad t > t_1
+\tag{3.108}
+\end{align}
+
+% Source PDF 149
+\origpage{133}%
+The \emph{total} response (i.e., Equations 3.105 and 3.108) to an impulse function of duration $\tau = 5 \times 2\pi/\omega_1$ applied at $t = t_0$ is shown in Figure~3-23 for $\beta = 0.2\omega_0$.
+
+If we allow the duration $\tau$ of the impulse function to approach zero, the response function will become vanishingly small. But if we allow $a \to \infty$ as $\tau \to 0$ so that the product $a\tau$ is constant, then the response will be finite. This particular limiting case is considerably important, because it approximates the application of a driving force that is a ``spike'' at $t = t_0$ (i.e., $\tau \ll 2\pi/\omega_1$).\fn{A ``spike'' of this type is usually termed a \textbf{delta function} and is written $\delta(t - t_0)$. The delta function has the property that $\delta(t) = 0$ for $t \neq 0$ and $\delta(0) = \infty$, but
+\[
+\int_{-\infty}^{+\infty} \delta(t - t_0)\,dt = 1
+\]
+This is therefore not a proper function in the mathematical sense, but it can be defined as the limit of a well-behaved and highly local function (such as a Gaussian function) as the width parameter approaches zero. See also Marion and Heald (Ma80, Section 1.11).} We want to expand Equation 3.108 by letting $\tau \to 0$, but with $b = a\tau = \text{constant}$. Let $A = t - t_0$ and $B = t$, then use Equations D.11 and D.12 (from Appendix D) to obtain
+\begin{align}
+x(t) = \frac{ae^{-\beta(t-t_0)}}{\omega_0^2}\biggl\{ & e^{\beta\tau}[\cos\omega_1(t-t_0)\cos\omega_1\tau + \sin\omega_1(t-t_0)\sin\omega_1\tau] \notag\\
+& -\cos\omega_1(t-t_0) + \frac{\beta e^{\beta\tau}}{\omega_1}[\sin\omega_1(t-t_0)\cos\omega_1\tau - \cos\omega_1(t-t_0)\sin\omega_1\tau] \notag\\
+& -\frac{\beta}{\omega_1}\sin\omega_1(t-t_0)\biggr\}, \qquad t > t_0 \tag{3.109}
+\end{align}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-23}
+  \figcaption{3-23}{Response function solution to the impulse force function.}
+\end{figure}
+
+% Source PDF 150
+\origpage{134}%
+Because $\tau$ is small, we can expand $e^{\beta\tau}$, $\cos\omega_1\tau$, and $\sin\omega_1\tau$ using Equations D.34, D.29, and D.28, keeping only the first two terms in each. After multiplying out all the terms containing $\tau$, we keep only the lowest-order term of $\tau$.
+\[
+x(t) = \frac{ae^{-\beta(t-t_0)}}{\omega_0^2}\sin\omega_1(t-t_0)\left[\omega_1\tau + \frac{\beta^2\tau}{\omega_1}\right], \qquad t > t_0
+\]
+Using Equation 3.99 for $\omega_0^2$ and $\tau = b/a$ gives us, finally,
+\begin{equation}
+x(t) = \frac{b}{\omega_1}e^{-\beta(t-t_0)}\sin\omega_1(t-t_0), \qquad t > t_0 \tag{3.110}
+\end{equation}
+
+This response function is shown in Figure~3-24 for the case $\beta = 0.2\omega_0$. Notice that, as $t$ becomes large, the oscillator returns to its original position of equilibrium.
+
+The fact that the response of a linear oscillator to an impulsive driving force can be represented in the simple manner of Equation 3.110 leads to a powerful technique for dealing with general forcing functions, which was developed by Green.\fn{George Green (1793--1841), a self-educated English mathematician.} Green's method is based on representing an arbitrary forcing function as a series of impulses, shown schematically in Figure~3-25. If the driven system is linear, the principle of superposition is valid, and we can express the inhomogeneous part of the differential equation as the sum of individual forcing functions $F_n(t)/m$, which in Green's method are impulse functions:
+\begin{equation}
+\ddot{x} + 2\beta\dot{x} + \omega_0^2 x = \sum_{n=-\infty}^{\infty}\frac{F_n(t)}{m} = \sum_{n=-\infty}^{\infty} I_n(t) \tag{3.111}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-24}
+  \figcaption{3-24}{Response function solution to a spike (or delta function) force function.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-25}
+  \figcaption{3-25}{An arbitrary force function can be represented as a series of impulses, a method known as Green's methods.}
+\end{figure}
+
+% Source PDF 151
+\origpage{135}%
+\noindent where
+\begin{equation}
+\begin{aligned}
+I_n(t) &= I(t_n, t_{n+1})\\
+&= \begin{cases} a_n(t_n), & t_n < t < t_{n+1}\\ 0, & \text{Otherwise} \end{cases}
+\end{aligned} \tag{3.112}
+\end{equation}
+The interval of time over which $I_n$ acts is $t_{n+1} - t_n = \tau$, and $\tau \ll 2\pi/\omega_1$. The solution for the $n$th impulse is, according to Equation 3.110,
+\begin{equation}
+x_n(t) = \frac{a_n(t_n)\tau}{\omega_1}e^{-\beta(t-t_n)}\sin\omega_1(t-t_n), \qquad t > t_n + \tau \tag{3.113}
+\end{equation}
+and the solution for all the impulses up to and including the $N$th impulse is
+\begin{equation}
+x(t) = \sum_{n=-\infty}^{N}\frac{a_n(t_n)\tau}{\omega_1}e^{-\beta(t-t_n)}\sin\omega_1(t-t_n), \qquad t_N < t < t_{N+1} \tag{3.114}
+\end{equation}
+If we allow the interval $\tau$ to approach zero and write $t_n$ as $t'$, then the sum becomes an integral:
+\begin{equation}
+x(t) = \int_{-\infty}^{t}\frac{a(t')}{\omega_1}e^{-\beta(t-t')}\sin\omega_1(t-t')\,dt' \tag{3.115}
+\end{equation}
+
+% Source PDF 152
+\origpage{136}%
+We define
+\begin{equation}
+G(t, t') \equiv \begin{cases} \dfrac{1}{m\omega_1}e^{-\beta(t-t')}\sin\omega_1(t-t'), & t \geq t'\\[1ex] 0, & t < t' \end{cases} \tag{3.116}
+\end{equation}
+Then, because
+\begin{equation}
+ma(t') = F(t') \tag{3.117}
+\end{equation}
+we have
+\begin{equation}
+\boxed{x(t) = \int_{-\infty}^{t} F(t')\,G(t, t')\,dt'} \tag{3.118}
+\end{equation}
+
+The function $G(t, t')$ is known as the \textbf{Green's function} for the linear oscillator equation (Equation 3.96). The solution expressed by Equation 3.118 is valid only for an oscillator initially at rest in its equilibrium position, because the solution we used for a single impulse (Equation 3.110) was obtained for just such an initial condition. For other initial conditions, the general solution may be obtained in an analogous manner.
+
+Green's method is generally useful for solving linear, inhomogeneous differential equations. The main advantage of the method lies in the fact that the Green's function $G(t, t')$, which is the solution of the equation for an infinitesimal element of the inhomogeneous part, \emph{already contains the initial conditions}---so the general solution, expressed by the integral of $F(t')\,G(t, t')$, automatically also contains the initial conditions.
+
+\begin{example}{3.7}
+Find $x(t)$ for an exponentially decaying forcing function beginning at $t = 0$ and having the following form for $t > 0$:
+\begin{equation}
+F(t) = F_0e^{-\gamma t}, \qquad t > 0 \tag{3.119}
+\end{equation}
+\solution The solution for $x(t)$ according to Green's method is
+\begin{equation}
+x(t) = \frac{F_0}{m\omega_1}\int_0^t e^{-\gamma t'}e^{-\beta(t-t')}\sin\omega_1(t-t')\,dt' \tag{3.120}
+\end{equation}
+Making a change of variable to $z = \omega_1(t - t')$, we find
+\begin{align}
+x(t) &= -\frac{F_0}{m\omega_1^2}\int_{\omega_1 t}^{0} e^{-\gamma t}e^{[(\gamma-\beta)/\omega_1]z}\sin z\,dz \notag\\
+&= \frac{F_0/m}{(\gamma-\beta)^2 + \omega_1^2}\left[e^{-\gamma t} - e^{-\beta t}\left(\cos\omega_1 t - \frac{\gamma-\beta}{\omega_1}\sin\omega_1 t\right)\right] \tag{3.121}
+\end{align}
+% Source PDF 153
+\origpage{137}%
+This response function is illustrated in Figure~3-26 for three different combinations of the damping parameters $\beta$ and $\gamma$. When $\gamma$ is large compared with $\beta$, and if both are small compared with $\omega_0$, then the response approaches that for a ``spike''; compare Figure~3-24 with the upper curve in Figure~3-26. When $\gamma$ is small compared with $\beta$, the response approaches the shape of the forcing function itself---that is, an initial increase followed by an exponential decay. The lower curve in Figure~3-26 shows a decaying amplitude on which is superimposed a residual oscillation. When $\beta$ and $\gamma$ are equal, Equation 3.121 becomes
+\begin{equation}
+x(t) = \frac{F_0}{m\omega_1^2}e^{-\beta t}(1 - \cos\omega_1 t), \qquad \beta = \gamma \tag{3.122}
+\end{equation}
+Thus, the response is oscillatory with a ``period'' equal to $2\pi/\omega_1$ but with an exponentially decaying amplitude, as shown in the middle curve of Figure~3-26.
+
+A response of the type given by Equation 3.121 could result, for example, if a quiescent but intrinsically oscillatory electronic circuit were suddenly driven by the decaying voltage on a capacitor.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-26}
+  \figcaption{3-26}{Response function for Example 3.7.}
+\end{figure}
+
+% Source PDF 154
+\origpage{138}%
+\problems
+
+\problem{3-1} A simple harmonic oscillator consists of a 100-g mass attached to a spring whose force constant is $10^4$~dyne/cm. The mass is displaced 3~cm and released from rest. Calculate \textbf{(a)} the natural frequency $\nu_0$ and the period $\tau_0$, \textbf{(b)} the total energy, and \textbf{(c)} the maximum speed.
+
+\problem{3-2} Allow the motion in the preceding problem to take place in a resisting medium. After oscillating for 10~s, the maximum amplitude decreases to half the initial value. Calculate \textbf{(a)} the damping parameter $\beta$, \textbf{(b)} the frequency $\nu_1$ (compare with the undamped frequency $\nu_0$), and \textbf{(c)} the decrement of the motion.
+
+\problem{3-3} The oscillator of Problem 3-1 is set into motion by giving it an initial velocity of 1~cm/s at its equilibrium position. Calculate \textbf{(a)} the maximum displacement and \textbf{(b)} the maximum potential energy.
+
+\problem{3-4} Consider a simple harmonic oscillator. Calculate the \emph{time} averages of the kinetic and potential energies over one cycle, and show that these quantities are equal. Why is this a reasonable result? Next calculate the \emph{space} averages of the kinetic and potential energies. Discuss the results.
+
+\problem{3-5} Obtain an expression for the fraction of a complete period that a simple harmonic oscillator spends within a small interval $\Delta x$ at a position $x$. Sketch curves of this function versus $x$ for several different amplitudes. Discuss the physical significance of the results. Comment on the areas under the various curves.
+
+\problem{3-6} Two masses $m_1 = 100$~g and $m_2 = 200$~g slide freely in a horizontal frictionless track and are connected by a spring whose force constant is $k = 0.5$~N/m. Find the frequency of oscillatory motion for this system.
+
+\problem{3-7} A body of uniform cross-sectional area $A = 1$~cm$^2$ and of mass density $\rho = 0.8$~g/cm$^3$ floats in a liquid of density $\rho_0 = 1$~g/cm$^3$ and at equilibrium displaces a volume $V = 0.8$~cm$^3$. Show that the period of small oscillations about the equilibrium position is given by
+\[
+\tau = 2\pi\sqrt{V/gA}
+\]
+where $g$ is the gravitational field strength. Determine the value of $\tau$.
+
+\problem{3-8} A pendulum is suspended from the cusp of a cycloid\fn{The reader unfamiliar with the properties of cycloids should consult a text on analytic geometry.} cut in a rigid support (Figure~3-A). The path described by the pendulum bob is cycloidal and is given by
+\[
+x = a(\phi - \sin\phi), \qquad y = a(\cos\phi - 1)
+\]
+where the length of the pendulum is $l = 4a$, and where $\phi$ is the angle of rotation of the circle generating the cycloid. Show that the oscillations are exactly isochronous with a frequency $\omega_0 = \sqrt{g/l}$, independent of the amplitude.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-A}
+  \figcaption{3-A}{Problem 3-8.}
+\end{figure}
+
+% Source PDF 155
+\origpage{139}%
+\problem{3-9} A particle of mass $m$ is at rest at the end of a spring (force constant $= k$) hanging from a fixed support. At $t = 0$, a constant downward force $F$ is applied to the mass and acts for a time $t_0$. Show that, after the force is removed, the displacement of the mass from its equilibrium position ($x = x_0$, where $x$ is down) is
+\[
+x - x_0 = \frac{F}{k}[\cos\omega_0(t - t_0) - \cos\omega_0 t]
+\]
+where $\omega_0^2 = k/m$.
+
+\problem{3-10} If the amplitude of a damped oscillator decreases to $1/e$ of its initial value after $n$ periods, show that the frequency of the oscillator must be approximately $[1 - (8\pi^2n^2)^{-1}]$ times the frequency of the corresponding undamped oscillator.
+
+\problem{3-11} Derive the expressions for the energy and energy-loss curves shown in Figure~3-8 for the damped oscillator. For a lightly damped oscillator, calculate the \emph{average rate} at which the damped oscillator loses energy (i.e., compute a time average over one cycle).
+
+\problem{3-12} A simple pendulum consists of a mass $m$ suspended from a fixed point by a weightless, extensionless rod of length $l$. Obtain the equation of motion and, in the approximation that $\sin\theta \cong \theta$, show that the natural frequency is $\omega_0 = \sqrt{g/l}$, where $g$ is the gravitational field strength. Discuss the motion in the event that the motion takes place in a viscous medium with retarding force $2m\sqrt{gl}\,\dot{\theta}$.
+
+\problem{3-13} Show that Equation 3.43 is indeed the solution for critical damping by assuming a solution of the form $x(t) = y(t)\exp(-\beta t)$ and determining the function $y(t)$.
+
+\problem{3-14} Express the displacement $x(t)$ and the velocity $\dot{x}(t)$ for the overdamped oscillator in terms of hyperbolic functions.
+
+\problem{3-15} Reproduce Figures~3-10b and c for the same values given in Example~3.2, but instead let $\beta = 0.1$~s$^{-1}$ and $\delta = \pi$~rad. How many times does the system cross the $x = 0$ line before the amplitude finally falls below $10^{-2}$ of its maximum value? Which plot, b or c, is more useful for determining this number? Explain.
+
+\problem{3-16} Discuss the motion of a particle described by Equation 3.34 in the event that $b < 0$ (i.e., the damping resistance is \emph{negative}).
+
+% Source PDF 156
+\origpage{140}%
+\problem{3-17} For a damped, driven oscillator, show that the average kinetic energy is the same at a frequency of a given number of octaves\fn{An octave is a frequency interval in which the highest frequency is just twice the lowest frequency.} above the kinetic energy resonance as at a frequency of the same number of octaves below resonance.
+
+\problem{3-18} Show that, if a driven oscillator is only lightly damped and driven near resonance, the $Q$ of the system is approximately
+\[
+Q \cong 2\pi \times \left(\frac{\text{Total energy}}{\text{Energy loss during one period}}\right)
+\]
+
+\problem{3-19} For a lightly damped oscillator, show that $Q \cong \omega_0/\Delta\omega$ (Equation 3.65).
+
+\problem{3-20} Plot a \emph{velocity} resonance curve for a driven, damped oscillator with $Q = 6$, and show that the full width of the curve between the points corresponding to $\dot{x}_{\max}/\sqrt{2}$ is approximately equal to $\omega_0/6$.
+
+\problem{3-21} Use a computer to produce a phase space diagram similar to Figure~3-11 for the case of critical damping. Show analytically that the equation of the line that the phase paths approach asymptotically is $\dot{x} = -\beta x$. Show the phase paths for at least three initial positions above and below the line.
+
+\problem{3-22} Let the initial position and speed of an overdamped, nondriven oscillator be $x_0$ and $v_0$, respectively.
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=4.6em,labelsep=0.4em,labelwidth=1.6em,align=left,nosep]
+\item Show that the values of the amplitudes $A_1$ and $A_2$ in Equation 3.44 have the values $A_1 = \dfrac{\beta_2x_0 + v_0}{\beta_2 - \beta_1}$ and $A_2 = -\dfrac{\beta_1x_0 + v_0}{\beta_2 - \beta_1}$ where $\beta_1 = \beta - \omega_2$ and $\beta_2 = \beta + \omega_2$.
+\item Show that when $A_1 = 0$, the phase paths of Figure~3-11 must be along the dashed curve given by $\dot{x} = -\beta_2x$, otherwise the asymptotic paths are along the other dashed curve given by $\dot{x} = -\beta_1x$. \emph{Hint}: Note that $\beta_2 > \beta_1$ and find the asymptotic paths when $t \to \infty$.
+\end{enumerate}
+
+\problem{3-23} To better understand underdamped motion, use a computer to plot $x(t)$ of Equation 3.40 (with $A = 1$~m) and its two components [$e^{-\beta t}$ and $\cos(\omega_1t - \delta)$] and comparisons (with $\beta = 0$) on the same plot as in Figure~3-6. Let $\omega_0 = 1$~rad/s and make separate plots for $\beta^2/\omega_0^2 = 0.1$, 0.5, and 0.9 and for $\delta$ (in radians) $= 0$, $\pi/2$, and $\pi$. Have only one value of $\delta$ and $\beta$ on each plot (i.e., nine plots). Discuss the results.
+
+\problem{3-24} For $\beta = 0.2$~s$^{-1}$, produce computer plots like those shown in Figure~3-15 for a sinusoidal driven, damped oscillator where $x_p(t)$, $x_c(t)$, and the sum $x(t)$ are shown. Let $k = 1$~kg/s$^2$ and $m = 1$~kg. Do this for values of $\omega/\omega_1$ of 1/9, 1/3, 1.1, 3, and 6. For the $x_c(t)$ solution (Equation 3.40), let the phase angle $\delta = 0$ and the amplitude $A = -1$~m. For the $x_p(t)$ solution (Equation 3.60), let $A = 1$~m/s$^2$ but calculate $\delta$. What do you observe about the relative amplitudes of the two solutions as $\omega$ increases? Why does this occur? For $\omega/\omega_1 = 6$, let $A = 20$~m/s$^2$ for $x_p(t)$ and produce the plot again.
+
+\problem{3-25} For values of $\beta = 1$~s$^{-1}$, $k = 1$~kg/s$^2$, and $m = 1$~kg, produce computer plots like those shown in Figure~3-15 for a sinusoidal driven, damped oscillator where $x_p(t)$, $x_c(t)$,
+% Source PDF 157
+\origpage{141}%
+and the sum $x(t)$ are shown. Do this for values of $\omega/\omega_0$ of 1/9, 1/3, 1.1, 3, and 6. For the critically damped $x_c(t)$ solution of Equation 3.43, let $A = -1$~m and $B = 1$~m/s. For the $x_p(t)$ solution of Equation 3.60, let $A = 1$~m/s$^2$ and calculate $\delta$. What do you observe about the relative amplitudes of the two solutions as $\omega$ increases? Why does this occur? For $\omega/\omega_0 = 6$, let $A = 20$~m/s$^2$ for $x_p(t)$ and produce the plot again.
+
+\problem{3-26} Figure~3-B illustrates a mass $m_1$ driven by a sinusoidal force whose frequency is $\omega$. The mass $m_1$ is attached to a rigid support by a spring of force constant $k$ and slides on a second mass $m_2$. The frictional force between $m_1$ and $m_2$ is represented by the damping parameter $b_1$, and the frictional force between $m_2$ and the support is represented by $b_2$. Construct the electrical analog of this system and calculate the impedance.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-B}
+  \figcaption{3-B}{Problem 3-26.}
+\end{figure}
+
+\problem{3-27} Show that the Fourier series of Equation 3.89 can be expressed as
+\[
+F(t) = \frac{1}{2}a_0 + \sum_{n=1}^{\infty} c_n\cos(n\omega t - \phi_n)
+\]
+Relate the coefficients $c_n$ to the $a_n$ and $b_n$ of Equation 3.90.
+
+\problem{3-28} Obtain the Fourier expansion of the function
+\[
+F(t) = \begin{cases} -1, & -\pi/\omega < t < 0\\ +1, & 0 < t < \pi/\omega \end{cases}
+\]
+in the interval $-\pi/\omega < t < \pi/\omega$. Take $\omega = 1$~rad/s. In the periodical interval, calculate and plot the sums of the first two terms, the first three terms, and the first four terms to demonstrate the convergence of the series.
+
+\problem{3-29} Obtain the Fourier series representing the function
+\[
+F(t) = \begin{cases} 0, & -2\pi/\omega < t < 0\\ \sin\omega t, & 0 < t < 2\pi/\omega \end{cases}
+\]
+
+\problem{3-30} Obtain the Fourier representation of the output of a full-wave rectifier. Plot the first three terms of the expansion and compare with the exact function.
+
+\problem{3-31} A damped linear oscillator, originally at rest in its equilibrium position, is subjected to a forcing function given by
+\[
+\frac{F(t)}{m} = \begin{cases} 0, & t < 0\\ a \times (t/\tau), & 0 < t < \tau\\ a, & t > \tau \end{cases}
+\]
+Find the response function. Allow $\tau \to 0$ and show that the solution becomes that for a step function.
+
+% Source PDF 158
+\origpage{142}%
+\problem{3-32} Obtain the response of a linear oscillator to a step function and to an impulse function (in the limit $\tau \to 0$) for overdamping. Sketch the response functions.
+
+\problem{3-33} Calculate the maximum values of the amplitudes of the response functions shown in Figures~3-22 and 3-24. Obtain numerical values for $\beta = 0.2\omega_0$ when $a = 2$~m/s$^2$, $\omega_0 = 1$~rad/s, and $t_0 = 0$.
+
+\problem{3-34} Consider an undamped linear oscillator with a natural frequency $\omega_0 = 0.5$~rad/s and the step function $a = 1$~m/s$^2$. Calculate and sketch the response function for an impulse forcing function acting for a time $\tau = 2\pi/\omega_0$. Give a physical interpretation of the results.
+
+\problem{3-35} Obtain the response of a linear oscillator to the forcing function
+\[
+\frac{F(t)}{m} = \begin{cases} 0, & t < 0\\ a\sin\omega t, & 0 < t < \pi/\omega\\ 0, & t > \pi/\omega \end{cases}
+\]
+
+\problem{3-36} Derive an expression for the displacement of a linear oscillator analogous to Equation 3.110 but for the initial conditions $x(t_0) = x_0$ and $\dot{x}(t_0) = \dot{x}_0$.
+
+\problem{3-37} Derive the Green's method solution for the response caused by an arbitrary forcing function. Consider the function to consist of a series of step functions---that is, start from Equation 3.105 rather than from Equation 3.110.
+
+\problem{3-38} Use Green's method to obtain the response of a damped oscillator to a forcing function of the form
+\[
+F(t) = \begin{cases} 0 & t < 0\\ F_0e^{-\gamma t}\sin\omega t & t > 0 \end{cases}
+\]
+
+\problem{3-39} Consider the periodic function
+\[
+F(t) = \begin{cases} \sin\omega t, & 0 < t < \pi/\omega\\ 0, & \pi/\omega < t < 2\pi/\omega \end{cases}
+\]
+which represents the positive portions of a sine function. (Such a function represents, for example, the output of a half-wave rectifying circuit.) Find the Fourier representation and plot the sum of the first four terms.
+
+\problem{3-40} An automobile with a mass of 1000~kg, including passengers, settles 1.0~cm closer to the road for every additional 100~kg of passengers. It is driven with a constant horizontal component of speed 20~km/h over a washboard road with sinusoidal bumps. The amplitude and wavelength of the sine curve are 5.0~cm and 20~cm, respectively. The distance between the front and back wheels is 2.4~m. Find the amplitude of oscillation of the automobile, assuming it moves vertically as an undamped driven harmonic oscillator. Neglect the mass of the wheels and springs and assume that the wheels are always in contact with the road.
+
+\problem{3-41} \textbf{(a)} Use the general solutions $x(t)$ to the differential equation $d^2x/dt^2 + 2\beta\,dx/dt + \omega_0^2x = 0$ for underdamped, critically damped, and overdamped motion and choose the constants of integration to satisfy the initial conditions $x = x_0$ and $v = v_0 = 0$ at $t = 0$. \textbf{(b)} Use a computer to plot the results for $x(t)/x_0$ as a function of $\omega_0t$ in the
+% Source PDF 159
+\origpage{143}%
+three cases $\beta = (1/2)\omega_0$, $\beta = \omega_0$, and $\beta = 2\omega_0$. Show all three curves on a single plot.
+
+\problem{3-42} An undamped driven harmonic oscillator satisfies the equation of motion $m(d^2x/dt^2 + \omega_0^2x) = F(t)$. The driving force $F(t) = F_0\sin(\omega t)$ is switched on at $t = 0$. \textbf{(a)} Find $x(t)$ for $t > 0$ for the initial conditions $x = 0$ and $v = 0$ at $t = 0$. \textbf{(b)} Find $x(t)$ for $\omega = \omega_0$ by taking the limit $\omega \to \omega_0$ in your result for part \textbf{(a)}. Sketch your result for $x(t)$. \emph{Hint}: In part \textbf{(a)} look for a particular solution of the differential equation of the form $x = A\sin(\omega t)$ and determine $A$. Add the solution of the homogeneous equation to this to obtain the general solution of the inhomogeneous equation.
+
+\problem{3-43} A point mass $m$ slides without friction on a horizontal table at one end of a massless spring of natural length $a$ and spring constant $k$ as shown in Figure~3-C. The spring is attached to the table so it can rotate freely without friction. The net force on the mass is the central force $F(r) = -k(r - a)$. \textbf{(a)} Find and sketch both the potential energy $U(r)$ and the effective potential $U_{\text{eff}}(r)$. \textbf{(b)} What angular velocity $\omega_0$ is required for a circular orbit with radius $r_0$? \textbf{(c)} Derive the frequency of small oscillations $\omega$ about the circular orbit with radius $r_0$. Express your answers for \textbf{(b)} and \textbf{(c)} in terms of $k$, $m$, $r_0$, and $a$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig3-C}
+  \figcaption{3-C}{Problem 3-43.}
+\end{figure}
+
+\problem{3-44} Consider a damped harmonic oscillator. After four cycles the amplitude of the oscillator has dropped to $1/e$ of its initial value. Find the ratio of the frequency of the damped oscillator to its natural frequency.
+
+\problem{3-45} A grandfather clock has a pendulum length of 0.7~m and mass bob of 0.4~kg. A mass of 2~kg falls 0.8~m in seven days to keep the amplitude (from equilibrium) of the pendulum oscillation steady at 0.03~rad. What is the $Q$ of the system?
+

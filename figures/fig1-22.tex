@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=0.9]
+  % path from B to C
+  \draw[thin] plot[smooth,tension=0.6] coordinates
+    {(0.17,0.08) (1.1,0.6) (1.83,1.5) (2.42,2.5) (3.17,2.92) (4.33,3.17) (5.33,3.67) (5.75,4.33) (5.83,5.67)};
+  \node[below left=-2pt] at (0.17,0.08) {$B$};
+  \node[above] at (5.83,5.67) {$C$};
+  % point P
+  \coordinate (P) at (1.83,1.5);
+  \draw[vector] (P) -- (1.62,2.78) node[left] {$\vect{A}$};
+  \draw[vector] (P) -- (2.2,2.14) node[right] {$d\vect{s}$};
+  \node[below right=-2pt] at (P) {$P$};
+  % point Q
+  \coordinate (Q) at (5.33,3.67);
+  \draw[vector] (Q) -- (3.92,4.18) node[left] {$\vect{A}$};
+  \draw[vector] (Q) -- (5.92,4.52) node[right] {$d\vect{s}$};
+  \node[below right=-1pt] at (Q) {$Q$};
+\end{tikzpicture}

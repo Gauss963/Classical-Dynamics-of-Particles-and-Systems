@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Latex,scale=0.85]
+  % rim
+  \draw (0,0) circle (1.4);
+  % axes
+  \draw[->] (0,-0.45) -- (0,2.4) node[above] {$y$};
+  \draw[->] (-0.3,0) -- (4.5,0) node[right] {$x$};
+  % rotation omega
+  \draw[->] (125:1.75) arc[start angle=125,end angle=150,radius=1.75];
+  \node at (127:2.15) {$\omega$};
+  % point of support on the rim
+  \coordinate (S) at (57.8:1.41);
+  \draw[dashed] (0,0) -- (S);
+  \fill (S) circle (2.2pt);
+  \node at (0.35,0.72) {$a$};
+  \draw[->] (0.45,0) arc[start angle=0,end angle=57.8,radius=0.45];
+  \node at (0.72,0.2) {$\omega t$};
+  % vertical dashed line
+  \draw[dashed] (1.9,1.65) -- (1.9,-4.9);
+  % pendulum
+  \coordinate (M) at ($(S)+(-68.7:6.12)$);
+  \draw (S) -- (M);
+  \fill (M) circle (5pt) node[right=4pt] {$m$};
+  \node at (2.55,-2.75) {$b$};
+  % angle theta
+  \draw[->] (1.9,-2.72) arc[start angle=-90,end angle=-68.7,radius=0.96];
+  \node at (2.02,-3.1) {$\theta$};
+\end{tikzpicture}

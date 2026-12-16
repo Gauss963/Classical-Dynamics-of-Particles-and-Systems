@@ -1,0 +1,45 @@
+\begin{tikzpicture}[scale=1.15,>={Latex[length=1.8mm]}]
+  % one panel: \incline{x-shift}{with labels: 1 = (a), 0 = (b)}
+  \def\L{5.15}\def\H{2.973}
+  \foreach \panel/\xs in {a/0,b/6.0}{
+  \begin{scope}[xshift=\xs cm]
+    \coordinate (T) at (0,\H);
+    \coordinate (u) at (0.866,-0.5);   % down the plane
+    \coordinate (n) at (0.5,0.866);    % normal to the plane
+    \draw[thin] (0,0) -- (\L,0) -- (T) -- cycle;
+    % block
+    \coordinate (P1) at ($(T)+1.732*(u)$);
+    \coordinate (P2) at ($(P1)+1.12*(u)$);
+    \draw[thin] (P1) -- ($(P1)+0.8*(n)$) -- ($(P2)+0.8*(n)$) -- (P2);
+    \coordinate (G) at ($(T)+2.292*(u)+0.4*(n)$);
+    % forces
+    \coordinate (Fg) at ($(G)+(0,-1.53)$);
+    \coordinate (Q) at ($(G)-1.325*(n)$);
+    \draw[dashed,thin,-{Latex[length=1.5mm]}] (G) -- (Q);
+    \draw[dashed,thin,-{Latex[length=1.5mm]}] (Q) -- (Fg);
+    \draw[line width=1.2pt,-{Latex[length=2.2mm]}] (G) -- ($(G)+0.93*(n)$) node[above left=-2pt]{$\vect{N}$};
+    \draw[line width=1.2pt,-{Latex[length=2.2mm]}] (G) -- (Fg);
+    \fill (G) circle (1.2pt);
+    \node[right] at ($(G)+(0,-1.0)$) {$\vect{F}_g$};
+    % angle of the plane
+    \draw[thin,-{Latex[length=1.3mm]}] (\L-0.75,0) arc[start angle=180,end angle=150,radius=0.75];
+    \node[left] at (\L-0.75,0.2) {$\theta$};
+    \node at (\L/2,-0.55) {(\panel)};
+  \end{scope}}
+  % panel (a): axes and components
+  \begin{scope}
+    \coordinate (T) at (0,\H);
+    \coordinate (u) at (0.866,-0.5);
+    \coordinate (n) at (0.5,0.866);
+    \coordinate (G) at ($(T)+2.292*(u)+0.4*(n)$);
+    \draw[thin,-{Latex[length=1.6mm]}] (T) -- ($(T)+0.97*(n)$) node[left]{$y$};
+    \draw[thin,-{Latex[length=1.6mm]}] ($(T)+0.4*(n)$) -- (G)
+      node[pos=0.45,fill=white,inner sep=1pt]{$x$};
+    \node[left] at (1.55,1.55) {$F_g\cos\theta$};
+    \draw[thin,-{Latex[length=1.2mm]}] (1.5,1.55) -- ($(G)-0.68*(n)$);
+    \node at (1.98,1.39) {$\theta$};
+    \node[left] at (2.15,0.52) {$F_g\sin\theta$};
+  \end{scope}
+  % panel (b): friction
+  \draw[line width=1.2pt,-{Latex[length=2.2mm]}] (7.46,2.30) -- (7.10,2.50) node[above right=1pt and 2pt]{$f$};
+\end{tikzpicture}

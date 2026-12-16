@@ -1,0 +1,40 @@
+\begin{tikzpicture}[>=Latex,scale=1.25,
+    declare function={ux=-0.55; uy=-0.8; aa=0.6; bb=0.45; pitch=1.15;
+      px(\t,\p)=\t+aa*cos(\p)*ux; py(\p)=bb*sin(\p)+aa*cos(\p)*uy;}]
+  \pgfmathsetmacro{\ymax}{sqrt((aa*uy)^2+bb^2)}
+  \pgfmathsetmacro{\pt}{atan2(bb,aa*uy)} % parameter of the top silhouette point
+  \def\L{-0.25}\def\Rr{4.45}
+  % axes
+  \draw (0,0) -- (0,2.1) node[above] {$p_z$};
+  \draw[dashed] (0,0) -- (0.72,1.05);
+  \draw[dashed] (0,0) -- ({aa*ux+\L},{aa*uy});
+  \draw ({aa*ux+\L},{aa*uy}) -- ({2.2*ux},{2.2*uy});
+  \draw[dashed] (0,0) -- (\Rr,0);
+  \draw (\Rr+0.6,0) -- (\Rr+1.3,0) node[right] {$\theta$};
+  % tube: silhouette lines
+  \draw ({\L+aa*ux*cos(\pt)},\ymax) -- ({\Rr+0.85+aa*ux*cos(\pt)},\ymax);
+  \draw ({\L-aa*ux*cos(\pt)},-\ymax) -- ({\Rr+0.85-aa*ux*cos(\pt)},-\ymax);
+  % left end ellipse: front half solid, back half dashed
+  \draw[domain=\pt:{\pt-180},samples=60,variable=\p] plot ({px(\L,\p)},{py(\p)});
+  \draw[dashed,domain=\pt:{\pt+180},samples=60,variable=\p] plot ({px(\L,\p)},{py(\p)});
+  % right end ellipse
+  \draw[domain=0:360,samples=90,variable=\p] plot ({px(\Rr+0.85,\p)},{py(\p)});
+  % uniform elliptic spiral: theta increases as phase angle p decreases;
+  % front (visible) halves solid, back halves dashed
+  \foreach \k in {0,1,2,3}{
+    \pgfmathsetmacro{\pa}{\pt-360*\k}
+    \pgfmathsetmacro{\pb}{\pt-180-360*\k}
+    \pgfmathsetmacro{\pc}{\pt-360-360*\k}
+    \draw[very thick,domain=\pa:\pb,samples=40,variable=\p,
+      postaction={decorate},decoration={markings,mark=at position 0.75 with {\arrow{Latex}}}]
+      plot ({px(pitch*(\pt-\p)/360,\p)},{py(\p)});
+    \ifnum\k<3
+    \draw[thick,dash pattern=on 3pt off 2pt,domain=\pb:\pc,samples=40,variable=\p,
+      postaction={decorate},decoration={markings,mark=at position 0.4 with {\arrow{Latex}}}]
+      plot ({px(pitch*(\pt-\p)/360,\p)},{py(\p)});
+    \fi
+  }
+  % label
+  \node[anchor=west,font=\small] (S) at (2.3,1.25) {Surface $H = \text{const.}$};
+  \draw[->] (S.west) to[bend right=25] (1.75,{\ymax+0.03});
+\end{tikzpicture}

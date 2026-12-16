@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  % axes
+  \draw (-0.6,0) -- (3.4,0) node[below left=2pt and 0pt] {$x$};
+  \draw (0,-1.8) -- (0,1.8) node[left] {$y$};
+  \node[left] at (0,-0.12) {O};
+  % bonds (dashed) at +-52 degrees, length a
+  \draw[dashed] (0,0) -- (52:1.95);
+  \draw[dashed] (0,0) -- (-52:1.95);
+  \fill (52:1.95) circle (1.6pt) node[right] {$H$};
+  \fill (-52:1.95) circle (1.6pt) node[right] {$H$};
+  \node at ($(52:1.25)+(-0.22,0.1)$) {$a$};
+  \node at ($(-52:1.3)+(-0.22,-0.05)$) {$a$};
+  % angle arcs 52 degrees
+  \draw[->] (0.72,0) arc[start angle=0,end angle=52,radius=0.72];
+  \draw[->] (0.5,0) arc[start angle=0,end angle=-52,radius=0.5];
+  \node at (0.95,0.38) {$52^\circ$};
+  \node at (0.78,-0.3) {$52^\circ$};
+\end{tikzpicture}

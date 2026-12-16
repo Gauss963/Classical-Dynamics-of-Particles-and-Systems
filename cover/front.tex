@@ -1,0 +1,114 @@
+% Thornton & Marion, "Classical Dynamics of Particles and Systems" (5th ed.)
+% -- front cover, pure TikZ, A4.
+% Coordinates are given in pixels of a 1094 x 1400 reference scan (origin top
+% left, y downwards) and mapped onto the A4 page (210 x 297 mm).
+% Compile with:  tectonic front.tex
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{fontspec}
+\defaultfontfeatures{Extension=.otf}
+\setmainfont{texgyrepagella}[UprightFont=*-regular, BoldFont=*-bold]
+\newfontfamily\pgfont{texgyrepagella}[UprightFont=*-regular, FakeBold=0.6]
+
+\definecolor{cBandTop}{RGB}{122,130,117}
+\definecolor{cBandBot}{RGB}{110,118,105}
+\definecolor{cBg}{RGB}{73,85,86}
+\definecolor{cBgLight}{RGB}{80,92,93}
+\definecolor{cOrbit}{RGB}{104,116,117}
+\definecolor{cAuthor}{RGB}{206,212,200}
+\definecolor{cTitle}{RGB}{200,208,208}
+\definecolor{cSub}{RGB}{182,193,193}
+\definecolor{cEd}{RGB}{172,183,183}
+\definecolor{cRule}{RGB}{40,48,38}
+\definecolor{cPlanet}{RGB}{112,121,120}
+\definecolor{cPlanetRim}{RGB}{52,61,61}
+
+% one reference pixel (average of 210mm/1094 across and 297mm/1400 down)
+\def\px{0.2021mm}
+% \spread{width}{initial}{text}: <initial> (typeset as given) followed by the
+% letters of <text>, all spread evenly over <width>; a space counts as a
+% wider gap than the one between letters.
+\ExplSyntaxOn
+\bool_new:N \l__cd_first_bool
+\NewDocumentCommand\spread{mmm}{
+  \hbox_to_wd:nn {#1} {
+    \tl_if_empty:nTF {#2}
+      { \bool_set_true:N \l__cd_first_bool }
+      { #2 \bool_set_false:N \l__cd_first_bool }
+    \str_map_inline:nn {#3} {
+      \str_if_eq:nnTF {##1} {~}
+        { \skip_horizontal:n { 0pt plus 1.4fil } }
+        { \bool_if:NF \l__cd_first_bool { \skip_horizontal:n { 0pt plus 1fil } }
+          \bool_set_false:N \l__cd_first_bool ##1 }
+    }
+  }
+}
+\ExplSyntaxOff
+% \slot{left x}{right x}{baseline y}{size in px}{colour}{text}
+% (size is the font size in vertical reference pixels)
+\newcommand\slot[6]{%
+  \pgfmathsetlengthmacro\slotwd{(#2-#1)*0.191956mm}% 210mm/1094
+  \pgfmathsetlengthmacro\fs{#4*0.6013bp}%
+  \node[anchor=base west,inner sep=0pt,text=#5] at (#1,#3)
+    {\fontsize{\fs}{\fs}\pgfont\spread{\slotwd}{}{#6}};}
+% \capslot{left x}{right x}{baseline y}{initial size}{size}{colour}{initial}{rest}
+\newcommand\capslot[8]{%
+  \pgfmathsetlengthmacro\slotwd{(#2-#1)*0.191956mm}%
+  \pgfmathsetlengthmacro\fs{#5*0.6013bp}%
+  \pgfmathsetlengthmacro\fsi{#4*0.6013bp}%
+  \node[anchor=base west,inner sep=0pt,text=#6] at (#1,#3)
+    {\fontsize{\fs}{\fs}\pgfont
+     \spread{\slotwd}{{\fontsize{\fsi}{\fsi}\selectfont#7}}{#8}};}
+
+% \orbit{centre x}{centre y}{semi-major}{semi-minor}{tilt in degrees}
+\newcommand\orbit[5]{%
+  \draw[cOrbit, line width=2.4*\px] plot[smooth cycle, samples=120,
+      domain=0:357, variable=\t]
+    ({#1 + #3*cos(\t)*cos(#5) - #4*sin(\t)*sin(#5)},
+     {#2 + #3*cos(\t)*sin(#5) + #4*sin(\t)*cos(#5)});}
+
+% \planet{x}{y}{radius in px}: a soft, dimly lit ball with a dark rim
+\newcommand\planet[3]{%
+  \fill[cPlanetRim, opacity=0.25] (#1,#2) circle[radius=1.4*#3*\px];
+  \fill[cPlanetRim, opacity=0.45] (#1,#2) circle[radius=1.15*#3*\px];
+  \shade[inner color=cPlanet, outer color=cPlanetRim!80!cBg]
+    (#1,#2) circle[radius=#3*\px];}
+
+\begin{document}
+\begin{tikzpicture}[x=210mm/1094, y=-297mm/1400]
+  \useasboundingbox (0,0) rectangle (1094,1400);
+
+  % ---- background ----
+  \shade[top color=cBandTop, bottom color=cBandBot] (0,0) rectangle (1094,342);
+  \shade[top color=cBg, bottom color=cBg, middle color=cBgLight]
+    (0,342) rectangle (1094,1400);
+  \fill[black, opacity=0.12] (0,342) rectangle (1094,345);
+
+  % ---- orbits and planets ----
+  \begin{scope}
+    \clip (0,345) rectangle (1094,1400);
+    \orbit{512}{830}{180}{78}{-12}
+    \orbit{512}{830}{280}{125}{-12}
+    \orbit{512}{830}{420}{180}{-12}
+    \orbit{560}{855}{640}{240}{-16}
+    \orbit{610}{880}{900}{320}{-17}
+    \orbit{620}{860}{1150}{420}{-17}
+    \planet{565}{718}{10}
+    \planet{305}{792}{12}
+    \planet{120}{968}{17}
+    \planet{285}{1155}{21}
+    \planet{735}{1197}{24}
+  \end{scope}
+
+  % ---- authors ----
+  \slot{115}{536}{187}{40.5}{cAuthor}{THORNTON}
+  \fill[cRule] (598.5,148) rectangle (602,210);
+  \slot{665}{956}{187}{40.5}{cAuthor}{MARION}
+
+  % ---- title ----
+  \capslot{314}{869}{482}{82}{63}{cTitle}{C}{LASSICAL}
+  \capslot{455}{985}{577}{70}{54}{cTitle}{D}{YNAMICS}
+  \slot{110}{953}{653}{32}{cSub}{OF PARTICLES AND SYSTEMS}
+
+  \slot{382}{790}{1355}{29}{cEd}{FIFTH EDITION}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,25 @@
+\begin{tikzpicture}[>=Latex,scale=0.95]
+  % axes
+  \draw (0,0) -- (0,5.35) node[above] {$y$};
+  \draw (0,0) -- (9.8,0) node[right] {$x$};
+  % endpoints and dashed verticals
+  \draw[dashed] (2.25,0) -- (2.25,1.2);
+  \draw[dashed] (7.93,0) -- (7.93,4.23);
+  \node[below] at (2.25,0) {$x_1$};
+  \node[below] at (7.93,0) {$x_2$};
+  % extremum path, continued outside the interval
+  \draw[thick] plot[smooth,tension=0.6] coordinates {(0.53,0.73) (1.43,0.9) (2.25,1.2) (3.23,1.85) (4.2,2.5) (5.18,3.03) (6.73,3.77) (7.93,4.23) (8.53,4.55) (9.18,5.0)};
+  % upper varied path
+  \draw[thick] plot[smooth,tension=0.6] coordinates {(2.25,1.2) (2.98,1.87) (3.93,2.75) (5.13,3.6) (6.23,3.95) (7.93,4.23)};
+  % lower varied path
+  \draw[thick] plot[smooth,tension=0.6] coordinates {(2.25,1.2) (3.73,1.72) (4.93,2.45) (5.93,3.1) (7.23,3.6) (7.93,4.23)};
+  \fill (2.25,1.2) circle (1.8pt);
+  \fill (7.93,4.23) circle (1.8pt);
+  % labels
+  \node[left] at (2.9,3.25) {$y(x) + \alpha\eta(x)$};
+  \draw[->] (2.9,3.22) -- (3.9,2.75);
+  \node[align=center,font=\small] at (1.6,2.15) {Varied\\path};
+  \draw[->] (2.15,2.12) -- (2.96,1.86);
+  \node[right] at (5.4,1.55) {Extremum path, $y(x)$};
+  \draw[->] (5.65,1.75) -- (5.2,3.0);
+\end{tikzpicture}

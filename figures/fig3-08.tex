@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=0.52cm,y=2.4cm,>=Latex]
+  % x = e^{-b t}(cos wt + (b/w) sin wt), xdot = -(1/w) e^{-b t} sin wt  (omega_0 = 1)
+  \def\b{0.1}
+  \def\w{0.99499}
+  % --- upper panel: total energy E = (xdot^2 + x^2)/2 ---
+  \begin{scope}[yshift=1.3cm]
+    \draw[thin] (0,1.15) -- (0,0) -- (12.8,0);
+    \draw[thin] (12.8,0) -- (12.8,0.04);
+    \foreach \t in {3,6,9,12} \draw (\t,0) -- (\t,0.05);
+    \node[left] at (0,0) {$0$};
+    \node[left] at (0,0.55) {$E$};
+    \node at (11.6,-0.13) {$t\!\rightarrow$};
+    \draw[thick] plot[domain=0:12.6,samples=200]
+      (\x,{0.5*(exp(-2*\b*\x)*(cos(\w*\x r)+(\b/\w)*sin(\w*\x r))^2 + exp(-2*\b*\x)*(sin(\w*\x r)/\w)^2)*1.9});
+  \end{scope}
+  % --- lower panel: rate of energy loss dE/dt = -2 b xdot^2 ---
+  \begin{scope}[yshift=-0.3cm]
+    \draw[thin] (0,-0.8) -- (0,0) -- (12.8,0);
+    \draw[thin] (12.8,0) -- (12.8,-0.04);
+    \foreach \t in {3,6,9,12} \draw (\t,0) -- (\t,-0.05);
+    \node[left] at (0,0) {$0$};
+    \node[left] at (0,-0.4) {$\dfrac{dE}{dt}$};
+    \draw[thick] plot[domain=0:12.6,samples=240]
+      (\x,{-0.72*exp(-2*\b*\x)*(sin(\w*\x r))^2/(\w*\w)});
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,2001 @@
+% Thornton & Marion, Classical Dynamics of Particles and Systems, 5th ed.
+% Chapter 9 (book pages 328--386, source PDF 344--402)
+% Source PDF 344
+\chapter{Dynamics of a System of Particles}
+\origpage{328}%
+
+\section{Introduction}
+
+Thus far, we have treated our dynamical problems primarily in terms of single particles. Even though we have considered extended objects such as projectiles and planets, we have been able to treat them as single particles. Generally, we have not had to deal with the internal interactions between the many particles that make up the extended body.
+
+Later, when we treat the dynamics of rigid bodies, we must describe rotational as well as translational motion. We need to prepare the techniques that will allow us to do this.
+
+We first extend our discussion to describe the system of $n$ particles. These particles may form a loose aggregate---such as a pile of rocks or a volume of gas molecules---or form a rigid body in which the constituent particles are restrained from moving relative to one another. We devote the latter part of the chapter to a study of the interaction of two particles ($n = 2$). For the three-body problem ($n = 3$), the solutions become formidable. Perturbation techniques often are used, although great progress has been made through the use of numerical methods with high-speed computers. Finally, we shall examine rocket motion.
+
+Newton's Third Law plays a prominent role in the dynamics of a system of particles because of the internal forces between the particles in the system. We need to make two assumptions concerning the internal forces:
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item The forces exerted by two particles $\alpha$ and $\beta$ on each other are equal in magnitude and opposite in direction. Let $\vect{f}_{\alpha\beta}$ represent the force on the $\alpha$th
+% Source PDF 345
+\origpage{329}%
+particle due to the $\beta$th particle. The so-called ``weak'' form of Newton's Third Law is
+\begin{equation}
+\vect{f}_{\alpha\beta} = -\vect{f}_{\beta\alpha}
+\tag{9.1}
+\end{equation}
+\item The forces exerted by two particles $\alpha$ and $\beta$ on each other, in addition to being equal and opposite, must lie on the straight line joining the two particles. This more restrictive form of Newton's Third Law, often called the ``strong'' form, is displayed in Figure~9-1.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-01}
+  \figcaption{9-1}{Example of the strong form of Newton's Third Law, where the equal and opposite forces between two particles must lie along a straight line joining the two particles. The force is attractive, as in the molecular attraction in a solid.}
+\end{figure}
+
+We must be careful to remember when each form of Newton's Third Law applies. We recall from Section~2.2 that the Third Law is not always valid for moving charged particles; electromagnetic forces are \emph{velocity dependent.} For example, magnetic forces, those forces exerted on a moving charge $q$ in a magnetic field $\vect{B}$ ($\vect{F} = q\vect{v}\times\vect{B}$), obey the weak form, but not the strong form, of the Third Law.
+
+\section{Center of Mass}
+
+Consider a system composed of $n$ particles, with each particle's mass described by $m_\alpha$, where $\alpha$ is an index from $\alpha = 1$ to $\alpha = n$. The total mass of the system is denoted by $M$,
+\begin{equation}
+M = \sum_\alpha m_\alpha
+\tag{9.2}
+\end{equation}
+where the summation over $\alpha$ (as in all summations carried out over Greek indices) runs from $\alpha = 1$ to $\alpha = n$. Such a system is displayed in Figure~9-2.
+
+If the vector connecting the origin with the $\alpha$th particle is $\vect{r}_\alpha$, then the vector defining the position of the system's center of mass is
+\begin{equation}
+\vect{R} = \frac{1}{M}\sum_\alpha m_\alpha\vect{r}_\alpha
+\tag{9.3}
+\end{equation}
+% Source PDF 346
+\origpage{330}%
+For a continuous distribution of mass, the summation is replaced by an integral,
+\begin{equation}
+\vect{R} = \frac{1}{M}\int\vect{r}\,dm
+\tag{9.4}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-02}
+  \figcaption{9-2}{The position vectors to particles 1, 2, and 3 in the body are indicated, along with the center of mass position vector $\vect{R}$.}
+\end{figure}
+
+The location of the center of mass of a body is uniquely defined, but the position vector $\vect{R}$ depends on the coordinate system chosen. If the origin in Figure~9-2 were chosen elsewhere, the vector $\vect{R}$ would be different.
+
+\begin{example}{9.1}
+Find the center of mass of a solid hemisphere of constant density.
+\solution
+Let the density be $\rho$, the hemispherical mass be $M$, and the radius be $a$.
+\[
+\rho = \frac{M}{\dfrac{2}{3}\pi a^3}
+\]
+We want to choose the origin of our coordinate system carefully (Figure~9-3) to make the problem as simple as possible. The position coordinates of $R$ are $(X, Y, Z)$. From symmetry, $X = 0$, $Z = 0$. This should be obvious from Equation~9.4,
+\begin{align*}
+X &= \frac{1}{M}\int_{-a}^{a} x\,dm\\
+Z &= \frac{1}{M}\int_{-a}^{a} z\,dm
+\end{align*}
+% Source PDF 347
+\origpage{331}%
+because we are integrating over an odd power of a variable with symmetric limits. For $Y$, however, the limits are asymmetric.
+\[
+Y = \frac{1}{M}\int_0^a y\,dm
+\]
+Construct $dm$ so it is placed at a constant value of $y$. A circular slice perpendicular to the $y$-axis suffices (see Figure~9-3).
+\begin{align*}
+dm &= \rho\,dV = \rho\pi(a^2 - y^2)\,dy\\
+Y &= \frac{1}{M}\int_0^a \rho\pi y(a^2 - y^2)\,dy\\
+Y &= \frac{\pi\rho a^4}{4M} = \frac{3a}{8}
+\end{align*}
+The position of the center of mass is $(0, 3a/8, 0)$.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-03}
+  \figcaption{9-3}{Example 9.1. (a) We choose a thin slice $dy$ of a solid hemisphere of constant density to find the center of mass position value $Y$. (b) The area of the slice $dy$ is circular.}
+\end{figure}
+
+\section{Linear Momentum of the System}
+
+If a certain group of particles constitutes a \emph{system,} then the resultant force acting on a particle within the system (say, the $\alpha$th particle) is in general composed of two parts. One part is the resultant of all forces whose origin lies outside of the system; this is called the \textbf{external force, $\bm{\vect{F}_\alpha^{(e)}}$.} The other part is the resultant of the forces arising from the interaction of all of the other $n - 1$ particles with the $\alpha$th particle; this is called the \textbf{internal force, $\vect{f}_\alpha$.} Force $\vect{f}_\alpha$ is given by the vector sum of all the individual forces $\vect{f}_{\alpha\beta}$,
+\begin{equation}
+\vect{f}_\alpha = \sum_\beta \vect{f}_{\alpha\beta}
+\tag{9.5}
+\end{equation}
+% Source PDF 348
+\origpage{332}%
+where $\vect{f}_{\alpha\beta}$ represents the force on the $\alpha$th particle due to the $\beta$th particle. The total force acting on the $\alpha$th particle is therefore
+\begin{equation}
+\vect{F}_\alpha = \vect{F}_\alpha^{(e)} + \vect{f}_\alpha
+\tag{9.6}
+\end{equation}
+Also, according to the weak statement of Newton's Third Law, we have
+\begin{equation}
+\vect{f}_{\alpha\beta} = -\vect{f}_{\beta\alpha}
+\tag{9.1}
+\end{equation}
+Newton's Second Law for the $\alpha$th particle can be written as
+\begin{equation}
+\dot{\vect{p}}_\alpha = m_\alpha\ddot{\vect{r}}_\alpha = \vect{F}_\alpha^{(e)} + \vect{f}_\alpha
+\tag{9.7}
+\end{equation}
+or
+\begin{equation}
+\frac{d^2}{dt^2}(m_\alpha\vect{r}_\alpha) = \vect{F}_\alpha^{(e)} + \sum_\beta\vect{f}_{\alpha\beta}
+\tag{9.8}
+\end{equation}
+Summing this expression over $\alpha$, we have
+\begin{equation}
+\frac{d^2}{dt^2}\sum_\alpha m_\alpha\vect{r}_\alpha = \sum_\alpha\vect{F}_\alpha^{(e)} + \mathop{\sum\sum}_{\substack{\alpha\;\;\beta\\ \alpha\neq\beta}}\vect{f}_{\alpha\beta}
+\tag{9.9}
+\end{equation}
+where the terms $\alpha = \beta$ do not enter in the second sum on the right-hand side, because $\vect{f}_{\alpha\alpha} \equiv 0$. The summation on the left-hand side just yields $M\vect{R}$ (see Equation~9.3), and the second time derivative is $M\ddot{\vect{R}}$. The first term on the right-hand side is the sum of all the external forces and can be written as
+\begin{equation}
+\sum_\alpha\vect{F}_\alpha^{(e)} \equiv \vect{F}
+\tag{9.10}
+\end{equation}
+The second term on the right-hand side in Equation~9.9 can be expressed\fn{This equation can be verified by explicitly calculating both sides for a single case (e.g., $n = 3$).} as
+\[
+\mathop{\sum\sum}_{\substack{\alpha\;\;\beta\\ \alpha\neq\beta}}\vect{f}_{\alpha\beta} \equiv \sum_{\alpha,\beta\neq\alpha}\vect{f}_{\alpha\beta} = \sum_{\alpha<\beta}(\vect{f}_{\alpha\beta} + \vect{f}_{\beta\alpha})
+\]
+which vanishes\fn{The last summation symbol means ``sum over all $\alpha$ and $\beta$ subject to the restrictions $\alpha < \beta$.'' Note that we can prove the vanishing of
+\[
+\mathop{\sum\sum}_{\substack{\alpha\;\;\beta\\ \alpha\neq\beta}}\vect{f}_{\alpha\beta}
+\]
+by appealing to the following argument. Because the summations are carried out over both $\alpha$ and $\beta$, these indices are dummies; in particular, we may interchange $\alpha$ and $\beta$ without affecting the sum. Using the more compact notation, we have
+\[
+\sum_{\alpha,\beta\neq\alpha}\vect{f}_{\alpha\beta} = \sum_{\beta,\alpha\neq\beta}\vect{f}_{\beta\alpha}
+\]
+But, by hypothesis, $\vect{f}_{\alpha\beta} = -\vect{f}_{\beta\alpha}$, so
+\[
+\sum_{\alpha,\beta\neq\alpha}\vect{f}_{\alpha\beta} = -\sum_{\alpha,\beta\neq\alpha}\vect{f}_{\alpha\beta}
+\]
+and if a quantity is equal to its negative, it must vanish identically.} according to Equation~9.1. Thus, we have the first important result
+\begin{equation}
+M\ddot{\vect{R}} = \vect{F}
+\tag{9.11}
+\end{equation}
+% Source PDF 349
+\origpage{333}%
+which we can express as follows:
+
+\par\medskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textbf{I.}}\emph{The center of mass of a system moves as if it were a single particle of mass equal to the total mass of the system, acted on by the total external force, and independent of the nature of the internal forces (as long as they follow $\vect{f}_{\alpha\beta} = -\vect{f}_{\beta\alpha}$, the weak form of Newton's Third Law).}\par\medskip
+
+The total linear momentum of the system is
+\begin{equation}
+\vect{P} = \sum_\alpha m_\alpha\dot{\vect{r}}_\alpha = \frac{d}{dt}\sum_\alpha m_\alpha\vect{r}_\alpha = \frac{d}{dt}(M\vect{R}) = M\dot{\vect{R}}
+\tag{9.12}
+\end{equation}
+and
+\begin{equation}
+\dot{\vect{P}} = M\ddot{\vect{R}} = \vect{F}
+\tag{9.13}
+\end{equation}
+Thus, the total linear momentum of the system is conserved if there is no external force. From Equations 9.12 and 9.13, we note our second and third important results:
+
+\par\medskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textbf{II.}}\emph{The linear momentum of the system is the same as if a single particle of mass} $M$ \emph{were located at the position of the center of mass and moving in the manner the center of mass moves.}\par\medskip
+
+\par\medskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textbf{III.}}\emph{The total linear momentum for a system free of external forces is constant and equal to the linear momentum of the center of mass} (the law of conservation of linear momentum for a system).\par\medskip
+
+All measurements must be made in an inertial reference system. An example of the linear momentum of a system is given by the explosion of an artillery shell above ground. Because the explosion is an internal effect, the only external force affecting the center of mass velocity is due to gravity. The center of mass of the artillery shell fragments immediately after the explosion must continue with the velocity of the shell just before the explosion.
+
+\begin{example}{9.2}
+A chain of uniform linear mass density $\rho$, length $b$, and mass $M$ ($\rho = M/b$) hangs as shown in Figure~9-4. At time $t = 0$, the ends $A$ and $B$ are adjacent, but end $B$ is released. Find the tension in the chain at point $A$ after end $B$ has fallen a distance $x$ by (a) assuming free fall and (b) by using energy conservation.
+\solution
+(a) In the case of free fall, let's assume the only forces acting on the system at time $t$ are the tension $T$ acting vertically upward at point $A$ and the gravitational force $Mg$ pulling the chain down. The center of mass momentum reacts to these forces such that
+\begin{equation}
+\dot{P} = Mg - T
+\tag{9.14}
+\end{equation}
+The right side of the chain, with mass $\rho(b - x)/2$, is moving at the speed $\dot{x}$, and the left side of the chain is not moving. The total momentum of the system is
+% Source PDF 350
+\origpage{334}%
+therefore
+\[
+P = \rho\left(\frac{b - x}{2}\right)\dot{x}
+\]
+and
+\begin{equation}
+\dot{P} = \frac{\rho}{2}[-\dot{x}^2 + \ddot{x}(b - x)]
+\tag{9.15}
+\end{equation}
+For free fall, we have $x = gt^2/2$, so that
+\begin{align*}
+\dot{x} &= gt = \sqrt{2gx}\\
+\ddot{x} &= g
+\end{align*}
+and
+\[
+\dot{P} = \frac{\rho}{2}(gb - 3gx) = Mg - T
+\]
+and finally,
+\begin{equation}
+T = \frac{Mg}{2}\left(\frac{3x}{b} + 1\right)
+\tag{9.16}
+\end{equation}
+
+(b) Calkin and March (\emph{Am.\ J. Phys.} \textbf{57}, 154 [1989]) have found that chains act much like a perfectly flexible, inextensible rope that conserves energy when it falls, with no dissipative mechanisms. We treat the chain as one-dimensional motion, ignoring the small horizontal motion. Let the potential energy $U$ be measured relative to the fixed end of the chain, so that the initial potential energy $U(t = 0) = U_0 = -\rho g b^2/4$. A careful geometric construction shows that the potential energy after the chain has dropped a distance $x$ is
+% Source PDF 351
+\origpage{335}%
+\[
+U = -\frac{1}{4}\rho g(b^2 + 2bx - x^2)
+\]
+The kinetic energy (where we use $K$ instead of $T$ to avoid confusion with tension) is determined from the speed $\dot{x}$ of the right side of the chain, so that
+\[
+K = \frac{\rho}{4}(b - x)\dot{x}^2
+\]
+Because energy is conserved, we must have $K + U = U_0$.
+\[
+\frac{\rho}{4}(b - x)\dot{x}^2 - \frac{1}{4}\rho g(b^2 + 2bx - x^2) = -\frac{1}{4}\rho g b^2
+\]
+We solve for $\dot{x}^2$ to obtain
+\begin{equation}
+\dot{x}^2 = \frac{g(2bx - x^2)}{b - x}
+\tag{9.17}
+\end{equation}
+To find the tension from Equations 9.14 and 9.15, we need to determine $\ddot{x}$. We take the derivative of Equation~9.17 and find
+\[
+\ddot{x} = g + \frac{g(2bx - x^2)}{2(b - x)^2}
+\]
+We now insert $\dot{x}^2$ and $\ddot{x}$ from the two previous equations into Equation~9.15 to determine $\dot{P}$ and insert this value of $\dot{P}$ into Equation~9.14. After collection of terms and solving for $T$, we obtain
+\begin{equation}
+T = \frac{Mg}{4b}\,\frac{1}{(b - x)}(2b^2 + 2bx - 3x^2)
+\tag{9.18}
+\end{equation}
+
+Note the difference between the two results, Equations 9.16 and 9.18, for the free fall and energy conserving methods. It should be rather easy by experimentation to determine which is correct, because the latter result has the tension rising dramatically ($T \rightarrow \infty$) at the end when $x \rightarrow b$. Experiments by Calkin and March confirm that the tension does increase rapidly at the end to a maximum of about 25 times the chain's weight, and the observations as a function of $x$ agree well with the calculations. Real chains cannot have an infinite tension.
+
+For the free fall case, the tension in the chain is discontinuous on either side of the bottom bend; the tension is $T_1 = \rho\dot{x}^2/2$ on the fixed side and $T_2 = 0$ on the free side. For the energy conserving case, the tension $T_2$ on the free side is not zero, and this tension helps gravity pull the chain down. The result is that the chain falls about 15\% faster than calculated for the free fall case. For energy-conserving chains, the tension is continuous: $T_1 = T_2 = \rho\dot{x}^2/4$. We examine further properties of the falling chain in the problems.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-04}
+  \figcaption{9-4}{Example 9.2. (a) A chain of uniform linear mass density hangs at points $A$ and $B$ before $B$ is released at time $t = 0$. (b) At time $t$ the end $B$ has fallen a distance $x$.}
+\end{figure}
+
+% Source PDF 352
+\origpage{336}%
+\section{Angular Momentum of the System}
+
+It is often more convenient to describe a system by a position vector with respect to the center of mass. The position vector $\vect{r}_\alpha$ in the inertial reference system (see Figure~9-5) becomes
+\begin{equation}
+\vect{r}_\alpha = \vect{R} + \vect{r}'_\alpha
+\tag{9.19}
+\end{equation}
+where $\vect{r}'_\alpha$ is the position vector of the particle $\alpha$ with respect to the center of mass. The angular momentum of the $\alpha$th particle about the origin is given by Equation~2.81:
+\begin{equation}
+\vect{L}_\alpha = \vect{r}_\alpha\times\vect{p}_\alpha
+\tag{9.20}
+\end{equation}
+Summing this expression over $\alpha$, and using Equation~9.19, we have
+\begin{align}
+\vect{L} = \sum_\alpha\vect{L}_\alpha &= \sum_\alpha(\vect{r}_\alpha\times\vect{p}_\alpha) = \sum_\alpha(\vect{r}_\alpha\times m_\alpha\dot{\vect{r}}_\alpha) \notag\\
+&= \sum_\alpha(\vect{r}'_\alpha + \vect{R})\times m_\alpha(\dot{\vect{r}}'_\alpha + \dot{\vect{R}}) \notag\\
+&= \sum_\alpha m_\alpha\bigl[(\vect{r}'_\alpha\times\dot{\vect{r}}'_\alpha) + (\vect{r}'_\alpha\times\dot{\vect{R}}) + (\vect{R}\times\dot{\vect{r}}'_\alpha) + (\vect{R}\times\dot{\vect{R}})\bigr]
+\tag{9.21}
+\end{align}
+The middle two terms can be written as
+\[
+\left(\sum_\alpha m_\alpha\vect{r}'_\alpha\right)\times\dot{\vect{R}} + \vect{R}\times\frac{d}{dt}\left(\sum_\alpha m_\alpha\vect{r}'_\alpha\right)
+\]
+which vanishes because
+\begin{align}
+\sum_\alpha m_\alpha\vect{r}'_\alpha &= \sum_\alpha m_\alpha(\vect{r}_\alpha - \vect{R}) = \sum_\alpha m_\alpha\vect{r}_\alpha - \vect{R}\sum_\alpha m_\alpha \notag\\
+\sum_\alpha m_\alpha\vect{r}'_\alpha &= M\vect{R} - M\vect{R} \equiv 0
+\tag{9.22}
+\end{align}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-05}
+  \figcaption{9-5}{We can also describe a system by position vectors $\vect{r}'_\alpha$ with respect to the center of mass.}
+\end{figure}
+
+% Source PDF 353
+\origpage{337}%
+This indicates that $\sum_\alpha m_\alpha\vect{r}'_\alpha$ specifies the position of the center of mass in the center-of-mass coordinate system and is therefore a null vector. Thus, Equation~9.21 becomes
+\begin{equation}
+\vect{L} = M\vect{R}\times\dot{\vect{R}} + \sum_\alpha\vect{r}'_\alpha\times\vect{p}'_\alpha = \vect{R}\times\vect{P} + \sum_\alpha\vect{r}'_\alpha\times\vect{p}'_\alpha
+\tag{9.23}
+\end{equation}
+Our fourth important result is
+
+\par\medskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textbf{IV.}}\emph{The total angular momentum about an origin is the sum of the angular momentum of the center of mass about that origin and the angular momentum of the system about the position of the center of mass.}\par\medskip
+
+The time derivative of the angular momentum of the $\alpha$th particle is, from Equation~2.83,
+\begin{equation}
+\dot{\vect{L}}_\alpha = \vect{r}_\alpha\times\dot{\vect{p}}_\alpha
+\tag{9.24}
+\end{equation}
+and, using Equations 9.7 and 9.8, we have
+\begin{equation}
+\dot{\vect{L}}_\alpha = \vect{r}_\alpha\times\left(\vect{F}_\alpha^{(e)} + \sum_\beta\vect{f}_{\alpha\beta}\right)
+\tag{9.25}
+\end{equation}
+Summing this expression over $\alpha$, we have
+\begin{equation}
+\dot{\vect{L}} = \sum_\alpha\dot{\vect{L}}_\alpha = \sum_\alpha(\vect{r}_\alpha\times\vect{F}_\alpha^{(e)}) + \sum_{\alpha,\beta\neq\alpha}(\vect{r}_\alpha\times\vect{f}_{\alpha\beta})
+\tag{9.26}
+\end{equation}
+The last term may be written as
+\[
+\sum_{\alpha,\beta\neq\alpha}(\vect{r}_\alpha\times\vect{f}_{\alpha\beta}) = \sum_{\alpha<\beta}[(\vect{r}_\alpha\times\vect{f}_{\alpha\beta}) + (\vect{r}_\beta\times\vect{f}_{\beta\alpha})]
+\]
+The vector connecting the $\alpha$th and $\beta$th particles (see Figure~9-6) is defined to be
+\begin{equation}
+\vect{r}_{\alpha\beta} \equiv \vect{r}_\alpha - \vect{r}_\beta
+\tag{9.27}
+\end{equation}
+and then, because $\vect{f}_{\alpha\beta} = -\vect{f}_{\beta\alpha}$, we have
+\begin{align}
+\sum_{\alpha,\beta\neq\alpha}(\vect{r}_\alpha\times\vect{f}_{\alpha\beta}) &= \sum_{\alpha<\beta}(\vect{r}_\alpha - \vect{r}_\beta)\times\vect{f}_{\alpha\beta} \notag\\
+&= \sum_{\alpha<\beta}(\vect{r}_{\alpha\beta}\times\vect{f}_{\alpha\beta})
+\tag{9.28}
+\end{align}
+Now we want to limit the discussion to central internal forces and apply the ``strong'' version of Newton's Third Law. Hence, $\vect{f}_{\alpha\beta}$ is along the same direction as $\pm\vect{r}_{\alpha\beta}$ and
+\begin{equation}
+\vect{r}_{\alpha\beta}\times\vect{f}_{\alpha\beta} \equiv 0
+\tag{9.29}
+\end{equation}
+and
+\begin{equation}
+\dot{\vect{L}} = \sum_\alpha\bigl[\vect{r}_\alpha\times\vect{F}_\alpha^{(e)}\bigr]
+\tag{9.30}
+\end{equation}
+The right-hand side of this expression is just the sum of all the external torques:
+\begin{equation}
+\dot{\vect{L}} = \sum_\alpha\vect{N}_\alpha^{(e)} = \vect{N}^{(e)}
+\tag{9.31}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-06}
+  \figcaption{9-6}{The vector from the $\beta$th particle to the $\alpha$th particle in the system is represented by $\vect{r}_{\alpha\beta}$.}
+\end{figure}
+
+% Source PDF 354
+\origpage{338}%
+This leads to our next important result:
+
+\par\medskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textbf{V.}}\emph{If the net resultant external torques about a given axis vanish, then the total angular momentum of the system about that axis remains constant in time.}\par\medskip
+
+Note also that the term
+\begin{equation}
+\sum_\beta\vect{r}_\alpha\times\vect{f}_{\alpha\beta}
+\tag{9.32}
+\end{equation}
+is the torque on the $\alpha$th particle due to all the internal forces---that is, it is the \emph{internal torque.} Because the sum of this quantity over all the particles $\alpha$ vanishes (see Equation~9.28),
+\begin{equation}
+\sum_{\alpha,\beta\neq\alpha}(\vect{r}_\alpha\times\vect{f}_{\alpha\beta}) = \sum_{\alpha<\beta}(\vect{r}_{\alpha\beta}\times\vect{f}_{\alpha\beta}) = 0
+\tag{9.33}
+\end{equation}
+the total internal torque must vanish, which we can state as
+
+\par\medskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textbf{VI.}}\emph{The total internal torque must vanish if the internal forces are central---that is, if $\vect{f}_{\alpha\beta} = -\vect{f}_{\beta\alpha}$, and the angular momentum of an isolated system cannot be altered without the application of external forces.}\par\medskip
+
+\begin{example}{9.3}
+A light string of length $a$ has bobs of mass $m_1$ and $m_2$ ($m_2 > m_1$) on its ends. The end with $m_1$ is held and $m_2$ is whirled vigorously by hand above the head in a counterclockwise direction (looking down from above) and then released.
+% Source PDF 355
+\origpage{339}%
+Describe the subsequent motion, and find the tension in the string after release.
+\solution
+The system is shown in Figure~9-7. The center of mass is a distance $b = [m_1/(m_1 + m_2)]a$ from mass $m_2$. After being released, the only forces on the system are the gravitational forces on $m_1$ and $m_2$. Assume that $\vect{v}_0$ is the initial velocity of the center of mass CM. The CM will continue in a parabolic path under the influence of gravity as if all the mass ($m_1 + m_2$) were concentrated at the CM. But when released, mass $m_2$ is rotating around $m_1$ rapidly. Because no external torque exists, the system will continue to rotate. But now both $m_1$ and $m_2$ rotate about the CM, and the angular momentum is conserved. If mass $m_2$ is traveling with the linear velocity $\vect{v}_2$ when released, then we must have $v_2 = b\dot{\theta}$ [similarly, $v_1 = (a - b)\dot{\theta}$]. The tension in the string is, however, due to the centrifugal reaction of the masses rotating, which is, in this case,
+\begin{gather*}
+\text{Centrifugal force} = \frac{m_2(b\dot{\theta})^2}{b} = \text{Tension}\\
+\text{Tension} = m_2 b\dot{\theta}^2 = m_2\left(\frac{m_1 a}{m_1 + m_2}\right)\dot{\theta}^2 = \frac{m_1 m_2 a\dot{\theta}^2}{m_1 + m_2}
+\end{gather*}
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-07}
+  \figcaption{9-7}{Example 9.3. A light string with masses $m_1$ and $m_2$ at its ends is whirled around by hand above the head and released.}
+\end{figure}
+
+\section{Energy of the System}
+
+The final conservation theorem, that of energy, may be derived for a system of particles as follows. Consider the work done on the system in moving it from a Configuration 1, in which all the coordinates $\vect{r}_\alpha$ are specified, to a Configuration 2, in which the coordinates $\vect{r}_\alpha$ have some different specification. (Note that the individual particles may just be rearranged in such a process, and that, for example, the position of the center of mass could remain stationary.) In analogy with
+% Source PDF 356
+\origpage{340}%
+Equation~2.84, we write
+
+\begin{equation}
+W_{12} = \sum_\alpha\int_1^2\vect{F}_\alpha\cdot d\vect{r}_\alpha
+\tag{9.34}
+\end{equation}
+where $\vect{F}_\alpha$ is the net resultant force acting on particle $\alpha$. Using a procedure similar to that used to obtain Equation 2.86, we have
+\begin{equation}
+W_{12} = \sum_\alpha\int_1^2 d\left(\frac{1}{2}m_\alpha v_\alpha^2\right) = T_2 - T_1
+\tag{9.35}
+\end{equation}
+where
+\begin{equation}
+T = \sum_\alpha T_\alpha = \sum_\alpha\frac{1}{2}m_\alpha v_\alpha^2
+\tag{9.36}
+\end{equation}
+Using the relation (see Equation 9.19)
+\begin{equation}
+\dot{\vect{r}}_\alpha = \dot{\vect{r}}'_\alpha + \dot{\vect{R}}
+\tag{9.37}
+\end{equation}
+we have
+\begin{align*}
+\dot{\vect{r}}_\alpha\cdot\dot{\vect{r}}_\alpha = v_\alpha^2 &= (\dot{\vect{r}}'_\alpha + \dot{\vect{R}})\cdot(\dot{\vect{r}}'_\alpha + \dot{\vect{R}})\\
+&= (\dot{\vect{r}}'_\alpha\cdot\dot{\vect{r}}'_\alpha) + 2(\dot{\vect{r}}'_\alpha\cdot\dot{\vect{R}}) + (\dot{\vect{R}}\cdot\dot{\vect{R}})\\
+&= v_\alpha'^2 + 2(\dot{\vect{r}}'_\alpha\cdot\dot{\vect{R}}) + V^2
+\end{align*}
+where $\vect{v}' \equiv \dot{\vect{r}}'$ and where $V$ is the velocity of the center of mass. Then
+\begin{align}
+T &= \sum_\alpha\frac{1}{2}\,m_\alpha v_\alpha^2 \notag\\
+&= \sum_\alpha\frac{1}{2}\,m_\alpha v_\alpha'^2 + \sum_\alpha\frac{1}{2}\,m_\alpha V^2 + \dot{\vect{R}}\cdot\frac{d}{dt}\sum_\alpha m_\alpha\vect{r}'_\alpha
+\tag{9.38}
+\end{align}
+But, by a previous argument, $\sum_\alpha m_\alpha\vect{r}'_\alpha = 0$, and the last term vanishes. Thus,
+\begin{equation}
+\boxed{T = \sum_\alpha\frac{1}{2}\,m_\alpha v_\alpha'^2 + \frac{1}{2}MV^2}
+\tag{9.39}
+\end{equation}
+which can be stated:
+
+\par\medskip\noindent\textbf{VII.}\quad\emph{The total kinetic energy of the system is equal to the sum of the kinetic energy of a particle of mass $M$ moving with the velocity of the center of mass and the kinetic energy of motion of the individual particles relative to the center of mass.}\par\medskip
+
+% Source PDF 357
+\origpage{341}%
+Next, the total force in Equation 9.34 can be separated as in Equation 9.6:
+\begin{equation}
+W_{12} = \sum_\alpha\int_1^2\vect{F}_\alpha^{(e)}\cdot d\vect{r}_\alpha + \sum_{\alpha,\beta\neq\alpha}\int_1^2\vect{f}_{\alpha\beta}\cdot d\vect{r}_\alpha
+\tag{9.40}
+\end{equation}
+If the forces $\vect{F}_\alpha^{(e)}$ and $\vect{f}_{\alpha\beta}$ are conservative, then they are derivable from potential functions, and we can write
+\begin{equation}
+\left.\begin{aligned}
+\vect{F}_\alpha^{(e)} &= -\nabla_\alpha U_\alpha\\
+\vect{f}_{\alpha\beta} &= -\nabla_\alpha\overline{U}_{\alpha\beta}
+\end{aligned}\right\}
+\tag{9.41}
+\end{equation}
+where $U_\alpha$ and $\overline{U}_{\alpha\beta}$ are the potential functions but which do not necessarily have the same form. The notation $\nabla_\alpha$ means that the gradient operation is performed with respect to the coordinates of the $\alpha$th particle.
+
+The first term in Equation 9.40 becomes
+\begin{align}
+\sum_\alpha\int_1^2\vect{F}_\alpha^{(e)}\cdot d\vect{r}_\alpha &= -\sum_\alpha\int_1^2(\nabla_\alpha U_\alpha)\cdot d\vect{r}_\alpha \notag\\
+&= -\sum_\alpha U_\alpha\Big|_1^2
+\tag{9.42}
+\end{align}
+The second term\fn{Note that, unlike the term $\sum_{\alpha,\beta\neq\alpha}\vect{f}_{\alpha\beta}$ that appears in Equation 9.9, the term
+\[
+\sum_{\alpha,\beta\neq\alpha}\int_1^2\vect{f}_{\alpha\beta}\cdot d\vect{r}_\alpha
+\]
+is \emph{not} antisymmetric in $\alpha$ and $\beta$ and therefore does not, in general, vanish.} in Equation 9.40 is
+\begin{align}
+\sum_{\alpha,\beta\neq\alpha}\int_1^2\vect{f}_{\alpha\beta}\cdot d\vect{r}_\alpha &= \sum_{\alpha<\beta}\int_1^2(\vect{f}_{\alpha\beta}\cdot d\vect{r}_\alpha + \vect{f}_{\beta\alpha}\cdot d\vect{r}_\beta) \notag\\
+&= \sum_{\alpha<\beta}\int_1^2\vect{f}_{\alpha\beta}\cdot(d\vect{r}_\alpha - d\vect{r}_\beta) = \sum_{\alpha<\beta}\int_1^2\vect{f}_{\alpha\beta}\cdot d\vect{r}_{\alpha\beta}
+\tag{9.43}
+\end{align}
+where, following the definition in Equation 9.27, $d\vect{r}_{\alpha\beta} = d\vect{r}_\alpha - d\vect{r}_\beta$.
+
+Because $\overline{U}_{\alpha\beta}$ is a function only of the distance between $m_\alpha$ and $m_\beta$, it therefore depends on six quantities---that is, the three coordinates of $m_\alpha$ (the $x_{\alpha,i}$) and the three coordinates of $m_\beta$ (the $x_{\beta,i}$). The total derivative of $\overline{U}_{\alpha\beta}$ is therefore the sum of six partial derivatives and is given by
+\begin{equation}
+d\overline{U}_{\alpha\beta} = \sum_i\left(\frac{\partial\overline{U}_{\alpha\beta}}{\partial x_{\alpha,i}}\,dx_{\alpha,i} + \frac{\partial\overline{U}_{\alpha\beta}}{\partial x_{\beta,i}}\,dx_{\beta,i}\right)
+\tag{9.44}
+\end{equation}
+where the $x_{\beta,i}$ are held constant in the first term and the $x_{\alpha,i}$ are held constant in the second. Thus,
+\begin{equation}
+d\overline{U}_{\alpha\beta} = (\nabla_\alpha\overline{U}_{\alpha\beta})\cdot d\vect{r}_\alpha + (\nabla_\beta\overline{U}_{\alpha\beta})\cdot d\vect{r}_\beta
+\tag{9.45}
+\end{equation}
+% Source PDF 358
+\origpage{342}%
+Now
+\begin{equation}
+\nabla_\alpha\overline{U}_{\alpha\beta} = -\vect{f}_{\alpha\beta}
+\tag{9.46}
+\end{equation}
+but $\overline{U}_{\alpha\beta} = \overline{U}_{\beta\alpha}$, so
+\begin{equation}
+\nabla_\beta\overline{U}_{\alpha\beta} = \nabla_\beta\overline{U}_{\beta\alpha} = -\vect{f}_{\beta\alpha} = \vect{f}_{\alpha\beta}
+\tag{9.47}
+\end{equation}
+Therefore,
+\begin{align}
+d\overline{U}_{\alpha\beta} &= -\vect{f}_{\alpha\beta}\cdot(d\vect{r}_\alpha - d\vect{r}_\beta) \notag\\
+&= -\vect{f}_{\alpha\beta}\cdot d\vect{r}_{\alpha\beta}
+\tag{9.48}
+\end{align}
+Using this result in Equation 9.43, we have
+\begin{equation}
+\sum_{\alpha,\beta\neq\alpha}\int_1^2\vect{f}_{\alpha\beta}\cdot d\vect{r}_\alpha = -\sum_{\alpha<\beta}\int_1^2 d\overline{U}_{\alpha\beta} = -\sum_{\alpha<\beta}\overline{U}_{\alpha\beta}\Big|_1^2
+\tag{9.49}
+\end{equation}
+Combining Equations 9.42 and 9.49 to evaluate $W_{12}$ in Equation 9.40, we find
+\begin{equation}
+W_{12} = -\sum_\alpha U_\alpha\Big|_1^2 - \sum_{\alpha<\beta}\overline{U}_{\alpha\beta}\Big|_1^2
+\tag{9.50}
+\end{equation}
+
+We obtained this equation assuming that both the external and internal forces were derivable from potentials. In such a case, the \emph{total potential energy} (both internal and external) for the system can be written as
+\begin{equation}
+U = \sum_\alpha U_\alpha + \sum_{\alpha<\beta}\overline{U}_{\alpha\beta}
+\tag{9.51}
+\end{equation}
+Then,
+\begin{equation}
+W_{12} = -U\Big|_1^2 = U_1 - U_2
+\tag{9.52}
+\end{equation}
+Combining this result with Equation 9.35, we have
+\[
+T_2 - T_1 = U_1 - U_2
+\]
+or
+\[
+T_1 + U_1 = T_2 + U_2
+\]
+so that
+\begin{equation}
+\boxed{E_1 = E_2}
+\tag{9.53}
+\end{equation}
+which expresses the conservation of energy for the system. This result is valid for a system in which all the forces are derivable from potentials that do not depend explicitly on the time; we say that such a system is \emph{conservative.}
+
+\par\medskip\noindent\textbf{VIII.}\quad\emph{The total energy for a conservative system is constant.}\par\medskip
+
+% Source PDF 359
+\origpage{343}%
+In Equation 9.51, the term
+\[
+\sum_{\alpha<\beta}\overline{U}_{\alpha\beta}
+\]
+represents the \textbf{internal potential energy} of the system. If the system is a rigid body with the constituent particles restrained to maintain their relative positions, then, in any process involving the body, the internal potential energy remains constant. In such a case, the internal potential energy can be ignored when computing the total potential energy of the system. This amounts simply to redefining the position of zero potential energy, but this position is arbitrarily chosen anyway; that is, it is only the \emph{difference} in potential energy that is physically significant. The absolute value of the potential energy is an arbitrary quantity.
+
+\begin{example}{9.4}
+A projectile of mass $M$ explodes while in flight into three fragments (Figure~9-8). One mass ($m_1 = M/2$) travels in the original direction of the projectile, mass $m_2$ ($= M/6$) travels in the opposite direction, and mass $m_3$ ($= M/3$) comes to rest. The energy $E$ released in the explosion is equal to five times the projectile's kinetic energy at explosion. What are the velocities?
+\solution
+Let the velocity of the projectile of mass $M$ be $\vect{v}$. The three fragments have the following masses and velocities:
+\[
+\begin{array}{lll}
+m_1 = \dfrac{M}{2}, & \vect{v}_1 = k_1\vect{v} & \text{Forward direction, } k_1 > 0\\[2ex]
+m_2 = \dfrac{M}{6}, & \vect{v}_2 = -k_2\vect{v} & \text{Opposite direction, } k_2 > 0\\[2ex]
+m_3 = \dfrac{M}{3}, & \vect{v}_3 = 0 & \text{At rest}
+\end{array}
+\]
+% Source PDF 360 (figure 9-8 on PDF 359)
+\origpage{344}%
+The conservation of linear momentum and energy give
+\begin{gather}
+Mv = \frac{M}{2}\,k_1 v - \frac{M}{6}\,k_2 v \tag{9.54}\\
+E + \frac{1}{2}Mv^2 = \frac{1}{2}\frac{M}{2}(k_1 v)^2 + \frac{1}{2}\frac{M}{6}(k_2 v)^2 \tag{9.55}
+\end{gather}
+From Equation 9.54, $k_2 = 3k_1 - 6$, which we can insert into Equation 9.55:
+\[
+5\left(\frac{1}{2}Mv^2\right) + \frac{1}{2}Mv^2 = \frac{Mv^2}{4}\,k_1^2 + \frac{Mv^2}{12}\,(3k_1 - 6)^2
+\]
+which reduces to $k_1^2 - 3k_1 = 0$, giving the results $k_1 = 0$ and $k_1 = 3$. For $k_1 = 0$, the value of $k_2 = -6$, which is inconsistent with $k_2 > 0$. For $k_1 = 3$, the value of $k_2 = 3$. The velocities become
+\begin{align*}
+\vect{v}_1 &= 3\vect{v}\\
+\vect{v}_2 &= -3\vect{v}\\
+\vect{v}_3 &= 0
+\end{align*}
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-08}
+  \figcaption{9-8}{Example 9.4. A projectile of mass $M$ explodes in flight into three fragments of masses $m_1$, $m_2$, and $m_3$.}
+\end{figure}
+
+\begin{example}{9.5}
+A rope of uniform linear density $\rho$ and mass $m$ is wrapped one complete turn around a hollow cylinder of mass $M$ and radius $R$. The cylinder rotates freely about its axis as the rope unwraps (Figure~9-9). The rope ends are at $x = 0$ (one fixed, one loose) when point $P$ is at $\theta = 0$, and the system is slightly displaced from equilibrium at rest. Find the angular velocity as a function of angular displacement $\theta$ of the cylinder.
+% Source PDF 361
+\origpage{345}%
+\solution
+Gravity has done work on the system to unwind the rope. Consider a section $dx$ of the rope located a distance $x$ from where it unwinds. The mass of this section is $\rho\,dx$. If we were to perform work by reaching up and wrapping this loose end of the rope against the cylinder, how far up would the section $dx$ actually travel? The distance $x$ would be on the circumference of the cylinder (see Figure~9-9), and $dx$ would be $R\sin(x/R)$ below $x = 0$. The total distance the section $dx$ would move up is
+\begin{align}
+\text{Distance } dx \text{ moves} &= x - R\sin\left(\frac{x}{R}\right) \notag\\
+\text{Work done} &= (\rho\,dx)g\left[x - R\sin\left(\frac{x}{R}\right)\right]
+\tag{9.56}
+\end{align}
+The total work done by gravity in unwrapping the rope through an angle $\theta$ is, therefore,
+\begin{align}
+W &= \int_0^{R\theta}\rho g\left[x - R\sin\left(\frac{x}{R}\right)\right]dx \notag\\
+W &= \rho gR^2\left(\frac{\theta^2}{2} + \cos\theta - 1\right)
+\tag{9.57}
+\end{align}
+The work done by gravity must equal the kinetic energy gained by the rope and the cylinder.
+\begin{equation}
+T = \frac{1}{2}m(R\dot{\theta})^2 + \frac{1}{2}M(R\dot{\theta})^2
+\tag{9.58}
+\end{equation}
+Because $W = T$ and $\rho = m/(2\pi R)$,
+\[
+\frac{mgR}{2\pi}\left[\frac{\theta^2}{2} + \cos\theta - 1\right] = \frac{1}{2}(m + M)R^2\dot{\theta}^2
+\]
+and
+\begin{equation}
+\dot{\theta}^2 = \frac{mg(\theta^2 + 2\cos\theta - 2)}{2\pi R(m + M)}
+\tag{9.59}
+\end{equation}
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-09}
+  \figcaption{9-9}{Example 9.5. (a) A rope is wound around a cylinder. Both ends are at $x = 0$ when $\theta = 0$. (b) Work is done to place section $dx$ back up next to the cylinder.}
+\end{figure}
+
+\section{Elastic Collisions of Two Particles}
+
+For the next few sections, we apply the conservation laws to the interaction of two particles. When two particles interact, the motion of one particle relative to the other is governed by the force law that describes the interaction. This interaction may result from actual contact, as in the collision of two billiard balls, or the interaction may take place through the intermediary of a force field. For example, a \emph{free} object (i.e., one not bound in a solar orbit) may ``scatter'' from the sun by a
+% Source PDF 362
+\origpage{346}%
+gravitational interaction, or an $\alpha$-particle may be scattered by the electric field of an atomic nucleus. We demonstrated in the previous chapter that once the force law is known, the two-body problem can be completely solved. But even if the force of interaction between two particles is not known, a great deal can still be learned about the relative motion by using only the results of the conservation of momentum and energy. Thus, if the initial state of the system is known (i.e., if the velocity vector of each of the particles is specified), the conservation laws allow us to obtain information regarding the velocity vectors in the final state.\fn{The ``initial state'' of the system is the condition of the particles when they are not yet sufficiently close to interact appreciably; the ``final state'' is the condition after the interaction has taken place. For a contact interaction, these conditions are obvious. But if the interaction takes place by a force field, then the rate of decrease of the force with distance must be taken into account in specifying the initial and final states.}
+
+On the basis of the conservation theorems alone, it is not possible to predict, for example, the angle between the initial and final velocity vectors of one of the particles; knowledge of the force law is required for such details. In this section and the next, we derive those relationships that require only the conservation of momentum and energy. Then, we examine the features of the collision process, which demand that the force law be specified. We limit our discussion primarily to elastic collisions, because the essential features of two-particle kinematics are adequately demonstrated by elastic collisions. The results obtained under the assumption only of momentum and energy conservation are valid (in the nonrelativistic velocity region) even for quantum mechanical systems, because these conservation theorems are applicable to quantum as well as to classical systems.
+
+We demonstrated on several occasions that the description of many physical processes is considerably simplified if one chooses coordinate systems at rest with respect to the system's center of mass. In the problem we now discuss---the elastic collision of two particles---the usual situation (and the one to which we confine our attention) is one in which the collision is between a moving particle and a particle at rest.\fn{A collision is elastic if no change in the internal energy of the particles results; thus, the conservation of energy may be applied without regard to the internal energy. Notice that heat may be generated when two mechanical bodies collide inelastically. Heat is just a manifestation of the agitation of a body's constituent particles and may therefore be considered a part of the internal energy. The laws governing the elastic collision of two bodies were first investigated by John Wallis (1668), Wren (1668), and Huygens (1669).} Although it is indeed simpler to describe the effects of the collision in a coordinate system in which the \emph{center of mass is at rest,} the actual measurements are made in the \textbf{laboratory coordinate system} in which the observer is at rest. In this system, one of the particles is normally moving, and the struck particle is normally at rest. We here refer to these two coordinate systems simply as the \textbf{CM} and the \textbf{LAB} systems.
+
+We wish to take advantage of the simplifications that result by describing an elastic collision in the CM system. It is therefore necessary to derive the equations connecting the CM and LAB systems.
+
+% Source PDF 363
+\origpage{347}%
+We use the following notation:
+\[
+\begin{array}{l}
+m_1 =\\ m_2 =
+\end{array}
+\ \text{Mass of the}\left\{\begin{array}{@{}l@{}}\text{moving}\\ \text{struck}\end{array}\right\}\text{particle}
+\]
+In general, primed quantities refer to the CM system:
+\begin{gather*}
+\left.\begin{aligned}
+\vect{u}_1 &= \text{Initial}\\
+\vect{v}_1 &= \text{Final}
+\end{aligned}\right\}\text{velocity of $m_1$ in the LAB system}\\[1ex]
+\left.\begin{aligned}
+\vect{u}'_1 &= \text{Initial}\\
+\vect{v}'_1 &= \text{Final}
+\end{aligned}\right\}\text{velocity of $m_1$ in the CM system}
+\end{gather*}
+and similarly for $\vect{u}_2$, $\vect{v}_2$, $\vect{u}'_2$, and $\vect{v}'_2$ (but $\vect{u}_2 = 0$):
+\begin{gather*}
+\begin{array}{l}
+T_0 =\\ T'_0 =
+\end{array}
+\ \text{Total initial kinetic energy in}\left\{\begin{array}{@{}l@{}}\text{LAB}\\ \text{CM}\end{array}\right\}\text{system}\\[1ex]
+\begin{array}{l}
+T_1 =\\ T'_1 =
+\end{array}
+\ \text{Final kinetic energy of $m_1$ in}\left\{\begin{array}{@{}l@{}}\text{LAB}\\ \text{CM}\end{array}\right\}\text{system}
+\end{gather*}
+and similarly for $T_2$ and $T'_2$,
+\begin{flalign*}
+\qquad&\begin{aligned}
+\vect{V} &= \text{velocity of the center of mass in the LAB system}\\
+\psi &= \text{angle through which $m_1$ is deflected in the LAB system}\\
+\zeta &= \text{angle through which $m_2$ is deflected in the LAB system}\\
+\theta &= \text{angle through which $m_1$ and $m_2$ are deflected in the CM system}
+\end{aligned}&&
+\end{flalign*}
+
+Figure~9-10 illustrates the geometry of an elastic collision\fn{We assume throughout that the scattering is axially symmetric so that no azimuthal angle need be introduced. However, axial symmetry is not always found in scattering problems; this is particularly true in certain quantum mechanical systems.} in both the LAB and CM systems. The final state in the LAB and CM systems for the scattered particle $m_1$ may be conveniently summarized by the diagrams in Figure~9-11. We can interpret these diagrams in the following manner. To the velocity $\vect{V}$ of the CM, we can add the final CM velocity $\vect{v}'_1$ of the scattered particle. Depending on the angle $\theta$ at which the scattering takes place, the possible vectors $\vect{v}'_1$ lie on the circle of radius $v'_1$ whose center is at the terminus of the vector $\vect{V}$. The LAB velocity $\vect{v}_1$ and LAB scattering angle $\psi$ are then obtained by connecting the point of origin of $\vect{V}$ with the terminus of $\vect{v}'_1$.
+
+If $V < v'_1$, only one possible relationship exists between $\vect{V}$, $\vect{v}_1$, $\vect{v}'_1$ and $\theta$ (see Figure~9-11a). But if $V > v'_1$, then for every set $\vect{V}$, $\vect{v}'_1$, there exists two possible scattering angles and laboratory velocities: $\vect{v}_{1,b}$, $\theta_b$ and $\vect{v}_{1,f}$, $\theta_f$ (see Figure~9-11b), where the designations $b$ and $f$ stand for \emph{backward} and \emph{forward.} This situation results from the fact that if the final CM velocity $\vect{v}'_1$ is insufficient to overcome the velocity $\vect{V}$ of the center of mass, then, even if $m_1$ is scattered into the backward direction in the CM system ($\theta > \pi/2$), the particle will appear at a forward angle
+% Source PDF 364
+\origpage{348}%
+in the LAB system ($\psi < \pi/2$). Thus, for $V > v'_1$, the velocity $\vect{v}_1$ in the LAB system is a double-valued function of $\vect{v}'_1$. In an experiment, we usually measure $\psi$, not the velocity \emph{vector} $\vect{v}_1$, so that a single value of $\psi$ can correspond to two different values of $\theta$. Note, however, that a specification of the vectors $\vect{V}$ and $\vect{v}'_1$ always leads to a unique combination $\vect{v}_1$, $\theta$; but a specification of $\vect{V}$ and only the \emph{direction} of $\vect{v}_1$ (i.e., $\psi$) allows the possibility of two final vectors, $\vect{v}_{1,b}$ and $\vect{v}_{1,f}$, if $V > v'_1$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-10}
+  \figcaption{9-10}{Geometry and notations of an elastic collision in the LAB and CM systems. (a) Initial condition with $\vect{u}_2 = 0$ in the LAB system, (b) initial condition in the CM system, (c) final condition in the LAB system, and (d) final condition in the CM system. Note carefully the scattering angles.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-11}
+  \figcaption{9-11}{The final state of mass $m_1$ for the elastic collision of two particles for the case (a) $V < v'_1$ for which there is one trajectory and (b) $V > v'_1$ for which there are two possible trajectories ($b$ stands for backward and $f$ for forward).}
+\end{figure}
+
+% Source PDF 365
+\origpage{349}%
+Having given a qualitative description of the scattering process, we now obtain some of the equations relating the various quantities.
+
+According to the definition of the center of mass (Equation 9.3), we have
+\begin{equation}
+m_1\vect{r}_1 + m_2\vect{r}_2 = M\vect{R}
+\tag{9.60}
+\end{equation}
+Differentiating with respect to the time, we find
+\begin{equation}
+m_1\vect{u}_1 + m_2\vect{u}_2 = M\vect{V}
+\tag{9.61}
+\end{equation}
+But $\vect{u}_2 = 0$ and $M = m_1 + m_2$; the center of mass must therefore be moving (in the LAB system) toward $m_2$ with a velocity
+\begin{equation}
+\vect{V} = \frac{m_1\vect{u}_1}{m_1 + m_2}
+\tag{9.62}
+\end{equation}
+By the same reasoning, because $m_2$ is initially at rest, the initial CM speed of $m_2$ must just equal $V$:
+\begin{equation}
+u'_2 = V = \frac{m_1 u_1}{m_1 + m_2}
+\tag{9.63}
+\end{equation}
+Note, however, that the motion and the velocities are opposite in direction and that vectorially $\vect{u}'_2 = -\vect{V}$.
+
+The great advantage of using the CM coordinate system is because the total linear momentum in such a system is zero, so that before the collision the particles move directly toward each other and after the collision they move in exactly opposite directions. If the collision is elastic, as we have specified, then the masses do not change, and the conservation of linear momentum and kinetic energy is sufficient to provide that the CM speeds before and after collision are equal:
+\begin{equation}
+u'_1 = v'_1,\quad u'_2 = v'_2
+\tag{9.64}
+\end{equation}
+Term $u_1$ is the \emph{relative} speed of the two particles in either the CM or the LAB system, $u_1 = u'_1 + u'_2$. We therefore have, for the final CM speeds,
+\begin{gather}
+v'_2 = \frac{m_1 u_1}{m_1 + m_2} \tag{9.65a}\\
+v'_1 = u_1 - u'_2 = \frac{m_2 u_1}{m_1 + m_2} \tag{9.65b}
+\end{gather}
+We have (see Figure~9-11a)
+\begin{equation}
+v'_1\sin\theta = v_1\sin\psi
+\tag{9.66a}
+\end{equation}
+and
+\begin{equation}
+v'_1\cos\theta + V = v_1\cos\psi
+\tag{9.66b}
+\end{equation}
+Dividing Equation 9.66a by Equation 9.66b,
+\begin{equation}
+\tan\psi = \frac{v'_1\sin\theta}{v'_1\cos\theta + V} = \frac{\sin\theta}{\cos\theta + (V/v'_1)}
+\tag{9.67}
+\end{equation}
+% Source PDF 366
+\origpage{350}%
+According to Equations 9.62 and 9.65b, $V/v'_1$ is given by
+\begin{equation}
+\frac{V}{v'_1} = \frac{m_1 u_1/(m_1 + m_2)}{m_2 u_1/(m_1 + m_2)} = \frac{m_1}{m_2}
+\tag{9.68}
+\end{equation}
+Thus, the ratio $m_1/m_2$ governs whether Figure~9-11a or Figure~9-11b describes the scattering process:
+\begin{align*}
+&\text{Figure 9-11a:}\ V < v'_1,\quad m_1 < m_2\\
+&\text{Figure 9-11b:}\ V > v'_1,\quad m_1 > m_2
+\end{align*}
+If we combine Equations 9.67 and 9.68 and write
+\begin{equation}
+\boxed{\tan\psi = \frac{\sin\theta}{\cos\theta + (m_1/m_2)}}
+\tag{9.69}
+\end{equation}
+we see that if $m_1 \ll m_2$, the LAB and CM scattering angles are approximately equal; that is, the particle $m_2$ is but little affected by the collision with $m_1$ and acts essentially as a fixed scattering center. Thus
+\begin{equation}
+\boxed{\psi \cong \theta,\qquad m_1 \ll m_2}
+\tag{9.70}
+\end{equation}
+However, if $m_1 = m_2$, then
+\[
+\tan\psi = \frac{\sin\theta}{\cos\theta + 1} = \tan\frac{\theta}{2}
+\]
+so that
+\begin{equation}
+\boxed{\psi = \frac{\theta}{2},\qquad m_1 = m_2}
+\tag{9.71}
+\end{equation}
+and the LAB scattering angle is one half the CM scattering angle. Because the maximum value of $\theta$ is $180^\circ$, Equation 9.71 indicates that for $m_1 = m_2$, there can be no scattering in the LAB system at angles greater than $90^\circ$.
+
+Let us now refer to Figure~9-10c and construct a diagram for the recoil particle $m_2$ similar to Figure~9-11a. The situation is illustrated in Figure~9-12, from which we find
+\begin{gather}
+v_2\sin\zeta = v'_2\sin\theta \tag{9.72a}\\
+v_2\cos\zeta = V - v'_2\cos\theta \tag{9.72b}
+\end{gather}
+Dividing Equation 9.72a by Equation 9.72b, we have
+\[
+\tan\zeta = \frac{v'_2\sin\theta}{V - v'_2\cos\theta} = \frac{\sin\theta}{(V/v'_2) - \cos\theta}
+\]
+But, according to Equations 9.63 and 9.65a, $V$ and $v'_2$ are equal. Therefore,
+\begin{equation}
+\tan\zeta = \frac{\sin\theta}{1 - \cos\theta} = \cot\frac{\theta}{2}
+\tag{9.73}
+\end{equation}
+% Source PDF 367
+\origpage{351}%
+which we may write as
+\[
+\tan\zeta = \tan\left(\frac{\pi}{2} - \frac{\theta}{2}\right)
+\]
+Thus,
+\begin{equation}
+2\zeta = \pi - \theta = \phi
+\tag{9.74}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-12}
+  \figcaption{9-12}{The final state of recoil mass $m_2$ in the elastic collision of two particles.}
+\end{figure}
+
+For particles with equal mass, $m_1 = m_2$, we have $\theta = 2\psi$. Combining this result in Equation 9.74, we have
+\begin{equation}
+\boxed{\zeta + \psi = \frac{\pi}{2},\qquad m_1 = m_2}
+\tag{9.75}
+\end{equation}
+Hence, the scattering of particles of equal mass always produces a final state in which the velocity vectors of the particles are at right angles if one of the particles is initially at rest (see Figure~9-13).\fn{This result is valid only in the nonrelativistic limit; see Equation 14.131 for the relativistic expression governing this case.}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-13}
+  \figcaption{9-13}{For the elastic scattering of two particles of equal mass ($m_1 = m_2$) with one of them initially at rest in the LAB system, the final velocities (trajectories) of the two masses are at right angles to each other. Two such possibilities are shown.}
+\end{figure}
+
+% Source PDF 368
+\origpage{352}%
+
+\begin{example}{9.6}
+What is the maximum angle that $\psi$ can attain for the case $V > v_1'$? What is $\psi_{\max}$ for $m_1 \gg m_2$ and $m_1 = m_2$?
+\solution
+For the case of $\psi_{\max}$, Figure~9-11b becomes as shown in Figure~9-14. The angle between $\vect{v}_1'$ and $\vect{v}_1$ is $90^\circ$ for $\psi$ to be a maximum.
+\begin{equation}
+\sin\psi_{\max} = \frac{v_1'}{V}
+\tag{9.76}
+\end{equation}
+According to Equation 9.68, this is just
+\[
+\sin\psi_{\max} = \frac{m_2}{m_1}
+\]
+from which
+\begin{equation}
+\psi_{\max} = \sin^{-1}\left(\frac{m_2}{m_1}\right)
+\tag{9.77}
+\end{equation}
+For $m_1 \gg m_2$, $\psi_{\max} = 0$ (no scattering), and for $m_1 = m_2$, $\psi_{\max} = 90^\circ$. Generally, for $m_1 > m_2$, no scattering of $m_1$ backward of $90^\circ$ can occur.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-14}
+  \figcaption{9-14}{Example 9.6. The case of Figure 9-11b is shown for $\psi_{\max}$.}
+\end{figure}
+
+\section{Kinematics of Elastic Collisions}
+
+Relationships involving the energies of the particles may be obtained as follows. First, we have simply
+\begin{equation}
+T_0 = \frac{1}{2}m_1u_1^2
+\tag{9.78}
+\end{equation}
+and, in the CM system,
+\[
+T_0' = \frac{1}{2}\left(m_1u_1'^2 + m_2u_2'^2\right)
+\]
+which, on using Equations 9.65a and 9.65b, becomes
+\begin{equation}
+T_0' = \frac{1}{2}\,\frac{m_1m_2}{m_1 + m_2}\,u_1^2 = \frac{m_2}{m_1 + m_2}\,T_0
+\tag{9.79}
+\end{equation}
+% Source PDF 369
+\origpage{353}%
+This result shows that the initial kinetic energy in the CM system $T_0'$ is always a fraction $m_2/(m_1 + m_2) < 1$ of the initial LAB energy. For the final CM energies, we find
+\begin{equation}
+T_1' = \frac{1}{2}m_1v_1'^2 = \frac{1}{2}m_1\left(\frac{m_2}{m_1 + m_2}\right)^2u_1^2 = \left(\frac{m_2}{m_1 + m_2}\right)^2T_0
+\tag{9.80}
+\end{equation}
+and
+\begin{equation}
+T_2' = \frac{1}{2}m_2v_2'^2 = \frac{1}{2}m_2\left(\frac{m_1}{m_1 + m_2}\right)^2u_1^2 = \frac{m_1m_2}{(m_1 + m_2)^2}T_0
+\tag{9.81}
+\end{equation}
+To obtain $T_1$ in terms of $T_0$, we write
+\begin{equation}
+\frac{T_1}{T_0} = \frac{\frac{1}{2}m_1v_1^2}{\frac{1}{2}m_1u_1^2} = \frac{v_1^2}{u_1^2}
+\tag{9.82}
+\end{equation}
+Referring to Figure~9-11a and using the cosine law, we can write
+\[
+v_1'^2 = v_1^2 + V^2 - 2v_1V\cos\psi
+\]
+or
+\begin{equation}
+\frac{T_1}{T_0} = \frac{v_1^2}{u_1^2} = \frac{v_1'^2}{u_1^2} - \frac{V^2}{u_1^2} + 2\frac{v_1V}{u_1^2}\cos\psi
+\tag{9.83}
+\end{equation}
+From the previous definitions, we have
+\begin{equation}
+\frac{v_1'}{u_1} = \frac{m_2}{m_1 + m_2} \quad\text{and}\quad \frac{V}{u_1} = \frac{m_1}{m_1 + m_2}
+\tag{9.84}
+\end{equation}
+The squares of these quantities give the desired expressions for the first two terms on the right-hand side of Equation 9.83. To evaluate the third term, we write, using Equation 9.66a.
+\begin{equation}
+2\,\frac{v_1V}{u_1^2}\cos\psi = 2\left(v_1'\,\frac{\sin\theta}{\sin\psi}\right)\cdot\frac{V}{u_1^2}\cos\psi
+\tag{9.85}
+\end{equation}
+The quantity of $v_1'V/u_1^2$ can be obtained from the product of the equations in Equation 9.84, and using Equation 9.69, we have
+\[
+\frac{\sin\theta\cos\psi}{\sin\psi} = \frac{\sin\theta}{\tan\psi} = \cos\theta + \frac{m_1}{m_2}
+\]
+so that
+\begin{equation}
+2\frac{v_1V}{u_1^2}\cos\psi = \frac{2m_1m_2}{(m_1 + m_2)^2}\left(\cos\theta + \frac{m_1}{m_2}\right)
+\tag{9.86}
+\end{equation}
+% Source PDF 370
+\origpage{354}%
+Substituting Equations 9.84 and 9.86 into Equation 9.83, we obtain
+\[
+\frac{T_1}{T_0} = \left(\frac{m_2}{m_1 + m_2}\right)^2 - \left(\frac{m_1}{m_1 + m_2}\right)^2 + \frac{2m_1m_2}{(m_1 + m_2)^2}\left(\cos\theta + \frac{m_1}{m_2}\right)
+\]
+which simplifies to
+\begin{equation}
+\frac{T_1}{T_0} = 1 - \frac{2m_1m_2}{(m_1 + m_2)^2}(1 - \cos\theta)
+\tag{9.87a}
+\end{equation}
+
+Similarly, we can also obtain the ratio $T_1/T_0$ in terms of the LAB scattering angle $\psi$:
+\begin{equation}
+\frac{T_1}{T_0} = \frac{m_1^2}{(m_1 + m_2)^2}\left[\cos\psi \pm \sqrt{\left(\frac{m_2}{m_1}\right)^2 - \sin^2\psi}\,\right]^2
+\tag{9.87b}
+\end{equation}
+where the plus ($+$) sign for the radical is to be taken unless $m_1 > m_2$---in which case the result is double-valued, and Equation 9.77 specifies the maximum value allowed for $\psi$.
+
+The LAB energy of the recoil particle $m_2$ can be calculated from
+\begin{equation}
+\frac{T_2}{T_0} = 1 - \frac{T_1}{T_0} = \frac{4m_1m_2}{(m_1 + m_2)^2}\cos^2\zeta, \qquad \zeta \leq \pi/2
+\tag{9.88}
+\end{equation}
+If $m_1 = m_2$, we have the simple relation
+\begin{equation}
+\boxed{\frac{T_1}{T_0} = \cos^2\psi, \qquad m_1 = m_2}
+\tag{9.89a}
+\end{equation}
+with the restriction noted in the discussion following Equation 9.71 that $\psi \leq 90^\circ$. Also,
+\begin{equation}
+\boxed{\frac{T_2}{T_0} = \sin^2\psi, \qquad m_1 = m_2}
+\tag{9.89b}
+\end{equation}
+Several further relationships are
+\begin{align}
+\sin\zeta &= \sqrt{\frac{m_1T_1}{m_2T_2}}\,\sin\psi \tag{9.90}\\
+\tan\psi &= \frac{\sin 2\zeta}{(m_1/m_2) - \cos 2\zeta} \tag{9.91}\\
+\tan\psi &= \frac{\sin\phi}{(m_1/m_2) - \cos\phi} \tag{9.92}
+\end{align}
+
+As an example of applying the kinematic relations we have derived, consider the following situation. Suppose that we have a beam of projectiles, all with mass $m_1$ and energy $T_0$. We direct this beam toward a target consisting of a group of particles whose masses $m_2$ may not all be the same. Some of the incident particles interact with the target particles and are scattered. The incident particles all move in the same direction in a beam of small cross-sectional area, and we assume
+% Source PDF 371
+\origpage{355}%
+that the target particles are localized in space so that the scattered particles emerge from a small region. If we position a detector at, say, $90^\circ$ to the incident beam and with this detector measure the energies of the scattered particles, we can display the results as in the lower portion of Figure~9-15. This graph is a \textbf{histogram} that plots the number of particles detected within a range of energy $\Delta T$ at the energy $T$. This particle histogram shows that three energy groups were observed in the particles detected at $\psi = 90^\circ$. The upper portion of the figure shows a curve giving the scattered energy $T_1$ in terms of $T_0$ as a function of the mass ratio $m_2/m_1$ (Equation 9.87b). The curve can be used to determine the mass $m_2$ of the particle from which one of the incident particles was scattered to fall into one of the three energy groups. Thus, the energy group with $T_1 \cong 0.8T_0$ results from the scattering by target particles with mass $m_2 = 10m_1$, and the other two groups result from target masses $5m_1$ and $2m_1$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-15}
+  \figcaption{9-15}{Results of particles of mass $m_1$ and energy $T_0$ being scattered from particles of various masses $m_2$ at angle $\psi = 90^\circ$. Bottom: Histogram of number of particles detected within an energy range $\Delta T$.\newline Top: Curve giving scattered energy $T_1$ in terms of $T_0$ as a function of the mass ratio $m_2/m_1$.}
+\end{figure}
+
+The measurement of the energies of scattered particles is therefore a method of \emph{qualitative analysis} of the target material. Indeed, this method is useful in practice when the incident beam consists of particles (protons, say) that have been given high velocities in an accelerator of some sort. If the detector is capable of precise energy measurements, the method yields accurate information regarding the composition of the target. \textbf{Quantitative analysis} can also be made from the intensities of the groups if the cross sections are known (see the following section). Applying this technique has been useful in determining the composition of air pollution.
+
+% Source PDF 372
+\origpage{356}%
+\begin{example}{9.7}
+In a head-on elastic collision of two particles with masses $m_1$ and $m_2$, the initial velocities are $\vect{u}_1$ and $\vect{u}_2 = \alpha\vect{u}_1$ ($\alpha > 0$). If the initial kinetic energies of the two particles are equal in the LAB system, find the conditions on $u_1/u_2$ and $m_1/m_2$ so that $m_1$ will be at rest in the LAB system after the collision. See Figure~9-16.
+\solution
+Because the initial kinetic energies are equal, we have
+\[
+\frac{1}{2}m_1u_1^2 = \frac{1}{2}m_2u_2^2 = \frac{1}{2}\alpha^2m_2u_1^2
+\]
+or
+\begin{equation}
+\frac{m_1}{m_2} = \alpha^2
+\tag{9.93}
+\end{equation}
+If $m_1$ is at rest after the collision, the conservation of energy requires
+\[
+\frac{1}{2}m_1u_1^2 + \frac{1}{2}m_2u_2^2 = \frac{1}{2}m_2v_2^2
+\]
+or
+\begin{equation}
+m_1u_1^2 = \frac{1}{2}m_2v_2^2
+\tag{9.94}
+\end{equation}
+The conservation of linear momentum states that
+\begin{equation}
+m_1\vect{u}_1 + m_2\vect{u}_2 = (m_1 + \alpha m_2)\vect{u}_1 = m_2\vect{v}_2
+\tag{9.95}
+\end{equation}
+Substituting $\vect{v}_2$ from Equation 9.95 into Equation 9.94 gives
+\[
+m_1u_1^2 = \frac{1}{2}m_2\left(\frac{m_1 + \alpha m_2}{m_2}\right)^2u_1^2
+\]
+or
+\begin{equation}
+m_1 = \frac{1}{2}m_2\left(\frac{m_1}{m_2} + \alpha\right)^2
+\tag{9.96}
+\end{equation}
+% Source PDF 373
+\origpage{357}%
+Substituting $m_1/m_2 = \alpha^2$ from Equation 9.93 gives
+\[
+2\alpha^2 = (\alpha^2 + \alpha)^2
+\]
+with the result
+\begin{gather*}
+\alpha = \sqrt{2} - 1 = 0.414\\
+\alpha^2 = 0.172
+\end{gather*}
+so that
+\[
+\frac{m_1}{m_2} = \alpha^2 = 0.172
+\]
+and
+\[
+\frac{u_2}{u_1} = \alpha = 0.414
+\]
+Because $\alpha > 0$, both particles are traveling in the same direction; the collision is shown in Figure~9-16.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-16}
+  \figcaption{9-16}{Example 9.7. Velocities are indicated for two particles of different masses in a head-on elastic collision before and after the collision.}
+\end{figure}
+
+\begin{example}{9.8}
+Particles of mass $m_1$ elastically scatter from particles of mass $m_2$ at rest. (a)~At what LAB angle should a magnetic spectrometer be set to detect particles that lose one-third of their momentum? (b)~Over what range $m_1/m_2$ is this possible? (c)~Calculate the scattering angle for $m_1/m_2 = 1$.
+\solution
+We have
+\[
+m_1v_1 = \frac{2}{3}m_1u_1 \quad\text{and}\quad v_1 = \frac{2}{3}\,u_1
+\]
+Using Equations 9.82 and 9.87a, we have
+\begin{equation}
+\frac{T_1}{T_0} = \frac{v_1^2}{u_1^2} = \left(\frac{2}{3}\right)^2 = 1 - \frac{2m_1m_2}{(m_1 + m_2)^2}(1 - \cos\theta)
+\tag{9.97}
+\end{equation}
+This equation can be solved for $\cos\theta$, yielding
+\begin{equation}
+\cos\theta = 1 - \frac{5(m_1 + m_2)^2}{18m_1m_2} = 1 - y
+\tag{9.98}
+\end{equation}
+where
+\begin{equation}
+y = \frac{5(m_1 + m_2)^2}{18m_1m_2}
+\tag{9.99}
+\end{equation}
+% Source PDF 374
+\origpage{358}%
+But we need $\psi$, which can be obtained from Equation 9.69.
+\begin{equation}
+\tan\psi = \frac{\sin\theta}{\cos\theta + m_1/m_2} = \frac{\sqrt{2y - y^2}}{1 - y + m_1/m_2}
+\tag{9.100}
+\end{equation}
+where we have used Equation 9.98 for $\cos\theta$ and found $\sin\theta = \sqrt{2y - y^2}$.
+
+Because $\tan\psi$ must be a real number, only values for $m_1/m_2$ where $2 - y \geq 0$ are possible. Therefore,
+\begin{equation}
+2 - \frac{5(m_1 + m_2)^2}{18m_1m_2} \geq 0
+\tag{9.101}
+\end{equation}
+which can be reduced to
+\[
+-5\left(\frac{m_1}{m_2}\right)^2 + 26\left(\frac{m_1}{m_2}\right) - 5 \geq 0
+\]
+or
+\begin{equation}
+-5x^2 + 26x - 5 \geq 0
+\tag{9.102}
+\end{equation}
+where $x = m_1/m_2$. The solutions for $x$ when Equation 9.102 is equal to zero are $x = 1/5$, $5$. Substitution verifies that
+\[
+\frac{1}{5} \leq \frac{m_1}{m_2} \leq 5
+\]
+satisfies Equation 9.101, but values of $m_1/m_2$ outside this range do not.
+
+Substituting $m_1/m_2 = 1$ into Equation 9.99 gives
+\begin{align*}
+y &= \frac{5(m_1 + m_2)^2}{18m_1m_2} = \frac{5\left(\dfrac{m_1}{m_2} + 1\right)^2}{18m_1/m_2}\\
+&= \frac{5(1 + 1)^2}{18} = \frac{10}{9}
+\end{align*}
+and substituting for $y$ into Equation 9.100 gives $\psi = 48^\circ$.
+\end{example}
+
+\section{Inelastic Collisions}
+
+When two particles interact, many results are possible, depending on the forces involved. In the previous two sections, we were restricted to elastic collisions. But, in general, multiparticles may be produced if large changes of energy are involved. For example, when a proton collides with some nuclei, energy may be
+% Source PDF 375
+\origpage{359}%
+released. In addition, the proton may be absorbed, and the collision may produce a neutron or alpha particle instead. All these possibilities are handled with the same methods: conservation of energy and linear momentum. We continue to restrict our considerations to the same particles in the final system as were considered in the initial system. In general, the conservation of energy is
+\begin{equation}
+Q + \frac{1}{2}m_1u_1^2 + \frac{1}{2}m_2u_2^2 = \frac{1}{2}m_1v_1^2 + \frac{1}{2}m_2v_2^2
+\tag{9.103}
+\end{equation}
+where $Q$ is called the $Q$-value and represents the energy loss or gain in the collision.
+\begin{quote}
+$Q = 0$: Elastic collision, kinetic energy is conserved\\
+$Q > 0$: Exoergic collision, kinetic energy is gained\\
+$Q < 0$: Endoergic collision, kinetic energy is lost
+\end{quote}
+An inelastic collision is an example of an endoergic collision. The kinetic energy may be converted to mass-energy, as, for example, in a nuclear collision. Or it may be lost as heat energy, as, for example, by frictional forces in a collision. The collisions of all macroscopic bodies are endoergic (inelastic) to some degree. Two silly putty balls with equal masses and speeds striking head-on may come to a complete stop, a totally inelastic collision. Even two billiard balls colliding do not completely conserve kinetic energy; some small fraction of the initial kinetic energy is converted to heat.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-17}
+  \figcaption{9-17}{Direct head-on collision between two bodies indicating the initial conditions, the collision, and the resulting situation.}
+\end{figure}
+
+A measure of the inelasticity of two bodies colliding may be considered by referring to a direct head-on collision (see Figure~9-17) in which no rotations are involved (translational kinetic energy only). Newton found experimentally that the ratio of the relative initial velocities to the relative final velocities was nearly constant for any two bodies. This ratio, called the \textbf{coefficient of restitution ($\boldsymbol{\varepsilon}$)}, is defined by
+\begin{equation}
+\varepsilon = \frac{\lvert v_2 - v_1\rvert}{\lvert u_2 - u_1\rvert}
+\tag{9.104}
+\end{equation}
+This is sometimes called Newton's rule. For a perfectly elastic collision, $\varepsilon = 1$; and for a totally inelastic collision, $\varepsilon = 0$. Values of $\varepsilon$ have the limits 0 and 1.
+
+% Source PDF 376
+\origpage{360}%
+We must be careful when applying Equation 9.104 to oblique collisions, because Newton's rule applies only to the velocity components along the normal ($aa'$) to the plane of contact ($bb'$) between the two bodies, as shown in Figure~9-18. For smooth surfaces, the velocity components along the plane of contact are hardly changed by the collision.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-18}
+  \figcaption{9-18}{An oblique collision between two bodies. For smooth surfaces, the velocity components along the plane of contact $bb'$ are hardly changed by the collision.}
+\end{figure}
+
+\begin{example}{9.9}
+For an elastic head-on collision described in Sections 9.6 and 9.7, show that $\varepsilon = 1$. The mass $m_2$ is initially at rest.
+\solution
+Because the final velocities are along the same direction as $\vect{u}_1$, we state the conservation of linear momentum and energy as
+\begin{align}
+m_1u_1 &= m_1v_1 + m_2v_2 \tag{9.105}\\
+\frac{1}{2}m_1u_1^2 &= \frac{1}{2}m_1v_1^2 + \frac{1}{2}m_2v_2^2 \tag{9.106}
+\end{align}
+We solve Equation 9.105 for $v_2$ and substitute into the equation for $\varepsilon$
+\begin{equation}
+\varepsilon = \frac{v_2 - v_1}{u_1} = \frac{\dfrac{m_1u_1 - m_1v_1}{m_2} - v_1}{u_1} = \frac{m_1}{m_2} - \frac{m_1}{m_2}\frac{v_1}{u_1} - \frac{v_1}{u_1}
+\tag{9.107}
+\end{equation}
+We can find the ratio $v_1/u_1$ from Equation 9.106 after substituting for $v_2$ from Equation 9.105:
+\begin{gather*}
+\frac{1}{2}m_1u_1^2 = \frac{1}{2}m_1v_1^2 + \frac{1}{2}m_2\left(\frac{m_1u_1 - m_1v_1}{m_2}\right)^2\\
+m_1u_1^2 = m_1v_1^2 + \frac{m_1^2}{m_2}(u_1^2 + v_1^2 - 2u_1v_1)
+\end{gather*}
+% Source PDF 377
+\origpage{361}%
+Dividing by $m_1u_1^2$ and letting $x = v_1/u_1$ gives
+\[
+1 = x^2 + \frac{m_1}{m_2}(1 + x^2 - 2x)
+\]
+Collecting terms,
+\[
+\left(1 + \frac{m_1}{m_2}\right)x^2 - \frac{2m_1}{m_2}x + \left(\frac{m_1}{m_2} - 1\right) = 0
+\]
+Using the quadratic equation to solve for $x$, we find
+\[
+x = 1
+\]
+and
+\[
+x = \frac{\dfrac{m_1}{m_2} - 1}{\dfrac{m_1}{m_2} + 1}
+\]
+The solution $x = 1$ is trivial ($v_1 = u_1$, $v_2 = 0$), so we substitute the other solution for $x$ into Equation 9.107:
+\begin{align*}
+\varepsilon &= \frac{m_1}{m_2} - \frac{\dfrac{m_1}{m_2}\left(\dfrac{m_1}{m_2} - 1\right)}{\dfrac{m_1}{m_2} + 1} + \frac{\left(\dfrac{m_1}{m_2} - 1\right)}{\dfrac{m_1}{m_2} + 1}\\[1ex]
+\varepsilon &= \frac{\dfrac{m_1^2}{m_2^2} + \dfrac{m_1}{m_2} - \dfrac{m_1^2}{m_2^2} + \dfrac{m_1}{m_2} - \dfrac{m_1}{m_2} + 1}{\dfrac{m_1}{m_2} + 1} = 1
+\end{align*}
+\end{example}
+
+During a collision (elastic or inelastic), the forces involved may act over a very short period of time and are called \textbf{impulsive forces.} A hammer striking a nail and two billiard balls colliding are examples of impulsive forces. Newton's Second Law is still valid throughout the time period $\Delta t$ of the collision:
+\begin{equation}
+\vect{F} = \frac{d}{dt}(m\vect{v})
+\tag{9.108}
+\end{equation}
+After multiplying by $dt$ and integrating, we have
+\begin{equation}
+\int_{t_1}^{t_2}\vect{F}\,dt \equiv \vect{P}
+\tag{9.109}
+\end{equation}
+where $\Delta t = t_2 - t_1$. Equation 9.109 defines the term \textbf{impulse $\mathbf{P}$.} The impulse may be measured experimentally by the change of momentum. An ideal impulse
+% Source PDF 378
+\origpage{362}%
+represented by no displacement during the collision would be caused by an infinite force acting during an infinitesimal time.
+
+\begin{example}{9.10}
+Consider a rope of mass per unit length $\rho$ and length $a$ suspended just above a table as shown in Figure~9-19. If the rope is released from rest at the top, find the force on the table when a length $x$ of the rope has dropped to the table.
+\solution
+We have a gravitational force of $mg = \rho xg$ because the rope lies on the table, but we need to consider the impulsive force as well.
+\begin{equation}
+F = \frac{dp}{dt}
+\tag{9.110}
+\end{equation}
+During the time interval $dt$, the mass of rope equal to $\rho(v\,dt)$ drops to the table. The change in momentum imparted to the table is
+\[
+dp = (\rho v\,dt)v = \rho v^2\,dt
+\]
+and
+\begin{equation}
+\frac{dp}{dt} = \rho v^2 = F_{\text{impulse}}
+\tag{9.111}
+\end{equation}
+The velocity $v$ is related to $x$ at time $t$ by $v^2 = 2gx$, because each part of the remaining rope is under constant acceleration $g$.
+\begin{equation}
+F_{\text{impulse}} = \rho v^2 = 2\rho xg
+\tag{9.112}
+\end{equation}
+The total force is the sum of the gravitational and impulsive forces:
+\begin{equation}
+F = F_g + F_{\text{impulse}} = 3\rho xg
+\tag{9.113}
+\end{equation}
+which is equivalent to the weight of a length $3x$ of the rope.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-19}
+  \figcaption{9-19}{Example 9.10. A rope of length $a$ is released while suspended just above a table. We want to find the force $F$ on the table after the rope has dropped a distance $x$.}
+\end{figure}
+
+% Source PDF 379
+\origpage{363}%
+\section{Scattering Cross Sections}
+
+In the preceding sections, we derived various relationships connecting the initial state of a moving particle with the final states of the original particle and a struck particle. Only kinematic relationships were involved; that is, no attempt was made to \emph{predict} a scattering angle or a final velocity---only equations \emph{connecting} these quantities were obtained. We now look more closely at the collision process and investigate the scattering in the event that the particles interact with a specified force field. Consider the situation depicted in Figure~9-20, which illustrates such a collision in the LAB coordinate system when a repulsive force exists between $m_1$ and $m_2$. The particle $m_1$ approaches the vicinity of $m_2$ in such a way that if there were no force acting between the particles, $m_1$ would pass $m_2$ with a distance of closest approach $b$. The quantity $b$ is called the \textbf{impact parameter.} If the velocity of $m_1$ is $u_1$, then the impact parameter $b$ determines the angular momentum $l$ of particle $m_1$ about $m_2$:
+\begin{equation}
+l = m_1u_1b
+\tag{9.114}
+\end{equation}
+We may express $u_1$ in terms of the incident energy $T_0$ by using Equation 9.78:
+\begin{equation}
+l = b\sqrt{2m_1T_0}
+\tag{9.115}
+\end{equation}
+Evidently, for a given energy $T_0$, the angular momentum and hence the scattering angle $\theta$ (or $\psi$) is uniquely specified by the impact parameter $b$ if the force law is known. In the scattering of atomic or nuclear particles, we can neither choose nor measure directly the impact parameter. We are therefore reduced, in such situations, to speaking in terms of the probability for scattering at various angles $\theta$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-20}
+  \figcaption{9-20}{Particle $m_1$ approaches $m_2$, initially at rest, in the LAB system, and the repulsive force between particles results in scattering. Had $m_1$ continued in a straight line, its closest distance of approach to $m_2$ would have been $b$, the impact parameter.}
+\end{figure}
+
+We now consider the distribution of scattering angles that result from collisions with various impact parameters. To accomplish this, let us assume that we have a narrow beam of particles, each having mass $m_1$ and energy $T_0$. We direct this beam toward a small region of space containing a collection of particles, each of which has mass $m_2$ and is at rest (in the LAB system). We define the \textbf{intensity} (or \textbf{flux density}) $I$ of the incident particles as the number of particles passing in unit time through a unit area normal to the direction of the beam. If we assume that the force law between $m_1$ and $m_2$ falls off with distance sufficiently rapidly,
+% Source PDF 380
+\origpage{364}%
+then after an encounter, the motion of a scattered particle asymptotically approaches a straight line with a well-defined angle $\theta$ between the initial and final directions of motion. We now define a \textbf{differential scattering cross section $\boldsymbol{\sigma(\theta)}$} in the CM system for the scattering into an element of solid angle $d\Omega'$ at a particular CM angle $\theta$:
+
+\begin{equation}
+\sigma(\theta) = \frac{\begin{pmatrix}\text{Number of interactions per target particle that}\\ \text{lead to scattering into $d\Omega'$ at the angle $\theta$}\end{pmatrix}}{\text{Number of incident particles per unit area}}
+\tag{9.116}
+\end{equation}
+If $dN$ is the number of particles scattered into $d\Omega'$ per unit time, then the probability of scattering into $d\Omega'$ for a unit area of the incident beam is
+\begin{equation}
+\sigma(\theta)\,d\Omega' = \frac{dN}{I}
+\tag{9.117a}
+\end{equation}
+We sometimes write, alternatively,
+\begin{equation}
+\sigma(\theta) = \frac{d\sigma}{d\Omega'} = \frac{1}{I}\,\frac{dN}{d\Omega'}
+\tag{9.117b}
+\end{equation}
+The fact that $\sigma(\theta)$ has the dimensions of \emph{area} per steradian gives rise to the term \emph{cross section.} If the scattering has axial symmetry (as for central forces), we can immediately perform the integration over the azimuthal angle to obtain $2\pi$, and then the element of solid angle $d\Omega'$ is given by
+\begin{equation}
+d\Omega' = 2\pi\sin\theta\,d\theta
+\tag{9.118}
+\end{equation}
+
+If we return, for the moment, to the equivalent one-body problem discussed in the preceding chapter, we can consider the scattering of a particle of mass $\mu$ by a force center. For such a case, Figure~9-21 shows that the number of particles with impact parameters within a range $db$ at a distance $b$ must correspond to the number of particles scattered into the angular range $d\theta$ at an angle $\theta$. Therefore,
+\begin{equation}
+I\cdot 2\pi b\,db = -I\cdot\sigma(\theta)\cdot 2\pi\sin\theta\,d\theta
+\tag{9.119}
+\end{equation}
+where $db/d\theta$ is negative, because we assume that the force law is such that the amount of angular deflection decreases (monotonically) with increasing impact parameter. Hence,
+\begin{equation}
+\sigma(\theta) = \frac{b}{\sin\theta}\left\lvert\frac{db}{d\theta}\right\rvert
+\tag{9.120}
+\end{equation}
+
+We can obtain the relationship between the impact parameter $b$ and the scattering angle $\theta$ by using Figure~9-22. In the preceding chapter, we found (in Equation 8.31) that the change in angle for a particle of mass $\mu$ moving in a central-force field was given by
+\begin{equation}
+\Delta\Theta = \int_{r_{\text{min}}}^{r_{\text{max}}}\frac{(l/r^2)\,dr}{\sqrt{2\mu[E - U - (l^2/2\mu r^2)]}}
+\tag{9.121}
+\end{equation}
+% Source PDF 381
+\origpage{365}%
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-21}
+  \figcaption{9-21}{The equivalent one-body problem has mass $\mu$ scattered by a force center in the CM system. Particles within a range $db$ around impact parameter $b$ scatter into the angular range $d\theta$ at the angle $\theta$.}
+\end{figure}
+
+The motion of a particle in a central-force field is symmetric about the point of closest approach to the force center (see point $A$ in Figure~9-22). The angles $\alpha$ and $\beta$ are therefore equal and, in fact, are equal to $\Theta$. Thus,
+\begin{equation}
+\theta = \pi - 2\Theta
+\tag{9.122}
+\end{equation}
+For the case that $r_{\text{max}} = \infty$, the angle $\Theta$ is given by
+\begin{equation}
+\Theta = \int_{r_{\text{min}}}^{\infty}\frac{(b/r^2)\,dr}{\sqrt{1 - (b^2/r^2) - (U/T_0')}}
+\tag{9.123}
+\end{equation}
+where use has been made of the one-body equivalent of Equation 9.115:
+\[
+l = b\sqrt{2\mu T_0'}
+\]
+where, as in Equation 9.79, $T_0' = \frac{1}{2}\mu u_1^2$. We have also used $E = T_0'$ because the total energy $E$ must equal the kinetic energy $T_0'$ at $r = \infty$ where $U = 0$. The value of $r_{\text{min}}$ is a root of the radical in the denominator in Equations 9.121 or 9.123---that is, $r_{\text{min}}$ is a turning point of the motion and corresponds to the distance of closest approach of the particle to the force center. Thus, Equations 9.122 and 9.123 give the dependence of the scattering angle $\theta$ on the impact parameter $b$. Once we know $b = b(\theta)$ for a given potential $U(r)$ and a given value of $T_0'$, we can calculate the differential scattering cross section from Equation 9.120. This procedure leads to the scattering cross section in the CM system, because we have been considering $m_2$ as a fixed force center. If $m_2 \gg m_1$, the cross section so obtained is very close to the LAB system cross
+% Source PDF 382
+\origpage{366}%
+section; but if $m_1$ cannot be considered negligible compared with $m_2$, the proper transformation of solid angles must be made. We now obtain the general relations.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-22}
+  \figcaption{9-22}{The geometry of particle scattering in a central-force field. Point $A$ is the distance of closest approach.}
+\end{figure}
+
+Because the total number of particles scattered into a unit solid angle must be the same in the LAB system as in the CM system, we have
+\begin{align}
+\sigma(\theta)\,d\Omega' &= \sigma(\psi)\,d\Omega \notag\\
+\sigma(\theta)\cdot 2\pi\sin\theta\,d\theta &= \sigma(\psi)\cdot 2\pi\sin\psi\,d\psi
+\tag{9.124}
+\end{align}
+where $\theta$ and $\psi$ represent the \emph{same} scattering angle but measured in the CM or LAB system, respectively, and where $d\Omega'$ and $d\Omega$ represent the \emph{same} element of solid angle but measured in the CM or LAB system, respectively. Therefore, $\sigma(\theta)$ and $\sigma(\psi)$ are the differential cross sections for the scattering in the CM and LAB systems, respectively. Thus,
+\begin{equation}
+\sigma(\psi) = \sigma(\theta)\cdot\frac{\sin\theta}{\sin\psi}\,\frac{d\theta}{d\psi}
+\tag{9.125}
+\end{equation}
+The derivative $d\theta/d\psi$ can be evaluated by first referring to Figure~9-11a and writing, from the sine law (and using Equations 9.63 and 9.65b),
+\begin{equation}
+\frac{\sin(\theta - \psi)}{\sin\psi} = \frac{m_1}{m_2} \equiv x
+\tag{9.126}
+\end{equation}
+We set the differential $dx = 0$ and find
+\[
+dx = 0 = \frac{\partial x}{\partial\psi}\,d\psi + \frac{\partial x}{\partial\theta}\,d\theta
+\]
+which gives, after taking the partial derivatives and collecting terms,
+\[
+\frac{d\theta}{d\psi} = \frac{\sin(\theta - \psi)\cos\psi}{\cos(\theta - \psi)\sin\psi} + 1
+\]
+Expanding $\sin(\theta - \psi)$ and simplifying, we have
+\[
+\frac{d\theta}{d\psi} = \frac{\sin\theta}{\cos(\theta - \psi)\sin\psi}
+\]
+and so
+\begin{equation}
+\sigma(\psi) = \sigma(\theta)\cdot\frac{\sin^2\theta}{\cos(\theta - \psi)\sin^2\psi}
+\tag{9.127}
+\end{equation}
+Multiplying both sides of Equation 9.126 by $\cos\psi$ and then adding $\cos(\theta - \psi)$ to both sides, we have
+\[
+\frac{\sin(\theta - \psi)\cos\psi}{\sin\psi} + \cos(\theta - \psi) = x\cos\psi + \cos(\theta - \psi)
+\]
+Expanding $\sin(\theta - \psi)$ and $\cos(\theta - \psi)$ on the left-hand side, we obtain
+\[
+\frac{\sin\theta}{\sin\psi} = x\cos\psi + \cos(\theta - \psi)
+\]
+% Source PDF 383
+\origpage{367}%
+Substituting this result into Equation 9.127,
+\begin{equation}
+\sigma(\psi) = \sigma(\theta)\cdot\frac{[x\cos\psi + \cos(\theta - \psi)]^2}{\cos(\theta - \psi)}, \qquad (x < 1)
+\tag{9.128}
+\end{equation}
+And from Equation 9.126, we have
+\[
+\cos(\theta - \psi) = \sqrt{1 - x^2\sin^2\psi}
+\]
+Hence,
+\begin{equation}
+\boxed{\sigma(\psi) = \sigma(\theta)\cdot\frac{\bigl[x\cos\psi + \sqrt{1 - x^2\sin^2\psi}\,\bigr]^2}{\sqrt{1 - x^2\sin^2\psi}}}
+\tag{9.129}
+\end{equation}
+Equation 9.126 can be used to write
+\begin{equation}
+\boxed{\theta = \sin^{-1}(x\sin\psi) + \psi}
+\tag{9.130}
+\end{equation}
+Equations 9.129 and 9.130 therefore specify the cross section entirely in terms of the angle $\psi$.\fn{These equations apply not only for elastic collisions but also for inelastic collisions (in which the internal potential energy of one or both of the particles is altered as a result of the interaction) if the parameter $x$ is written as $V/v_1'$ instead of $m_1/m_2$ (see Equation 9.68). Note that the preceding equations refer only to the usual case $x < 1$.} For the general case (i.e., for an arbitrary value of $x$), the evaluation of $\sigma(\psi)$ is complicated. Tables exist, however, so the particular cases can be computed with relative ease.\fn{See, for example, the tables by Marion et al.\ (Ma59).}
+
+The transformation represented by Equations 9.129 and 9.130 assumes a simple form for two cases. For $x = m_1/m_2 = 1$, we have from Equation 9.71, $\theta = 2\psi$, and Equation 9.129 becomes
+\begin{equation}
+\sigma(\psi) = \sigma(\theta)\big\rvert_{\theta = 2\psi}\cdot 4\cos\psi, \qquad m_1 = m_2
+\tag{9.131}
+\end{equation}
+and for $m_1 \ll m_2$, $x \cong 0$, and $\theta \cong \psi$, so that
+\begin{equation}
+\sigma(\psi) \cong \sigma(\theta)\big\rvert_{\theta = \psi}, \qquad m_1 \ll m_2
+\tag{9.132}
+\end{equation}
+
+\begin{example}{9.11}
+Consider molecules of radius $R_1$ moving toward the right with identical velocities scattering from dust particles of radius $R_2$ that are at rest. Consider both as hard spheres and find the differential and total cross sections.
+\solution
+The dust particles are at rest, and we will solve this scattering problem in the LAB system. Consider the geometry of scattering in Figure~9-23. The particles with impact parameter $b$ will be scattered at angle $\psi$. Similarly to Equation 9.119, incident particles entering within a range of impact parameters $db$ scatter into an angular range $d\psi$, and we have
+\begin{equation}
+2\pi b\,db = -\sigma(\psi)\cdot 2\pi\sin\psi\,d\psi
+\tag{9.133}
+\end{equation}
+% Source PDF 384
+\origpage{368}%
+In order to find the differential cross section $\sigma(\psi)$, we have to find the relationship between the impact parameter $b$ and scattering angle $\psi$. We see from Figure~9-23 that $b = (R_1 + R_2)\cos\alpha$, so we need to first find the relationship between angles $\alpha$ and $\psi$.
+
+Look closely at Figure~9-23 to see that $2\beta + \psi = \pi$, $\alpha = \psi + \beta - \pi/2$, and
+\begin{equation}
+\alpha = \psi + \left(\frac{\pi}{2} - \frac{\psi}{2}\right) - \frac{\pi}{2} = \frac{\psi}{2}
+\tag{9.134}
+\end{equation}
+Before using Equation 9.133, we need to find the differential $db$. We have
+\[
+b = (R_1 + R_2)\cos\alpha = (R_1 + R_2)\cos\frac{\psi}{2}
+\]
+and
+\[
+db = -\frac{(R_1 + R_2)}{2}\sin\frac{\psi}{2}\,d\psi.
+\]
+We now insert the terms into Equation 9.133 to find
+\[
+-\frac{2\pi}{2}(R_1 + R_2)^2\cos\frac{\psi}{2}\sin\frac{\psi}{2}\,d\psi = -\sigma(\psi)\cdot 2\pi\sin\psi\,d\psi
+\]
+If we use the identity, $\sin\psi = 2\sin(\psi/2)\cos(\psi/2)$, we finally find
+\begin{equation}
+\sigma(\psi) = \frac{1}{4}(R_1 + R_2)^2
+\tag{9.135}
+\end{equation}
+We first note that the differential scattering cross section is \emph{isotropic,} the scattering is the same in every direction. This is somewhat surprising, because differential scattering cross sections normally have an angular dependence.
+% Source PDF 385
+\origpage{369}%
+
+We will discuss the total cross section in the next section, but briefly it is proportional to the probability that any scattering takes place. In order to determine the total cross section, we must integrate Equation 9.135 over all possible $\psi$. Note that we have already done so over the azimuthal angle to determine Equation 9.118. We have
+\begin{align*}
+\sigma_t &= \int\frac{d\sigma}{d\psi}\,d\Omega = \int\sigma(\psi)\,d\Omega\\
+&= \int_0^{\pi}\frac{1}{4}(R_1 + R_2)^2\,2\pi\sin\psi\,d\psi\\
+&= \frac{\pi}{2}(R_1 + R_2)^2\int_0^{\pi}\sin\psi\,d\psi = -\frac{\pi}{2}(R_1 + R_2)^2\cos\psi\,\bigg\rvert_0^{\pi}\\
+\sigma_t &= \pi(R_1 + R_2)^2
+\end{align*}
+This is precisely what we would expect for the total cross section for scattering of two hard spheres. The maximum area occurs when the molecule and dust particle have just a glancing blow, angle $\alpha = 0$. The impact parameter will be simply $b = R_1 + R_2$, and the area is $\pi b^2$.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-23}
+  \figcaption{9-23}{A molecule of radius $R_1$ approaches a dust particle of radius $R_2$ from the left and scatters at angle $\psi$.}
+\end{figure}
+
+\section[Rutherford Scattering Formula]{Rutherford Scattering Formula\fn{E. Rutherford, \emph{Phil. Mag.} \textbf{21}, 669 (1911).}}
+
+One of the most important problems that makes use of the formulas developed in the preceding section is the scattering of charged particles in a Coulomb or electrostatic field. The potential for this case is
+\begin{equation}
+U(r) = \frac{k}{r}
+\tag{9.136}
+\end{equation}
+where $k = q_1 q_2/4\pi\varepsilon_0$, with $q_1$ and $q_2$ the amounts of charge that the two particles carry ($k$ may be either positive or negative, depending on whether the charges are of the same or opposite sign; $k > 0$ corresponds to a repulsive force and $k < 0$ to an attractive force). Equation 9.123 then becomes
+\begin{equation}
+\Theta = \int_{r_{\text{min}}}^{\infty}\frac{(b/r)\,dr}{\sqrt{r^2 - (k/T_0')r - b^2}}
+\tag{9.137}
+\end{equation}
+which can be integrated to obtain (see the integration of Equation 8.38):
+\begin{equation}
+\cos\Theta = \frac{(\kappa/b)}{\sqrt{1 + (\kappa/b)^2}}
+\tag{9.138}
+\end{equation}
+% Source PDF 386
+\origpage{370}%
+where
+\[
+\kappa \equiv \frac{k}{2T_0'}
+\]
+Equation 9.138 can be rewritten as
+\[
+b^2 = \kappa^2\tan^2\Theta
+\]
+But Equation 9.122 states that $\Theta = \pi/2 - \theta/2$, so
+\begin{equation}
+b = \kappa\cot(\theta/2)
+\tag{9.139}
+\end{equation}
+Thus,
+\[
+\frac{db}{d\theta} = -\frac{\kappa}{2}\,\frac{1}{\sin^2(\theta/2)}
+\]
+Equation 9.120 thus becomes
+\[
+\sigma(\theta) = \frac{\kappa^2}{2}\cdot\frac{\cot(\theta/2)}{\sin\theta\sin^2(\theta/2)}
+\]
+Now,
+\[
+\sin\theta = 2\sin(\theta/2)\cos(\theta/2)
+\]
+Hence,
+\[
+\sigma(\theta) = \frac{\kappa^2}{4}\cdot\frac{1}{\sin^4(\theta/2)}
+\]
+or
+\begin{equation}
+\boxed{\sigma(\theta) = \frac{k^2}{(4T_0')^2}\cdot\frac{1}{\sin^4(\theta/2)}}
+\tag{9.140}
+\end{equation}
+which is the Rutherford scattering formula\fn{This form of the scattering law was verified for the interaction of $\alpha$ particles and heavy nuclei by the experiments of H. Geiger and E. Marsden, \emph{Phil. Mag.} \textbf{25}, 605 (1913).} and demonstrates the dependence of the CM scattering cross section on the inverse fourth power of $\sin(\theta/2)$. Note that $\sigma(\theta)$ is independent of the sign of $k$, so that the form of the scattering distribution is the same for an attractive force as for a repulsive one. It is also rather remarkable that the quantum-mechanical treatment of Coulomb scattering leads to exactly the same result as does the classical derivation.\fn{N. Bohr showed that the identity of the results is a consequence of the $1/r^2$ nature of the force; it cannot be expected for any other type of force law.} This is indeed a fortunate circumstance because, if it were otherwise, the disagreement at this early stage between classical theory and experiment might have seriously delayed the progress of nuclear physics.
+
+For the case $m_1 = m_2$, Equation 9.79 states that $T_0' = \frac{1}{2}T_0$, so that
+\begin{equation}
+\sigma(\theta) = \frac{k^2}{4T_0^2}\cdot\frac{1}{\sin^4(\theta/2)}, \qquad m_1 = m_2
+\tag{9.141}
+\end{equation}
+% Source PDF 387
+\origpage{371}%
+Or, from Equation 9.131,
+\begin{equation}
+\sigma(\psi) = \frac{k^2}{T_0^2}\,\frac{\cos\psi}{\sin^4\psi}, \qquad m_1 = m_2
+\tag{9.142}
+\end{equation}
+
+All the preceding discussion applies to the calculation of \emph{differential} scattering cross sections. If it is desired to know the probability that \emph{any} interaction \emph{whatsoever} will take place, it is necessary to integrate $\sigma(\theta)$ [or $\sigma(\psi)$] over all possible scattering angles. The resulting quantity is called the \textbf{total scattering cross section} ($\sigma_t$) and is equal to the effective area of the target particle for producing a scattering event:
+\begin{equation}
+\sigma_t = \int_{4\pi}\sigma(\theta)\,d\Omega' = 2\pi\int_0^{\pi}\sigma(\theta)\sin\theta\,d\theta
+\tag{9.143}
+\end{equation}
+where the integration over $\theta$ runs from $0$ to $\pi$. The \emph{total} cross section is the same in the LAB as in the CM system. If we wish to express the total cross section in terms of an integration over the LAB quantities,
+\[
+\sigma_t = \int\sigma(\psi)\,d\Omega
+\]
+then if $m_1 < m_2$, $\psi$ also runs from $0$ to $\pi$. If $m_1 \geq m_2$, $\psi$ runs only up to $\psi_{\text{max}}$ (given by Equation 9.77), and we have
+\begin{equation}
+\sigma_t = 2\pi\int_0^{\psi_{\text{max}}}\sigma(\psi)\sin\psi\,d\psi
+\tag{9.144}
+\end{equation}
+
+If we attempt to calculate $\sigma_t$ for the case of Rutherford scattering, we find that the result is infinite. This occurs because the Coulomb potential, which varies as $1/r$, falls off so slowly that, as the impact parameter $b$ becomes indefinitely large, the decrease in scattering angle is too slow to prevent the integral from diverging. We have, however, pointed out in Example~8.6 that the Coulomb field of a real atomic nucleus is screened by the surrounding electrons so that the potential is effectively cut off at large distances. The evaluation of the scattering cross section for a screened Coulomb potential according to the classical theory is quite complicated and is not discussed here; the quantum-mechanical treatment is actually easier for this case.
+
+\section{Rocket Motion}
+
+The motion of a simple rocket is an interesting application of elementary Newtonian dynamics and might have been covered in Chapter~2. However, we want to include more complicated rockets with exhaust masses and multiple rocket stages, so we deferred the discussion to this chapter on systems of particles. The two cases we examine are rocket motion in free space and the vertical ascent of rockets under gravity. The first case requires an application of the conservation of linear momentum. The second case requires a more complicated application of Newton's Second Law.
+% Source PDF 388
+\origpage{372}%
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-24}
+  \figcaption{9-24}{A rocket moves in free space at velocity $\vect{v}$. In the time interval $dt$, a mass $dm'$ is ejected from the rocket engine with velocity $\vect{u}$ with respect to the rocket ship.}
+\end{figure}
+
+\par\bigskip\noindent{\large\bfseries Rocket Motion in Free Space}\par\nobreak\smallskip\noindent
+We assume here that the rocket (space ship) moves under the influence of no external forces. We choose a closed system in which Newton's Second Law can be applied. In outer space, the motion of the space ship must depend entirely on its own energy. It moves by the reaction of ejecting mass at high velocities. To conserve linear momentum, the space ship will have to move in the opposite direction. The diagram of the space ship motion is shown in Figure~9-24. At some time $t$, the instantaneous total mass of the space ship in $m$,\ednote{Thus in the original; ``in'' is evidently meant to be ``is.''} and the instantaneous speed of the space ship is $v$ with respect to an inertial reference system. We assume that all motion is in the $x$ direction and eliminate the vector notation. During a time interval $dt$, a positive mass $dm'$ is ejected from the rocket engine with a speed $-u$ with respect to the space ship. Immediately after the mass $dm'$ is ejected, the space ship's mass and speed are $m - dm'$ and $v + dv$, respectively.
+\begin{align}
+&\text{Initial momentum} = mv \quad \text{(at time $t$)}
+\tag{9.145}\\
+&\text{Final momentum} = \underset{\textit{space ship less } dm'}{(m - dm')(v + dv)} + \underset{\textit{rocket exhaust } dm'}{dm'(v - u)} \quad \text{(at time $t + dt$)}
+\tag{9.146}
+\end{align}
+Notice that the speed of the ejected mass $dm'$ with respect to the reference system is $v - u$. The conservation of linear momentum requires that Equations 9.145 and 9.146 be equal. There are no external forces ($F_{\text{ext}} = 0$).
+\begin{align}
+p_{\text{initial}} &= p_{\text{final}} \notag\\
+p(t) &= p(t + dt) \notag\\
+mv &= (m - dm')(v + dv) + dm'(v - u)
+\tag{9.147}\\
+mv &= mv + m\,dv - v\,dm' - dm'\,dv + v\,dm' - u\,dm' \notag\\
+m\,dv &= u\,dm' \notag\\
+dv &= u\frac{dm'}{m}
+\tag{9.148}
+\end{align}
+% Source PDF 389
+\origpage{373}%
+where we have neglected the product of two differentials $dm'\,dv$. We have considered $dm'$ to be a positive mass ejected from the space ship. The change in mass of the space ship itself is $dm$, where
+\begin{equation}
+dm = -dm'
+\tag{9.149}
+\end{equation}
+and
+\begin{equation}
+dv = -u\frac{dm}{m}
+\tag{9.150}
+\end{equation}
+because $dm$ must be negative. Let $m_0$ and $v_0$ be the initial mass and speed of the space ship, respectively, and integrate Equation 9.150 to its final values $m$ and $v$.
+\begin{gather}
+\int_{v_0}^{v}dv = -u\int_{m_0}^{m}\frac{dm}{m} \notag\\
+v - v_0 = u\ln\left(\frac{m_0}{m}\right)
+\tag{9.151}\\
+v = v_0 + u\ln\left(\frac{m_0}{m}\right)
+\tag{9.152}
+\end{gather}
+The exhaust velocity $u$ is assumed constant. Thus, to maximize the space ship's speed, we need to maximize the exhaust velocity $u$ and the ratio $m_0/m$.
+
+Because the terminal speed is limited by the ratio $m_0/m$, engineers have constructed multistage rockets. The minimum mass (less fuel) of the space ship is limited by structural material. However, if the fuel container itself is jettisoned after its fuel has been burned, the mass of the remaining space ship is even less. The space ship can contain two or more fuel containers, each of which can be jettisoned.
+
+For example, let
+\begin{align}
+m_0 &= \text{Initial total mass of space ship} \notag\\
+m_1 &= m_a + m_b \notag\\
+m_a &= \text{Mass of first-stage payload} \notag\\
+m_b &= \text{Mass of first-stage fuel containers, etc.} \notag\\
+v_1 &= \text{Terminal speed of first stage of ``burnout''} \notag\\
+&\phantom{{}={}}\text{after all fuel is burned} \notag\\
+v_1 &= v_0 + u\ln\left(\frac{m_0}{m_1}\right)
+\tag{9.153}
+\end{align}
+At burnout, the terminal speed $v_1$ of the first stage is reached, and the mass $m_b$ is released into space. Next, the second-stage rocket ignites with the same exhaust
+% Source PDF 390
+\origpage{374}%
+velocity, and we have
+\begin{align}
+m_a &= \text{Initial total mass of space ship second stage} \notag\\
+m_2 &= m_c + m_d \notag\\
+m_c &= \text{Mass of second-stage payload} \notag\\
+m_d &= \text{Mass of second-stage fuel container, etc.} \notag\\
+v_1 &= \text{Initial speed of second stage} \notag\\
+v_2 &= \text{Terminal speed of second stage at burnout} \notag\\
+v_2 &= v_1 + u\ln\left(\frac{m_a}{m_2}\right)
+\tag{9.154}\\
+v_2 &= v_0 + u\ln\left(\frac{m_0\,m_a}{m_1 m_2}\right)
+\tag{9.155}
+\end{align}
+
+The product $(m_0 m_a/m_1 m_2)$ can be made much larger than just $m_0/m_1$. Multistage rockets are more commonly used in ascent under gravity than in free space.
+
+We have seen that the space ship is propelled as a result of the conservation of linear momentum. But engineers and scientists like to refer to the force term as rocket ``thrust.'' If we multiply Equation 9.150 by $m$ and divide by $dt$, we have
+\begin{equation}
+m\frac{dv}{dt} = -u\frac{dm}{dt}
+\tag{9.156}
+\end{equation}
+Since the left side of this equation ``appears'' as $ma$(force), the right side is called thrust:
+\begin{equation}
+\text{Thrust} \equiv -u\frac{dm}{dt}
+\tag{9.157}
+\end{equation}
+Because $dm/dt$ is negative, the thrust is actually positive.
+
+\par\bigskip\noindent{\large\bfseries Vertical Ascent Under Gravity}\par\nobreak\smallskip\noindent
+The actual motion of a rocket attempting to leave Earth's gravitational field is quite complicated. For analytical purposes, we begin by making several assumptions. The rocket will have only vertical motion, with no horizontal component. We neglect air resistance and assume that the acceleration of gravity is constant with height. We also assume that the burn rate of the fuel is constant. All these factors that are neglected can reasonably be included with a numerical analysis by computer.
+
+We can use the results of the previous case of rocket motion in free space, but we no longer have $F_{\text{ext}} = 0$. The geometry is shown in Figure~9-25. We again have $dm'$ as positive, with $dm = -dm'$. The external force $F_{\text{ext}}$ is
+\[
+F_{\text{ext}} = \frac{d}{dt}(mv)
+\]
+% Source PDF 391
+\origpage{375}%
+or
+\begin{equation}
+F_{\text{ext}}\,dt = d(mv) = dp = p(t + dt) - p(t)
+\tag{9.158}
+\end{equation}
+over a small differential time.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-25}
+  \figcaption{9-25}{A rocket in vertical ascent under Earth's gravity. Mass $dm'$ is ejected from the rocket engine with velocity $\vect{u}$ with respect to the rocket ship.}
+\end{figure}
+
+For the space ship system, we found the initial and final momenta in Equations 9.145--9.150. We now use the results leading up to Equation 9.150 to obtain
+\begin{equation}
+p(t + dt) - p(t) = m\,dv + u\,dm
+\tag{9.159}
+\end{equation}
+In free space, $F_{\text{ext}} = 0$, but in ascent, $F_{\text{ext}} = -mg$. Combining Equations 9.158 and 9.159 gives
+\begin{align}
+F_{\text{ext}}\,dt = -mg\,dt &= m\,dv + u\,dm \notag\\
+-mg &= m\dot{v} + u\dot{m}
+\tag{9.160}
+\end{align}
+Because the fuel burn rate is constant, let
+\begin{equation}
+\dot{m} = \frac{dm}{dt} = -\alpha, \qquad \alpha > 0
+\tag{9.161}
+\end{equation}
+and Equation 9.160 becomes
+\[
+dv = \left(-g + \frac{\alpha}{m}u\right)dt
+\]
+This equation, however, has three unknowns ($v$, $m$, $t$), so we use Equation 9.161 to eliminate time, giving
+\begin{equation}
+dv = \left(\frac{g}{\alpha} - \frac{u}{m}\right)dm
+\tag{9.162}
+\end{equation}
+
+% Source PDF 392
+\origpage{376}%
+\noindent Assume the initial and final values of the velocity to be 0 and $v$ respectively and of the mass $m_0$ and $m$ respectively, so that
+\begin{align}
+\int_0^v dv &= \int_{m_0}^m \left(\frac{g}{\alpha} - \frac{u}{m}\right) dm \notag\\
+v &= -\frac{g}{\alpha}(m_0 - m) + u\ln\!\left(\frac{m_0}{m}\right) \tag{9.163}
+\end{align}
+We can integrate Equation 9.161 to find the time:
+\begin{align}
+\int_{m_0}^m dm &= -\alpha\int_0^t dt \notag\\
+m_0 - m &= \alpha t \tag{9.164}
+\end{align}
+Equation 9.163 becomes
+\begin{equation}
+v = -gt + u\ln\!\left(\frac{m_0}{m}\right) \tag{9.165}
+\end{equation}
+
+We could continue with Equation 9.163 and integrate once more to determine the height of the rocket, but we leave that to Example 9.13 and the problems. Such integrations are tedious, and the problem is more easily handled by computer methods. Even at burnout, the rocket will continue rising because it still has an upward velocity. Eventually, with the preceding assumptions, the gravitational force will stop the rocket (because we assumed a constant $g$ not decreasing with height).
+
+An interesting situation occurs if the exhaust velocity $u$ is not sufficiently great to make $v$ in Equation 9.165 positive. In this case, the rocket would remain on the ground. This situation occurs because of the limits of integration we assumed leading to Equation 9.163. We would need to burn off sufficient fuel before the rocket thrust would lift it off the ground (see Problem 9-59). Of course, rockets are not designed this way; they are made to lift off as the rockets reach a full burn rate.
+
+\begin{example}{9.12}
+Consider the first stage of a \emph{Saturn V} rocket used for the Apollo moon program. The initial mass is $2.8\times10^6$~kg, and the mass of the first-stage fuel is $2.1\times10^6$~kg. Assume a mean thrust of $37\times10^6$~N. The exhaust velocity is 2600~m/s. Calculate the final speed of the first stage at burnout. Using the result of Problem 9-57 (Equation 9.166), also calculate the vertical height at burnout.
+\solution
+From the thrust (Equation 9.157), we can determine the fuel burn rate:
+\[
+\frac{dm}{dt} = \frac{\text{thrust}}{-u} = \frac{37\times10^6\,\text{N}}{-2600\,\text{m/s}} = -1.42\times10^4\,\text{kg/s}
+\]
+% Source PDF 393
+\origpage{377}%
+The final rocket mass is $(2.8\times10^6\,\text{kg} - 2.1\times10^6\,\text{kg})$ or $0.7\times10^6$~kg. We can determine the rocket speed at burnout ($v_b$) using Equation 9.163.
+\begin{align*}
+v_b &= -\frac{9.8\,\text{m/s}^2(2.1\times10^6\,\text{kg})}{1.42\times10^4\,\text{kg/s}} + (2600\,\text{m/s})\ln\!\left[\frac{2.8\times10^6\,\text{kg}}{0.7\times10^6\,\text{kg}}\right]\\
+v_b &= 2.16\times10^3\,\text{m/s}
+\end{align*}
+The time to burnout $t_b$, from Equation 9.164, is
+\[
+t_b = \frac{m_0 - m}{\alpha} = \frac{2.1\times10^6\,\text{kg}}{1.42\times10^4\,\text{kg/s}} = 148\,\text{s}
+\]
+or about 2.5~min.
+
+We use the result of Problem 9-57 to obtain the height at burnout $y_b$:
+\begin{equation}
+y_b = ut_b - \frac{1}{2}gt_b^2 - \frac{mu}{\alpha}\ln\!\left(\frac{m_0}{m}\right) \tag{9.166}
+\end{equation}
+\begin{align*}
+y_b &= (2600\,\text{m/s})(148\,\text{s}) - \frac{1}{2}(9.8\,\text{m/s}^2)\cdot(148\,\text{s})^2\\
+&\quad - \frac{(0.7\times10^6\,\text{kg})\cdot(2600\,\text{m/s})}{1.42\times10^4\,\text{kg/s}}\ln\!\left(\frac{2.8\times10^6\,\text{kg}}{0.7\times10^6\,\text{kg}}\right)\\
+y_b &= 9.98\times10^4\,\text{m} \approx 100\,\text{km}
+\end{align*}
+The actual height is only about two-thirds of this value.
+\end{example}
+
+\begin{example}{9.13}
+A sounding rocket leaves Earth's surface under gravity, typically in a vertical direction and returns to Earth. The exhaust velocity is $u$, and the constant fuel burn rate is $\alpha$. Let the initial mass be $m_0$ and the mass at fuel burnout be $m_f$. Calculate the altitude and speed of the rocket at fuel burnout in terms of $u$, $\alpha$, $m_{\text{f}}$, $m_0$, and $g$.
+\solution
+We determine the time $T$ at burnout from Equation 9.164, $T = (m_0 - m_f)/\alpha$. We integrate over the velocity, Equation 9.165, to find $H_{bo}$, the height at fuel burn out.
+\[
+H_{bo} = \int_0^T v\,dt = \int_0^T \left[-gt + u\ln\!\left(\frac{m_0}{m}\right)\right]dt
+\]
+We use Equation 9.161, $dt = -(dm)/\alpha$, for the last integral and integrate over $dm$.
+\[
+H_{bo} = -g\int_0^T dt + \frac{u}{\alpha}\int_{m_0}^{m_f}\ln\!\left(\frac{m}{m_0}\right)dm
+\]
+% Source PDF 394
+\origpage{378}%
+We integrate the last term using the definite integral, $\int\ln x\,dx = x\ln x - x$, to obtain after collecting terms,
+\begin{equation}
+H_{bo} = -\frac{g(m_0 - m_f)^2}{2\alpha^2} + \frac{u}{\alpha}\left[m_f\ln\!\left(\frac{m_f}{m_0}\right) + m_0 - m_f\right] \tag{9.167}
+\end{equation}
+If we insert the numbers from the last example, we find the same answer for the burnout height.
+
+The speed at burnout can be determined directly from Equation 9.165.
+\begin{align}
+v_{bo} &= -gT + u\ln\!\left(\frac{m_0}{m_f}\right) \notag\\
+&= -\frac{g(m_0 - m_f)}{\alpha} + u\ln\!\left(\frac{m_0}{m_f}\right) \tag{9.168}
+\end{align}
+\end{example}
+
+\problems
+
+\problem{9-1} Find the center of mass of a hemispherical shell of constant density and inner radius $r_1$ and outer radius $r_2$.
+
+\problem{9-2} Find the center of mass of a uniformly solid cone of base diameter $2a$ and height $h$.
+
+\problem{9-3} Find the center of mass of a uniformly solid cone of base diameter $2a$ and height $h$ and a solid hemisphere of radius $a$ where the two bases are touching.
+
+\problem{9-4} Find the center of mass of a uniform wire that subtends an arc $\theta$ if the radius of the circular arc is $a$, as shown in Figure 9-A.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-A}
+  \figcaption{9-A}{Problem 9-4.}
+\end{figure}
+
+\problem{9-5} The center of gravity of a system of particles is the point about which external gravitational forces exert no net torque. For a uniform gravitational force, show that the center of gravity is identical to the center of mass for the system of particles.
+
+\problem{9-6} Consider two particles of equal mass $m$. The forces on the particles are $\vect{F}_1 = 0$ and $\vect{F}_2 = F_0\vect{i}$. If the particles are initially at rest at the origin, what is the position, velocity, and acceleration of the center of mass?
+
+% Source PDF 395
+\origpage{379}%
+\problem{9-7} A model of the water molecule H$_2$O is shown in Figure 9-B. Where is the center of mass?
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-B}
+  \figcaption{9-B}{Problem 9-7.}
+\end{figure}
+
+\problem{9-8} Where is the center of mass of the isosceles right triangle of uniform areal density shown in Figure 9-C?
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-C}
+  \figcaption{9-C}{Problem 9-8.}
+\end{figure}
+
+\problem{9-9} A projectile is fired at an angle of $45^\circ$ with initial kinetic energy $E_0$. At the top of its trajectory, the projectile explodes with additional energy $E_0$ into two fragments. One fragment of mass $m_1$ travels straight down. What is the velocity (magnitude and direction) of the second fragment of mass $m_2$ and the velocity of the first? What is the ratio of $m_1/m_2$ when $m_1$ is a maximum?
+
+\problem{9-10} A cannon in a fort overlooking the ocean fires a shell of mass $M$ at an elevation angle $\theta$ and muzzle velocity $v_0$. At the highest point, the shell explodes into two fragments (masses $m_1 + m_2 = M$), with an additional energy $E$, traveling in the original horizontal direction. Find the distance separating the two fragments when they land in the ocean. For simplicity, assume the cannon is at sea level.
+
+\problem{9-11} Verify that the second term on the right-hand side of Equation 9.9 indeed vanishes for the case $n = 3$.
+
+\problem{9-12} Astronaut Stumblebum wanders too far away from the space shuttle orbiter while repairing a broken communications satellite. Stumblebum realizes that the orbiter is moving away from him at 3~m/s. Stumblebum and his maneuvering unit have a mass of 100~kg, including a pressurized tank of mass 10~kg. The tank includes only 2~kg of gas that is used to propel him in space. The gas escapes with a constant velocity of 100~m/s.
+% Source PDF 396
+\origpage{380}%
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=4.6em,labelsep=0.4em,labelwidth=1.6em,align=left,nosep]
+\item Will Stumblebum run out of gas before he reaches the orbiter?
+\item With what velocity will Stumblebum have to throw the empty tank away to reach the orbiter?
+\end{enumerate}
+
+\problem{9-13} Even though the total force on a system of particles (Equation 9.9) is zero, the net torque may not be zero. Show that the net torque has the same value in any coordinate system.
+
+\problem{9-14} Consider a system of particles interacting by magnetic forces. Are Equations 9.11 and 9.31 valid? Explain.
+
+\problem{9-15} A smooth rope is placed above a hole in a table (Figure 9-D). One end of the rope falls through the hole at $t = 0$, pulling steadily on the remainder of the rope. Find the velocity and acceleration of the rope as a function of the distance to the end of the rope $x$. Ignore all friction. The total length of the rope is $L$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-D}
+  \figcaption{9-D}{Problem 9-15.}
+\end{figure}
+
+\problem{9-16} For the energy-conserving case of the falling chain in Example 9.2, show that the tension on either side of the bottom bend is equal and has the value $\rho\dot{x}^2/4$.
+
+\problem{9-17} Integrate Equation 9.17 in Example 9.2 numerically and make a plot of the speed versus the time using dimensionless parameters, $\dot{x}/\sqrt{2gb}$ vs.\ $t/\sqrt{2b/g}$ where $\sqrt{2b/g}$ is the free fall time, $t_{\text{free fall}}$. Find the time it takes for the free end to reach the bottom. Define natural units by $\tau \equiv t\sqrt{g/2b}$, $\alpha \equiv x/2b$ and integrate $d\tau/d\alpha$ from $\alpha = \varepsilon$ (some small number greater than 0) to $\alpha = 1/2$. One can't integrate numerically from $\alpha = 0$ because of a singularity in $d\tau/d\alpha$. The expression $d\tau/d\alpha$ is
+\[
+\frac{d\tau}{d\alpha} = \sqrt{\frac{1 - 2\alpha}{2\alpha(1 - \alpha)}}
+\]
+
+\problem{9-18} Use a computer to make a plot of the tension versus time for the falling chain in Example 9.2. Use dimensionless parameters $(T/Mg)$ versus $t/t_{\text{free fall}}$, where $t_{\text{free fall}} = \sqrt{2b/g}$. Stop the plot before $T/Mg$ becomes greater than 50.
+
+\problem{9-19} A chain such as the one in Example 9.2 (with the same parameters) of length $b$ and mass $\rho b$ is suspended from one end at a point that is a height $b$ above a table so that
+% Source PDF 397
+\origpage{381}%
+the free end barely touches the tabletop. At time $t = 0$, the fixed end of the chain is released. Find the force that the tabletop exerts on the chain after the original fixed end has fallen a distance $x$.
+
+\problem{9-20} A uniform rope of total length $2a$ hangs in equilibrium over a smooth nail. A very small impulse causes the rope to slowly roll off the nail. Find the velocity of the rope as it just clears the nail. Assume the rope is prevented from lifting off the nail and is in free fall.
+
+\problem{9-21} A flexible rope of length 1.0~m slides from a frictionless table top as shown in Figure 9-E. The rope is initially released from rest with 30~cm hanging over the edge of the table. Find the time at which the left end of the rope reaches the edge of the table.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-E}
+  \figcaption{9-E}{Problem 9-21.}
+\end{figure}
+
+\problem{9-22} A deuteron (nucleus of deuterium atom consisting of a proton and a neutron) with speed 14.9~km/s collides elastically with a neutron at rest. Use the approximation that the deuteron is twice the mass of the neutron. \textbf{(a)} If the deuteron is scattered through a LAB angle $\psi = 10^\circ$, what are the final speeds of the deuteron and neutron? \textbf{(b)} What is the LAB scattering angle of the neutron? \textbf{(c)} What is the maximum possible scattering angle of the deuteron?
+
+\problem{9-23} A particle of mass $m_1$ and velocity $u_1$ collides with a particle of mass $m_2$ at rest. The two particles stick together. What fraction of the original kinetic energy is lost in the collision?
+
+\problem{9-24} A particle of mass $m$ at the end of a light string wraps itself about a fixed vertical cylinder of radius $a$ (Figure 9-F). All the motion is in the horizontal plane (disregard gravity). The angular velocity of the cord is $\omega_0$ when the distance from the particle to the point of contact of the string and cylinder is $b$. Find the angular velocity and tension in the string after the cord has turned through an additional angle $\theta$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-F}
+  \figcaption{9-F}{Problem 9-24.}
+\end{figure}
+
+\problem{9-25} Slow-moving neutrons have a much larger absorption rate in $^{235}$U than fast neutrons produced by $^{235}$U$^*$ fission in a nuclear reactor. For that reason, reactors consist of moderators to slow down neutrons by elastic collisions. What elements are best to be used as moderators? Explain.
+
+% Source PDF 398
+\origpage{382}%
+\problem{9-26} The force of attraction between two particles is given by
+\[
+\vect{f}_{12} = k\left[(\vect{r}_2 - \vect{r}_1) - \frac{r}{v_0}(\dot{\vect{r}}_2 - \dot{\vect{r}}_1)\right]
+\]
+where $k$ is a constant, $v_0$ is a constant velocity, and $r \equiv \lvert\vect{r}_2 - \vect{r}_1\rvert$. Calculate the internal torque for the system; why does this quantity not vanish? Is the system conservative?
+
+\problem{9-27} Derive Equation 9.90.
+
+\problem{9-28} A particle of mass $m_1$ elastically collides with a particle of mass $m_2$ at rest. What is the maximum fraction of kinetic energy loss for $m_1$? Describe the reaction.
+
+\problem{9-29} Derive Equation 9.91.
+
+\problem{9-30} A tennis player strikes an incoming tennis ball of mass 60~g as shown in Figure 9-G. The incoming tennis ball velocity is $v_i = 8$~m/s, and the outgoing velocity is $v_f = 16$~m/s.
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=4.6em,labelsep=0.4em,labelwidth=1.6em,align=left,nosep]
+\item What impulse was given to the tennis ball?
+\item If the collision time was 0.01~s, what was the average force exerted by the tennis racket?
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-G}
+  \figcaption{9-G}{Problem 9-30.}
+\end{figure}
+
+\problem{9-31} Derive Equation 9.92.
+
+\problem{9-32} A particle of mass $m$ and velocity $u_1$ makes a head-on collision with another particle of mass $2m$ at rest. If the coefficient of restitution is such to make the loss of total kinetic energy a maximum, what are the velocities $v_1$ and $v_2$ after the collision?
+
+\problem{9-33} Show that $T_1/T_0$ can be expressed in terms of $m_2/m_1 \equiv \alpha$ and $\cos\psi \equiv y$ as
+\[
+\frac{T_1}{T_0} = (1 + \alpha)^{-2}\left(2y^2 + \alpha^2 - 1 + 2y\sqrt{\alpha^2 + y^2 - 1}\right)
+\]
+Plot $T_1/T_0$ as a function of $\psi$ for $\alpha = 1$, 2, 4, and 12. These plots correspond to the energies of protons or neutrons after scattering from hydrogen ($\alpha = 1$), deuterium ($\alpha = 2$), helium ($\alpha = 4$), and carbon ($\alpha = 12$), or of alpha particles scattered from helium ($\alpha = 1$), oxygen ($\alpha = 4$), and so forth.
+
+% Source PDF 399
+\origpage{383}%
+\problem{9-34} A billiard ball of initial velocity $u_1$ collides with another billiard ball (same mass) initially at rest. The first ball moves off at $\psi = 45^\circ$. For an elastic collision, what are the velocities of both balls after the collision? At what LAB angle does the second ball emerge?
+
+\problem{9-35} A particle of mass $m_1$ with initial laboratory velocity $u_1$ collides with a particle of mass $m_2$ at rest in the LAB system. The particle $m_1$ is scattered through a LAB angle $\psi$ and has a final velocity $v_1$, where $v_1 = v_1(\psi)$. Find the surface such that the time of travel of the scattered particle from the point of collision to the surface is independent of the scattering angle. Consider the cases \textbf{(a)} $m_2 = m_1$, \textbf{(b)} $m_2 = 2m_1$, and \textbf{(c)} $m_2 = \infty$. Suggest an application of this result in terms of a detector for nuclear particles.
+
+\problem{9-36} In an elastic collision of two particles with masses $m_1$ and $m_2$, the initial velocities are $\vect{u}_1$ and $\vect{u}_2 = \alpha\vect{u}_1$. If the initial kinetic energies of the two particles are equal, find the conditions on $u_1/u_2$ and $m_1/m_2$ such that $m_1$ is at rest after the collision. Examine both cases for the sign of $\alpha$.
+
+\problem{9-37} When a bullet fires in a gun, the explosion subsides quickly. Suppose the force on the bullet is $F = (360 - 10^7\,t^2\,\text{s}^{-2})$~N until the force becomes zero (and remains zero). The mass of the bullet is 3~g.
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=4.6em,labelsep=0.4em,labelwidth=1.6em,align=left,nosep]
+\item What impulse acts on the bullet?
+\item What is the muzzle velocity of the gun?
+\end{enumerate}
+
+\problem{9-38} Show that
+\[
+\frac{T_1}{T_0} = \frac{m_1^2}{(m_1 + m_2)^2}\cdot S^2
+\]
+where
+\[
+S \equiv \cos\psi + \frac{\cos(\theta - \psi)}{\left(\dfrac{m_1}{m_2}\right)}
+\]
+
+\problem{9-39} A particle of mass $m$ strikes a smooth wall at an angle $\theta$ from the normal. The coefficient of restitution is $\varepsilon$. Find the velocity and the rebound angle of the particle after leaving the wall.
+
+\problem{9-40} A particle of mass $m_1$ and velocity $u_1$ strikes head-on a particle of mass $m_2$ at rest. The coefficient of restitution is $\varepsilon$. Particle $m_2$ is tied to a point a distance $a$ away as shown in Figure 9-H. Find the velocity (magnitude and direction) of $m_1$ and $m_2$ after the collision.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig9-H}
+  \figcaption{9-H}{Problem 9-40.}
+\end{figure}
+
+% Source PDF 400
+\origpage{384}%
+\problem{9-41} A rubber ball is dropped from rest onto a linoleum floor a distance $h_1$ away. The rubber ball bounces up to a height $h_2$. What is the coefficient of restitution? What fraction of the original kinetic energy is lost in terms of $\varepsilon$?
+
+\problem{9-42} A steel ball of velocity 5~m/s strikes a smooth, heavy steel plate at an angle of $30^\circ$ from the normal. If the coefficient of restitution is 0.8, at what angle and velocity does the steel ball bounce off the plate?
+
+\problem{9-43} A proton (mass $m$) of kinetic energy $T_0$ collides with a helium nucleus (mass $4m$) at rest. Find the recoil angle of the helium if $\psi = 45^\circ$ and the inelastic collision has $Q = -T_0/6$.
+
+\problem{9-44} A uniformly dense rope of length $b$ and mass density $\mu$ is coiled on a smooth table. One end is lifted by hand with a constant velocity $v_0$. Find the force of the rope held by the hand when the rope is a distance $a$ above the table ($b > a$).
+
+\problem{9-45} Show that the equivalent of Equation 9.129 expressed in terms of $\theta$ rather than $\psi$ is
+\[
+\sigma(\theta) = \sigma(\psi)\cdot\frac{1 + x\cos\theta}{(1 + 2x\cos\theta + x^2)^{3/2}}
+\]
+
+\problem{9-46} Calculate the differential cross section $\sigma(\theta)$ and the total cross section $\sigma_t$ for the elastic scattering of a particle from an impenetrable sphere; the potential is given by
+\[
+U(r) = \begin{cases} 0, & r > a\\ \infty, & r < a \end{cases}
+\]
+
+\problem{9-47} Show that the Rutherford scattering cross section (for the case $m_1 = m_2$) can be expressed in terms of the recoil angle as
+\[
+\sigma_{\text{LAB}}(\zeta) = \frac{k^2}{T_0^2}\cdot\frac{1}{\cos^3\zeta}
+\]
+
+\problem{9-48} Consider the case of Rutherford scattering in the event that $m_1 \gg m_2$. Obtain an approximate expression for the differential cross section in the LAB coordinate system.
+
+\problem{9-49} Consider the case of Rutherford scattering in the event that $m_2 \gg m_1$. Obtain an expression of the differential cross section in the CM system that is correct to first order in the quantity $m_1/m_2$. Compare this result with Equation 9.140.
+
+\problem{9-50} A fixed force center scatters a particle of mass $m$ according to the force law $F(r) = k/r^3$. If the initial velocity of the particle is $u_0$, show that the differential scattering cross section is
+\[
+\sigma(\theta) = \frac{k\pi^2(\pi - \theta)}{mu_0^2\theta^2(2\pi - \theta)^2\sin\theta}
+\]
+
+\problem{9-51} It is found experimentally that in the elastic scattering of neutrons by protons ($m_n \cong m_p$) at relatively low energies, the energy distribution of the recoiling protons in the LAB system is constant up to a maximum energy, which is the energy of the incident neutrons. What is the angular distribution of the scattering in the CM system?
+
+% Source PDF 401
+\origpage{385}%
+\problem{9-52} Show that the energy distribution of particles recoiling from an elastic collision is always directly proportional to the differential scattering cross section in the CM system.
+
+\problem{9-53} The most energetic $\alpha$-particles available to Ernest Rutherford and his colleagues for the famous Rutherford scattering experiment were 7.7~MeV. For the scattering of 7.7~MeV $\alpha$-particles from $^{238}$U (initially at rest) at a scattering angle in the lab of $90^\circ$ (all calculations are in the LAB system unless otherwise noted), find the following:
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=4.6em,labelsep=0.4em,labelwidth=1.6em,align=left,nosep]
+\item the recoil scattering angle of $^{238}$U.
+\item the scattering angles of the $\alpha$-particle and $^{238}$U in the CM system.
+\item the kinetic energies of the scattered $\alpha$-particle and $^{238}$U.
+\item the impact parameter $b$.
+\item the distance of closest approach $r_{\text{min}}$.
+\item the differential cross section at $90^\circ$.
+\item the ratio of the probabilities of scattering at $90^\circ$ to that of $5^\circ$.
+\end{enumerate}
+
+\problem{9-54} A rocket starts from rest in free space by emitting mass. At what fraction of the initial mass is the momentum a maximum?
+
+\problem{9-55} An extremely well-constructed rocket has a mass ratio $(m_0/m)$ of 10. A new fuel is developed that has an exhaust velocity as high as 4500~m/s. The fuel burns at a constant rate for 300~s. Calculate the maximum velocity of this single-stage rocket, assuming constant acceleration of gravity. If the escape velocity of a particle from the earth is 11.3~km/s, can a similar single-stage rocket with the same mass ratio and exhaust velocity be constructed that can reach the moon?
+
+\problem{9-56} A water droplet falling in the atmosphere is spherical. Assume that as the droplet passes through a cloud, it acquires mass at a rate equal to $kA$ where $k$ is a constant($>$0) and $A$ its cross-sectional area. Consider a droplet of initial radius $r_0$ that enters a cloud with a velocity $v_0$. Assume no resistive force and show \textbf{(a)} that the radius increases linearly with the time, and \textbf{(b)} that if $r_0$ is negligibly small then the speed increases linearly with the time within the cloud.
+
+\problem{9-57} A rocket in outer space in a negligible gravitational field starts from rest and accelerates uniformly at $a$ until its final speed is $v$. The initial mass of the rocket is $m_0$. How much work does the rocket's engine do?
+
+\problem{9-58} Consider a single-stage rocket taking off from Earth. Show that the height of the rocket at burnout is given by Equation 9.166. How much farther in height will the rocket go after burnout?
+
+\problem{9-59} A rocket has an initial mass of $m$ and a fuel burn rate of $\alpha$ (Equation 9.161). What is the minimum exhaust velocity that will allow the rocket to lift off immediately after firing?
+
+\problem{9-60} A rocket has an initial mass of $7\times10^4$~kg and on firing burns its fuel at a rate of 250~kg/s. The exhaust velocity is 2500~m/s. If the rocket has a vertical ascent from resting on the earth, how long after the rocket engines fire will the rocket lift off? What is wrong with the design of this rocket?
+
+% Source PDF 402
+\origpage{386}%
+\problem{9-61} Consider a multistage rocket of $n$ stages, each with exhaust speed $u$. Each stage of the rocket has the same mass ratio at burnout ($k = m_i/m_f$). Show that the final speed of the $n$th stage is $nu\ln k$.
+
+\problem{9-62} To perform a rescue, a lunar landing craft needs to hover just above the surface of the moon, which has a gravitational acceleration of $g/6$. The exhaust velocity is 2000~m/s, but fuel amounting to only 20 percent of the total mass may be used. How long can the landing craft hover?
+
+\problem{9-63} A new projectile launcher is developed in the year 2023 that can launch a $10^4$~kg spherical probe with an initial speed of 6000~m/s. For testing purposes, objects are launched vertically.
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=4.6em,labelsep=0.4em,labelwidth=1.6em,align=left,nosep]
+\item Neglect air resistance and assume that the acceleration of gravity is constant. Determine how high the launched object can reach above the surface of Earth.
+\item If the object has a radius of 20~cm and the air resistance is proportional to the square of the object's speed with $c_w = 0.2$, determine the maximum height reached. Assume the density of air is constant.
+\item Now also include the fact that the acceleration of gravity decreases as the object soars above Earth. Find the height reached.
+\item Now add the effects of the decrease in air density with altitude to the calculation. We can very roughly represent the air density by $\log_{10}(\rho) = -0.05h + 0.11$ where $\rho$ is the air density in kg/m$^3$ and $h$ is the altitude above Earth in km. Determine how high the object now goes.
+\end{enumerate}
+
+\problem{9-64} A new single-stage rocket is developed in the year 2023, having a gas exhaust velocity of 4000~m/s. The total mass of the rocket is $10^5$~kg, with 90\% of its mass being fuel. The fuel burns quickly in 100~s at a constant rate. For testing purposes, the rocket is launched vertically at rest from Earth's surface. Answer parts \textbf{(a)} through \textbf{(d)} of the previous problem.
+
+\problem{9-65} In a typical model rocket (Estes Alpha III) the Estes C6 solid rocket engine provides a total impulse of 8.5~N-s. Assume the total rocket mass at launch is 54~g and that it has a rocket engine of mass 20~g that burns evenly for 1.5~s. The rocket diameter is 24~mm. Assume a constant burn rate of the propellent mass (11~g), a rocket exhaust speed 800~m/s, vertical ascent, and drag coefficient $c_w = 0.75$. Determine
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=4.6em,labelsep=0.4em,labelwidth=1.6em,align=left,nosep]
+\item The speed and altitude at engine burnout,
+\item Maximum height and time it occurs,
+\item Maximum acceleration,
+\item Total flight time, and
+\item Speed at ground impact.
+\end{enumerate}
+Produce a plot of altitude and speed versus time. For simplicity, because the propellent mass is only 20\% of the total mass, assume a constant mass during rocket burning.
+
+\problem{9-66} For the previous problem, take into account the change of rocket mass with time and omit the effect of gravity. \textbf{(a)} Find the rocket's speed at burn out. \textbf{(b)} How far has the rocket traveled at that moment?
+
+\problem{9-67} Complete the derivation for the burnout height $H_{bo}$ in Example 9.13. Use the numbers for the \emph{Saturn V} rocket in Example 9.12 and use Equations 9.167 and 9.168 to determine the height and speed at burnout.
+

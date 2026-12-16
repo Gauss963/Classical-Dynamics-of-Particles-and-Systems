@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=0.85]
+  % ---------- (a) ----------
+  \begin{scope}
+    \def\h{1.3}\def\w{1.5199}
+    \fill[Shade] (-\w,\h) rectangle (\w,\h+0.1);
+    \draw[thin] (-\w,\h) -- (\w,\h);
+    \draw[thin] (-1.484,\h+0.1) -- (1.484,\h+0.1);
+    \draw[profile,line width=1.4pt] (-2,0) arc (180:0:2);
+    \draw[thin] (-2,0) -- (3,0) node[below right] {$x$};
+    \draw[thin] (0,0) -- (0,2.7) node[left] {$y$};
+    \draw[thin] (0,0) -- (-0.9,-1.6) node[right] {$z$};
+    \draw[thin] (0,0) -- (\w,\h) node[pos=0.55,below right=-1pt] {$a$};
+    \draw[thin] (\w,\h) -- (\w,2.5);
+    \draw[thin,<->,>=Latex] (0,2.25) -- (\w,2.25) node[midway,above] {$\sqrt{a^2 - y^2}$};
+    \node[right] at (\w+0.05,\h+0.05) {$dy$};
+    \node at (0,-2.0) {(a)};
+  \end{scope}
+  % ---------- (b) ----------
+  \begin{scope}[xshift=5.8cm]
+    \draw[thin] (0,0) -- (2.95,0) node[below right] {$x$};
+    \draw[thin] (0,0) -- (0,2.55) node[left] {$y$};
+    \draw[thin] (0,0) -- (-2.1,-1.1) node[right] {$z$};
+    % rim of slice (lower edge)
+    \draw[thin] (-1.92,0.57) arc (180:360:1.92 and 0.39);
+    \filldraw[fill=Shade,draw=black,thin] (0,0.67) ellipse (1.88 and 0.39);
+    % hemisphere outline
+    \draw[profile,line width=1.4pt] (-2,0) arc (180:0:2);
+    \draw[profile,line width=1.4pt] (-2,0) arc (180:360:2 and 0.8);
+    \node[right] at (1.95,0.75) {$dy$};
+    \node at (0,-2.0) {(b)};
+  \end{scope}
+\end{tikzpicture}

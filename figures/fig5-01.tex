@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Latex]
+  \coordinate (M) at (0,0);
+  \coordinate (m) at (6,2.1);
+  \draw[construction,black] (M) -- (m);
+  \node at ($(M)!0.55!(m)+(0,-0.22)$) {$r$};
+  \fill (M) circle (2pt) node[below=2pt] {$M$};
+  \fill (m) circle (2pt) node[below right=0pt] {$m$};
+  \draw[vector] (M) -- ($(M)!0.11!(m)$) node[above left=-1pt] {$\vect{e}_r$};
+  \draw[vector] (m) -- ($(m)!0.18!(M)$);
+  \node[above] at ($(m)+(-0.15,0.05)$) {$\vect{F}$};
+\end{tikzpicture}

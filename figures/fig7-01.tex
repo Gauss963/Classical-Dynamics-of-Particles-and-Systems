@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  % axes
+  \draw (0,0) -- (0,1.9) node[above] {$y$};
+  \draw (0,0) -- (2.6,0) node[right] {$x$};
+  % vertical reference
+  \draw[dashed,thin] (0,0) -- (0,-3.0);
+  % pendulum rod and bob
+  \coordinate (B) at (-60:2.75);
+  \draw[profile,color=black] (0,0) -- (B);
+  \fill (B) circle (0.11);
+  \node[below] at ($(B)+(0,-0.12)$) {$m$};
+  \node[right] at (-60:1.5) {$\ell$};
+  % angle
+  \draw[angle arc,->] (0,-1.25) arc[start angle=-90,end angle=-62,radius=1.25];
+  \node at (0.22,-1.62) {$\theta$};
+\end{tikzpicture}

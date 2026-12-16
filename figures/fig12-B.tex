@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1.5cm,y=1.5cm]
+  \tikzset{ind/.style={thin,decorate,decoration={coil,aspect=0.7,segment length=2.6pt,amplitude=3.5pt}}}
+  % left loop
+  \draw[thin] (0.62,1.45) -- (0,1.45) -- (0,0) -- (1.4,0) -- (1.4,0.35);
+  \draw[ind] (1.4,0.35) -- (1.4,1.1);
+  \draw[thin] (1.4,1.1) -- (1.4,1.45) -- (0.72,1.45);
+  \draw[thick] (0.62,1.33) -- (0.62,1.57);
+  \draw[thick] (0.72,1.33) -- (0.72,1.57);
+  \node[above right] at (0.72,1.47) {$q_1$};
+  \node[below] at (0.67,1.33) {$C$};
+  \node[left] at (1.3,0.72) {$L$};
+  \draw[thin,-{Latex[length=1.6mm]}] (0.62,1.0) arc (110:-150:0.24);
+  \node at (0.4,0.38) {$I_1$};
+  % right loop
+  \draw[thin] (2.68,1.45) -- (3.35,1.45) -- (3.35,0) -- (1.95,0) -- (1.95,0.35);
+  \draw[ind] (1.95,0.35) -- (1.95,1.1);
+  \draw[thin] (1.95,1.1) -- (1.95,1.45) -- (2.58,1.45);
+  \draw[thick] (2.58,1.33) -- (2.58,1.57);
+  \draw[thick] (2.68,1.33) -- (2.68,1.57);
+  \node[above right] at (2.68,1.47) {$q_2$};
+  \node[below] at (2.63,1.33) {$C$};
+  \node[right] at (2.05,0.72) {$L$};
+  \draw[thin,-{Latex[length=1.6mm]}] (2.73,1.0) arc (70:330:0.24);
+  \node at (2.95,0.38) {$I_2$};
+  % mutual inductance
+  \node at (1.68,0.15) {$M$};
+\end{tikzpicture}

@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1.0cm,y=1.0cm,font=\small,
+  arr/.style={-{Latex[length=1.5mm]}}]
+% ---------- (a) ----------
+\begin{scope}
+  \coordinate (O) at (0,0);
+  \coordinate (L) at (2.93,2.08);
+  \coordinate (F) at (2.93,-1.2);
+  \draw (O) -- (0,2.4) node[above]{$x_3$};
+  \draw (O) -- (4.3,0) node[right]{$x_2$};
+  \draw (O) -- (-0.8,-1.22) node[below left,inner sep=1pt]{$x_1$};
+  \draw[line width=1.1pt] (O) -- (L) node[above]{$(\alpha, \beta, \gamma)$};
+  \draw[dashed] (L) -- (F) -- (-0.8,-1.2);
+  \draw[dashed] (F) -- (3.73,0);
+  % angles
+  \draw[arr] (90:0.86) arc[start angle=90,end angle=37,radius=0.86];
+  \node[fill=white,inner sep=0.5pt] at (68:0.88) {$\gamma$};
+  \draw[arr] (0:1.04) arc[start angle=0,end angle=33.5,radius=1.04];
+  \node[below] at (1.0,-0.02) {$\beta$};
+  \draw[arr] (236:0.5) arc[start angle=236,end angle=393,radius=0.5];
+  \node[below] at (285:0.5) {$\alpha$};
+  \node at (1.6,-1.85) {(a)};
+\end{scope}
+% ---------- (b) ----------
+\begin{scope}[xshift=7.4cm,yshift=-0.55cm]
+  \coordinate (O) at (0,0);
+  \draw (O) -- (0,2.9) node[above]{$x_3$};
+  \draw (O) -- (4.85,0) node[right]{$x_2$};
+  \draw (O) -- (-0.95,-1.2) node[below left,inner sep=1pt]{$x_1$};
+  \draw[line width=1.1pt] (O) -- (2.65,2.37) node[above right,inner sep=1pt]{$(\alpha, \beta, \gamma)$};
+  \draw[line width=1.1pt] (O) -- (3.23,1.55) node[right,inner sep=2pt]{$(\alpha', \beta', \gamma')$};
+  \draw[{Latex[length=1.5mm]}-{Latex[length=1.5mm]}] (41.8:1.85) arc[start angle=41.8,end angle=25.6,radius=1.85];
+  \node at (34:2.15) {$\theta$};
+  \node at (1.6,-1.3) {(b)};
+\end{scope}
+\end{tikzpicture}

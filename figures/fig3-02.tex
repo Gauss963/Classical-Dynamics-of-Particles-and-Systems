@@ -1,0 +1,44 @@
+\begin{tikzpicture}[>=Latex,scale=0.91]
+  % x = cos(s), y = cos(s + delta)   (A = B, delta = alpha - beta)
+  % #1 = delta, #2 = column, #3 = row, #4 = arrow parameter s0
+  \foreach \d/\c/\r/\s in {90/0/0/135,120/1/0/106,150/2/0/103,210/4/0/254,
+                           240/0/1/248,270/1/1/220,300/2/1/106,330/3/1/103}{
+    \begin{scope}[shift={(\c*2.47,-\r*3.26)}]
+      \draw[thin] (-1,-1) rectangle (1,1);
+      \draw[thin] (-1,0) -- (1,0) (0,-1) -- (0,1);
+      \draw[profile,color=black,line width=1.1pt] plot[domain=0:360,samples=120,smooth cycle] ({cos(\x)},{cos(\x+\d)});
+      \draw[black,line width=1.1pt,-{Latex[length=1.8mm]}] plot[domain=\s-14:\s,samples=6,smooth] ({cos(\x)},{cos(\x+\d)});
+      \node at (0,-1.28) {\small $\delta = \d^\circ$};
+    \end{scope}
+  }
+  % straight lines (delta = 180 and 360 degrees)
+  \begin{scope}[shift={(3*2.47,0)}]
+    \draw[thin] (-1,-1) rectangle (1,1);
+    \draw[thin] (-1,0) -- (1,0) (0,-1) -- (0,1);
+    \draw[black,line width=1.1pt,{Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (-1,1) -- (1,-1);
+    \node at (0,-1.28) {\small $\delta = 180^\circ$};
+  \end{scope}
+  \begin{scope}[shift={(4*2.47,-3.26)}]
+    \draw[thin] (-1,-1) rectangle (1,1);
+    \draw[thin] (-1,0) -- (1,0) (0,-1) -- (0,1);
+    \draw[black,line width=1.1pt,{Latex[length=1.8mm]}-{Latex[length=1.8mm]}] (-1,-1) -- (1,1);
+    \node at (0,-1.28) {\small $\delta = 360^\circ$};
+  \end{scope}
+  % radius lines and sense-of-rotation arrows
+  \begin{scope}[shift={(0,0)}]
+    \draw[thin,->] (0,0) -- (0.67,-0.74);
+    \draw[thin,->] (0.5,-0.18) to[bend left=35] (0.13,-0.48);
+  \end{scope}
+  \begin{scope}[shift={(2.47,0)}]
+    \draw[thin,->] (0,0) -- (-0.37,0.93);
+    \draw[thin,->] (-0.64,0.45) to[bend left=60] (0.25,0.25);
+  \end{scope}
+  \begin{scope}[shift={(0,-3.26)}]
+    \draw[thin,->] (0,0) -- (-0.45,0.93);
+    \draw[thin,->] (0.15,0.32) to[bend right=60] (-0.66,0.36);
+  \end{scope}
+  \begin{scope}[shift={(2.47,-3.26)}]
+    \draw[thin,->] (0,0) -- (0.68,-0.67);
+    \draw[thin,->] (0.17,-0.45) to[bend right=35] (0.5,-0.13);
+  \end{scope}
+\end{tikzpicture}

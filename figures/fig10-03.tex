@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  \coordinate (O) at (0,0);
+  \coordinate (C) at (0,4.6);
+  \coordinate (P) at (2.08,4.35);
+  % shaded cone section
+  \fill[Shade!70] (O) -- (C) -- (P) -- cycle;
+  % axis of rotation
+  \draw[thin] (O) -- (0,6.1);
+  \draw[thin] (C) ellipse[x radius=2.15,y radius=0.95];
+  \draw[thin] (-0.15,4.6) -- (0,4.6);
+  % vectors
+  \draw[vector] (O) -- (0,1.5);
+  \node[left=3pt] at (0,0.75) {$\bvec{\omega}$};
+  \draw[vector] (O) -- (P) node[pos=0.5,right=1pt] {$\vect{r}$};
+  \draw[vector] (P) -- ($(P)+(1.3,1.25)$) node[right=0pt,font=\small] {$\bvec{\omega}\times\vect{r}$};
+  \draw[vector] (P) -- ($(P)+(1.55,-0.35)$) node[below=2pt,font=\small] {$-\bvec{\omega}\times(\bvec{\omega}\times\vect{r})$};
+  \draw[vector,dashed] (P) -- ($(C)+(0.05,0.1)$);
+  \node[anchor=south west,font=\footnotesize,inner sep=1pt] at (0.02,4.72) {$\bvec{\omega}\times(\bvec{\omega}\times\vect{r})$};
+\end{tikzpicture}

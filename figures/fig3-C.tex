@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+  % horizontal table in perspective
+  \draw[thin] (0,0) -- (3.4,0) -- (4.6,3.0) -- (1.2,3.0) -- cycle;
+  % spring from mass to pivot
+  \fill (1.85,1.6) circle (3pt);
+  \node at (1.85,1.95) {$m$};
+  \draw[thin,decorate,decoration={coil,aspect=0.6,segment length=2.2pt,amplitude=2.6pt}] (1.95,1.6) -- (2.95,1.6);
+  \draw[thin] (2.95,1.6) -- (3.15,1.6);
+  \draw[thin] (3.15,1.45) -- (3.15,1.75);
+  \draw[thin] (3.15,1.6) circle (1.2pt);
+  % velocity
+  \draw[->,thin] (1.78,1.42) -- (1.6,0.85);
+\end{tikzpicture}

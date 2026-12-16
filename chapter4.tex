@@ -1,0 +1,888 @@
+% Thornton & Marion, Classical Dynamics of Particles and Systems, 5th ed.
+% Chapter 4 (book pages 144--181, source PDF 160--197)
+% Source PDF 160
+\chapter{Nonlinear Oscillations and Chaos}
+\origpage{144}%
+
+\section{Introduction}
+
+The discussion of oscillators in Chapter 3 was limited to linear systems. When pressed to divulge greater detail, however, nature insists of being \emph{nonlinear}; examples are the flapping of a flag in the wind, the dripping of a leaky water faucet, and the oscillations of a double pendulum. The techniques learned thus far for linear systems may not be useful for nonlinear systems, but a large number of techniques have been developed for nonlinear systems, some of which we address in this chapter. We use numerical techniques to solve some of the nonlinear equations in this chapter.
+
+The equation of motion for the damped and driven oscillator of Chapter 3 moving in only one dimension can be written as
+\begin{equation}
+m\ddot{x} + f(\dot{x}) + g(x) = h(t)
+\tag{4.1}
+\end{equation}
+If $f(\dot{x})$ or $g(x)$ contains powers of $\dot{x}$ or $x$, respectively, higher than linear, then the physical system is nonlinear. Complete solutions are not always available for Equation 4.1, and sometimes special treatment is needed to solve such equations. For example, we can learn much about a physical system by considering the deviation of the forces from linearity and by examining phase diagrams. Such a system is the simple plane pendulum, a system that is linear only when small oscillations are assumed.
+
+In the beginning of the nineteenth century, the famous French mathematician Pierre Simon de Laplace espoused the view that if we knew the position and velocities of all the particles in the universe, then we would know the future for all time. This is the \emph{deterministic} view of nature. In recent years, researchers in
+% Source PDF 161
+\origpage{145}%
+many disciplines have come to realize that knowing the laws of nature is not enough. Much of nature seems to be \textbf{chaotic.} In this case, we refer to \textbf{deterministic chaos,} as opposed to \emph{randomness}, to be the motion of a system \emph{whose time evolution has a sensitive dependence on initial conditions.} The deterministic development refers to the way a system develops from one moment to the next, where the present system depends on the one just past in a well-determined way through physical laws. We are not referring to a random process in which the present system has no causal connection to the previous one (e.g., the flipping of a coin).
+
+Measurements made on the state of a system at a given time may not allow us to predict the future situation even moderately far ahead, despite the fact that the governing equations are known exactly. Deterministic chaos is always associated with a nonlinear system; nonlinearity is a necessary condition for chaos but not a sufficient one. Chaos occurs when a system depends in a sensitive way on its previous state. Even a tiny effect, such as a butterfly flying nearby, may be enough to vary the conditions such that the future is \emph{entirely} different than what it might have been, \emph{not} just a tiny bit different. The advent of computers has allowed chaos to be studied because we now have the capability of performing calculations of the time evolution of the properties of a system that includes these tiny variations in the initial conditions. Chaotic systems can \emph{only} be solved numerically, and there are no simple, general ways to predict when a system will exhibit chaos.
+
+Chaotic phenomena have been uncovered in practically all areas of science and engineering---in irregular heartbeats; the motion of planets in our solar system; water dripping from a tap; electrical circuits; weather patterns; epidemics; changing populations of insects, birds, and animals; and the motion of electrons in atoms. The list goes on and on. Henri Poincar\'e\fn{Henri Poincar\'e (1854--1912) was a mathematician who could also be considered a physicist and philosopher. His career spanned the era when classical mechanics was at its height, soon to be overtaken by relativity and quantum mechanics. He searched for precise mathematical formulas that would allow him to understand the dynamic stability of systems.} is generally given credit for first recognizing the existence of chaos during his investigation of celestial mechanics at the end of the nineteenth century. He came to the realization that the motion of apparently simple systems, such as the planets in our solar system, can be extremely complicated. Although various investigators also eventually came to understand the existence of chaos, tremendous breakthroughs did not happen until the 1970s, when computers were readily available to calculate the long-time histories required to document the behavior.
+
+The study of chaos has become widespread, and we will only be able to look at the rudimentary aspects of the phenomena. Specialized textbooks\fn{Particularly useful books are by Baker and Gollub (Ba96), Moon (Mo92), Hilborn (Hi00), and Strogatz (St94).} on the subject have become abundant for those desiring further study. For example, space does not permit us to discuss the fascinating area of fractals, the complicated patterns that arise from chaotic processes.
+
+% Source PDF 162
+\origpage{146}%
+\section{Nonlinear Oscillations}
+
+Consider a potential energy of the parabolic form
+\begin{equation}
+U(x) = \frac{1}{2}kx^2
+\tag{4.2}
+\end{equation}
+Then the corresponding force is
+\begin{equation}
+F(x) = -kx
+\tag{4.3}
+\end{equation}
+This is just the case of simple harmonic motion discussed in Section 3.2. Now, suppose a particle moves in a potential well, which is some arbitrary function of distance (as in Figure~4-1). Then, in the vicinity of the minimum of the well, we usually approximate the potential with a parabola. Therefore, if the energy of the particle is only slightly greater than $U_{\text{min}}$, only small amplitudes are possible and the motion is approximately simple harmonic. If the energy is appreciably greater than $U_{\text{min}}$, so that the amplitude of the motion cannot be considered small, then it may no longer be sufficiently accurate to make the approximation $U(x) \approx \frac{1}{2}kx^2$ and we must deal with a \emph{nonlinear} force.
+
+In many physical situations, the deviation of the force from linearity is \emph{symmetric} about the equilibrium position (which we take to be at $x = 0$). In such cases, the \emph{magnitude} of the force exerted on a particle is the same at $-x$ as at $x$; the \emph{direction} of the force is opposite in the two cases. Therefore, in a symmetric situation, the first correction to a linear force must be a term proportional to $x^3$; hence,
+\begin{equation}
+F(x) \cong -kx + \varepsilon x^3
+\tag{4.4}
+\end{equation}
+where $\varepsilon$ is usually a small quantity. The potential corresponding to such a force is
+\begin{equation}
+U(x) = \frac{1}{2}kx^2 - \frac{1}{4}\varepsilon x^4
+\tag{4.5}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-01}
+  \figcaption{4-1}{Arbitrary potential $U(x)$ indicating a parabolic region where simple harmonic motion is applicable.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-02}
+  \figcaption{4-2}{Force $F(x)$ and potential $U(x)$ for a soft and hard system when an $x^3$ term is added to the force.}
+\end{figure}
+
+% Source PDF 163
+\origpage{147}%
+Depending on the sign of the quantity $\varepsilon$, the force may either be greater or less than the linear approximation. If $\varepsilon > 0$, then the force is less than the linear term alone and the system is said to be \emph{soft}; if $\varepsilon < 0$, then the force is greater and the system is \emph{hard.} Figure~4-2 shows the form of the force and the potential for a soft and a hard system.
+
+\begin{example}{4.1}
+Consider a particle of mass $m$ suspended between two identical springs (Figure~4-3). Show that the system is nonlinear. Find the steady-state solution for a driving force $F_0\cos\omega t$.
+
+\solution
+If both springs are in their unextended conditions (i.e., there is no tension, and therefore no potential energy, in either spring) when the particle is in its equilibrium position---and if we neglect gravitational forces---then when the particle is displaced from equilibrium (Figure~4-3b), each spring exerts a force $-k(s - l)$ on the particle ($k$ is the force constant of each spring). The net (horizontal) force on the particle is
+\begin{equation}
+F = -2k(s - l)\sin\theta
+\tag{4.6}
+\end{equation}
+Now,
+\[
+s = \sqrt{l^2 + x^2}
+\]
+% Source PDF 164
+\origpage{148}%
+so
+\[
+\sin\theta = \frac{x}{s} = \frac{x}{\sqrt{l^2 + x^2}}
+\]
+Hence,
+\begin{equation}
+F = -\frac{2kx}{\sqrt{l^2 + x^2}}\cdot\left(\sqrt{l^2 + x^2} - l\right) = -2kx\left(1 - \frac{1}{\sqrt{1 + (x/l)^2}}\right)
+\tag{4.7}
+\end{equation}
+If we consider $x/l$ to be a small quantity and expand the radical, we find
+\[
+F = -kl\left(\frac{x}{l}\right)^{3}\left[1 - \frac{3}{4}\left(\frac{x}{l}\right)^{2} + \cdots\right]
+\]
+If we neglect all terms except the leading term, we have, approximately,
+\begin{equation}
+F(x) \cong -(k/l^2)x^3
+\tag{4.8}
+\end{equation}
+Therefore, even if the amplitude of the motion is sufficiently restricted so that $x/l$ is a small quantity, the force is still proportional to $x^3$. The system is therefore \emph{intrinsically nonlinear.} However, if it had been necessary to stretch each spring a distance $d$ to attach it to the mass when at the equilibrium position, then we would find for the force (see Problem 4-1):
+\begin{equation}
+F(x) \cong -2(kd/l)x - [k(l - d)/l^3]x^3
+\tag{4.9}
+\end{equation}
+and a linear term is introduced. For oscillations with small amplitude, the motion is approximately simple harmonic.
+
+From Equation 4.9 we identify
+\[
+\varepsilon' = -k(l - d)/l^3 < 0
+\]
+% Source PDF 165
+\origpage{149}%
+Thus the system is \emph{hard.}
+
+If we have a driving force $F_0\cos\omega t$, the equation of motion for the stretched spring (force of Equation 4.9) becomes
+\begin{equation}
+m\ddot{x} = -\frac{2kd}{l}x - \frac{k(l - d)}{l^3}x^3 + F_0\cos\omega t
+\tag{4.10}
+\end{equation}
+Let
+\begin{equation}
+\varepsilon = \frac{\varepsilon'}{m}, \quad a = \frac{2kd}{ml}, \quad\text{and}\quad G = \frac{F_0}{m}
+\tag{4.11}
+\end{equation}
+then
+\begin{equation}
+\ddot{x} = -ax + \varepsilon x^3 + G\cos\omega t
+\tag{4.12}
+\end{equation}
+Equation 4.12 is a difficult differential equation to solve. We can find the important characteristics of the solution by a method of successive approximations (perturbation technique). First, try a solution $x_1 = A\cos\omega t$, and insert $x_1$ into the right-hand side of Equation 4.12, which becomes
+\begin{equation}
+\ddot{x}_2 = -aA\cos\omega t + \varepsilon A^3\cos^3\omega t + G\cos\omega t
+\tag{4.13}
+\end{equation}
+where the solution of Equation 4.13 is $x = x_2$. This equation can be solved for $x_2$ using the identity
+\[
+\cos^3\omega t = \frac{3}{4}\cos\omega t + \frac{1}{4}\cos 3\omega t
+\]
+Using this equation in Equation 4.13 gives
+\begin{equation}
+\ddot{x}_2 = -\left(aA - \frac{3}{4}\varepsilon A^3 - G\right)\cos\omega t + \frac{1}{4}\varepsilon A^3\cos 3\omega t
+\tag{4.14}
+\end{equation}
+Integrating twice (with integration constants set equal to zero) gives
+\begin{equation}
+x_2 = \frac{1}{\omega^2}\left(aA - \frac{3}{4}\varepsilon A^3 - G\right)\cos\omega t - \frac{\varepsilon A^3}{36\omega^2}\cos 3\omega t
+\tag{4.15}
+\end{equation}
+This is already a complicated solution. Under what conditions for $\varepsilon$, $a$, and $x$ is $x_2$ a suitable solution? Numerical techniques with a computer can quickly yield a perturbative solution quite accurately. We have found that the amplitude depends on the driving frequency, but no resonance occurs at the natural frequency of the system.
+
+Further discussion of solution methods for Equation 4.12 would take us too far afield of our present discussion. The result is that for some values of the driving frequency $\omega$, three different amplitudes may occur with ``jumps'' between the amplitudes. The amplitude may have a different value for a given $\omega$ depending on whether $\omega$ is increasing or decreasing (hysteresis). We present a simple case of this effect in Section 4.5.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-03}
+  \figcaption{4-3}{Example 4.1. A double spring system in (a) equilibrium and (b) extended positions.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-04}
+  \figcaption{4-4}{Example of asymmetric forces and potentials.}
+\end{figure}
+
+% Source PDF 166
+\origpage{150}%
+In real physical situations, we are often concerned with symmetric forces and potentials. But some cases have asymmetric forms. For example,
+\begin{equation}
+F(x) = -kx + \lambda x^2
+\tag{4.16}
+\end{equation}
+The potential for which is
+\begin{equation}
+U(x) = \frac{1}{2}kx^2 - \frac{1}{3}\lambda x^3
+\tag{4.17}
+\end{equation}
+This case is illustrated in Figure~4-4 for $\lambda < 0$; the system is hard for $x > 0$ and soft for $x < 0$.
+
+\section{Phase Diagrams for Nonlinear Systems}
+
+The construction of a phase diagram for a nonlinear system may be accomplished by using Equation 2.97:
+\begin{equation}
+\dot{x}(x) \propto \sqrt{E - U(x)}
+\tag{4.18}
+\end{equation}
+When $U(x)$ is known, it is relatively easy to make a phase diagram for $\dot{x}(x)$. Computers, with their ever-improving graphics capability, make this a particularly easy task. However, in many cases it is difficult to obtain $U(x)$, and we must resort to approximation procedures to eventually produce the phase diagram. On the other hand, it is relatively easy to obtain a qualitative picture of the phase diagram for the motion of a particle in an arbitrary potential. For example, consider the asymmetric potential shown in Figure~4-5a, which represents a system that is soft for $x < 0$ and hard for $x > 0$. If no damping occurs, then because $\dot{x}$ is proportional to $\sqrt{E - U(x)}$, the phase diagram must be of the form shown in Figure~4-5b. Three of the oval phase paths are drawn, corresponding to the
+% Source PDF 167
+\origpage{151}%
+three values of the total energy indicated by the dotted lines in the potential diagram. For a total energy only slightly greater than that of the minimum of the potential, the oval phase paths approach ellipses. If the system is damped, then the oscillating particle will ``spiral down the potential well'' and eventually come to rest at the equilibrium position, $x = 0$. The equilibrium point at $x = 0$ in this case is called an \textbf{attractor}. An attractor is a set of points (or one point) in phase space toward which a system is ``attracted'' when damping is present.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-05}
+  \figcaption{4-5}{(a) Asymmetric potential and (b) phase diagram for bounded motion.}
+\end{figure}
+
+For the case shown in Figure~4-5, if the total energy $E$ of the particle is less than the height to which the potential rises on either side of $x = 0$, then the particle is ``trapped'' in the potential well (cf., the region $x_a < x < x_b$ in Figure~2-14). The point $x = 0$ is a position of \emph{stable} equilibrium, because $(d^2U(x)/dx^2)_0 > 0$ (see Equation 2.103), and a small disturbance results in locally bounded motion.
+
+In the vicinity of the \emph{maximum} of a potential, a qualitatively different type of motion occurs (Figure~4-6). Here the point $x = 0$ is one of \emph{unstable} equilibrium,
+% Source PDF 168
+\origpage{152}%
+because if a particle is at rest at this point, then a slight disturbance will result in locally \emph{unbounded} motion.\fn{The definition of instability must be stated in terms of \emph{locally} unbounded motion, for if there are other maxima of the potential greater than the one shown at $x = 0$, the motion will be bounded by these other potential barriers.} Similarly, $(d^2U(x)/dx^2)_0 < 0$ gives unstable equilibrium.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-06}
+  \figcaption{4-6}{(a) Inverted asymmetric potential and (b) phase diagram for unbounded motion.}
+\end{figure}
+
+If the potential in Figure~4-6a were parabolic---if $U(x) = -\frac{1}{2}kx^2$---then the phase paths corresponding to the energy $E_0$ would be straight lines and those corresponding to the energies $E_1$ and $E_2$ would be hyperbolas. This is therefore the limit to which the phase paths of Figure~4-6 would approach if the nonlinear term in the expression for the force were made to decrease in magnitude.
+
+By referring to the phase paths for the potentials shown in Figures 4-5 and 4-6, we can rapidly construct a phase diagram for any arbitrary potential (such as that in Figure~2-14).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-07}
+  \figcaption{4-7}{Phase diagram for the solution of the van der Pol Equation 4.20. The damping term is $\mu = 0.05$, and the solution very slowly approaches the limit cycle at 2. Positive and negative damping occur, respectively, for $\lvert x\rvert$ values outside and inside the limit cycle at 2. The solid and dashed lines have initial $(x, \dot{x})$ values of $(1.0, 0)$ and $(3.0, 0)$, respectively.}
+\end{figure}
+
+% Source PDF 169
+\origpage{153}%
+An important type of nonlinear equation was extensively studied by van der Pol in his investigation of nonlinear oscillations in vacuum tube circuits of early radios.\fn{B. van der Pol, \emph{Phil. Mag.} \textbf{2}, 978 (1926). Extensive treatments of van der Pol's equation may be found, for example, in Minorsky (Mi47) or in Andronow and Chaikin (An49); brief discussions are given by Lindsay (Li51, pp.~64--66) and by Pipes (Pi46, pp.~606--610).} This equation has the form
+\begin{equation}
+\ddot{x} + \mu(x^2 - a^2)\dot{x} + \omega_0^2 x = 0
+\tag{4.19}
+\end{equation}
+where $\mu$ is a small, positive parameter. A system described by van der Pol's equation has the following interesting property. If the amplitude $\lvert x\rvert$ exceeds the critical value $\lvert a\rvert$, then the coefficient of $\dot{x}$ is positive and the system is damped. But if $\lvert x\rvert < \lvert a\rvert$, then \emph{negative damping} occurs; that is, the amplitude of the motion \emph{increases}. It follows that there must be some amplitude for which the motion neither increases nor decreases with time. Such a curve in the phase plane is called the \textbf{limit cycle}\fn{The term was introduced by Poincar\'e and is often called the \emph{Poincar\'e limit cycle.}} (Figure~4-7) and is the attractor for this system. Phase paths
+% Source PDF 170
+\origpage{154}%
+outside the limit cycle spiral \emph{inward}, and those inside the limit cycle spiral \emph{outward.} Inasmuch as the limit cycle defines locally \emph{bounded} motion, we may refer to the situation it represents as \emph{stable.}
+
+A system described by van der Pol's equation is \emph{self-limiting}; that is, once set into motion under conditions that lead to an increasing amplitude, the amplitude is automatically prevented from growing without bound. The system has this property whether the initial amplitude is greater or smaller than the critical (limiting) amplitude $x_0$.
+
+Now let us turn to the numerical calculation of van der Pol's Equation 4.19. In order to make the calculation simpler and to be able to examine the system's motion, we let $a = 1$ and $\omega_0 = 1$ with appropriate units. Equation 4.19 becomes
+\begin{equation}
+\ddot{x} + \mu(x^2 - 1)\dot{x} + x = 0
+\tag{4.20}
+\end{equation}
+In our case, we used Mathcad to solve this differential equation. We use a value of $\mu = 0.05$, which will give a small damping term. It will take some time for the solution to reach the limit cycle. We show the calculation for two initial values of $x(x_0 = 1.0 \text{ and } 3.0)$ in Figure~4-7; in both cases, we let the initial value of $\dot{x} = 0$. Note that in this case the limit cycle is a circle of radius 2. In both cases, when the initial values are both inside and outside the limit cycle, the solution spirals toward the limit cycle. If we set $x_0 = 2$ (with $\dot{x}_0 = 0$), the motion remains at the limit cycle. The solution of the circle in this case is a result of our special values for $a$ and $\omega_0$ above. If we use a large damping term, $\mu = 0.5$, the solution reaches the limit cycle much more quickly, and the limit cycle is distorted as shown in
+% Source PDF 171
+\origpage{155}%
+Figure~4-8. For a small value of $\mu(0.05)$ the $x$ and $\dot{x}$ terms are sinusoidal with time, but for higher values of $\mu(0.5)$ the sinusoidal shapes become skewed (see Problem 4-26). The van der Pol oscillator is a nice system for studying nonlinear behavior and will be further examined in the problems.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-08}
+  \figcaption{4-8}{Similar calculation to Figure~4-7 for the solution of the van der Pol Equation 4.20. In this case the damping parameter $\mu = 0.5$. Note that the solution reaches the limit cycle (now skewed) much more quickly.}
+\end{figure}
+
+\section{Plane Pendulum}
+
+The solutions of certain types of nonlinear oscillation problems can be expressed in closed form by elliptic integrals.\fn{See Appendix B for a list of some elliptic integrals.} An example of this type is the \textbf{plane pendulum}. Consider a particle of mass $m$ constrained by a weightless, extensionless rod to move in a vertical circle of radius $l$ (Figure~4-9). The gravitational force acts downward, but the component of this force influencing the motion is \emph{perpendicular} to the support rod. This force component, shown in Figure~4-10, is simply $F(\theta) = -mg\sin\theta$. The plane pendulum is a nonlinear system with a symmetric restoring force. It is only for small angular deviations that a linear approximation may be used.
+
+We obtain the equation of motion for the plane pendulum by equating the torque about the support axis to the product of the angular acceleration and the rotational inertia about the same axis:
+\[
+I\ddot{\theta} = lF
+\]
+or, because $I = ml^2$ and $F = -mg\sin\theta$,
+\begin{equation}
+\boxed{\ddot{\theta} + \omega_0^2\sin\theta = 0}
+\tag{4.21}
+\end{equation}
+where
+\begin{equation}
+\omega_0^2 \equiv \frac{g}{l}
+\tag{4.22}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-09}
+  \figcaption{4-9}{The plane pendulum where the mass $m$ is not required to oscillate in small angles. The angle $\theta > 0$ is in the counterclockwise direction so that $\theta_0 < 0$.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-10}
+  \figcaption{4-10}{The component of the force, $F(\theta)$, and its associated potential that acts on the plane pendulum. Notice that the force is nonlinear.}
+\end{figure}
+
+% Source PDF 172
+\origpage{156}%
+If the amplitude of the motion is small, we may approximate $\sin\theta \cong \theta$, and the equation of motion becomes identical with that for the simple harmonic oscillator:
+\[
+\ddot{\theta} + \omega_0^2\theta = 0
+\]
+In this approximation, the period is given by the familiar expression
+\[
+\tau \cong 2\pi\sqrt{\frac{l}{g}}
+\]
+
+If we wish to obtain the general result for the period in the event that the amplitude is finite, we may begin with Equation 4.21. But because the system is \emph{conservative,} we can use the fact that
+\[
+T + U = E = \text{constant}
+\]
+to obtain a solution by considering the energy of the system rather than by solving the equation of motion.
+
+If we take the zero of potential energy to be the lowest point on the circular path described by the pendulum bob (i.e., $\theta = 0$; see Figure~4-10), the kinetic and potential energies can be expressed as
+\begin{equation}
+\left.\begin{aligned}
+T &= \frac{1}{2}I\omega^2 = \frac{1}{2}ml^2\dot{\theta}^2\\
+U &= mgl(1 - \cos\theta)
+\end{aligned}\right\}
+\tag{4.23}
+\end{equation}
+
+% Source PDF 173
+\origpage{157}%
+If we let $\theta = \theta_0$ at the highest point of the motion, then
+\begin{align*}
+T(\theta = \theta_0) &= 0\\
+U(\theta = \theta_0) &= E = mgl(1 - \cos\theta_0)
+\end{align*}
+Using the trigonometric identity
+\[
+\cos\theta = 1 - 2\sin^2(\theta/2)
+\]
+we have
+\begin{equation}
+E = 2mgl\sin^2(\theta_0/2)
+\tag{4.24}
+\end{equation}
+and
+\begin{equation}
+U = 2mgl\sin^2(\theta/2)
+\tag{4.25}
+\end{equation}
+Expressing the kinetic energy as the difference between the total energy and the potential energy, we have $T = E - U$,
+\[
+\frac{1}{2}ml^2\dot{\theta}^2 = 2mgl\,[\sin^2(\theta_0/2) - \sin^2(\theta/2)]
+\]
+or
+\begin{equation}
+\dot{\theta} = 2\sqrt{\frac{g}{l}}\,[\sin^2(\theta_0/2) - \sin^2(\theta/2)]^{1/2}
+\tag{4.26}
+\end{equation}
+from which
+\[
+dt = \frac{1}{2}\sqrt{\frac{l}{g}}\,[\sin^2(\theta_0/2) - \sin^2(\theta/2)]^{-1/2}\,d\theta
+\]
+This equation may be integrated to obtain the period $\tau$. Because the motion is symmetric, the integral over $\theta$ from $\theta = 0$ to $\theta = \theta_0$ yields $\tau/4$; hence
+\begin{equation}
+\tau = 2\sqrt{\frac{l}{g}}\int_0^{\theta_0}[\sin^2(\theta_0/2) - \sin^2(\theta/2)]^{-1/2}\,d\theta
+\tag{4.27}
+\end{equation}
+That this is actually an \emph{elliptic integral of the first kind}\fn{Refer to Equation B.2, Appendix B.} may be seen more clearly by making the substitutions
+\[
+z = \frac{\sin(\theta/2)}{\sin(\theta_0/2)},\qquad k = \sin(\theta_0/2)
+\]
+Then
+\[
+dz = \frac{\cos(\theta/2)}{2\sin(\theta_0/2)}\,d\theta = \frac{\sqrt{1 - k^2z^2}}{2k}\,d\theta
+\]
+% Source PDF 174
+\origpage{158}%
+from which
+\begin{equation}
+\tau = 4\sqrt{\frac{l}{g}}\int_0^1[(1 - z^2)(1 - k^2z^2)]^{-1/2}dz
+\tag{4.28}
+\end{equation}
+Numerical values for integrals of this type can be found in various tables.
+
+For oscillatory motion to result, $\lvert\theta_0\rvert < \pi$, or, equivalently, $\sin(\theta_0/2) = k$, where $-1 < k < +1$. For this case, we can evaluate the integral in Equation 4.28 by expanding $(1 - k^2z^2)^{-1/2}$ in a power series:
+\[
+(1 - k^2z^2)^{-1/2} = 1 + \frac{k^2z^2}{2} + \frac{3k^4z^4}{8} + \cdots
+\]
+Then, the expression for the period becomes
+\begin{align*}
+\tau &= 4\sqrt{\frac{l}{g}}\int_0^1\frac{dz}{(1 - z^2)^{1/2}}\left[1 + \frac{k^2z^2}{2} + \frac{3k^4z^4}{8} + \cdots\right]\\
+&= 4\sqrt{\frac{l}{g}}\left[\frac{\pi}{2} + \frac{k^2}{2}\cdot\frac{1}{2}\cdot\frac{\pi}{2} + \frac{3k^4}{8}\cdot\frac{3}{8}\cdot\frac{\pi}{2} + \cdots\right]\\
+&= 2\pi\sqrt{\frac{l}{g}}\left[1 + \frac{k^2}{4} + \frac{9k^4}{64} + \cdots\right]
+\end{align*}
+If $\lvert k\rvert$ is large (i.e., near 1), then we need many terms to produce a reasonably accurate result. But for small $k$, the expansion converges rapidly. And because $k = \sin(\theta_0/2)$, then $k \cong (\theta_0/2) - (\theta_0^3/48)$; the result, correct to the fourth order, is
+\begin{equation}
+\tau \cong 2\pi\sqrt{\frac{l}{g}}\left[1 + \frac{1}{16}\theta_0^2 + \frac{11}{3072}\theta_0^4\right]
+\tag{4.29}
+\end{equation}
+Therefore, although the plane pendulum is not isochronous, it is very nearly so for small amplitudes of oscillation.\fn{This was discovered by Galileo in the cathedral at Pisa in 1581. The expression for the period of small oscillations was given by Christiaan Huygens (1629--1695) in 1673. Finite oscillations were first treated by Euler in 1736.}
+
+We may construct the phase diagram for the plane pendulum in Figure~4-11 because Equation 4.26 provides the necessary relationship $\dot{\theta} = \dot{\theta}(\theta)$. The parameter $\theta_0$ specifies the total energy through Equation 4.24. If $\theta$ and $\theta_0$ are small angles, then Equation 4.26 can be written as
+\begin{equation}
+\left(\sqrt{\frac{l}{g}}\,\dot{\theta}\right)^2 + \theta^2 \cong \theta_0^2
+\tag{4.30}
+\end{equation}
+If the coordinates of the phase plane are $\theta$ and $\dot{\theta}/\sqrt{g/l}$, then the phase paths near $\theta = 0$ are approximately circles. This result is expected, because for small $\theta_0$, the motion is approximately simple harmonic.
+
+For $-\pi < \theta < \pi$ and $E < 2mgl \equiv E_0$, the situation is equivalent to a particle bound in the potential well $U(\theta) = mgl(1 - \cos\theta)$ (see Figure~4-10). The phase
+% Source PDF 175
+\origpage{159}%
+paths are therefore closed curves for this region and are given by Equation 4.26. Because the potential is periodic in $\theta$, exactly the same phase paths exist for the regions $\pi < \theta < 3\pi$, $-3\pi < \theta < -\pi$, and so forth. The points $\theta = \cdots$, $-2\pi, 0, 2\pi, \cdots$ along the $\theta$-axis are positions of \emph{stable} equilibrium and are the attractors when the undriven pendulum is damped.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-11}
+  \figcaption{4-11}{The phase diagram for the plane pendulum. Note the stable and unstable equilibrium points and the regions of bounded and unbounded motion.}
+\end{figure}
+
+For values of the total energy exceeding $E_0$, the motion is no longer oscillatory---although it is still periodic. This situation corresponds to the pendulum executing complete revolutions about its support axis. Normally the phase space diagram is plotted for only one complete cycle or a ``unit cell,'' in this case over the interval $-\pi < \theta < \pi$. We denote this region in Figure~4-11 between the dashed lines at angles $-\pi$ and $\pi$. One can follow a phase path by noting that motion that exits on the left of the cell re-enters on the right and vice versa.
+
+If the total energy equals $E_0$, then Equation 4.24 shows that $\theta_0 = \pm\pi$. In this case, Equation 4.26 reduces to
+\begin{equation}
+\dot{\theta} = \pm 2\sqrt{\frac{g}{l}}\cos(\theta/2)
+\tag{4.31}
+\end{equation}
+% Source PDF 176
+\origpage{160}%
+so the phase paths for $E = E_0$ are just cosine functions (see the heavy curves in Figure~4-11). There are two branches, depending on the direction of motion.
+
+The phase paths for $E = E_0$ do not actually represent possible continuous motions of the pendulum. If the pendulum were at rest at, say, $\theta = \pi$ (which is a point on the $E = E_0$ phase paths), then any small disturbance would cause the motion to follow \emph{closely but not exactly on} one of the phase paths that diverges from $\theta = \pi$, because the total energy would be $E = E_0 + \delta$, where $\delta$ is a small but \emph{nonzero} quantity. If the motion were along one of the $E = E_0$ phase paths, the pendulum would reach one of the points $\theta = n\pi$ with exactly zero velocity, but only after an infinite time! (This may be verified by evaluating Equation 4.27 for $\theta_0 = \pi$; the result is $\tau \to \infty$.)
+
+A phase path separating locally bounded motion from locally unbounded motion (such as the path for $E = E_0$ in Figure~4-11) is called a \textbf{separatrix}. A separatrix always passes through a point of unstable equilibrium. The motion in the vicinity of such a separatrix is extremely sensitive to initial conditions because points on either side of the separatrix have very different trajectories.
+
+\section{Jumps, Hysteresis, and Phase Lags}
+
+In Example 4.1 we considered a particle of mass $m$ suspended between two springs. We showed that the system was nonlinear and mentioned the phenomena of jumps in amplitude and hysteresis effects. Now, we want to examine such phenomena more carefully. We follow closely the description by Janssen and colleagues\fn{H.~J. Janssen, et al., \emph{Am.\ J. Phys.}, \textbf{51}, 655 (1983).} who developed a simple method to investigate such effects.
+
+Consider a harmonic oscillator subjected to an external force $F(t) = F_0\cos\omega t$ and a resistive viscous force $-r\dot{x}$, where $r$ is a constant. The equation of motion for a particle of mass $m$ connected to a spring with force constant $k$ is
+\begin{equation}
+m\ddot{x} = -r\dot{x} - kx + F_0\cos\omega t
+\tag{4.32}
+\end{equation}
+A solution to Equation 4.32 is
+\begin{equation}
+x(t) = A(\omega)\cos[\omega t - \phi(\omega)]
+\tag{4.33}
+\end{equation}
+where
+\begin{equation}
+A(\omega) = \frac{F_0}{[(k - m\omega^2)^2 + (r\omega)^2]^{1/2}}
+\tag{4.34}
+\end{equation}
+and
+\begin{equation}
+\tan[\phi(\omega)] = \frac{r\omega}{(k - m\omega^2)}
+\tag{4.35}
+\end{equation}
+The reader can verify that Equation 4.33 is a particular solution by substitution into Equation 4.32.
+% Source PDF 177
+\origpage{161}%
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-12}
+  \figcaption{4-12}{The amplitude $A(\omega)$ and phase angle $\phi(\omega)$ as a function of the angular frequency $\omega$. Notice the ``jumps'' at $\omega_1$ and $\omega_2$ depending on the direction of change of $\omega$.}
+\end{figure}
+
+If the spring constant $k$ depends on $x$ as $k(x)$, then we have a nonlinear oscillator. An often used dependence is
+\begin{equation}
+k(x) = (1 + \beta x^2)k_0
+\tag{4.36}
+\end{equation}
+and the resulting equation of motion in Equation 4.32 is known as the \emph{Duffing equation}. It has been widely studied through perturbation techniques with solutions similar to Equation 4.33 but with complicated results for $A(\omega)$ and $\phi(\omega)$ as shown in Figure~4-12. As $\omega$ increases, $A(\omega)$ increases to its peak until it reaches $\omega = \omega_2$, where the amplitude suddenly decreases by a large factor. As $\omega$ decreases from large values, the amplitude slowly increases until $\omega = \omega_1$, where the amplitude suddenly approximately doubles. These are the ``jumps'' referred to earlier. The amplitude between $\omega_1$ and $\omega_2$ depends on whether $\omega$ is increasing or decreasing (hysteresis effect). Similarly strange phenomena occur for the phase $\phi(\omega)$ in Figure~4-12. The physical explanation of Figure~4-12 is not very transparent, so we consider a simpler dependence of $k$ as shown in Figure~4-13.
+\begin{equation}
+\left.\begin{aligned}
+F(x) &= -kx & \qquad & x \le a\\
+&\cong -k'x - c & & x \ge a
+\end{aligned}\right.
+\tag{4.37}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-13}
+  \figcaption{4-13}{A simpler dependence of $F(x)$ on the spring constant $k$ than that in Equation 4.36.}
+\end{figure}
+
+% Source PDF 178
+\origpage{162}%
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-14}
+  \figcaption{4-14}{The values of $A(\omega)$ for the two values of $k$ shown in Figure~4-12.}
+\end{figure}
+
+The Duffing equation represents a situation with many values of $a$, because $k(x)$ continuously varies in Equation 4.36. Our example of an anharmonic oscillator allows simpler mathematics.
+
+Figure~4-14 shows the harmonic response curves $A(\omega)$ for $k$ and $k'$ (with $k < k'$). For very large values of $a\,(a \to \infty)$, we have a linear oscillator with force constant $k$ (because $x < a$, see Figure~4-13) and a resonance frequency $\omega_0 = (k/m)^{1/2}$. For very small values of $a\,(a \to 0)$, the force constant is $k'$ and $\omega_0' = (k'/m)^{1/2}$.
+
+We want to consider intermediate values of $a$, where both $k$ and $k'$ are effective. We consider the situation in which $a$ is much smaller than the maximum amplitude of $A(\omega)$. If we start at small values of $\omega$, our system has small vibrations that follow the amplitude curve for $k$. The amplitude moves up the tail of the $A(\omega)$ curve for $k$ as shown in Figure~4-15.
+
+However, when the vibration amplitude $A(\omega)$ is larger than the critical amplitude $a$, the force constant $k'$ is effective. For these larger amplitudes, the system follows $A'(\omega)$ for force constant $k'$. This is represented by the solid bold line from $B$ to $C$ in Figure~4-15.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-15}
+  \figcaption{4-15}{The bold lines and arrows help follow the path as $\omega$ increases and decreases.}
+\end{figure}
+
+% Source PDF 179
+\origpage{163}%
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-16}
+  \figcaption{4-16}{The phase angle $\phi(\omega)$ for $k$ and $k'$ is shown in (a), and the system's path is shown in (b).}
+\end{figure}
+
+Between $A$ and $B$, as the frequency increases, the system follows the simplified amplitude rise shown by the dashed line in Figure~4-15. Continuing to increase the driving frequency $\omega$ at $C$, we again reach the critical amplitude $a$ at point $D$. If $\omega$ is only slightly increased, the system must follow $A(\omega)$ for $k$, and the amplitude suddenly jumps down from $A'(\omega)$ at point $D$ to $A(\omega)$ at point $F$ at $\omega = \omega_2$. As $\omega$ continues increasing above $\omega_2$, the system follows the $A(\omega)$ curve.
+
+Now let us see what happens if we decrease $\omega$ from large values. The system follows $A(\omega)$ until $\omega = \omega_1$, where $A(\omega) = a$. If $\omega$ is barely decreased, the amplitude increases above $a$, and the system must follow $A'(\omega)$. Therefore the amplitude jumps from $E$ to $G$. As $\omega$ continues decreasing, it follows a similar path as before.
+
+A hysteresis effect occurs because the system behaves differently depending on whether $\omega$ is increasing or decreasing. Two amplitude jumps occur, one for $\omega$ increasing and one for $\omega$ decreasing. The system's paths are $ABGCDF$ ($\omega$ increasing) and $FEGBA$ ($\omega$ decreasing).
+
+Similar phenomena occur for the phase lag $\phi(\omega)$. Figure~4-16a shows the phase curves $\phi(\omega)$ and $\phi'(\omega)$ for the linear harmonic oscillators. Using the same arguments as applied to $A(\omega)$, we depict the system's paths in Figure~4-16b by the bold lines and the arrows. The reader is referred to the article by Janssen et al.\ for an experiment suitably demonstrating these phenomena.
+
+\section{Chaos in a Pendulum}
+
+We will use the damped and driven pendulum to introduce several chaos concepts. The simple motion of a pendulum is well understood after hundreds of years of study, but its chaotic motion has been extensively studied only in the past few years. Among the motions of pendula that have been found to be chaotic are a pendulum with a forced oscillating support as shown in Figure
+% Source PDF 180
+\origpage{164}%
+4-17a, the double pendulum (Figure~4-17b), coupled pendulums (Figure~4-17c), and a pendulum oscillating between magnets (Figure~4-17d). The damped and driven pendulum that we will consider is driven around its pivot point, and the geometry is displayed in Figure~4-18.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-17}
+  \figcaption{4-17}{Examples of pendulums that have chaotic motion.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-18}
+  \figcaption{4-18}{A damped pendulum is driven about its pivot point.}
+\end{figure}
+
+% Source PDF 181
+\origpage{165}%
+The torque around the pivot point can be written as
+\begin{equation}
+N = I\frac{d^2\theta}{dt^2} = I\ddot{\theta} = -b\dot{\theta} - mg\ell\sin\theta + N_d\cos\omega_d t
+\tag{4.38}
+\end{equation}
+where $I$ is the moment of inertia, $b$ is the damping coefficient, and $N_d$ is the driving torque of angular frequency $\omega_d$. If we divide by $I = m\ell^2$, we have
+\begin{equation}
+\ddot{\theta} = -\frac{b}{m\ell^2}\dot{\theta} - \frac{g}{\ell}\sin\theta + \frac{N_d}{m\ell^2}\cos\omega_d t
+\tag{4.39}
+\end{equation}
+We will eventually want to deal with this equation with a computer, and it will be much easier in that case to use dimensionless parameters. Let us divide Equation 4.39 by ${\omega_0}^2 = g/\ell$ and define the dimensionless time $t' = t/t_0$ with $t_0 = 1/\omega_0$ and the dimensionless driving frequency $\omega = \omega_d/\omega_0$. The new dimensionless variables and parameters are
+\begin{alignat}{2}
+x &= \theta &\qquad& \text{oscillating variable} \tag{4.40a}\\[1ex]
+c &= \frac{b}{m\ell^2\omega_0} && \text{damping coefficient} \tag{4.40b}\\
+F &= \frac{N_d}{m\ell^2{\omega_0}^2} = \frac{N_d}{mg\ell} && \text{driving force strength} \tag{4.40c}\\
+t' &= \frac{t}{t_0} = \sqrt{\frac{g}{\ell}}\,t && \text{dimensionless time} \tag{4.40d}\\
+\omega &= \frac{\omega_d}{\omega_0} = \sqrt{\frac{\ell}{g}}\,\omega_d && \text{driving angular frequency} \tag{4.40e}
+\end{alignat}
+Note that
+\begin{align*}
+\dot{x} &= \frac{dx}{dt'} = \frac{d\theta}{dt}\frac{dt}{dt'} = \frac{d\theta}{dt}\frac{1}{\omega_0}\\
+\ddot{x} &= \frac{d^2x}{dt'^2} = \frac{d^2\theta}{dt^2}\left(\frac{dt}{dt'}\right)^2 = \frac{d^2\theta}{dt^2}\frac{1}{{\omega_0}^2} = \frac{\ddot{\theta}}{{\omega_0}^2}
+\end{align*}
+Using these variables and parameters, Equation 4.39 becomes
+\begin{equation}
+\ddot{x} = -c\dot{x} - \sin x + F\cos\omega t'
+\tag{4.41}
+\end{equation}
+
+Equation 4.41 is a nonlinear equation of the form first presented in Equation 4.1. We will use numerical methods to solve this equation for $x$, given the parameters $c$, $F$, and $\omega$. The techniques mentioned in Chapter 3 are used to solve this equation, depending on the accuracy desired and computer speed available, and commercial software programs are available. We use the program \emph{Chaos Demonstrations} by Sprott and Rowlands (Sp92).
+
+Equation 4.41, a second-order differential equation, can be reduced to two first-order equations by making the substitution
+\begin{equation}
+y = \frac{dx}{dt'}
+\tag{4.42}
+\end{equation}
+% Source PDF 182
+\origpage{166}%
+Equation 4.41 becomes a first-order differential equation
+\begin{equation}
+\frac{dy}{dt'} = -cy - \sin x + F\cos z
+\tag{4.43}
+\end{equation}
+where we have also made the substitution $z = \omega t'$. Equations 4.42 and 4.43 are the first-order differential equations.
+
+We present the results of numerical methods solutions in Figure~4-19. We leave the parameters $c$ and $\omega$ set at 0.05 and 0.7, respectively, and vary only the driving strength $F$ in steps of 0.1 from 0.4 to 1.0. The results are that the motion is periodic for $F$ values of 0.4, 0.5, 0.8, and 0.9 but is chaotic for 0.6, 0.7, and 1.0. These results indicate the beautiful and surprising results obtained from nonlinear dynamics. The left side of Figure~4-19 displays $y = dx/dt'$ (angular velocity) versus time long after the initial motion (i.e., transient effects have died out). The value of $F = 0.4$ shows simple harmonic motion, but the results for 0.5, 0.8, and 0.9, although periodic, are hardly simple.
+
+We can learn more by examining the phase space plots, shown in the middle column of Figure~4-19 (note that we present only a unit cell of the phase diagram from $-\pi$ to $\pi$). As expected, the result for $F = 0.4$ shows the results seen previously in Chapter 3 (Figure~3-5). The phase plot for $F = 0.5$ shows one long cycle that includes two complete revolutions and two oscillations. The entire allowed area in the phase plane is accessed chaotically for $F = 0.6$ and 0.7, but for $F = 0.8$, the motion becomes periodic again with one complete revolution and an oscillation. The result for $F = 0.9$ is interesting, because there appears to be two different revolutions in one cycle, each similar to the one for $F = 0.8$. This result is called \emph{period doubling} (i.e., the period for $F = 0.9$ is twice the period for $F = 0.8$). After close inspection, this effect can also be observed from the $dx/dt'$ versus time plot, shown on the left column of Figure~4-19.
+
+\par\bigskip\noindent{\large\bfseries Poincar\'e Section}\par\nobreak\smallskip\noindent
+Henry Poincar\'e invented a technique to simplify the representations of phase space diagrams, which can become quite complicated. It is equivalent to taking a stroboscopic view of the phase space diagram. A three-dimensional phase diagram plots $y(= \dot{x} = \dot{\theta})$ versus $x\ (= \theta)$ versus $z(= \omega t')$. The left column of Figure~4-19 is a projection of this plot onto a $y$-$z$ plane, showing points that correspond to various values of phase angle $x$. The middle column of Figure~4-19 is a projection onto a $y$-$x$ plane, showing points belonging to various values of $z$. In Figure~4-20 we show the three-dimensional phase space diagram intersected by a set of $y$-$x$ planes, perpendicular to the $z$-axis, at equal $z$ intervals. A \emph{Poincar\'e section plot} is the sequence of points formed by the intersections of the phase path with these parallel planes in phase space, projected onto one of the planes. The phase path pierces the planes as a function of angular speed ($y = \dot{\theta}$), time ($z = \omega t'$), and phase angle ($x = \theta$). The points on the intersections are labeled as $\mathrm{A}_1$, $\mathrm{A}_2$, $\mathrm{A}_3$, etc. This set of points $\mathrm{A}_i$ forms a pattern when projected onto one of the planes (Figure~4-20b) that sometimes will be a recognizable curve, but sometimes will appear irregular. For simple harmonic motion, such as $F = 0.4$ in
+% Source PDF 183
+\origpage{167}%
+% Source PDF 184
+\origpage{168}%
+Figure~4-19, all the points projected are the same (or in a smooth curve, depending on the $z$ spacing of the $y$-$x$ planes). Poincar\'e realized that the simple curves represent motion with possibly analytic solutions, but the many complicated, apparently irregular, curves represent chaos. The Poincar\'e section curve effectively reduces an $N$-dimensional diagram to $(N - 1)$-dimensions for graphical purposes and often helps visualize the motion in phase space.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-19}
+  \figcaption{4-19}{The damped and driven pendulum for various values of the driving force strength. The angular velocity versus time is shown on the left, and phase diagrams are in the center. Poincar\'e sections are shown on the right. Note that motion is chaotic for the driving force $F$ values of 0.6, 0.7, and 1.0.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-20}
+  \figcaption{4-20}{(a) Poincar\'e plot, a three-dimensional phase diagram, showing three Poincar\'e sections and the phase path. The sections are projections along the $y$-$x$ plane. (b) The points $A_i$ are the phase path intersections with the section plots. They are plotted here on the $y$-$x$ plane to help visualize the motion in phase space.}
+\end{figure}
+
+For the case of the damped and driven pendulum, the regularity of the dynamical motion is due to the forcing period, and a complete description of the dynamical motion depends on three parameters. We can take those parameters to be $x$ (angle $\theta$), $y = dx/dt'$ (angular frequency), and $z = \omega t'$ (phase of the driving force). A complete description of the motion in phase space would require three-dimensional phase diagrams rather than displaying just two parameters as in Figure~4-19. All the values of $z$ are included in the middle column of Figure~4-19, so we choose to take the stroboscopic sections of the motion for just the values of $z = 2n\pi$ ($n = 0, 1, 2, \ldots$), which is at a frequency equal to that of the driving force.
+
+We show the Poincar\'e section for the pendulum in the right column of Figure~4-19 for the same systems displayed in the left and middle columns. For the simple motion of $F = 0.4$, the system always comes back to the same position of $(x, y)$ after $z$ goes through $2\pi$. Therefore, we expect the Poincar\'e section to show only one point, and that is what we find in the top figure of the right column of Figure~4-19. The motion for $F = 0.8$ also shows only one point, but $F = 0.5$ and
+% Source PDF 185
+\origpage{169}%
+0.9 show three and two points, respectively, because of the more complex motion. The number of points $n$ on the Poincar\'e section here shows that the new period $T = T_0n/m$, where $T_0 = 2\pi/\omega$ is the period of the driven force and $m$ is an integer ($m = 2$ for the $F = 0.5$ plot and $m = 1$ for the $F = 0.9$ plot). The chaotic motions for $F = 0.6$, 0.7, and 1.0 display the complicated variation of points expected for chaotic motion with a period $T \to \infty$. The Poincar\'e sections are also rich in structure for chaotic motion.
+
+On three occasions thus far (Figures 4-5, 4-7, and 4-11), we have pointed out \emph{attractors}, a set of points (or a point) on which the motion converges for dissipative systems. The regions traversed in phase space are strictly bounded when there is an attractor. In chaotic motion, nearby trajectories in phase space are continually diverging from one another but must eventually return to the attractor. Because the attractors in these chaotic motions, called \emph{strange} or \emph{chaotic attractors}, are necessarily bounded in phase space, the attractors must fold back into the nearby regions of phase space. Strange attractors create intricate patterns, because the folding and stretching of the trajectories must occur such that no trajectory in phase space intersects, which is ruled out by the deterministic dyamical motion. The Poincar\'e sections of Figure~4-19 reveal the folded, layered structure of the attractors. Chaotic attractors are fractals, but space does not permit further discussion of this extremely interesting phenomenon.
+
+\section{Mapping}
+
+If we use $n$ to denote the time sequence of a system and $x$ to denote a physical observable of the system, we can describe the progression of a nonlinear system at a particular moment by investigating how the $(n + 1)$th state (or iterate) depends on the $n$th state. An example of such a simple, nonlinear behavior is $x_{n+1} = (2x_n + 3)^2$. This relationship, $x_{n+1} = f(x_n)$, is called \textbf{mapping} and is often used to describe the progression of the system. The Poincar\'e section plots previously discussed are examples of two-dimensional maps. A physical example appropriate for mapping might be the temperature of the space shuttle orbiter tiles while the shuttle descends through the atmosphere. After the orbiter has been on the ground for some time, the temperature $T_{n+1}$ is the same as $T_n$, but this was not true while the shuttle plummeted through the atmosphere from its earth orbit. Modeling the tile temperatures correctly with a mathematical model is difficult, and linear assumptions are often first assumed in such calculations with nonlinear terms added to make more realistic calculations.
+
+We can write a \emph{difference equation} using $f(\alpha, x_n)$ where $x_n$ is restricted to a real number in the interval $(0, 1)$ between 0 and 1, and $\alpha$ is a model-dependent parameter.
+\begin{equation}
+x_{n+1} = f(\alpha, x_n)
+\tag{4.44}
+\end{equation}
+The function $f(\alpha, x_n)$ generates the value of $x_{n+1}$ from $x_n$, and the collection of points generated is said to be a \textbf{map} of the function itself. The equations, which are often nonlinear, are amenable to numerical solution by iteration,
+% Source PDF 186
+\origpage{170}%
+starting with $x_1$. We will restrict ourselves here to one-dimensional maps, but two-dimensional (and higher order) equations are possible.
+
+Mapping can best be understood by looking at an example. Let us consider the ``logistic'' equation, a simple one-dimensional equation given by
+\begin{equation}
+f(\alpha, x) = \alpha x(1 - x)
+\tag{4.45}
+\end{equation}
+so that the iterative equation becomes
+\begin{equation}
+x_{n+1} = \alpha x_n(1 - x_n)
+\tag{4.46}
+\end{equation}
+We follow the discussion of Bessoir and Wolf (Be91) who use the logistic equation for a biological application example of studying the population growth of fish in a pond, where the pond is well isolated from external effects such as weather. The iterations, or $n$ values, represent the annual fish population, where $x_1$ is the number of fish in the pond at the beginning of the first year of the study. If $x_1$ is small, the fish population may grow rapidly in the early years because of available resources, but overpopulation may eventually deplete the number of fish. The population $x_n$ is scaled so that its value fits in the interval $(0, 1)$ between 0 and 1. The factor $\alpha$ is a model-dependent parameter representing average effects of environmental factors (e.g., fishermen, floods, drought, predators) that may affect the fish. The factor $\alpha$ may be varied as desired in the study, but experience shows that $\alpha$ should be limited in this example to the interval $(0, 4)$ to prevent the fish population from becoming negative or infinite.
+
+The results of the logistic equation are most easily observed by graphical means in a map called the \emph{logistic map.} The iteration $x_{n+1}$ is plotted versus $x_n$ in Figure~4-21a for a value of $\alpha = 2.0$. Starting with an initial value $x_1$ on the horizontal ($x_n$) axis, we move up until we intersect with the curve $x_{n+1} = 2x_n(1 - x_n)$, and then we move to the left where we find $x_2$ on the vertical axis ($x_{n+1}$). We then start with this value of $x_2$ on the horizontal axis and repeat the process to find $x_3$ on the vertical axis. If we do this for a few iterations, we converge on the value $x = 0.5$, and the fish population stabilizes at half its maximum. We arrive at this result independent of our initial value of $x_1$ as long as it is not 0 or 1.
+
+An easier way to follow the process is to add the $45^\circ$ line, $x_{n+1} = x_n$, to the same graph. Then after initially intersecting the curve from $x_1$, one moves horizontally to intersect with the $45^\circ$ line to find $x_2$ and then moves up vertically to find the next iterative value of $x_3$. This process can go on and reach the same result as in Figure~4-21a. We show the process in Figure~4-21b to indicate that this method is easier to use than the one without the $45^\circ$ line.
+
+In practice, we want to study the behavior of the system when the model parameter $\alpha$ is varied. In the present case, for values of $\alpha$ less than 3.0, stable populations will result (Figure~4-22a). The solutions follow a square spiral path to the central, final value. For values of $\alpha$ just above 3.0, more than one solution for the fish population occurs (Figure~4-22b). The solutions follow a path similar to the square spiral, which converges to the two points at which the square intersects the ``iteration line,'' rather than to a single point. Such a change in the number of solutions to an equation, when a parameter such as $\alpha$ is varied, is called a \textbf{bifurcation}.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-21}
+  \figcaption{4-21}{Techniques for producing a map of the logistics equation.}
+\end{figure}
+
+% Source PDF 187
+\origpage{171}%
+We obtain a more general view of the global picture by plotting a \emph{bifurcation diagram,} which consists of $x_n$, determined after many iterations to avoid initial effects, plotted as a function of the model parameter $\alpha$. Many new interesting effects emerge indicating regions and \emph{windows} of stability as well as those of chaotic dynamics. We show the bifurcation diagram in Figure~4-23 for the logistic equation over the range of $\alpha$ values from 2.8 to 4.0. For the value of $\alpha = 2.9$ shown in Figure~4-22a, we observe that after a few iterations, a stable configuration for $x = 0.655$ results. An \emph{$N$ cycle} is an orbit that returns to its original position after $N$ iterations, that is, $x_{N+i} = x_i$. The period for $\alpha = 2.9$ is then a \emph{one cycle.} For $\alpha = 3.1$ (Figure~4-22b), the value of $x$ oscillates between 0.558 and
+% Source PDF 188
+\origpage{172}%
+0.765 (two cycle) after a few iterations evolve. The bifurcation occuring at 3.0 is called a \emph{pitchfork bifurcation} because of the obvious shape of the diagram caused by the splitting. At $\alpha = 3.1$, the period doubling effect has $x_{n+2} = x_n$. At $\alpha = 3.45$, the two-cycle bifurcation evolves into a four cycle, and the bifurcation and period doubling continues up to an infinite number of cycles near $\alpha = 3.57$. Chaos occurs for many of the $\alpha$ values between 3.57 and 4.0, but there are still windows of periodic motion, with an especially wide window around 3.84. A really interesting behavior occurs for $\alpha = 3.82831$ (Problem~4-11). An apparent periodic cycle of 3 years seems to occur for several periods, but then it suddenly violently changes for a few years, and then returns again to the 3-year cycle. This \emph{intermittent} behavior could certainly prove devastating to a biological study operating over several years that suddenly turns chaotic without apparent reason.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-22}
+  \figcaption{4-22}{Logistic equation map for $\alpha$ values of 2.9 and 3.1, indicating stable populations in (a) and multiple possible solutions for $\alpha > 3.0$ in (b).}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-23}
+  \figcaption{4-23}{Bifurcation diagram for the logistic equation map.}
+\end{figure}
+
+% Source PDF 189
+\origpage{173}%
+\begin{example}{4.2}
+Let $\Delta\alpha_n = \alpha_n - \alpha_{n-1}$ be the width between successive period doubling bifurcations of the logistic map that we have been discussing. For example, from Figure~4-23, we let $\alpha_1 = 3.0$ where the first bifurcation occurs and $\alpha_2 = 3.449490$ where the next one occurs. Let $\delta_n$ be defined as the ratio
+\begin{equation}
+\delta_n = \frac{\Delta\alpha_n}{\Delta\alpha_{n+1}}
+\tag{4.47}
+\end{equation}
+and let $\delta_n \to \delta$ as $n \to \infty$. Find $\delta_n$ for the first few bifurcations and the limit $\delta$.
+
+\solution Although we could program this numerical calculation with a computer, we will use one of the commercially available software programs (Be91) to work this example. We make a table of the $\alpha_n$ values using the computer program, find $\Delta\alpha_n$, and then determine a few values of $\alpha_n$.\ednote{Presumably ``a few values of $\delta_n$'' is meant; the scan reads $\alpha_n$.}
+
+\begin{center}
+\small
+\begin{tabular}{@{}l@{\hspace{3em}}l@{\hspace{5em}}l@{\hspace{5em}}r@{}}
+\toprule
+$n$ & \multicolumn{1}{c}{$\alpha_n$} & \multicolumn{1}{c}{$\Delta\alpha$} & $\delta_n$\\
+\midrule
+1 & 3.0 & & \\
+2 & 3.449490 & 0.449490 & 4.7515\\
+3 & 3.544090 & 0.094600 & 4.6562\\
+4 & 3.564407 & 0.020317 & 4.6684\\
+5 & 3.568759 & 0.004352 & \\[1.5ex]
+$\infty$ & 3.5699456 & & 4.6692\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+As $\alpha_n$ approaches the limit 3.5699456, the number of period doublings approaches infinity, and the ratio $\delta_n$, called \emph{Feigenbaum's number,} approaches 4.669202. This result was first found by Mitchell Feigenbaum in the 1970s, and he found that the limit $\delta$ was a universal property of the period doubling route
+% Source PDF 190
+\origpage{174}%
+to chaos when the function $f(\alpha, x)$ has a quadratic maximum. It is a remarkable fact that this universality is not confined to one-dimensional mappings; it is also true for two-dimensional maps and has been confirmed for several cases. Feigenbaum claims to have found this result using a programmable hand calculator. The calculation obviously has to be carried to many significant figures to establish its accuracy, and such a calculation was not possible before such calculators (or computers) were available.
+\end{example}
+
+\section{Chaos Identification}
+
+In our driven and damped pendulum, we found that chaotic motion occurs for some values of the parameters, but not for others. What are the characteristics of chaos and how can we identify them? Chaos does not represent periodic motion, and its limiting motion will not be periodic. Chaos can generally be described as having a sensitive dependence on initial conditions. We can demonstrate this effect by the following example.
+
+\begin{example}{4.3}
+Consider the nonlinear relation $x_{n+1} = f(\alpha, x_n) = \alpha x_n(1 - {x_n}^2)$. Let $\alpha = 2.5$ and make two numerical calculations with initial $x_1$ values of 0.700000000 and 0.700000001. Plot the results and find the iteration $n$ where the solutions have clearly diverged.
+
+\solution The iterative equation that we are considering is
+\begin{equation}
+x_{n+1} = \alpha x_n(1 - {x_n}^2)
+\tag{4.48}
+\end{equation}
+We perform a short numeric calculation and plot the results of iterations for the two initial values on the same graph. The result is shown in Figure~4-24 where there is no observed difference for $x_{n+1}$ until $n$ reaches at least 30. By $n = 39$, the difference in the two results is marked, despite the original values differing by only 1 part in $10^8$.
+
+If the computations are made without error, and the difference between iterated values doubled on the average for each iteration, then there will be an exponential increase such as
+\[
+2^n = e^{n\ln 2}
+\]
+where $n$ is the number of iterations undergone. For the iterates to be separated by the order of unity (the size of the attractor), we will have
+\[
+2^n 10^{-8} \sim 1
+\]
+% Source PDF 191
+\origpage{175}%
+which gives $n = 27$. That is, after 27 iterations, the difference between the two iterates reaches the full range of $x_n$. To have the results differ by unity for $n = 40$ iterations, we would have to know the initial values with a precision of 1 part in $10^{12}$!
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-24}
+  \figcaption{4-24}{Example 4.3. The $n + 1$ iterative state is plotted versus the number of iterations and shows two eventual results for slightly different initial conditions of $x_1$.}
+\end{figure}
+
+The previous example indicates the sensitive dependence on initial conditions that is characteristic of chaos. The two results can still be determined in this case, but it is rare to know the initial values to a precision of $10^{-8}$. If we add another factor of 10 to the precision of $x_1$, we gain only four interative steps of agreement in the calculation. We must accept the reality that increasing the precision of the initial conditions only gains us a little in the accuracy of the ultimate measurement. This exponential growth of an initial error will ultimately prevent us from predicting the outcome of a measurement.
+
+The effect of sensitive dependence on initial conditions has been called the ``butterfly'' effect. A butterfly moving slowly through the air may cause an extremely small effect on the airflow that will prevent us from predicting the weather patterns next week. Background noise or thermal effects will usually add uncertainties larger than the ones we have discussed here, and we cannot distinguish these effects from measurement errors. Precise predictive power of many steps is just not possible.
+
+\par\bigskip\noindent{\large\bfseries Lyapunov Exponents}\par\nobreak\smallskip\noindent
+One method to quantify the sensitive dependence on initial conditions for chaotic behavior uses the \emph{Lyapunov characteristic exponent.} It is named after the Russian mathematician A.~M. Lyapunov (1857--1918). There are as many
+% Source PDF 192
+\origpage{176}%
+Lyapunov exponents for a particular system as there are variables. We will limit ourselves at first to considering only one variable and therefore one exponent. Consider a system with two initial states differing by a small amount; we call the initial states $x_0$ and $x_0 + \varepsilon$. We want to investigate the eventual values of $x_n$ after $n$ iterations from the two initial values. The Lyapunov exponent $\lambda$ represents the coefficient of the \emph{average} exponential growth per unit time between the two states. After $n$ iterations, the difference $d_n$ between the two $x_n$ values is approximately
+\begin{equation}
+d_n = \varepsilon e^{n\lambda}
+\tag{4.49}
+\end{equation}
+From this equation, we can see that if $\lambda$ is negative, the two orbits will eventually converge, but if positive, the nearby trajectories diverge and chaos results.
+
+Let us look at a one-dimensional map described by $x_{n+1} = f(x_n)$. The initial difference between the states is $d_0 = \varepsilon$, and after one iteration, the difference $d_1$ is
+\[
+d_1 = f(x_0 + \varepsilon) - f(x_0) \simeq \varepsilon \left.\frac{df}{dx}\right|_{x_0}
+\]
+where the last result on the right side occurs because $\varepsilon$ is very small. After $n$ iterations, the difference $d_n$ between the two initially nearby states is given by
+\begin{equation}
+d_n = f^n(x + \varepsilon) - f^n(x_0) = \varepsilon e^{n\lambda}
+\tag{4.50}
+\end{equation}
+where we have indicated the $n$th iterate of the map $f(x)$ by the superscript $n$. If we divide by $\varepsilon$ and take the logarithm of both sides, we have
+\[
+\ln\left(\frac{f^n(x + \varepsilon) - f^n(x_0)}{\varepsilon}\right) = \ln(e^{n\lambda}) = n\lambda
+\]
+and because $\varepsilon$ is very small, we have for $\lambda$,
+\begin{equation}
+\lambda = \frac{1}{n}\ln\left(\frac{f^n(x + \varepsilon) - f^n(x_0)}{\varepsilon}\right) = \frac{1}{n}\ln\left\lvert \left.\frac{df^n(x)}{dx}\right|_{x_0}\right\rvert
+\tag{4.51}
+\end{equation}
+The value of $f^n(x_0)$ is obtained by iterating the function $f(x_0)$ $n$ times.
+\[
+f^n(x_0) = f(f(\cdots(f(x_0))\cdots))
+\]
+We use the derivative chain rule of the $n$th iterate to obtain
+\[
+\left.\frac{df^n(x)}{dx}\right|_{x_0} = \left.\frac{df}{dx}\right|_{x_{n-1}}\left.\frac{df}{dx}\right|_{x_{n-2}}\cdots\left.\frac{df}{dx}\right|_{x_0}
+\]
+We take the limit as $n \to \infty$ and finally obtain
+\begin{equation}
+\lambda = \lim_{n\to\infty}\frac{1}{n}\sum_{i=0}^{n-1}\ln\left\lvert\frac{df(x_i)}{dx}\right\rvert
+\tag{4.52}
+\end{equation}
+
+% Source PDF 193
+\origpage{177}%
+We plot the Lyapunov exponent as a function of $\alpha$ in Figure~4-25 for the logistic map. We note the agreement of the sign of $\lambda$ with the discussion of chaotic behavior in Section~4.6. The value of $\lambda$ is zero when bifurcation occurs, because $\lvert df/dx\rvert = 1$, and the solution becomes unstable (see Problem~4-16). A superstable point occurs where $df(x)/dx = 0$, and this implies that $\lambda = -\infty$. From Figure~4-25 as $\lambda$ goes above 0, we see there are windows where $\lambda$ returns to $\lambda < 0$ and periodic orbits occur amid the chaotic behavior. The relatively wide window just above 3.8 is apparent.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-25}
+  \figcaption{4-25}{Lyapunov exponent as a function of $\alpha$ for the logistic equation map. A value of $\lambda > 0$ indicates chaos.}
+\end{figure}
+
+Remember that for $n$ dimensional maps, there will be $n$ Lyapunov exponents. Only one of them need be positive for chaos to occur. For dissipative systems, the phase space volume will decrease as time passes. This means the sum of the Lyapunov exponents will be negative.
+
+The calculation of Lyapunov exponents for the damped and driven pendulum is difficult, because one has to deal with the solutions of differential equations rather than maps such as those of the logistic equation. Nevertheless, these calculations have been done, and we show in Figure~4-26 the Lyapunov exponents, three of them because of the three dimensions (calculated using Baker's program [Ba90]). The parameters are the same as those discussed in Section~4.6: $c = 0.05$, $\omega = 0.7$, and $F = 0.4$ (periodic) and $F = 0.6$ (chaotic). For both cases, we must make at least several hundred iterations to make sure transient effects have died out. Note that one of the Lyapunov exponents is zero, because it does not contribute to the expansion or contraction of the phase space volume. For the case of $F = 0.4$, none of the Lyapunov exponents is greater than zero after 350 iterations, but for the $F = 0.6$ driven case, one of the exponents is still well above zero. The motion is chaotic for $F = 0.6$, as we found earlier in Figure~4-19. However, because the motion described in Figure~4-26 is damped, the sum of the three Lyapunov exponents is negative for both cases, as it should be.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig4-26}
+  \figcaption{4-26}{The three Lyapunov exponents for the damped and driven pendulum. The values of $\lambda$ are those approached as $t \to \infty$ (large number of cycles).}
+\end{figure}
+
+% Source PDF 194
+\origpage{178}%
+\problems
+
+\problem{4-1} Refer to Example~4.1. If each of the springs must be stretched a distance $d$ to attach the particle at the equilibrium position (i.e., in its equilibrium position, the particle is subject to two equal and oppositely directed forces of magnitude $kd$), then show that the potential in which the particle moves is approximately
+\[
+U(x) \cong (kd/l)x^2 + [k(l - d)/4l^3]x^4
+\]
+
+\problem{4-2} Construct a phase diagram for the potential in Figure~4-1.
+
+\problem{4-3} Construct a phase diagram for the potential $U(x) = -(\lambda/3)x^3$.
+
+\problem{4-4} Lord Rayleigh used the equation
+\[
+\ddot{x} - (a - b\dot{x}^2)\dot{x} + \omega_0^2 x = 0
+\]
+in his discussion of nonlinear effects in acoustic phenomena.\fn{J.~W.~S. Rayleigh, \emph{Phil.\ Mag.} 15 (April 1883); see also Ra94, Section 68a.} Show that differentiating this equation with respect to time and making the substitution $y = y_0\sqrt{3b/a}\,\dot{x}$
+% Source PDF 195
+\origpage{179}%
+results in van der Pol's equation:
+\[
+\ddot{y} - \frac{a}{y_0^2}(y_0^2 - y^2)\dot{y} + \omega_0^2 y = 0
+\]
+
+\problem{4-5} Solve by a successive approximation procedure, and obtain a result accurate to four significant figures:\\
+\begin{tabular}{@{}l@{\hspace{2.5em}}l@{}}
+(a) $x + x^2 + 1 = \tan x$, & $0 \le x \le \pi/2$\\
+(b) $x(x + 3) = 10\sin x$, & $x > 0$\\
+(c) $1 + x + \cos x = e^x$, & $x > 0$
+\end{tabular}\\[1ex]
+(It may be profitable to make a crude graph to choose a reasonable first approximation.)
+
+\problem{4-6} Derive the expression for the phase paths of the plane pendulum if the total energy is $E > 2mgl$. Note that this is just the case of a particle moving in a periodic potential $U(\theta) = mgl(1 - \cos\theta)$.
+
+\problem{4-7} Consider the free motion of a plane pendulum whose amplitude is not small. Show that the \emph{horizontal component} of the motion may be represented by the approximate expression (components through the third order are included)
+\[
+\ddot{x} + \omega_0^2\left(1 + \frac{x_0^2}{l^2}\right)x - \varepsilon x^3 = 0
+\]
+where $\omega_0^2 = g/l$ and $\varepsilon = 3g/2l^3$, with $l$ equal to the length of the suspension.
+
+\problem{4-8} A mass $m$ moves in one dimension and is subject to a constant force $+F_0$ when $x < 0$ and to a constant force $-F_0$ when $x > 0$. Describe the motion by constructing a phase diagram. Calculate the period of the motion in terms of $m$, $F_0$, and the amplitude $A$ (disregard damping).
+
+\problem{4-9} Investigate the motion of an undamped particle subject to a force of the form
+\[
+F(x) = \begin{cases}
+-kx, & \lvert x\rvert < a\\
+-(k + \delta)x + \delta a, & \lvert x\rvert > a
+\end{cases}
+\]
+where $k$ and $\delta$ are positive constants.
+
+\problem{4-10} The parameters $F = 0.7$ and $c = 0.05$ are fixed for Equation~4.43 describing the driven, damped pendulum. Determine which of the values for $\omega$ $(0.1, 0.2, 0.3, \ldots, 1.5)$ produce chaotic motion. Produce a phase plot for $\omega = 0.3$. Do this problem numerically.
+
+\problem{4-11} A really interesting situation occurs for the logistic equation, Equation~4.46, when $\alpha = 3.82831$ and $x_1 = 0.51$. Show that a three cycle occurs with the approximate $x$ values 0.16, 0.52, and 0.96 for the first 80 cycles before the behavior apparently turns chaotic. Find for what iteration the next apparently periodic cycle occurs and for how many cycles it stays periodic.
+
+% Source PDF 196
+\origpage{180}%
+\problem{4-12} Let the value of $\alpha$ in the logistic equation, Equation~4.46, be equal to 0.9. Make a map like that in Figure~4-21 when $x_1 = 0.4$. Make the plot for three other values of $x_1$ for which $0 < x_1 < 1$.
+
+\problem{4-13} Perform the numerical calculation done in Example~4.3 and show that the two calculations clearly diverge by $n = 39$. Next, let the second initial value agree to within another factor of 10 (i.e., 0.700\,000\,000\,1), and confirm the statement in the text that only four more iterations are gained in the agreement between the two initial values.
+
+\problem{4-14} Use the function described in Example~4.3, $x_{n+1} = \alpha x_n(1 - {x_n}^2)$ where $\alpha = 2.5$. Consider two starting values of $x_1$ that are similar, 0.900\,000\,0 and 0.900\,000\,1. Make a plot of $x_n$ versus $n$ for the two starting values and determine the lowest value of $n$ for which the two values diverge by more than 30\%.
+
+\problem{4-15} Use direct numerical calculation to show that the map $f(x) = \alpha\sin\pi x$ also leads to the Feigenbaum constant, where $x$ and $\alpha$ are limited to the interval $(0, 1)$.
+
+\problem{4-16} The curve $x_{n+1} = f(x_n)$ intersects the curve $x_{n+1} = x_n$ at $x_0$. The expansion of $x_{n+1}$ about $x_0$ is $x_{n+1} - x_0 = \beta(x_n - x_0)$ where $\beta = (df/dx)$ at $x = x_0$.\\
+\textbf{(a)} Describe the geometrical sequence that the successive values of $x_{n+1} - x_0$ form.\\
+\textbf{(b)} Show that the intersection is stable when $\lvert\beta\rvert < 1$ and unstable when $\lvert\beta\rvert > 1$.
+
+\problem{4-17} The \emph{tent} map is represented by the following iterations:
+\begin{alignat*}{2}
+x_{n+1} &= 2\alpha x_n &\qquad &\text{for } 0 < x < 1/2\\
+x_{n+1} &= 2\alpha(1 - x_n) &\qquad &\text{for } 1/2 < x < 1
+\end{alignat*}
+where $0 < \alpha < 1$. Make a map up to 20 iterations for $\alpha = 0.4$ and 0.7 with $x_1 = 0.2$. Does it appear that either of the maps represent chaotic behavior?
+
+\problem{4-18} Plot the bifurcation diagram for the \emph{tent} map of the previous problem. Discuss the results for the various regions.
+
+\problem{4-19} Show analytically that the Lyapunov exponent for the \emph{tent} maps is $\lambda = \ln(2\alpha)$. This indicates that chaotic behavior occurs for $\alpha > 1/2$.
+
+\problem{4-20} Consider the Henon map described by
+\begin{align*}
+x_{n+1} &= y_n + 1 - ax_n^2\\
+y_{n+1} &= bx_n
+\end{align*}
+Let $a = 1.4$ and $b = 0.3$, and use a computer to plot the first 10,000 points $(x_n, y_n)$ starting from the initial values $x_0 = 0$, $y_0 = 0$. Choose the plot region as $-1.5 < x < 1.5$ and $-0.45 < y < 0.45$.
+
+\problem{4-21} Make a plot of the Henon map, this time starting from the initial values $x_0 = 0.63135448$, $y_0 = 0.18940634$. Compare the shape of this plot with that obtained in the previous problem. Is the shape of the curves independent of the initial conditions?
+
+% Source PDF 197
+\origpage{181}%
+\problem{4-22} A circuit with a nonlinear inductor can be modeled by the first-order differential equations
+\begin{align*}
+\frac{dx}{dt} &= y\\
+\frac{dy}{dt} &= -ky - x^3 + B\cos t
+\end{align*}
+Chaotic oscillations for this situation have been extensively studied. Use a computer to construct the Poincar\'e section plot for the case $k = 0.1$ and $9.8 \le B \le 13.4$. Describe the map.
+
+\problem{4-23} The motion of a bouncing ball, on successive bounces, when the floor oscillates sinusoidally can be described by the Chirikov map:
+\begin{align*}
+p_{n+1} &= p_n - K\sin q_n\\
+q_{n+1} &= q_n + p_{n+1}
+\end{align*}
+where $-\pi \le p \le \pi$ and $-\pi \le q \le \pi$. Construct two-dimensional maps for $K = 0.8$, 3.2, and 6.4 by starting with random values of $p$ and $q$ and iterating them. Use periodic boundary conditions, which means that if the iterated values of $p$ or $q$ exceed $\pi$, a value of $2\pi$ is subtracted and whenever they are less than $-\pi$, a value of $2\pi$ is added. Examine the maps after thousands of iterations and discuss the differences.
+
+\problem{4-24} Assume that $x(t) = b\cos(\omega_0 t) + u(t)$ is a solution of the van der Pol Equation~4.19. Assume that the damping parameter $\mu$ is small and keep terms in $u(t)$ to first order in $\mu$. Show that $b = 2a$ and $u(t) = -(\mu a^3/4\omega_0)\sin(3\omega_0 t)$ is a solution. Produce a phase diagram of $\dot{x}$ versus $x$ and produce plots of $x(t)$ and $\dot{x}(t)$ for values of $a = 1$, $\omega_0 = 1$, and $\mu = 0.05$.
+
+\problem{4-25} Use numerical calculations to find a solution for the van der Pol oscillator of Equation~4.19. Let $x_0$ and $\omega_0$ equal 1 for simplicity. Plot the phase diagram, $x(t)$, and $\dot{x}(t)$ for the following conditions: \textbf{(a)} $\mu = 0.07$, $x_0 = 1.0$, $\dot{x}_0 = 0$ at $t = 0$; \textbf{(b)} $\mu = 0.07$, $x_0 = 3.0$, $\dot{x}_0 = 0$ at $t = 0$. Discuss the motion; does the motion appear to approach a limit cycle?
+
+\problem{4-26} Repeat the previous problem with $\mu = 0.5$. Discuss also the appearance of the limit cycle, $x(t)$, and $\dot{x}(t)$.
+

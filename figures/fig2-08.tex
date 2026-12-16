@@ -1,0 +1,44 @@
+\begin{tikzpicture}[>=Latex]
+  \begin{axis}[
+    width=0.85\linewidth, height=7.5cm,
+    xmin=0, xmax=4.6, ymin=-0.55, ymax=1.75,
+    axis x line=middle, axis y line=left,
+    x axis line style={-{Latex[length=1.6mm]}},
+    y axis line style={-},
+    xtick={1,2,3,4}, minor xtick={0.5,1.5,2.5,3.5},
+    ytick={-0.5,0,0.5,1.0,1.5},
+    yticklabels={$-0.5$,$0$,$0.5$,$1.0$,$1.5$},
+    tick style={black}, tick align=inside, major tick length=4pt, minor tick length=4pt,
+    xticklabel style={yshift=-2pt},
+    xlabel={$x$}, ylabel={Vertical height ($10^4$\,m)},
+    xlabel style={at={(axis description cs:1,0.24)},anchor=west},
+    clip=false,
+  ]
+    \def\U{300}\def\V{519.615}
+    \addplot[thick,domain=0:114.93,samples=160,variable=\t]
+      ({\U*\t/1e4},{(\V*\t-4.9*\t^2)/1e4});
+    \foreach \k/\tm in {0.005/108.48,0.01/104.09,0.02/99.01,0.04/96.81,0.08/106.33}{
+      \edef\temp{\noexpand\addplot[thick,domain=0:\tm,samples=200,variable=\noexpand\t]
+        ({\U/\k*(1-exp(-\k*\noexpand\t))/1e4},
+         {(-9.8*\noexpand\t/\k+(\k*\V+9.8)/\k^2*(1-exp(-\k*\noexpand\t)))/1e4});}
+      \temp
+    }
+    % labels
+    \node[anchor=south west,inner sep=0.5pt] at (axis cs:2.689,0.87) {$k$=0 (Parabolic motion)};
+    \draw[thin] (axis cs:2.689,0.87) -- (axis cs:2.649,0.79);
+    \node[anchor=south west,inner sep=0.5pt,font=\footnotesize] at (axis cs:2.073,0.69) {0.005};
+    \draw[thin] (axis cs:2.073,0.69) -- (axis cs:2.033,0.61);
+    \node[anchor=south west,inner sep=0.5pt,font=\footnotesize] at (axis cs:1.664,0.59) {0.01};
+    \draw[thin] (axis cs:1.664,0.59) -- (axis cs:1.624,0.51);
+    \node[anchor=south west,inner sep=0.5pt,font=\footnotesize] at (axis cs:1.187,0.44) {0.02};
+    \draw[thin] (axis cs:1.187,0.44) -- (axis cs:1.147,0.36);
+    \node[anchor=south west,inner sep=0.5pt,font=\footnotesize] at (axis cs:0.742,0.29) {0.04};
+    \draw[thin] (axis cs:0.742,0.29) -- (axis cs:0.702,0.21);
+    \node[anchor=south west,inner sep=0.5pt,font=\footnotesize] at (axis cs:0.421,0.19) {0.08};
+    \draw[thin] (axis cs:0.421,0.19) -- (axis cs:0.381,0.11);
+    \node[above] at (axis cs:3.18,0.25) {$R$};
+    \draw[->] (axis cs:3.18,0.25) -- (axis cs:3.18,0.01);
+    \node[above] at (axis cs:0,1.75) {$y$};
+    \node[below] at (axis cs:2.3,-0.6) {Horizontal distance ($10^4$\,m)};
+  \end{axis}
+\end{tikzpicture}

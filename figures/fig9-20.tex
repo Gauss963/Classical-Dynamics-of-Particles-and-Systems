@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Latex,x=0.0125cm,y=-0.0125cm,
+    mid arrow/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2.2mm]}}}}]
+  % reference lines
+  \draw[thin] (484,213) -- (895,213);
+  \draw[thin] (465,265) -- (895,265);
+  \draw[<->,thin] (593,213) -- (593,265);
+  \node[right] at (593,239) {$b$};
+  % incoming
+  \draw[line width=.95pt,mid arrow=0.5] (368,213) -- (484,213);
+  % trajectory of m1
+  \draw[line width=.95pt,mid arrow=0.6] (484,213) .. controls (640,205) and (760,150) .. (840,77);
+  \draw[vector] (840,77) -- (862,55);
+  % trajectory of m2
+  \draw[line width=.95pt] (710,265) .. controls (760,275) and (795,330) .. (810,395);
+  \draw[vector] (810,395) -- (830,417);
+  % construction lines
+  \draw[construction,black] (710,265) -- (890,5);
+  \draw[thin] (840,77) -- (810,395);
+  \fill (484,213) circle (7);
+  \fill (710,265) circle (7);
+  \fill (840,77) circle (7);
+  \fill (810,395) circle (7);
+  \node[above] at (484,206) {$m_1$};
+  \node[below] at (710,272) {$m_2$};
+  % angles
+  \draw[angle arc,->] (786,213) arc (0:-55.3:40);
+  \node at (800,196) {$\psi$};
+  \draw[angle arc,->] (857,213) arc (0:-84.5:30);
+  \node at (872,196) {$\theta$};
+\end{tikzpicture}

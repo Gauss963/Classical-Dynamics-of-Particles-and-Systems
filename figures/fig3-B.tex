@@ -1,0 +1,33 @@
+\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+  % ground and wall
+  \fill[pattern=north east lines,pattern color=Guide] (-0.6,-0.18) rectangle (6.4,0);
+  \draw[thin] (-0.6,0) -- (6.2,0);
+  \fill[pattern=north east lines,pattern color=Guide] (6.2,0) rectangle (6.4,1.55);
+  \draw[thin] (6.2,0) -- (6.2,1.55);
+  % driving wheel on a stand
+  \draw[thin] (-0.35,0) -- (0.35,0);
+  \fill (-0.12,0) rectangle (0.12,0.08);
+  \draw[thick] (0,0.08) -- (0,0.62);
+  \draw[thick] (0,0.62) circle (0.32);
+  \fill (0,0.62) circle (1.2pt);
+  \fill (0.26,0.8) circle (1.5pt);
+  \draw[->,thin] (-0.3,1.15) arc (150:60:0.38);
+  \node at (0,1.68) {$\omega$};
+  % second mass m2 (slab)
+  \fill[Shade] (1.7,0) rectangle (4.55,0.28);
+  \draw[thin] (1.7,0) rectangle (4.55,0.28);
+  \node[left] at (1.7,0.2) {$m_2$};
+  \node[right] at (4.5,0.17) {$b_2$};
+  % block m1
+  \draw[thin,fill=white] (2.5,0.28) rectangle (3.9,0.78);
+  \node at (3.2,0.53) {$m_1$};
+  % connecting rod
+  \draw[thick] (0.26,0.8) -- (2.5,0.6);
+  % spring to the wall
+  \draw[thin] (3.9,0.53) -- (4.25,0.53);
+  \draw[thin,decorate,decoration={coil,aspect=0.6,segment length=2.4pt,amplitude=3pt}] (4.25,0.53) -- (5.75,0.53);
+  \draw[thin] (5.75,0.53) -- (6.2,0.53);
+  \draw[thin] (3.95,0.3) -- (4.3,0.75);
+  \node at (4.15,1.0) {$b_1$};
+  \node at (5.0,1.0) {$k$};
+\end{tikzpicture}

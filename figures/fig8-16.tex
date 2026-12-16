@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1.6cm,y=12cm,
+    declare function={V(\r,\L,\s)=\L/(\r*\r)-exp(-\s*\r)/\r;},
+    lbl/.style={fill=white,inner sep=1pt,font=\footnotesize}]
+  % V0 = l^2/2mu of the marginal curve 5 (rho = 1, k = 1, rho/a = 1.62)
+  \pgfmathsetmacro{\Vo}{0.5*exp(-1.62)*2.62}
+  % axes
+  \draw (0,-0.47) -- (0,0.33) node[above left=1pt and -6pt] {$V(r)$};
+  \draw (0,0) -- (4.3,0) node[right] {$r$};
+  % potential curves V(r) = l^2/(2 mu r^2) - (k/r) e^{-r/a}
+  \begin{scope}
+    \clip (0.02,-0.47) rectangle (4.3,0.31);
+    \foreach \c/\s in {1.93/0.09,1.82/0.40,1.75/0.61,1.50/0.92,1.00/1.62,0.59/3.40}{
+      \draw[profile,line width=.8pt] plot[domain=0.2:4.2,samples=300,smooth]
+        (\x,{V(\x,\c*\Vo,\s)});
+    }
+  \end{scope}
+  % curve labels
+  \foreach \n/\c/\s/\rr in {1/1.93/0.09/1.62,2/1.82/0.40/1.47,3/1.75/0.61/1.27,
+                            4/1.50/0.92/0.93,5/1.00/1.62/1.12,6/0.59/3.40/0.80}{
+    \node[lbl] at (\rr,{V(\rr,\c*\Vo,\s)}) {$\n$};
+  }
+  % table of parameters
+  \node[anchor=north west,font=\footnotesize,inner sep=0pt] at (2.55,0.30) {%
+    \renewcommand{\arraystretch}{1.05}%
+    \begin{tabular}{|c@{\hspace{2.2em}}c@{\hspace{2.2em}}c|}
+      \hline
+      Curve & $\rho/a$ & $l^2/2\mu$\\ \hline
+      1 & 0.09 & $1.93V_0$\\ \hline
+      2 & 0.40 & $1.82V_0$\\ \hline
+      3 & 0.61 & $1.75V_0$\\ \hline
+      4 & 0.92 & $1.50V_0$\\ \hline
+      5 & 1.62 & $\equiv V_0$\\ \hline
+      6 & 3.40 & $0.59V_0$\\ \hline
+    \end{tabular}};
+\end{tikzpicture}

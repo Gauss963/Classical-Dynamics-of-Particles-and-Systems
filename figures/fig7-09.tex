@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=Latex,scale=1.25]
+  % cylinder body
+  \fill[gray!18] (-1,1.75) -- (-1,-1.85) arc[start angle=180,end angle=360,x radius=1,y radius=0.3] -- (1,1.75) -- cycle;
+  % top opening (shaded interior)
+  \shade[inner color=gray!15,outer color=gray!75] (0,1.75) ellipse[x radius=1,y radius=0.3];
+  \draw (0,1.75) ellipse[x radius=1,y radius=0.3];
+  \draw (-1,1.75) -- (-1,-1.85);
+  \draw (1,1.75) -- (1,-1.85);
+  % bottom rim: front solid, back dashed
+  \draw (-1,-1.85) arc[start angle=180,end angle=360,x radius=1,y radius=0.3];
+  \draw[dashed] (1,-1.85) arc[start angle=0,end angle=180,x radius=1,y radius=0.3];
+  % dashed circles: at the height of m and in the xy plane
+  \draw[dashed] (0,0.95) ellipse[x radius=1,y radius=0.3];
+  \draw[dashed] (0,0) ellipse[x radius=1,y radius=0.3];
+  % axes
+  \draw (0,-2.75) -- (0,2.7) node[above] {$z$};
+  \draw (0,0) -- (2.5,0) node[right] {$y$};
+  \draw (0,0) -- (-2.5,-2.05) node[left] {$x$};
+  % particle
+  \coordinate (m) at (0.4,0.675);
+  \coordinate (f) at (0.4,-0.275);
+  \draw[dashed] (m) -- (f);
+  \draw[dashed] (0,0) -- (f);
+  \draw (0,0.95) -- (m) node[pos=0.55,above right,xshift=-2pt] {$R$};
+  \draw[->,very thick] (0,0) -- (m) node[pos=0.6,left,xshift=1pt] {$\vect{r}$};
+  \fill (m) circle[radius=0.07] node[right,xshift=1pt,yshift=-2pt] {$m$};
+  \node at (-0.18,0.42) {$z$};
+  % angle theta from x-axis to the foot of the perpendicular
+  \draw[->] (219:0.32) arc[start angle=219,end angle=325,radius=0.32];
+  \draw (-0.05,-0.27) -- (-0.18,-0.55);
+  \node at (-0.25,-0.7) {$\theta$};
+\end{tikzpicture}

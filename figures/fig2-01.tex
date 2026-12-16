@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=1.15,>={Latex[length=2mm]}]
+  % path of the free particle
+  \draw[thin] (0,0.35) -- (6.4,5.35);
+  \coordinate (A) at (2.73,2.45);
+  \coordinate (C) at (4.67,4.0);
+  \draw[vector] (A) -- ++(0.62,0.484) node[above left=0pt and -1pt]{$\vect{v}_p$};
+  \draw[vector] (C) -- ++(0.62,0.484);
+  \node[above left] at (A) {$A$};
+  \node[above left] at (C) {$C$};
+  % circular path of the origin, seen in perspective
+  \begin{scope}[shift={(5.51,1.02)},rotate=-15.3]
+    \draw[thin,postaction=decorate,decoration={markings,
+        mark=at position .375 with {\arrow{Latex[length=2.2mm]}},
+        mark=at position .583 with {\arrow{Latex[length=2.2mm]}},
+        mark=at position .85 with {\arrow{Latex[length=2.2mm]}}}]
+      (-2.17,0) arc[start angle=180,end angle=-180,x radius=2.17,y radius=0.63];
+    \coordinate (B) at ({2.17*cos(180)},{0.63*sin(180)});
+    \coordinate (D) at ({2.17*cos(85)},{0.63*sin(85)});
+    \coordinate (E) at ({2.17*cos(264)},{0.63*sin(264)});
+    \coordinate (O) at (0,0);
+  \end{scope}
+  % centre of the circle
+  \draw[thin] ($(O)+(-0.1,-0.07)$) -- ++(0.2,0.14) ($(O)+(-0.1,0.07)$) -- ++(0.2,-0.14);
+  % coordinate frames (orientation fixed in space)
+  \foreach \P in {B,D,E}{
+    \draw[thin] (\P) -- ++(0,0.78) node[above]{$3$};
+    \draw[thin] (\P) -- ++(0.63,0) node[right]{$2$};
+    \draw[thin] (\P) -- ++(-0.49,-0.40) node[below left=-2pt]{$1$};
+  }
+  \draw[vector] (B) -- ++(0.62,0.484) node[above right=-1pt]{$\vect{v}_c$};
+  \node[left] at ($(B)+(0,0.05)$) {$B$};
+  \node[below right=-1pt] at ($(D)+(0,-0.05)$) {$D$};
+  % dashed connections A--B and C--D
+  \draw[construction,color=black] (A) -- (B);
+  \draw[construction,color=black] (C) -- (D);
+\end{tikzpicture}

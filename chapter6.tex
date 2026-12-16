@@ -1,0 +1,731 @@
+% Thornton & Marion, Classical Dynamics of Particles and Systems, 5th ed.
+% Chapter 6 (book pages 207--227, source PDF 223--243)
+% Source PDF 223
+\chapter{Some Methods in the Calculus of Variations}
+\origpage{207}%
+
+\section{Introduction}
+
+Many problems in Newtonian mechanics are more easily analyzed by means of alternative statements of the laws, including \textbf{Lagrange's equation} and \textbf{Hamilton's principle.}\fn{The development of the calculus of variations was begun by Newton (1686) and was extended by Johann and Jakob Bernoulli (1696) and by Euler (1744). Adrien Legendre (1786), Joseph Lagrange (1788), Hamilton (1833), and Jacobi (1837) all made important contributions. The names of Peter Dirichlet (1805--1859) and Karl Weierstrass (1815--1879) are particularly associated with the establishment of a rigorous mathematical foundation for the subject.} As a prelude to these techniques, we consider in this chapter some general principles of the techniques of the calculus of variations.
+
+Emphasis will be placed on those aspects of the theory of variations that have a direct bearing on classical systems, omitting some existence proofs. Our primary interest here is in determining the path that gives extremum solutions, for example, the shortest distance (or time) between two points. A well-known example of the use of the theory of variations is \textbf{Fermat's principle:} Light travels by the path that takes the least amount of time (see Problem 6-7).
+
+\section{Statement of the Problem}
+
+The basic problem of the calculus of variations is to determine the function $y(x)$ such that the integral
+\begin{equation}
+J = \int_{x_1}^{x_2} f\{y(x), y'(x); x\}\,dx
+\tag{6.1}
+\end{equation}
+% Source PDF 224
+\origpage{208}%
+is an \emph{extremum} (i.e., either a maximum or a minimum). In Equation 6.1, $y'(x) \equiv dy/dx$, and the semicolon in $f$ separates the independent variable $x$ from the dependent variable $y(x)$ and its derivative $y'(x)$. The functional\fn{The quantity $J$ is a generalization of a function called a \emph{functional}, actually an integral functional in this case.} $J$ depends on the function $y(x)$, and the limits of integration are fixed.\fn{It is not necessary that the limits of integration be considered fixed. If they are allowed to vary, the problem increases to finding not only $y(x)$ but also $x_1$ and $x_2$ such that $J$ is an extremum.} The function $y(x)$ is then to be varied until an extreme value of $J$ is found. By this we mean that if a function $y = y(x)$ gives the integral $J$ a minimum value, then any \emph{neighboring function}, no matter how close to $y(x)$, must make $J$ increase. The definition of a neighboring function may be made as follows. We give all possible functions $y$ a parametric representation $y = y(\alpha, x)$ such that, for $\alpha = 0$, $y = y(0, x) = y(x)$ is the function that yields an extremum for $J$. We can then write
+\begin{equation}
+y(\alpha, x) = y(0, x) + \alpha\eta(x)
+\tag{6.2}
+\end{equation}
+where $\eta(x)$ is some function of $x$ that has a continuous first derivative and that vanishes at $x_1$ and $x_2$, because the varied function $y(\alpha, x)$ must be identical with $y(x)$ at the endpoints of the path: $\eta(x_1) = \eta(x_2) = 0$. The situation is depicted schematically in Figure~6-1.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-01}
+  \figcaption{6-1}{The function $y(x)$ is the path that makes the functional $J$ an extremum. The neighboring functions $y(x) + \alpha\eta(x)$ vanish at the endpoints and may be close to $y(x)$, but are not the extremum.}
+\end{figure}
+
+If functions of the type given by Equation 6.2 are considered, the integral $J$ becomes a functional of the parameter $\alpha$:
+\begin{equation}
+J(\alpha) = \int_{x_1}^{x_2} f\{y(\alpha, x), y'(\alpha, x); x\}\,dx
+\tag{6.3}
+\end{equation}
+% Source PDF 225
+\origpage{209}%
+The condition that the integral have a \emph{stationary value} (i.e., that an extremum results) is that $J$ be independent of $\alpha$ in first order along the path giving the extremum ($\alpha = 0$), or, equivalently, that
+\begin{equation}
+\left.\frac{\partial J}{\partial\alpha}\right|_{\alpha=0} = 0
+\tag{6.4}
+\end{equation}
+for all functions $\eta(x)$. This is only a \emph{necessary} condition; it is not sufficient.
+
+\begin{example}{6.1}
+Consider the function $f = (dy/dx)^2$, where $y(x) = x$. Add to $y(x)$ the function $\eta(x) = \sin x$, and find $J(\alpha)$ between the limits of $x = 0$ and $x = 2\pi$. Show that the stationary value of $J(\alpha)$ occurs for $\alpha = 0$.
+\solution
+We may construct neighboring varied paths by adding to $y(x)$,
+\begin{equation}
+y(x) = x
+\tag{6.5}
+\end{equation}
+the sinusoidal variation $\alpha\sin x$,
+\begin{equation}
+y(\alpha, x) = x + \alpha\sin x
+\tag{6.6}
+\end{equation}
+These paths are illustrated in Figure~6-2 for $\alpha = 0$ and for two different nonvanishing values of $\alpha$. Clearly, the function $\eta(x) = \sin x$ obeys the endpoint conditions, that is, $\eta(0) = 0 = \eta(2\pi)$. To determine $f(y, y'; x)$ we first determine
+\begin{equation}
+\frac{dy(\alpha, x)}{dx} = 1 + \alpha\cos x
+\tag{6.7}
+\end{equation}
+% Source PDF 226
+\origpage{210}%
+then
+\begin{equation}
+f = \left(\frac{dy(\alpha, x)}{dx}\right)^2 = 1 + 2\alpha\cos x + \alpha^2\cos^2 x
+\tag{6.8}
+\end{equation}
+Equation 6.3 now becomes
+\begin{align}
+J(\alpha) &= \int_0^{2\pi} (1 + 2\alpha\cos x + \alpha^2\cos^2 x)\,dx \tag{6.9}\\
+&= 2\pi + \alpha^2\pi \tag{6.10}
+\end{align}
+Thus we see the value of $J(\alpha)$ is always greater than $J(0)$, no matter what value (positive or negative) we choose for $\alpha$. The condition of Equation 6.4 is also satisfied.
+\end{example}
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-02}
+  \figcaption{6-2}{Example 6.1. The various paths $y(\alpha, x) = x + \alpha\sin x$. The extremum path occurs for $\alpha = 0$.}
+\end{figure}
+
+\section{Euler's Equation}
+
+To determine the result of the condition expressed by Equation 6.4, we perform the indicated differentiation in Equation 6.3:
+\begin{equation}
+\frac{\partial J}{\partial\alpha} = \frac{\partial}{\partial\alpha}\int_{x_1}^{x_2} f\{y, y'; x\}\,dx
+\tag{6.11}
+\end{equation}
+Because the limits of integration are fixed, the differential operation affects only the integrand. Hence,
+\begin{equation}
+\frac{\partial J}{\partial\alpha} = \int_{x_1}^{x_2}\left(\frac{\partial f}{\partial y}\frac{\partial y}{\partial\alpha} + \frac{\partial f}{\partial y'}\frac{\partial y'}{\partial\alpha}\right)dx
+\tag{6.12}
+\end{equation}
+From Equation 6.2, we have
+\begin{equation}
+\frac{\partial y}{\partial\alpha} = \eta(x); \qquad \frac{\partial y'}{\partial\alpha} = \frac{d\eta}{dx}
+\tag{6.13}
+\end{equation}
+Equation 6.12 becomes
+\begin{equation}
+\frac{\partial J}{\partial\alpha} = \int_{x_1}^{x_2}\left(\frac{\partial f}{\partial y}\eta(x) + \frac{\partial f}{\partial y'}\frac{d\eta}{dx}\right)dx
+\tag{6.14}
+\end{equation}
+The second term in the integrand can be integrated by parts:
+\begin{gather}
+\int u\,dv = uv - \int v\,du \tag{6.15}\\
+\int_{x_1}^{x_2}\frac{\partial f}{\partial y'}\frac{d\eta}{dx}\,dx = \left.\frac{\partial f}{\partial y'}\eta(x)\right|_{x_1}^{x_2} - \int_{x_1}^{x_2}\frac{d}{dx}\left(\frac{\partial f}{\partial y'}\right)\eta(x)\,dx \tag{6.16}
+\end{gather}
+% Source PDF 227
+\origpage{211}%
+The integrated term vanishes because $\eta(x_1) = \eta(x_2) = 0$. Therefore, Equation 6.12 becomes
+\begin{align}
+\frac{\partial J}{\partial\alpha} &= \int_{x_1}^{x_2}\left[\frac{\partial f}{\partial y}\eta(x) - \frac{d}{dx}\left(\frac{\partial f}{\partial y'}\right)\eta(x)\right]dx \notag\\
+&= \int_{x_1}^{x_2}\left(\frac{\partial f}{\partial y} - \frac{d}{dx}\frac{\partial f}{\partial y'}\right)\eta(x)\,dx \tag{6.17}
+\end{align}
+
+The integral in Equation 6.17 now appears to be independent of $\alpha$. But the functions $y$ and $y'$ with respect to which the derivatives of $f$ are taken are still functions of $\alpha$. Because $(\partial J/\partial\alpha)|_{\alpha=0}$ must vanish for the extremum value and because $\eta(x)$ is an arbitrary function (subject to the conditions already stated), the integrand in Equation 6.17 must itself vanish for $\alpha = 0$:
+\begin{equation}
+\boxed{\frac{\partial f}{\partial y} - \frac{d}{dx}\frac{\partial f}{\partial y'} = 0}\qquad\text{Euler's equation}
+\tag{6.18}
+\end{equation}
+where now $y$ and $y'$ are the original functions, independent of $\alpha$. This result is known as \textbf{Euler's equation,}\fn{Derived first by Euler in 1744. When applied to mechanical systems, this is known as the \emph{Euler-Lagrange equation}.} which is a necessary condition for $J$ to have an extremum value.
+
+\begin{example}{6.2}
+We can use the calculus of variations to solve a classic problem in the history of physics: the \emph{brachistochrone}.\fn{First solved by Johann Bernoulli (1667--1748) in 1696.} Consider a particle moving in a constant force field starting at rest from some point $(x_1, y_1)$ to some lower point $(x_2, y_2)$. Find the path that allows the particle to accomplish the transit in the least possible time.
+\solution
+The coordinate system may be chosen so that the point $(x_1, y_1)$ is at the origin. Further, let the force field be directed along the positive $x$-axis as in Figure~6-3. Because the force on the particle is constant---and if we ignore the possibility of friction---the field is conservative, and the total energy of the particle is $T + U = \text{const.}$ If we measure the potential from the point $x = 0$ [i.e., $U(x = 0) = 0$], then, because the particle starts from rest, $T + U = 0$. The kinetic energy is $T = \frac{1}{2}mv^2$, and the potential energy is $U = -Fx = -mgx$, where $g$ is the acceleration imparted by the force. Thus
+\begin{equation}
+v = \sqrt{2gx}
+\tag{6.19}
+\end{equation}
+The time required for the particle to make the transit from the origin to $(x_2, y_2)$ is
+\begin{align}
+t &= \int_{(x_1,y_1)}^{(x_2,y_2)}\frac{ds}{v} = \int\frac{(dx^2 + dy^2)^{1/2}}{(2gx)^{1/2}} \notag\\
+&= \int_{x_1=0}^{x_2}\left(\frac{1 + y'^2}{2gx}\right)^{1/2}dx \tag{6.20}
+\end{align}
+% Source PDF 228
+\origpage{212}%
+The time of transit is the quantity for which a minimum is desired. Because the constant $(2g)^{-1/2}$ does not affect the final equation, the function $f$ may be identified as
+\begin{equation}
+f = \left(\frac{1 + y'^2}{x}\right)^{1/2}
+\tag{6.21}
+\end{equation}
+And, because $\partial f/\partial y = 0$, the Euler equation (Equation 6.18) becomes
+\[
+\frac{d}{dx}\frac{\partial f}{\partial y'} = 0
+\]
+or
+\[
+\frac{\partial f}{\partial y'} = \text{constant} \equiv (2a)^{-1/2}
+\]
+where $a$ is a new constant.
+
+Performing the differentiation $\partial f/\partial y'$ on Equation 6.21 and squaring the result, we have
+\begin{equation}
+\frac{y'^2}{x(1 + y'^2)} = \frac{1}{2a}
+\tag{6.22}
+\end{equation}
+This may be put in the form
+\begin{equation}
+y = \int\frac{x\,dx}{(2ax - x^2)^{1/2}}
+\tag{6.23}
+\end{equation}
+We now make the following change of variable:
+\begin{align}
+x &= a(1 - \cos\theta) \notag\\
+dx &= a\sin\theta\,d\theta \tag{6.24}
+\end{align}
+The integral in Equation 6.23 then becomes
+\[
+y = \int a(1 - \cos\theta)\,d\theta
+\]
+% Source PDF 229
+\origpage{213}%
+and
+\begin{equation}
+y = a(\theta - \sin\theta) + \text{constant}
+\tag{6.25}
+\end{equation}
+The parametric equations for a \emph{cycloid}\fn{A cycloid is a curve traced by a point on a circle rolling on a plane along a line in the plane. See the dashed sphere rolling along $x = 0$ in Figure~6-4.} passing through the origin are
+\begin{equation}
+\left.\begin{aligned}
+x &= a(1 - \cos\theta)\\
+y &= a(\theta - \sin\theta)
+\end{aligned}\right\}
+\tag{6.26}
+\end{equation}
+which is just the solution found, with the constant of integration set equal to zero to conform with the requirement that $(0, 0)$ is the starting point of the motion. The path is then as shown in Figure~6-4, and the constant $a$ must be adjusted to allow the cycloid to pass through the specified point $(x_2, y_2)$. Solving the problem of the brachistochrone does indeed yield a path the particle traverses in a \emph{minimum} time. But the procedures of variational calculus are designed only to produce an extremum---either a minimum or a maximum. It is almost always the case in dynamics that we desire (and find) a minimum for the problem.
+\end{example}
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-03}
+  \figcaption{6-3}{Example 6.2. The \emph{brachistochrone} problem is to find the path of a particle moving from $(x_1, y_1)$ to $(x_2, y_2)$ that occurs in the least possible time. The force field acting on the particle is $F$, which is down and constant.}
+\end{figure}
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-04}
+  \figcaption{6-4}{Example 6.2. The solution of the brachistochrone problem is a cycloid.}
+\end{figure}
+
+\begin{example}{6.3}
+Consider the surface generated by revolving a line connecting two fixed points $(x_1, y_1)$ and $(x_2, y_2)$ about an axis coplanar with the two points. Find the equation of the line connecting the points such that the surface area generated by the revolution (i.e., the area of the surface of revolution) is a minimum.
+\solution
+We assume that the curve passing through $(x_1, y_1)$ and $(x_2, y_2)$ is revolved about the $y$-axis, coplanar with the two points. To calculate the total area of the surface of revolution, we first find the area $dA$ of a strip. Refer to Figure~6-5.
+% Source PDF 230
+\origpage{214}%
+\begin{gather}
+dA = 2\pi x\,ds = 2\pi x(dx^2 + dy^2)^{1/2} \tag{6.27}\\
+A = 2\pi\int_{x_1}^{x_2} x(1 + y'^2)^{1/2}\,dx \tag{6.28}
+\end{gather}
+where $y' = dy/dx$. To find the extremum value we let
+\begin{equation}
+f = x(1 + y'^2)^{1/2}
+\tag{6.29}
+\end{equation}
+and insert into Equation 6.18:
+\begin{gather*}
+\frac{\partial f}{\partial y} = 0\\
+\frac{\partial f}{\partial y'} = \frac{xy'}{(1 + y'^2)^{1/2}}
+\end{gather*}
+therefore,
+\begin{gather}
+\frac{d}{dx}\left[\frac{xy'}{(1 + y'^2)^{1/2}}\right] = 0 \notag\\
+\frac{xy'}{(1 + y'^2)^{1/2}} = \text{constant} \equiv a \tag{6.30}
+\end{gather}
+From Equation 6.30, we determine
+\begin{gather}
+y' = \frac{a}{(x^2 - a^2)^{1/2}} \tag{6.31}\\
+y = \int\frac{a\,dx}{(x^2 - a^2)^{1/2}} \tag{6.32}
+\end{gather}
+% Source PDF 231
+\origpage{215}%
+The solution of this integration is
+\begin{equation}
+y = a\cosh^{-1}\left(\frac{x}{a}\right) + b
+\tag{6.33}
+\end{equation}
+where $a$ and $b$ are constants of integration determined by requiring the curve to pass through the points $(x_1, y_1)$ and $(x_2, y_2)$. Equation 6.33 can also be written as
+\begin{equation}
+x = a\cosh\left(\frac{y - b}{a}\right)
+\tag{6.34}
+\end{equation}
+which is more easily recognized as the equation of a \emph{catenary}, the curve of a flexible cord hanging freely between two points of support.
+\end{example}
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-05}
+  \figcaption{6-5}{Example 6.3. The geometry of the problem and area $dA$ are indicated to minimize the surface of revolution around the $y$-axis.}
+\end{figure}
+
+Choose two points located at $(x_1, y_1)$ and $(x_2, y_2)$ joined by a curve $y(x)$. We want to find $y(x)$ such that if we revolve the curve around the $x$-axis, the surface area of the revolution is a minimum. This is the ``soap film'' problem, because a soap film suspended between two wire circular rings takes this shape (Figure~6-6). We want to minimize the integral of the area $dA = 2\pi y\,ds$ where $ds = \sqrt{1 + y'^2}\,dx$ and $y' = dy/dx$.
+\begin{equation}
+A = 2\pi\int_{x_1}^{x_2} y\sqrt{1 + y'^2}\,dx
+\tag{6.35}
+\end{equation}
+We find the extremum by setting $f = y\sqrt{1 + y'^2}$ and inserting into Equation 6.18. The derivatives we need are
+\begin{gather*}
+\frac{\partial f}{\partial y} = \sqrt{1 + y'^2}\\
+\frac{\partial f}{\partial y'} = \frac{yy'}{\sqrt{1 + y'^2}}
+\end{gather*}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-06}
+  \figcaption{6-6}{The ``soap film'' problem in which we want to minimize the surface area of revolution around the $x$-axis.}
+\end{figure}
+
+% Source PDF 232
+\origpage{216}%
+Equation 6.18 becomes
+\begin{equation}
+\sqrt{1 + y'^2} = \frac{d}{dx}\left[\frac{yy'}{\sqrt{1 + y'^2}}\right]
+\tag{6.36}
+\end{equation}
+
+Equation 6.36 does not appear to be a simple equation to solve for $y(x)$. Let's stop and think about whether there might be an easier method of solution. You may have noticed that this problem is just like Example 6.3, but in that case we were minimizing a surface of revolution about the $y$-axis rather than around the $x$-axis. The solution to the soap film problem should be identical to Equation 6.34 if we interchange $x$ and $y$. But how did we end up with such a complicated equation as Equation 6.36? We blindly chose $x$ as the independent variable and decided to find the function $y(x)$. In fact, in general, we can choose the independent variable to be anything we want: $x$, $\theta$, $t$, or even $y$. If we choose $y$ as the independent variable, we would need to interchange $x$ and $y$ in many of the previous equations that led up to Euler's equation (Equation 6.18). It might be easier in the beginning to just interchange the variables that we started with (i.e., call the horizontal axis $y$ in Figure~6-6 and let the independent variable be $x$). (In a right-handed coordinate system, the $x$-direction would be down, but that presents no difficulty in this case because of symmetry.) No matter what we do, the solution of our present problem would just parallel Example 6.3. Unfortunately, it is not always possible to look ahead to make the best choice of independent variable. Sometimes we just have to proceed by trial and error.
+
+\section{The ``Second Form'' of the Euler Equation}
+
+A second equation may be derived from Euler's equation that is convenient for functions that do not explicitly depend on $x$: $\partial f/\partial x = 0$. We first note that for any function $f(y, y'; x)$ the derivative is a sum of terms
+\begin{align}
+\frac{df}{dx} = \frac{d}{dx}f\{y, y'; x\} &= \frac{\partial f}{\partial y}\frac{dy}{dx} + \frac{\partial f}{\partial y'}\frac{dy'}{dx} + \frac{\partial f}{\partial x} \notag\\
+&= y'\frac{\partial f}{\partial y} + y''\frac{\partial f}{\partial y'} + \frac{\partial f}{\partial x} \tag{6.37}
+\end{align}
+Also
+\[
+\frac{d}{dx}\left(y'\frac{\partial f}{\partial y'}\right) = y''\frac{\partial f}{\partial y'} + y'\frac{d}{dx}\frac{\partial f}{\partial y'}
+\]
+or, substituting from Equation 6.37 for $y''(\partial f/\partial y')$,
+\begin{equation}
+\frac{d}{dx}\left(y'\frac{\partial f}{\partial y'}\right) = \frac{df}{dx} - \frac{\partial f}{\partial x} - y'\frac{\partial f}{\partial y} + y'\frac{d}{dx}\frac{\partial f}{\partial y'}
+\tag{6.38}
+\end{equation}
+% Source PDF 233
+\origpage{217}%
+The last two terms in Equation 6.38 may be written as
+\[
+y'\left(\frac{d}{dx}\frac{\partial f}{\partial y'} - \frac{\partial f}{\partial y}\right)
+\]
+which vanishes in view of the Euler equation (Equation 6.18). Therefore,
+\begin{equation}
+\boxed{\frac{\partial f}{\partial x} - \frac{d}{dx}\left(f - y'\frac{\partial f}{\partial y'}\right) = 0}
+\tag{6.39}
+\end{equation}
+We can use this so-called ``second form'' of the Euler equation in cases in which $f$ does not depend explicitly on $x$, and $\partial f/\partial x = 0$. Then,
+\begin{equation}
+f - y'\frac{\partial f}{\partial y'} = \text{constant}\qquad\left(\text{for }\frac{\partial f}{\partial x} = 0\right)
+\tag{6.40}
+\end{equation}
+
+\begin{example}{6.4}
+A \emph{geodesic} is a line that represents the shortest path between any two points when the path is restricted to a particular surface. Find the geodesic on a sphere.
+\solution
+The element of length on the surface of a sphere of radius $\rho$ is given (see Equation F.15 with $dr = 0$) by
+\begin{equation}
+ds = \rho(d\theta^2 + \sin^2\theta\,d\phi^2)^{1/2}
+\tag{6.41}
+\end{equation}
+The distance $s$ between points 1 and 2 is therefore
+\begin{equation}
+s = \rho\int_1^2\left[\left(\frac{d\theta}{d\phi}\right)^2 + \sin^2\theta\right]^{1/2}d\phi
+\tag{6.42}
+\end{equation}
+and, if $s$ is to be a minimum, $f$ is identified as
+\begin{equation}
+f = (\theta'^2 + \sin^2\theta)^{1/2}
+\tag{6.43}
+\end{equation}
+where $\theta' \equiv d\theta/d\phi$. Because $\partial f/\partial\phi = 0$, we may use the second form of the Euler equation (Equation 6.40), which yields
+\begin{equation}
+(\theta'^2 + \sin^2\theta)^{1/2} - \theta'\cdot\frac{\partial}{\partial\theta'}(\theta'^2 + \sin^2\theta)^{1/2} = \text{constant} \equiv a
+\tag{6.44}
+\end{equation}
+Differentiating and multiplying through by $f$, we have
+\begin{equation}
+\sin^2\theta = a(\theta'^2 + \sin^2\theta)^{1/2}
+\tag{6.45}
+\end{equation}
+This may be solved for $d\phi/d\theta = \theta'^{-1}$, with the result
+\begin{equation}
+\frac{d\phi}{d\theta} = \frac{a\csc^2\theta}{(1 - a^2\csc^2\theta)^{1/2}}
+\tag{6.46}
+\end{equation}
+% Source PDF 234
+\origpage{218}%
+Solving for $\phi$, we obtain
+\begin{equation}
+\phi = \sin^{-1}\left(\frac{\cot\theta}{\beta}\right) + \alpha
+\tag{6.47}
+\end{equation}
+where $\alpha$ is the constant of integration and $\beta^2 \equiv (1 - a^2)/a^2$. Rewriting Equation 6.47 produces
+\begin{equation}
+\cot\theta = \beta\sin(\phi - \alpha)
+\tag{6.48}
+\end{equation}
+To interpret this result, we convert the equation to rectangular coordinates by multiplying through by $\rho\sin\theta$ to obtain, on expanding $\sin(\phi - \alpha)$,
+\begin{equation}
+(\beta\cos\alpha)\rho\sin\theta\sin\phi - (\beta\sin\alpha)\rho\sin\theta\cos\phi = \rho\cos\theta
+\tag{6.49}
+\end{equation}
+Because $\alpha$ and $\beta$ are constants, we may write them as
+\begin{equation}
+\beta\cos\alpha \equiv A, \qquad \beta\sin\alpha \equiv B
+\tag{6.50}
+\end{equation}
+Then Equation 6.49 becomes
+\begin{equation}
+A(\rho\sin\theta\sin\phi) - B(\rho\sin\theta\cos\phi) = (\rho\cos\theta)
+\tag{6.51}
+\end{equation}
+The quantities in the parentheses are just the expressions for $y$, $x$, and $z$, respectively, in spherical coordinates (see Figure F-3, Appendix F); therefore Equation 6.51 may be written as
+\begin{equation}
+Ay - Bx = z
+\tag{6.52}
+\end{equation}
+which is the equation of a plane passing through the center of the sphere. Hence the geodesic on a sphere is the path that the plane forms at the intersection with the surface of the sphere---a \emph{great circle}. Note that the great circle is the maximum as well as the minimum ``straight-line'' distance between two points on the surface of a sphere.
+\end{example}
+
+\section{Functions with Several Dependent Variables}
+
+The Euler equation derived in the preceding section is the solution of the variational problem in which it was desired to find the single function $y(x)$ such that the integral of the functional $f$ was an extremum. The case more commonly encountered in mechanics is that in which $f$ is a functional of several dependent variables:
+\begin{equation}
+f = f\{y_1(x), y'_1(x), y_2(x), y'_2(x), \cdots; x\}
+\tag{6.53}
+\end{equation}
+or simply
+\begin{equation}
+f = f\{y_i(x), y'_i(x); x\}, \quad i = 1, 2, \cdots, n
+\tag{6.54}
+\end{equation}
+In analogy with Equation~6.2, we write
+\begin{equation}
+y_i(\alpha, x) = y_i(0, x) + \alpha\eta_i(x)
+\tag{6.55}
+\end{equation}
+% Source PDF 235
+\origpage{219}%
+The development proceeds analogously (cf.\ Equation~6.17), resulting in
+\begin{equation}
+\pd{J}{\alpha} = \int_{x_1}^{x_2}\sum_i\left(\pd{f}{y_i} - \od{}{x}\pd{f}{y'_i}\right)\eta_i(x)\,dx
+\tag{6.56}
+\end{equation}
+Because the individual variations---the $\eta_i(x)$---are all independent, the vanishing of Equation~6.56 when evaluated at $\alpha = 0$ requires the separate vanishing of \emph{each} expression in the brackets:
+\begin{equation}
+\boxed{\pd{f}{y_i} - \od{}{x}\pd{f}{y'_i} = 0, \qquad i = 1, 2, \cdots, n}
+\tag{6.57}
+\end{equation}
+
+\section{Euler's Equations When Auxiliary Conditions Are Imposed}
+
+Suppose we want to find, for example, the shortest path between two points on a surface. Then, in addition to the conditions already discussed, there is the condition that the path must satisfy the equation of the surface, say, $g\{y_i; x\} = 0$. Such an equation was implicit in the solution of Example~6.4 for the geodesic on a sphere where the condition was
+\begin{equation}
+g = \sum_i x_i^2 - \rho^2 = 0
+\tag{6.58}
+\end{equation}
+that is,
+\begin{equation}
+r = \rho = \text{constant}
+\tag{6.59}
+\end{equation}
+But in the general case, we must make explicit use of the auxiliary equation or equations. These equations are also called \textbf{equations of constraint.} Consider the case in which
+\begin{equation}
+f = f\{y_i, y'_i; x\} = f\{y, y', z, z'; x\}
+\tag{6.60}
+\end{equation}
+The equation corresponding to Equation~6.17 for the case of \emph{two} variables is
+\begin{equation}
+\pd{J}{\alpha} = \int_{x_1}^{x_2}\left[\left(\pd{f}{y} - \od{}{x}\pd{f}{y'}\right)\pd{y}{\alpha} + \left(\pd{f}{z} - \od{}{x}\pd{f}{z'}\right)\pd{z}{\alpha}\right]dx
+\tag{6.61}
+\end{equation}
+But now there also exists an equation of constraint of the form
+\begin{equation}
+g\{y_i; x\} = g\{y, z; x\} = 0
+\tag{6.62}
+\end{equation}
+and the variations $\partial y/\partial\alpha$ and $\partial z/\partial\alpha$ are no longer independent, so the expressions in parentheses in Equation~6.61 do not separately vanish at $\alpha = 0$.
+
+Differentiating $g$ from Equation~6.62, we have
+\begin{equation}
+dg = \left(\pd{g}{y}\pd{y}{\alpha} + \pd{g}{z}\pd{z}{\alpha}\right)d\alpha = 0
+\tag{6.63}
+\end{equation}
+% Source PDF 236
+\origpage{220}%
+where no term in $x$ appears since $\partial x/\partial\alpha = 0$. Now
+\begin{equation}
+\left.\begin{aligned}
+y(\alpha, x) &= y(x) + \alpha\eta_1(x)\\
+z(\alpha, x) &= z(x) + \alpha\eta_2(x)
+\end{aligned}\right\}
+\tag{6.64}
+\end{equation}
+Therefore, by determining $\partial y/\partial\alpha$ and $\partial z/\partial\alpha$ from Equation~6.64 and inserting into the term in parentheses of Equation~6.63, which, in general, must be zero, we obtain
+\begin{equation}
+\pd{g}{y}\eta_1(x) = -\pd{g}{z}\eta_2(x)
+\tag{6.65}
+\end{equation}
+Equation~6.61 becomes
+\[
+\pd{J}{\alpha} = \int_{x_1}^{x_2}\left[\left(\pd{f}{y} - \od{}{x}\pd{f}{y'}\right)\eta_1(x) + \left(\pd{f}{z} - \od{}{x}\pd{f}{z'}\right)\eta_2(x)\right]dx
+\]
+Factoring $\eta_1(x)$ out of the square brackets and writing Equation~6.65 as
+\[
+\frac{\eta_2(x)}{\eta_1(x)} = -\frac{\partial g/\partial y}{\partial g/\partial z}
+\]
+we have
+\begin{equation}
+\pd{J}{\alpha} = \int_{x_1}^{x_2}\left[\left(\pd{f}{y} - \od{}{x}\pd{f}{y'}\right) - \left(\pd{f}{z} - \od{}{x}\pd{f}{z'}\right)\left(\frac{\partial g/\partial y}{\partial g/\partial z}\right)\right]\eta_1(x)\,dx
+\tag{6.66}
+\end{equation}
+This latter equation now contains the single arbitrary function $\eta_1(x)$, which is not in any way restricted by Equation~6.64, and on requiring the condition of Equation~6.4, the expression in the brackets must vanish. Thus we have
+\begin{equation}
+\left(\pd{f}{y} - \od{}{x}\pd{f}{y'}\right)\left(\pd{g}{y}\right)^{-1} = \left(\pd{f}{z} - \od{}{x}\pd{f}{z'}\right)\left(\pd{g}{z}\right)^{-1}
+\tag{6.67}
+\end{equation}
+The left-hand side of this equation involves only derivatives of $f$ and $g$ with respect to $y$ and $y'$, and the right-hand side involves only derivatives with respect to $z$ and $z'$. Because $y$ and $z$ are both functions of $x$, the two sides of Equation~6.67 may be set equal to a function of $x$, which we write as $-\lambda(x)$:
+\begin{equation}
+\left.\begin{aligned}
+\pd{f}{y} - \od{}{x}\pd{f}{y'} + \lambda(x)\pd{g}{y} &= 0\\
+\pd{f}{z} - \od{}{x}\pd{f}{z'} + \lambda(x)\pd{g}{z} &= 0
+\end{aligned}\right\}
+\tag{6.68}
+\end{equation}
+
+The complete solution to the problem now depends on finding \emph{three} functions: $y(x)$, $z(x)$, and $\lambda(x)$. But there are \emph{three} relations that may be used: the two equations (Equation~6.68) and the equation of constraint (Equation~6.62). Thus, there is a sufficient number of relations to allow a complete solution. Note that here $\lambda(x)$ is considered to be \emph{undetermined}\fn{The function $\lambda(x)$ was introduced in Lagrange's \emph{M\'ecanique analytique} (Paris, 1788).} and is obtained as a part of the solution. The function $\lambda(x)$ is known as a \textbf{Lagrange undetermined multiplier.}
+
+% Source PDF 237
+\origpage{221}%
+For the general case of several dependent variables and several auxiliary conditions, we have the following set of equations:
+\begin{equation*}
+\boxed{\begin{gathered}
+\pd{f}{y_i} - \od{}{x}\pd{f}{y'_i} + \sum_j\lambda_j(x)\pd{g_j}{y_i} = 0\\
+g_j\{y_i; x\} = 0
+\end{gathered}}
+\tag*{$\begin{gathered}\vphantom{\pd{f}{y_i} - \od{}{x}\pd{f}{y'_i} + \sum_j\lambda_j(x)\pd{g_j}{y_i} = 0}\text{(6.69)}\\
+\vphantom{g_j\{y_i; x\} = 0}\text{(6.70)}\end{gathered}$}
+\end{equation*}
+
+If $i = 1, 2, \ldots, m$, and $j = 1, 2, \ldots, n$, Equation~6.69 represents $m$ equations in $m + n$ unknowns, but there are also the $n$ equations of constraint (Equation~6.70). Thus, there are $m + n$ equations in $m + n$ unknowns, and the system is soluble.
+
+Equation~6.70 is equivalent to the set of $n$ differential equations
+\begin{equation}
+\sum_i\pd{g_j}{y_i}\,dy_i = 0, \qquad
+\begin{cases}
+i = 1, 2, \cdots, m\\
+j = 1, 2, \cdots, n
+\end{cases}
+\tag{6.71}
+\end{equation}
+In problems in mechanics, the constraint equations are frequently differential equations rather than algebraic equations. Therefore, equations such as Equation~6.71 are sometimes more useful than the equations represented by Equation~6.70. (See Section~7.5 for an amplification of this point.)
+
+\begin{example}{6.5}
+Consider a disk rolling without slipping on an inclined plane (Figure~6-7). Determine the equation of constraint in terms of the ``coordinates''\fn{These are actually the \emph{generalized coordinates} discussed in Section~7.3; see also Example~7.9.} $y$ and $\theta$.
+
+\solution The relation between the coordinates (which are not independent) is
+\begin{equation}
+y = R\theta
+\tag{6.72}
+\end{equation}
+where $R$ is the radius of the disk. Hence the equation of constraint is
+\begin{equation}
+g(y, \theta) = y - R\theta = 0
+\tag{6.73}
+\end{equation}
+% Source PDF 238
+\origpage{222}%
+and
+\begin{equation}
+\pd{g}{y} = 1, \quad \pd{g}{\theta} = -R
+\tag{6.74}
+\end{equation}
+are the quantities associated with $\lambda$, the single undetermined multiplier for this case.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-07}
+  \figcaption{6-7}{Example 6.5. A disk rolls down an inclined plane without slipping.}
+\end{figure}
+
+The constraint equation can also appear in an integral form. Consider the isoperimetric problem that is stated as finding the curve $y = y(x)$ for which the functional
+\begin{equation}
+J[y] = \int_a^b f\{y, y'; x\}\,dx
+\tag{6.75}
+\end{equation}
+has an extremum, and the curve $y(x)$ satisfies boundary conditions $y(a) = A$ and $y(b) = B$ as well as the second functional
+\begin{equation}
+K[y] = \int_a^b g\{y, y'; x\}\,dx
+\tag{6.76}
+\end{equation}
+that has a fixed value for the length of the curve $(\ell)$. This second functional represents an integral constraint.
+
+Similarly to what we have done previously,\fn{For a proof, see Ge63, p.~43.} there will be a constant $\lambda$ such that $y(x)$ is the extremal solution of the functional
+\begin{equation}
+\int_a^b (f + \lambda g)\,dx.
+\tag{6.77}
+\end{equation}
+The curve $y(x)$ then will satisfy the differential equation
+\begin{equation}
+\pd{f}{y} - \od{}{x}\pd{f}{y'} + \lambda\left(\pd{g}{y} - \od{}{x}\pd{g}{y'}\right) = 0
+\tag{6.78}
+\end{equation}
+subject to the constraints $y(a) = A$, $y(b) = B$, and $K[y] = \ell$. We will work an example for this so-called \emph{Dido Problem.}\fn{The isoperimetric problem was made famous by Virgil's poem \emph{Aeneid,} which described Queen Dido of Carthage, who in 900 \textsc{b.c.} was given by a local king as much land as she could enclose with an ox's hide. In order to maximize her claim, she had the hide cut into thin strips and tied them end to end. She apparently knew enough mathematics to know that for a perimeter of a given length, the maximum area enclosed is a circle.}
+
+\begin{example}{6.6}
+One version of the Dido Problem is to find the curve $y(x)$ of length $\ell$ bounded by the $x$-axis on the bottom that passes through the points $(-a, 0)$ and $(a, 0)$ and encloses the largest area. The value of the endpoints $a$ is determined by the problem.
+
+% Source PDF 239
+\origpage{223}%
+\solution We can use the equations just developed to solve this problem. We show in Figure~6-8 that the differential area $dA = y\,dx$. We want to maximize the area, so we want to find the extremum solution for Equation~6.75, which becomes
+\begin{equation}
+J = \int_{-a}^{a} y\,dx
+\tag{6.79}
+\end{equation}
+The constraint equations are
+\begin{equation}
+y(x)\colon y(-a) = 0, y(a) = 0 \quad\text{and}\quad K = \int d\ell = \ell.
+\tag{6.80}
+\end{equation}
+The differential length along the curve $d\ell = (dx^2 + dy^2)^{1/2} = (1 + y'^2)^{1/2}\,dx$ where $y' = dy/dx$. The constraint functional becomes
+\begin{equation}
+K = \int_{-a}^{a}[1 + y'^2]^{1/2}dx = \ell.
+\tag{6.81}
+\end{equation}
+We now have $y(x) = y$ and $g(x) = \sqrt{1 + y'^2}$, and we use these functions in Equation~6.78.
+\[
+\pd{f}{y} = 1, \quad \pd{f}{y'} = 0, \quad \pd{g}{y} = 0, \quad \pd{g}{y'} = \frac{y'}{(1 + y'^2)^{1/2}}
+\]
+Equation~6.78 becomes
+\begin{equation}
+1 - \lambda\od{}{x}\left[\frac{y'}{(1 + y'^2)^{1/2}}\right] = 0
+\tag{6.82}
+\end{equation}
+We manipulate Equation~6.82 to find
+\begin{equation}
+\od{}{x}\left[\frac{y'}{(1 + y'^2)^{1/2}}\right] = \frac{1}{\lambda}
+\tag{6.83}
+\end{equation}
+% Source PDF 240
+\origpage{224}%
+We integrate over $x$ to find
+\[
+\frac{\lambda y'}{\sqrt{(1 + y'^2)}} = x - C_1
+\]
+where $C_1$ is an integration constant. This can be rearranged to be
+\[
+dy = \frac{\pm(x - C_1)\,dx}{\sqrt{\lambda^2 - (x - C_1)^2}}
+\]
+This equation is integrated to find
+\begin{equation}
+y = \mp\sqrt{\lambda^2 - (x - C_1)^2} + C_2
+\tag{6.84}
+\end{equation}
+where $C_2$ is another integration constant. We can rewrite this as the equation of a circle of radius $\lambda$.
+\begin{equation}
+(x - C_1)^2 + (y - C_2)^2 = \lambda^2
+\tag{6.85}
+\end{equation}
+The maximum area is a semicircle bounded by the $y = 0$ line. The semicircle must go through $(x, y)$ points of $(-a, 0)$ and $(a, 0)$, which means the circle must be centered at the origin, so that $C_1 = 0 = C_2$, and the radius $= a = \lambda$. The perimeter of the top half of the semicircle is what we called $\ell$, and the perimeter length of a half circle is $\pi a$. Therefore, we have $\pi a = \ell$, and $a = \ell/\pi$.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-08}
+  \figcaption{6-8}{Example 6.6. We want to find the curve $y(x)$ that maximizes the area above the $y = 0$ line consistent with a fixed perimeter length. The curve must go through $x = -a$ and $a$. The differential area $dA = y\,dx$, and the differential length along the curve is $d\ell$.}
+\end{figure}
+
+\section{The $\delta$ Notation}
+
+In analyses that use the calculus of variations, we customarily use a shorthand notation to represent the variation. Thus, Equation~6.17, which can be written as
+\begin{equation}
+\pd{J}{\alpha}\,d\alpha = \int_{x_1}^{x_2}\left(\pd{f}{y} - \od{}{x}\pd{f}{y'}\right)\pd{y}{\alpha}\,d\alpha\,dx
+\tag{6.86}
+\end{equation}
+may be expressed as
+\begin{equation}
+\delta J = \int_{x_1}^{x_2}\left(\pd{f}{y} - \od{}{x}\pd{f}{y'}\right)\delta y\,dx
+\tag{6.87}
+\end{equation}
+where
+\begin{equation}
+\left.\begin{aligned}
+\pd{J}{\alpha}d\alpha &\equiv \delta J\\
+\pd{y}{\alpha}d\alpha &\equiv \delta y
+\end{aligned}\right\}
+\tag{6.88}
+\end{equation}
+The condition of extremum then becomes
+\begin{equation}
+\delta J = \delta\int_{x_1}^{x_2} f\{y, y'; x\}\,dx = 0
+\tag{6.89}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-09}
+  \figcaption{6-9}{The varied path is a virtual displacement $\delta y$ from the actual path consistent with all the forces and constraints.}
+\end{figure}
+
+% Source PDF 241
+\origpage{225}%
+Taking the variation symbol $\delta$ inside the integral (because, by hypothesis, the limits of integration are not affected by the variation), we have
+\begin{equation}
+\begin{aligned}
+\delta J &= \int_{x_1}^{x_2}\delta f\,dx\\
+&= \int_{x_1}^{x_2}\left(\pd{f}{y}\delta y + \pd{f}{y'}\delta y'\right)dx
+\end{aligned}
+\tag{6.90}
+\end{equation}
+But
+\begin{equation}
+\delta y' = \delta\left(\od{y}{x}\right) = \od{}{x}(\delta y)
+\tag{6.91}
+\end{equation}
+so
+\begin{equation}
+\delta J = \int_{x_1}^{x_2}\left(\pd{f}{y}\delta y + \pd{f}{y'}\od{}{x}\delta y\right)dx
+\tag{6.92}
+\end{equation}
+Integrating the second term by parts as before, we find
+\begin{equation}
+\delta J = \int_{x_1}^{x_2}\left(\pd{f}{y} - \od{}{x}\pd{f}{y'}\right)\delta y\,dx
+\tag{6.93}
+\end{equation}
+Because the variation $\delta y$ is arbitrary, the extremum condition $\delta J = 0$ requires the integrand to vanish, thereby yielding the Euler equation (Equation~6.18).
+
+Although the $\delta$ notation is frequently used, it is important to realize that it is only a shorthand expression of the more precise differential quantities. The varied path represented by $\delta y$ can be thought of physically as a virtual displacement from the actual path consistent with all the forces and constraints (see Figure~6-9). This variation $\delta y$ is distinguished from an actual differential displacement $dy$ by the condition that $dt = 0$---that is, that time is fixed. The varied path $\delta y$, in fact, need not even correspond to a possible path of motion. The variation must vanish at the endpoints.
+
+% Source PDF 242
+\origpage{226}%
+\problems
+
+\problem{6-1} Consider the line connecting $(x_1, y_1) = (0, 0)$ and $(x_2, y_2) = (1, 1)$. Show explicitly that the function $y(x) = x$ produces a minimum path length by using the varied function $y(\alpha, x) = x + \alpha\sin\pi(1 - x)$. Use the first few terms in the expansion of the resulting elliptic integral to show the equivalent of Equation~6.4.
+
+\problem{6-2} Show that the shortest distance between two points on a plane is a straight line.
+
+\problem{6-3} Show that the shortest distance between two points in (three-dimensional) space is a straight line.
+
+\problem{6-4} Show that the geodesic on the surface of a right circular cylinder is a segment of a helix.
+
+\problem{6-5} Consider the surface generated by revolving a line connecting two fixed points $(x_1, y_1)$ and $(x_2, y_2)$ about an axis coplanar with the two points. Find the equation of the line connecting the points such that the surface area generated by the revolution (i.e., the area of the surface of revolution) is a minimum. Obtain the solution by using Equation~6.39.
+
+\problem{6-6} Reexamine the problem of the brachistochrone (Example~6.2) and show that the time required for a particle to move (frictionlessly) to the \emph{minimum} point of the cycloid is $\pi\sqrt{a/g}$, \emph{independent} of the starting point.
+
+\problem{6-7} Consider light passing from one medium with index of refraction $n_1$ into another medium with index of refraction $n_2$ (Figure~6-A). Use Fermat's principle to minimize time, and derive the law of refraction: $n_1\sin\theta_1 = n_2\sin\theta_2$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig6-A}
+  \figcaption{6-A}{Problem 6-7.}
+\end{figure}
+
+\problem{6-8} Find the dimensions of the parallelepiped of maximum volume circumscribed by \textbf{(a)} a sphere of radius $R$; \textbf{(b)} an ellipsoid with semiaxes $a$, $b$, $c$.
+
+\problem{6-9} Find an expression involving the function $\phi(x_1, x_2, x_3)$ that has a minimum average value of the square of its gradient within a certain volume $V$ of space.
+
+% Source PDF 243
+\origpage{227}%
+\problem{6-10} Find the ratio of the radius $R$ to the height $H$ of a right-circular cylinder of fixed volume $V$ that minimizes the surface area $A$.
+
+\problem{6-11} A disk of radius $R$ rolls without slipping inside the parabola $y = ax^2$. Find the equation of constraint. Express the condition that allows the disk to roll so that it contacts the parabola at one and only one point, independent of its position.
+
+\problem{6-12} Repeat Example~6.4, finding the shortest path between any two points on the surface of a sphere, but use the method of the Euler equations with an auxiliary condition imposed.
+
+\problem{6-13} Repeat Example~6.6 but do not use the constraint that the $y = 0$ line is the bottom part of the area. Show that the plane curve of a given length, which encloses a maximum area, is a circle.
+
+\problem{6-14} Find the shortest path between the $(x, y, z)$ points $(0, -1, 0)$ and $(0, 1, 0)$ on the conical surface $z = 1 - \sqrt{x^2 + y^2}$. What is the length of the path? Note: this is the shortest mountain path around a volcano.
+
+\problem{6-15} \textbf{(a)} Find the curve $y(x)$ that passes through the endpoints $(0, 0)$ and $(1, 1)$ and minimizes the functional $I[y] = \int_0^1[(dy/dx)^2 - y^2]\,dx$. \textbf{(b)} What is the minimum value of the integral? \textbf{(c)} Evaluate $I[y]$ for a straight line $y = x$ between the points $(0, 0)$ and $(1, 1)$.
+
+\problem{6-16} \textbf{(a)} What curve on the surface $z = x^{3/2}$ joining the points $(x, y, z) = (0, 0, 0)$ and $(1, 1, 1)$ has the shortest arc length? \textbf{(b)} Use a computer to produce a plot showing the surface and the shortest curve on a single plot.
+
+\problem{6-17} The corners of a rectangle lie on the ellipse $(x/a)^2 + (y/b)^2 = 1$. \textbf{(a)} Where should the corners be located in order to maximize the area of the rectangle? \textbf{(b)} What fraction of the area of the ellipse is covered by the rectangle with maximum area?
+
+\problem{6-18} A particle of mass $m$ is constrained to move under gravity with no friction on the surface $xy = z$. What is the trajectory of the particle if it starts from rest at $(x, y, z) = (1, -1, -1)$ with the $z$-axis vertical?
+

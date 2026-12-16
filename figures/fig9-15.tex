@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>=Latex,xscale=5,yscale=0.4]
+  % Top: m2/m1 = (1 + T1/T0)/(1 - T1/T0) at psi = 90 deg
+  \draw[thin] (0,11) -- (0,0) -- (1,0) -- (1,0.3);
+  \foreach \y in {1,...,10} \draw[thin] (0,\y) -- (0.04,\y);
+  \foreach \x in {0.2,0.4,0.6,0.8} \draw[thin] (\x,0) -- (\x,0.4);
+  \foreach \x/\l in {0/0,0.2/0.2,0.4/0.4,0.6/0.6,0.8/0.8,1/1.0} \node[below] at (\x,0) {\small $\l$};
+  \foreach \y in {0,5,10} \node[left] at (0,\y) {\small $\y$};
+  \node[left] at (0,9) {$m_2/m_1$};
+  \node at (0.35,8.5) {$\psi = 90^\circ$};
+  \node at (1.08,-2.2) {$T_1/T_0$};
+  % dashed guides
+  \draw[construction,black] (0,10) -- (0.8182,10);
+  \draw[construction,black] (0,5) -- (0.6667,5);
+  \draw[construction,black] (0,2) -- (0.3333,2);
+  \draw[profile,black,domain=0:0.835,samples=120,smooth] plot (\x,{(1+\x)/(1-\x)});
+  % Bottom: histogram
+  \begin{scope}[yshift=-14.5cm]
+    \draw[thin] (0,6.5) -- (0,0) -- (1,0) -- (1,0.4);
+    \node[rotate=90] at (-0.07,2.6) {Intensity $\longrightarrow$};
+    \node[below] at (0.42,0) {Energy $\longrightarrow$};
+    \fill[Shade,draw=black,thin] (0.3233,0) rectangle (0.3433,1.9);
+    \fill[Shade,draw=black,thin] (0.6567,0) rectangle (0.6767,3.9);
+    \fill[Shade,draw=black,thin] (0.8082,0) rectangle (0.8282,2.5);
+  \end{scope}
+  \draw[construction,black] (0.3333,2) -- (0.3333,-12.6);
+  \draw[construction,black] (0.6667,5) -- (0.6667,-10.6);
+  \draw[construction,black] (0.8182,10) -- (0.8182,-12);
+\end{tikzpicture}

@@ -1,0 +1,47 @@
+\begin{tikzpicture}[x=0.15mm,y=-0.15mm,>={Latex[length=1.8mm]}]
+  % ---------------- (a) ----------------
+  \draw (305,207) -- (690,207);
+  \draw[thick] (497,207) circle (95);
+  \fill (497,207) circle (3.5);
+  \draw (402,207) -- (402,345);
+  \draw (592,207) -- (592,415);
+  \draw[fill=white] (372,345) rectangle (437,400);
+  \node at (404,372) {$m_1$};
+  \draw[fill=white] (562,415) rectangle (625,468);
+  \node at (594,442) {$m_2$};
+  \draw[->] (333,207) -- (333,365) node[midway,left] {$x_1$};
+  \draw[->] (660,207) -- (660,435) node[midway,right] {$x_2$};
+  \draw[load arrow] (405,345) -- (405,305) node[right] {$\vect{T}$};
+  \draw[load arrow] (405,405) -- (405,450) node[pos=0.3,right] {$m_1\vect{g}$};
+  \draw[load arrow] (594,415) -- (594,375) node[right] {$\vect{T}$};
+  \draw[load arrow] (594,473) -- (594,518) node[pos=0.3,right] {$m_2\vect{g}$};
+  \node at (497,560) {(a)};
+  % ---------------- (b) ----------------
+  \draw (762,137) -- (1148,137);
+  \node[above] at (950,137) {Fixed};
+  \draw[->] (790,137) -- (790,420);
+  \node[left] at (790,275) {$x_1''$};
+  \draw[->] (848,137) -- (848,330);
+  \node[left] at (848,220) {$x_1'$};
+  \draw[->] (1057,137) -- (1057,330);
+  \node[right] at (1057,220) {$x_2'$};
+  \draw[->] (1118,137) -- (1118,480);
+  \node[right] at (1118,290) {$x_2''$};
+  \draw[dashed] (828,272) rectangle (1080,522);
+  \draw (835,343) -- (1072,343);
+  \draw[thick] (953,343) circle (50);
+  \fill (953,343) circle (3.5);
+  \draw (903,343) -- (903,405);
+  \draw (1003,343) -- (1003,462);
+  \draw[fill=white] (873,405) rectangle (927,450);
+  \node at (900,428) {$m_1$};
+  \draw[fill=white] (975,462) rectangle (1030,508);
+  \node at (1003,485) {$m_2$};
+  \draw[->] (848,343) -- (848,425);
+  \node[right] at (848,378) {$x_1$};
+  \draw[->] (1057,343) -- (1057,480);
+  \node[left] at (1057,405) {$x_2$};
+  \node[right] at (930,228) {Elevator};
+  \draw[->] (935,232) -- (878,270);
+  \node at (950,560) {(b)};
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1.8cm,y=1.8cm,
+  path/.style={line width=1.4pt,postaction={decorate},
+    decoration={markings,mark=at position #1 with {\arrow{Latex[length=2.4mm]}}}}]
+  % axes
+  \draw[thin] (0.03,1.90) -- (0,0) -- (2.2,0);
+  \draw[thin] (0,0) -- (-0.65,-0.63);
+  \node[anchor=west] at (0.05,-0.30) {Origin};
+  % end points
+  \coordinate (P1) at (0.88,1.31);
+  \coordinate (P2) at (3.05,1.89);
+  % paths a, b, c
+  \draw[path=0.36] (P1) .. controls (1.0,1.85) and (1.75,2.15) .. (2.25,1.95)
+        .. controls (2.6,1.85) and (2.9,2.05) .. (P2);
+  \draw[path=0.45] (P1) .. controls (1.25,1.45) and (1.6,1.15) .. (2.05,1.33)
+        .. controls (2.45,1.45) .. (P2);
+  \draw[path=0.40] (P1) .. controls (1.2,0.95) and (1.6,0.90) .. (2.2,0.98)
+        .. controls (2.8,1.05) and (3.25,1.30) .. (P2);
+  \fill (P1) circle (1.8pt);
+  \fill (P2) circle (1.8pt);
+  \node[left] at (P1) {$1$};
+  \node[above right] at (P2) {$2$};
+  \node at (1.75,2.15) {$a$};
+  \node at (2.02,1.47) {$b$};
+  \node at (2.07,0.75) {$c$};
+\end{tikzpicture}

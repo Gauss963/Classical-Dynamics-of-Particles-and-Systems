@@ -1,0 +1,65 @@
+\begin{tikzpicture}[>=Latex,scale=0.9,
+    rope/.style={line width=3.2pt,color=black!75,
+      postaction={draw=white,line width=2.2pt},
+      postaction={draw=black!75,line width=2.2pt,dash pattern=on 0.8pt off 1.1pt}}]
+  \def\R{1.6}
+  % ===================== (a) =====================
+  \begin{scope}
+    \draw[thick] (0,0) circle (\R);
+    \draw (0,0) circle (\R-0.06);
+    % wound rope: from right (0 deg) counterclockwise to about -95 deg
+    \draw[rope] (0:\R+0.08) arc (0:265:\R+0.08);
+    % hanging part (loose end)
+    \draw[rope] (\R+0.08,0) -- (\R+0.08,-2.6);
+    % horizontal reference line
+    \draw (-\R-0.4,0) -- (\R+1.4,0);
+    % vertical radius to P
+    \draw (0,0) -- (0,\R-0.06);
+    \node at (-0.25,\R+0.35) {$P$};
+    % theta arc
+    \draw[->,angle arc,color=black] (-0.45,0) arc (180:95:0.45);
+    \node at (-0.65,0.45) {$\theta$};
+    % rotation arrow
+    \draw[->] (0.6,\R+0.55) to[bend left=15] (1.35,\R+0.15);
+    \node[right] at (1.05,\R+0.6) {Rotation};
+    % x arrow
+    \draw[->] (\R+1.1,0) -- (\R+1.1,-0.85);
+    \draw (\R+0.95,-0.85) -- (\R+1.25,-0.85);
+    \node[right] at (\R+1.1,-0.35) {$x$};
+    % dx
+    \draw[->] (\R-0.3,-0.55) -- (\R-0.3,-0.75);
+    \draw[->] (\R-0.3,-1.15) -- (\R-0.3,-0.95);
+    \draw (\R-0.4,-0.75) -- (\R-0.2,-0.75);
+    \draw (\R-0.4,-0.95) -- (\R-0.2,-0.95);
+    \node[right] at (\R-0.25,-0.85) {$dx$};
+    \node at (0,-3.0) {(a)};
+  \end{scope}
+  % ===================== (b) =====================
+  \begin{scope}[xshift=6.3cm]
+    \def\ph{32}
+    \draw[thick] (0,0) circle (\R);
+    \draw (0,0) circle (\R-0.06);
+    % wound rope from -phi counterclockwise to about -95 deg
+    \draw[rope] (-\ph:\R+0.08) arc (-\ph:265:\R+0.08);
+    % hanging part: tangent continuation going down from -phi point
+    \draw[rope] (-\ph:\R+0.08) .. controls ($(-\ph:\R+0.08)+(-0.25,-0.35)$) and (\R*0.55,-1.6) .. (\R*0.55,-2.6);
+    \draw (-\R-0.4,0) -- (\R+1.4,0);
+    % radius R to angle -phi
+    \draw (0,0) -- (-\ph:\R);
+    \node[below left] at (-\ph:0.85) {$R$};
+    \draw[->,angle arc,color=black] (0.55,0) arc (0:-\ph:0.55);
+    \node at (-14:0.85) {$\phi$};
+    % dashed vertical (R sin phi)
+    \draw[densely dashed] (-\ph:\R) -- ({\R*cos(\ph)},0);
+    \draw[->] (\R+0.75,0.75) -- ({\R*cos(\ph)+0.05},-0.45);
+    \node[right] at (\R+0.65,0.8) {$R\sin\phi$};
+    % x along arc
+    \node at (\R+0.35,-0.5) {$x$};
+    \node[right] at (\R+1.2,-0.45) {$\phi = \dfrac{x}{R}$};
+    % dx arrows
+    \draw[->] (\R+0.55,-0.95) -- (\R+0.3,-1.07);
+    \draw[->] (\R-0.1,-1.6) -- (\R+0.12,-1.45);
+    \node[right] at (\R+0.25,-1.5) {$dx$};
+    \node at (0,-3.0) {(b)};
+  \end{scope}
+\end{tikzpicture}

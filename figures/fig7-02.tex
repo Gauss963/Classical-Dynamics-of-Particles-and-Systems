@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  % shaded cone interior
+  \shade[top color=Shade!60,bottom color=Shade!20] (0,0) -- (-1.55,3.0) arc[start angle=180,end angle=360,x radius=1.55,y radius=0.35] -- cycle;
+  \shade[left color=Shade!90,right color=white] (0,3.0) ellipse[x radius=1.55,y radius=0.35];
+  % axes
+  \draw (0,0) -- (0,4.6);
+  \draw (0,0) -- (3.9,0);
+  \draw (0,0) -- (-2.2,-1.8);
+  % cone
+  \draw (-1.55,3.0) -- (0,0) -- (1.55,3.0);
+  \draw (0,3.0) ellipse[x radius=1.55,y radius=0.35];
+  \draw[dashed] (0,1.8) ellipse[x radius=0.93,y radius=0.21];
+  % particle position
+  \coordinate (P) at (0.6,1.64);
+  \draw[very thick] (0,1.8) -- (P);
+  \fill (P) circle (1.8pt);
+  \node at (0.3,2.12) {$r$};
+  \node at (-0.25,1.15) {$z$};
+  % projection on the horizontal plane
+  \draw[dashed] (P) -- (0.6,-0.32);
+  \draw[very thick] (0,0) -- (0.6,-0.32);
+  \draw[dashed] (0.6,-0.32) -- (1.1,0);
+  \draw[dashed] (0.6,-0.32) -- (-0.15,-0.32) -- (0,-0.2);
+  % radial line labelled r
+  \draw (0.25,-0.15) -- (1.1,0.8) node[above right=-1pt] {$r$};
+  % angle alpha
+  \draw[->] (0,1.05) arc[start angle=90,end angle=62.7,radius=1.05];
+  \node at (0.24,1.28) {$\alpha$};
+  % angle theta
+  \draw[->] (-0.2,-0.16) arc[start angle=219,end angle=300,radius=0.26];
+  \draw (-0.05,-0.27) -- (-0.4,-0.85) node[below] {$\theta$};
+\end{tikzpicture}

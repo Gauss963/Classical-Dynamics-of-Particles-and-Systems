@@ -1,0 +1,25 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  % wall
+  \fill[pattern=crosshatch dots,pattern color=Guide] (-0.3,-2.1) rectangle (0,1.2);
+  \draw[thick] (0,-2.1) -- (0,1.2);
+  % string of length a
+  \coordinate (P) at (0,0.8);
+  \draw (P) circle (1.5pt);
+  \coordinate (M2) at (4.35,0.8);
+  \draw (P) -- ($(M2)+(-0.15,0)$);
+  \node[above] at (2.15,0.8) {$a$};
+  \shade[ball color=gray!40] (M2) circle (0.15);
+  \draw[thick] (M2) circle (0.15);
+  \node[right] at ($(M2)+(0.2,-0.02)$) {$m_2$};
+  % m1 and incoming direction (angle alpha below horizontal)
+  \def\al{38}
+  \coordinate (M1) at ($(M2)+(180+\al:4.0)$);
+  \draw[dashed] ($(M2)+(180+\al:0.15)$) -- ($(M1)+(\al:1.4)$);
+  \draw[thick] (M1) circle (0.15);
+  \draw[line width=1.8pt,-{Latex[length=2.4mm]}] ($(M1)+(\al:0.15)$) -- ($(M1)+(\al:1.4)$);
+  \node at ($(M1)+(0.45,0.85)$) {$\bvec{\mu}_1$};
+  \node[right] at ($(M1)+(0.15,-0.15)$) {$m_1$};
+  % alpha
+  \draw[->] ($(M2)+(180+\al:0.8)$) arc[start angle=180+\al,end angle=180,radius=0.8];
+  \node at ($(M2)+(180+\al/2:1.1)$) {$\alpha$};
+\end{tikzpicture}

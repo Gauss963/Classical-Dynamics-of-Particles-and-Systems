@@ -1,0 +1,1737 @@
+% Thornton & Marion, Classical Dynamics of Particles and Systems, 5th ed.
+% Chapter 1 (book pages 1--47, source PDF 17--63)
+% Source PDF 17
+\chapter{Matrices, Vectors, and Vector Calculus}
+\origpage{1}%
+
+\section{Introduction}
+
+Physical phenomena can be discussed concisely and elegantly through the use of vector methods.\fn{Josiah Willard Gibbs (1839--1903) deserves much of the credit for developing vector analysis around 1880--1882. Much of the present-day vector notation was originated by Oliver Heaviside (1850--1925), an English electrical engineer, and dates from about 1893.} In applying physical ``laws'' to particular situations, the results must be independent of whether we choose a rectangular or bipolar cylindrical coordinate system. The results must also be independent of the exact choice of origin for the coordinates. The use of vectors gives us this independence. A given physical law will still be correctly represented no matter which coordinate system we decide is most convenient to describe a particular problem. Also, the use of vector notation provides an extremely compact method of expressing even the most complicated results.
+
+In elementary treatments of vectors, the discussion may start with the statement that ``a vector is a quantity that can be represented as a directed line segment.'' To be sure, this type of development will yield correct results, and it is even beneficial to impart a certain feeling for the physical nature of a vector. We assume that the reader is familiar with this type of development, but we forego the approach here because we wish to emphasize the relationship that a vector bears to a coordinate transformation. Therefore, we introduce matrices and matrix notation to describe not only the transformation but the vector as well. We also introduce a type of notation that is readily adapted to the use of tensors, although we do not encounter these objects until the normal course of events requires their use (see Chapter~11).
+
+% Source PDF 18
+\origpage{2}%
+We do not attempt a complete exposition of vector methods; instead, we consider only those topics necessary for a study of mechanical systems. Thus in this chapter, we treat the fundamentals of matrix and vector algebra and vector calculus.
+
+\section{Concept of a Scalar}
+
+Consider the array of particles shown in Figure~1-1a. Each particle of the array is labeled according to its mass, say, in grams. The coordinate axes are shown so that we can specify a particular particle by a pair of numbers $(x, y)$. The mass $M$ of the particle at $(x, y)$ can be expressed as $M(x, y)$; thus the mass of the particle at $x = 2$, $y = 3$ can be written as $M\,(x = 2,\ y = 3) = 4$. Now consider the axes rotated and displaced in the manner shown in Figure~1-1b. The 4~g mass is now located at $x' = 4$, $y' = 3.5$; that is, the mass is specified by $M\,(x' = 4,\ y' = 3.5) = 4$. And, in general,
+\begin{equation}
+M(x, y) = M(x', y')
+\tag{1.1}
+\end{equation}
+because the mass of any particle is not affected by a change in the coordinate axes. Quantities that are \emph{invariant under coordinate transformation}---those that obey an equation of this type---are termed \textbf{scalars}.
+
+Although we can describe the mass of a particle (or the temperature, or the speed, etc.) relative to any coordinate system by the same number, some physical properties associated with the particle (such as the direction of motion of the particle or the direction of a force that may act on the particle) cannot be specified in such a simple manner. The description of these more complicated quantities requires the use of \textbf{vectors}. Just as a scalar is defined as a quantity that remains invariant under a coordinate transformation, a vector may also be defined in terms of transformation properties. We begin by considering how the coordinates of a point change when the coordinate system rotates around its origin.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-01}
+  \figcaption{1-1}{An array of particles in two different coordinate systems.}
+\end{figure}
+
+% Source PDF 19
+\origpage{3}%
+\section{Coordinate Transformations}
+
+Consider a point $P$ with coordinates $(x_1, x_2, x_3)$ with respect to a certain coordinate system.\fn{We label axes as $x_1$, $x_2$, $x_3$ instead of $x$, $y$, $z$ to simplify the notation when summations are performed. For the moment, the discussion is limited to Cartesian (or rectangular) coordinate systems.} Next consider a different coordinate system, one that can be generated from the original system by a simple rotation; let the coordinates of the point $P$ with respect to the new coordinate system be $(x'_1, x'_2, x'_3)$. The situation is illustrated for a two-dimensional case in Figure~1-2.
+
+The new coordinate $x'_1$ is the sum of the projection of $x_1$ onto the $x'_1$-axis (the line $\overline{Oa}$) plus the projection of $x_2$ onto the $x'_1$-axis (the line $\overline{ab} + \overline{bc}$); that is,
+\begin{align}
+x'_1 &= x_1 \cos\theta + x_2 \sin\theta \notag\\
+&= x_1 \cos\theta + x_2 \cos\left(\frac{\pi}{2} - \theta\right)
+\tag{1.2a}
+\end{align}
+The coordinate $x'_2$ is the sum of similar projections: $x'_2 = \overline{Od} - \overline{de}$, but the line $\overline{de}$ is also equal to the line $\overline{Of}$. Therefore
+\begin{align}
+x'_2 &= -x_1 \sin\theta + x_2 \cos\theta \notag\\
+&= x_1 \cos\left(\frac{\pi}{2} + \theta\right) + x_2 \cos\theta
+\tag{1.2b}
+\end{align}
+
+Let us introduce the following notation: we write the angle between the $x'_1$-axis and the $x_1$-axis as $(x'_1, x_1)$, and in general, the angle between the $x'_i$-axis and the $x_j$-axis is denoted by $(x'_i, x_j)$. Furthermore, we define a set of numbers $\lambda_{ij}$ by
+\begin{equation}
+\lambda_{ij} \equiv \cos(x'_i, x_j)
+\tag{1.3}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-02}
+  \figcaption{1-2}{The position of a point $P$ can be represented in two coordinate systems, one rotated from the other.}
+\end{figure}
+
+% Source PDF 20
+\origpage{4}%
+\noindent Therefore, for Figure~1-2, we have
+\begin{equation}
+\left.\begin{aligned}
+\lambda_{11} &= \cos(x'_1, x_1) = \cos\theta\\
+\lambda_{12} &= \cos(x'_1, x_2) = \cos\left(\frac{\pi}{2} - \theta\right) = \sin\theta\\
+\lambda_{21} &= \cos(x'_2, x_1) = \cos\left(\frac{\pi}{2} + \theta\right) = -\sin\theta\\
+\lambda_{22} &= \cos(x'_2, x_2) = \cos\theta
+\end{aligned}\ \right\}
+\tag{1.4}
+\end{equation}
+The equations of transformation (Equation~1.2) now become
+\begin{align}
+x'_1 &= x_1 \cos(x'_1, x_1) + x_2 \cos(x'_1, x_2) \notag\\
+&= \lambda_{11} x_1 + \lambda_{12} x_2
+\tag{1.5a}\\
+x'_2 &= x_1 \cos(x'_2, x_1) + x_2 \cos(x'_2, x_2) \notag\\
+&= \lambda_{21} x_1 + \lambda_{22} x_2
+\tag{1.5b}
+\end{align}
+Thus, in general, for three dimensions we have
+\begin{equation}
+\left.\begin{aligned}
+x'_1 &= \lambda_{11} x_1 + \lambda_{12} x_2 + \lambda_{13} x_3\\
+x'_2 &= \lambda_{21} x_1 + \lambda_{22} x_2 + \lambda_{23} x_3\\
+x'_3 &= \lambda_{31} x_1 + \lambda_{32} x_2 + \lambda_{33} x_3
+\end{aligned}\ \right\}
+\tag{1.6}
+\end{equation}
+or, in summation notation,
+\begin{equation}
+\boxed{x'_i = \sum_{j=1}^{3} \lambda_{ij} x_j, \quad i = 1, 2, 3}
+\tag{1.7}
+\end{equation}
+The inverse transformation is
+\begin{align*}
+x_1 &= x'_1 \cos(x'_1, x_1) + x'_2 \cos(x'_2, x_1) + x'_3 \cos(x'_3, x_1)\\
+&= \lambda_{11} x'_1 + \lambda_{21} x'_2 + \lambda_{31} x'_3
+\end{align*}
+or, in general,
+\begin{equation}
+\boxed{x_i = \sum_{j=1}^{3} \lambda_{ji} x'_j, \quad i = 1, 2, 3}
+\tag{1.8}
+\end{equation}
+
+The quantity $\lambda_{ij}$ is called the \textbf{direction cosine} of the $x'_i$-axis relative to the $x_j$-axis. It is convenient to arrange the $\lambda_{ij}$ into a square array called a \textbf{matrix}. The boldface symbol $\bvec{\lambda}$ denotes the totality of the individual elements $\lambda_{ij}$ when arranged as follows:
+\begin{equation}
+\bvec{\lambda} = \begin{pmatrix}
+\lambda_{11} & \lambda_{12} & \lambda_{13}\\
+\lambda_{21} & \lambda_{22} & \lambda_{23}\\
+\lambda_{31} & \lambda_{32} & \lambda_{33}
+\end{pmatrix}
+\tag{1.9}
+\end{equation}
+
+Once we find the direction cosines relating the two sets of coordinate axes, Equations~1.7 and 1.8 give the general rules for specifying the coordinates of a point in either system.
+
+When $\bvec{\lambda}$ is defined this way and when it specifies the transformation properties of the coordinates of a point, it is called a \textbf{transformation matrix} or a \textbf{rotation matrix}.
+
+% Source PDF 21
+\origpage{5}%
+\begin{example}{1.1}
+A point $P$ is represented in the $(x_1, x_2, x_3)$ system by $P(2, 1, 3)$. In another coordinate system, the same point is represented as $P(x'_1, x'_2, x'_3)$ where $x_2$ has been rotated toward $x_3$ around the $x_1$-axis by an angle of $30^\circ$ (Figure~1-3). Find the rotation matrix and determine $P(x'_1, x'_2, x'_3)$.
+
+\solution
+The direction cosines $\lambda_{ij}$ can be determined from Figure~1-3 using the definition of Equation~1.3.
+\begin{align*}
+\lambda_{11} &= \cos(x'_1, x_1) = \cos(0^\circ) = 1\\
+\lambda_{12} &= \cos(x'_1, x_2) = \cos(90^\circ) = 0\\
+\lambda_{13} &= \cos(x'_1, x_3) = \cos(90^\circ) = 0\\
+\lambda_{21} &= \cos(x'_2, x_1) = \cos(90^\circ) = 0\\
+\lambda_{22} &= \cos(x'_2, x_2) = \cos(30^\circ) = 0.866\\
+\lambda_{23} &= \cos(x'_2, x_3) = \cos(90^\circ - 30^\circ) = \cos(60^\circ) = 0.5\\
+\lambda_{31} &= \cos(x'_3, x_1) = \cos(90^\circ) = 0\\
+\lambda_{32} &= \cos(x'_3, x_2) = \cos(90^\circ + 30^\circ) = -0.5\\
+\lambda_{33} &= \cos(x'_3, x_3) = \cos(30^\circ) = 0.866
+\end{align*}
+\[
+\bvec{\lambda} = \begin{pmatrix}
+1 & 0 & 0\\
+0 & 0.866 & 0.5\\
+0 & -0.5 & 0.866
+\end{pmatrix}
+\]
+and using Equation~1.7, $P(x'_1, x'_2, x'_3)$ is
+\begin{align*}
+x'_1 &= \lambda_{11} x_1 + \lambda_{12} x_2 + \lambda_{13} x_3 = x_1 = 2\\
+x'_2 &= \lambda_{21} x_1 + \lambda_{22} x_2 + \lambda_{23} x_3 = 0.866 x_2 + 0.5 x_3 = 2.37\\
+x'_3 &= \lambda_{31} x_1 + \lambda_{32} x_2 + \lambda_{33} x_3 = -0.5 x_2 + 0.866 x_3 = 2.10
+\end{align*}
+% Source PDF 22
+\origpage{6}%
+Notice that the rotation operator preserves the length of the position vector.
+\[
+r = \sqrt{x_1^2 + x_2^2 + x_3^2} = \sqrt{x_1'^2 + x_2'^2 + x_3'^2} = 3.74
+\]
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-03}
+  \figcaption{1-3}{Example 1.1. A point $P$ is represented in two coordinate systems, one rotated from the other by $30^\circ$.}
+\end{figure}
+
+\section[Properties of Rotation Matrices]{Properties of Rotation Matrices\fn{Much of Sections 1.4--1.13 deals with matrix methods and transformation properties and will not be needed by the reader until Chapter~11. Hence the reader may skip these sections until then if desired. Those relations absolutely needed---scalar and vector products, for example---should already be familiar from introductory courses.}}
+
+To begin the discussion of rotation matrices, we must recall two trigonometric results. Consider, as in Figure~1-4a, a line segment extending in a certain direction in space. We choose an origin for our coordinate system that lies at some point on the line. The line then makes certain definite angles with each of the coordinate axes; we let the angles made with the $x_1$-, $x_2$-, $x_3$-axes be $\alpha$, $\beta$, $\gamma$. The quantities of interest are the cosines of these angles; $\cos\alpha$, $\cos\beta$, $\cos\gamma$. These quantities are called the \textbf{direction cosines} of the line. The first result we need is the identity (see Problem~1-2)
+\begin{equation}
+\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1
+\tag{1.10}
+\end{equation}
+
+Second, if we have two lines with direction cosines $\cos\alpha$, $\cos\beta$, $\cos\gamma$ and $\cos\alpha'$, $\cos\beta'$, $\cos\gamma'$, then the cosine of the angle $\theta$ between these lines (see Figure~1-4b) is given (see Problem~1-2) by
+\begin{equation}
+\cos\theta = \cos\alpha\cos\alpha' + \cos\beta\cos\beta' + \cos\gamma\cos\gamma'
+\tag{1.11}
+\end{equation}
+
+With a set of axes $x_1$, $x_2$, $x_3$, let us now perform an arbitrary rotation about some axis through the origin. In the new position, we label the axes $x'_1$, $x'_2$, $x'_3$.
+% Source PDF 23
+\origpage{7}%
+The coordinate rotation may be specified by giving the cosines of all the angles between the various axes, in other words, by the $\lambda_{ij}$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-04}
+  \figcaption{1-4}{(a) A line segment is defined by angles $(\alpha, \beta, \gamma)$ from the coordinate axes. (b) Another line segment is added that is defined by angles $(\alpha', \beta', \gamma')$.}
+\end{figure}
+
+Not all of the nine quantities $\lambda_{ij}$ are independent; in fact, six relations exist among the $\lambda_{ij}$, so only three are independent. We find these six relations by using the trigonometric results stated in Equations~1.10 and 1.11.
+
+First, the $x'_1$-axis may be considered alone to be a line in the $(x_1, x_2, x_3)$ coordinate system; the direction cosines of this line are $(\lambda_{11}, \lambda_{12}, \lambda_{13})$. Similarly, the direction cosines of the $x'_2$-axis in the $(x_1, x_2, x_3)$ system are given by $(\lambda_{21}, \lambda_{22}, \lambda_{23})$. Because the angle between the $x'_1$-axis and the $x'_2$-axis is $\pi/2$, we have, from Equation~1.11,
+\[
+\lambda_{11}\lambda_{21} + \lambda_{12}\lambda_{22} + \lambda_{13}\lambda_{23} = \cos\theta = \cos(\pi/2) = 0
+\]
+or\fn{All summations here are understood to run from 1 to 3.}
+\[
+\sum_j \lambda_{1j}\,\lambda_{2j} = 0
+\]
+And, in general,
+\begin{equation}
+\sum_j \lambda_{ij}\,\lambda_{kj} = 0, \quad i \neq k
+\tag{1.12a}
+\end{equation}
+Equation~1.12a gives three (one for each value of $i$ or $k$) of the six relations among the $\lambda_{ij}$.
+
+Because the sum of the squares of the direction cosines of a line equals unity (Equation~1.10), we have for the $x'_1$-axis in the $(x_1, x_2, x_3)$ system,
+\[
+\lambda_{11}^2 + \lambda_{12}^2 + \lambda_{13}^2 = 1
+\]
+or
+\[
+\sum_j \lambda_{1j}^2 = \sum_j \lambda_{1j}\lambda_{1j} = 1
+\]
+and, in general,
+\begin{equation}
+\sum_j \lambda_{ij}\,\lambda_{kj} = 1, \quad i = k
+\tag{1.12b}
+\end{equation}
+which are the remaining three relations among the $\lambda_{ij}$.
+
+We may combine the results given by Equations~1.12a and 1.12b as
+\begin{equation}
+\boxed{\sum_j \lambda_{ij}\,\lambda_{kj} = \delta_{ik}}
+\tag{1.13}
+\end{equation}
+where $\delta_{ik}$ is the \textbf{Kronecker delta symbol}\fn{Introduced by Leopold Kronecker (1823--1891).}
+\begin{equation}
+\delta_{ik} = \begin{cases}
+0, & \text{if } i \neq k\\
+1, & \text{if } i = k
+\end{cases}
+\tag{1.14}
+\end{equation}
+
+The validity of Equation~1.13 depends on the coordinate axes in each of the systems being mutually perpendicular. Such systems are said to be \textbf{orthogonal},
+% Source PDF 24
+\origpage{8}%
+and Equation~1.13 is the \textbf{orthogonality condition}. The transformation matrix $\bvec{\lambda}$ specifying the rotation of any orthogonal coordinate system must then obey Equation~1.13.
+
+If we were to consider the $x_i$-axes as lines in the $x'_i$ coordinate system and perform a calculation analogous to our preceding calculations, we would find the relation
+\begin{equation}
+\boxed{\sum_i \lambda_{ij}\,\lambda_{ik} = \delta_{jk}}
+\tag{1.15}
+\end{equation}
+
+The two orthogonality relations we have derived (Equations~1.13 and 1.15) appear to be different. (\emph{Note:} In Equation~1.13 the summation is over the \emph{second} indices of the $\lambda_{ij}$, whereas in Equation~1.15 the summation is over the \emph{first} indices.) Thus, it seems that we have an overdetermined system: twelve equations in nine unknowns.\fn{Recall that each of the orthogonality relations represents six equations.} Such is not the case, however, because Equations~1.13 and 1.15 are not actually different. In fact, the validity of either of these equations implies the validity of the other. This is clear on physical grounds (because the transformations between the two coordinate systems in either direction are equivalent), and we omit a formal proof. We regard either Equation~1.13 or 1.15 as providing the orthogonality relations for our systems of coordinates.
+
+In the preceding discussion regarding the transformation of coordinates and the properties of rotation matrices, we considered the point $P$ to be fixed and allowed the coordinate axes to be rotated. This interpretation is not unique; we could equally well have maintained the axes fixed and allowed the point to rotate (always keeping constant the distance to the origin). In either event, the transformation matrix is the same. For example, consider the two cases illustrated in Figures~1-5a and b. In Figure~1-5a, the axes $x_1$ and $x_2$ are reference axes, and the $x'_1$- and $x'_2$-axes have been obtained by a rotation through an angle $\theta$.
+% Source PDF 25
+\origpage{9}%
+Therefore, the coordinates of the point $P$ with respect to the rotated axes may be found (see Equations~1.2a and 1.2b) from
+\begin{equation}
+\left.\begin{aligned}
+x'_1 &= x_1 \cos\theta + x_2 \sin\theta\\
+x'_2 &= -x_1 \sin\theta + x_2 \cos\theta
+\end{aligned}\ \right\}
+\tag{1.16}
+\end{equation}
+However, if the axes are fixed and the point $P$ is allowed to rotate (as in Figure~1-5b) through an angle $\theta$ about the origin (but in the opposite sense from that of the rotated axes), then the coordinates of $P'$ are exactly those given by Equation~1.16. Therefore, we may elect to say either that the transformation acts on the \emph{point} giving a new state of the point expressed with respect to a fixed coordinate system (Figure~1-5b) or that the transformation acts on the \emph{frame of reference} (the coordinate system), as in Figure~1-5a. Mathematically, the interpretations are entirely equivalent.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-05}
+  \figcaption{1-5}{(a) The coordinate axes $x_1$,$x_2$ are rotated by angle $\theta$, but the point $P$ remains fixed. (b) In this case, the coordinates of point $P$ are rotated to a new point $P'$, but not the coordinate system.}
+\end{figure}
+
+\section[Matrix Operations]{Matrix Operations\fn{The theory of matrices was first extensively developed by A. Cayley in 1855, but many of these ideas were the work of Sir William Rowan Hamilton (1805--1865), who had discussed ``linear vector operators'' in 1852. The term \emph{matrix} was first used by J.\,J. Sylvester in 1850.}}
+
+The matrix $\bvec{\lambda}$ given in Equation~1.9 has equal numbers of rows and columns and is therefore called a \textbf{square matrix}. A matrix need not be square. In fact, the coordinates of a point may be written as a \textbf{column} matrix
+\begin{equation}
+\mat{x} = \begin{pmatrix} x_1\\ x_2\\ x_3 \end{pmatrix}
+\tag{1.17a}
+\end{equation}
+or as a \textbf{row} matrix
+\begin{equation}
+\mat{x} = (x_1 \ \ x_2 \ \ x_3)
+\tag{1.17b}
+\end{equation}
+
+We must now establish rules to multiply two matrices. These rules must be consistent with Equations~1.7 and 1.8 when we choose to express the $x_i$ and the $x'_i$ in matrix form. Let us take a column matrix for the coordinates; then we have the following equivalent expressions:
+\begin{gather}
+x'_i = \sum_j \lambda_{ij}\,x_j
+\tag{1.18a}\\
+\mat{x}' = \bvec{\lambda}\mat{x}
+\tag{1.18b}\\
+\begin{pmatrix} x'_1\\ x'_2\\ x'_3 \end{pmatrix}
+= \begin{pmatrix}
+\lambda_{11} & \lambda_{12} & \lambda_{13}\\
+\lambda_{21} & \lambda_{22} & \lambda_{23}\\
+\lambda_{31} & \lambda_{32} & \lambda_{33}
+\end{pmatrix}
+\begin{pmatrix} x_1\\ x_2\\ x_3 \end{pmatrix}
+\tag{1.18c}\\
+\left.\begin{aligned}
+x'_1 &= \lambda_{11} x_1 + \lambda_{12} x_2 + \lambda_{13} x_3\\
+x'_2 &= \lambda_{21} x_1 + \lambda_{22} x_2 + \lambda_{23} x_3\\
+x'_3 &= \lambda_{31} x_1 + \lambda_{32} x_2 + \lambda_{33} x_3
+\end{aligned}\ \right\}
+\tag{1.18d}
+\end{gather}
+% Source PDF 26
+\origpage{10}%
+Equations~1.18a--d completely specify the operation of matrix multiplication for a matrix of three rows and three columns operating on a matrix of three rows and one column. (To be consistent with standard matrix convention we choose $\mat{x}$ and $\mat{x}'$ to be column matrices; multiplication of the type shown in Equation~1.18c is not defined if $\mat{x}$ and $\mat{x}'$ are row matrices.)\fn{Although whenever we operate on $\mat{x}$ with the $\bvec{\lambda}$ matrix the coordinate matrix $\mat{x}$ must be expressed as a column matrix, we may also write $\mat{x}$ as a row matrix $(x_1, x_2, x_3)$, for other applications.} We must now extend our definition of multiplication to include matrices with arbitrary numbers of rows and columns.
+
+The multiplication of a matrix $\mat{A}$ and a matrix $\mat{B}$ is defined only if the number of \emph{columns} of $\mat{A}$ is equal to the number of \emph{rows} of $\mat{B}$. (The number of rows of $\mat{A}$ and the number of columns of $\mat{B}$ are each arbitrary.) Therefore, in analogy with Equation~1.18a, the product $\mat{AB}$ is given by
+\begin{equation}
+\boxed{\begin{aligned}
+&\mat{C} = \mat{AB}\\
+&C_{ij} = [\mat{AB}]_{ij} = \sum_k A_{ik}\,B_{kj}
+\end{aligned}}
+\tag{1.19}
+\end{equation}
+
+As an example, let the two matrices $\mat{A}$ and $\mat{B}$ be
+\begin{align*}
+\mat{A} &= \begin{pmatrix} 3 & -2 & 2\\ 4 & -3 & 5 \end{pmatrix}\\
+\mat{B} &= \begin{pmatrix} a & b & c\\ d & e & f\\ g & h & j \end{pmatrix}
+\end{align*}
+We multiply the two matrices by
+\begin{equation}
+\mat{AB} = \begin{pmatrix} 3 & -2 & 2\\ 4 & -3 & 5 \end{pmatrix}
+\begin{pmatrix} a & b & c\\ d & e & f\\ g & h & j \end{pmatrix}
+\tag{1.20}
+\end{equation}
+The product of the two matrices, $\mat{C}$, is
+\begin{equation}
+\mat{C} = \mat{AB} = \begin{pmatrix}
+3a - 2d + 2g & 3b - 2e + 2h & 3c - 2f + 2j\\
+4a - 3d + 5g & 4b - 3e + 5h & 4c - 3f + 5j
+\end{pmatrix}
+\tag{1.21}
+\end{equation}
+
+To obtain the $C_{ij}$ element in the $i$th row and $j$th column, we first set the two matrices adjacent as we did in Equation~1.20 in the order $\mat{A}$ and then $\mat{B}$. We then multiply the individual elements in the $i$th row of $\mat{A}$, one by one from left to right, times the corresponding elements in the $j$th column of $\mat{B}$, one by one from top to bottom. We add all these products, and the sum is the $C_{ij}$ element. Now it is easier to see why a matrix $\mat{A}$ with $m$ rows and $n$ columns must be multiplied times another matrix $\mat{B}$ with $n$ rows and any number of columns, say $p$. The result is a matrix $\mat{C}$ of $m$ rows and $p$ columns.
+
+% Source PDF 27
+\origpage{11}%
+\begin{example}{1.2}
+Find the product $\mat{AB}$ of the two matrices listed below:
+\begin{align*}
+\mat{A} &= \begin{pmatrix} 2 & 1 & 3\\ -2 & 2 & 4\\ -1 & -3 & -4 \end{pmatrix}\\
+\mat{B} &= \begin{pmatrix} -1 & -2\\ 1 & 2\\ 3 & 4 \end{pmatrix}
+\end{align*}
+
+\solution
+We follow the example of Equations~1.20 and 1.21 to multiply the two matrices together.
+\begin{align*}
+\mat{AB} &= \begin{pmatrix} 2 & 1 & 3\\ -2 & 2 & 4\\ -1 & -3 & -4 \end{pmatrix}
+\begin{pmatrix} -1 & -2\\ 1 & 2\\ 3 & 4 \end{pmatrix}\\
+\mat{AB} &= \begin{pmatrix}
+-2 + 1 + 9 & -4 + 2 + 12\\
+2 + 2 + 12 & 4 + 4 + 16\\
+1 - 3 - 12 & 2 - 6 - 16
+\end{pmatrix}
+= \begin{pmatrix} 8 & 10\\ 16 & 24\\ -14 & -20 \end{pmatrix}
+\end{align*}
+The result of multiplying a $3 \times 3$ matrix times a $3 \times 2$ matrix is a $3 \times 2$ matrix.
+\end{example}
+
+It should be evident from Equation~1.19 that matrix multiplication is not commutative. Thus, if $\mat{A}$ and $\mat{B}$ are both square matrices, then the sums
+\[
+\sum_k A_{ik}\,B_{kj} \quad\text{and}\quad \sum_k B_{ik}\,A_{kj}
+\]
+are both defined, but, in general, they will not be equal.
+
+\begin{example}{1.3}
+Show that the multiplication of the matrices $\mat{A}$ and $\mat{B}$ in this example is noncommutative.
+
+\solution
+If $\mat{A}$ and $\mat{B}$ are the matrices
+\[
+\mat{A} = \begin{pmatrix} 2 & 1\\ -1 & 3 \end{pmatrix}, \quad
+\mat{B} = \begin{pmatrix} -1 & 2\\ 4 & -2 \end{pmatrix}
+\]
+then
+\[
+\mat{AB} = \begin{pmatrix} 2 & 2\\ 13 & -8 \end{pmatrix}
+\]
+% Source PDF 28
+\origpage{12}%
+but
+\[
+\mat{BA} = \begin{pmatrix} -4 & 5\\ 10 & -2 \end{pmatrix}
+\]
+thus
+\[
+\mat{AB} \neq \mat{BA}
+\]
+\end{example}
+
+\section{Further Definitions}
+
+A \textbf{transposed matrix} is a matrix derived from an original matrix by interchange of rows and columns. We denote the \textbf{transpose} of a matrix $\mat{A}$ by $\mat{A}^{t}$. According to the definition, we have
+\begin{equation}
+\boxed{\lambda_{ij}^{t} = \lambda_{ji}}
+\tag{1.22}
+\end{equation}
+Evidently,
+\begin{equation}
+(\bvec{\lambda}^{t})^{t} = \bvec{\lambda}
+\tag{1.23}
+\end{equation}
+Equation~1.8 may therefore be written as any of the following equivalent expressions:
+\begin{gather}
+x_i = \sum_j \lambda_{ji}\,x'_j
+\tag{1.24a}\\
+x_i = \sum_j \lambda_{ij}^{t}\,x'_j
+\tag{1.24b}\\
+\mat{x} = \bvec{\lambda}^{t}\mat{x}'
+\tag{1.24c}\\
+\begin{pmatrix} x_1\\ x_2\\ x_3 \end{pmatrix}
+= \begin{pmatrix}
+\lambda_{11} & \lambda_{21} & \lambda_{31}\\
+\lambda_{12} & \lambda_{22} & \lambda_{32}\\
+\lambda_{13} & \lambda_{23} & \lambda_{33}
+\end{pmatrix}
+\begin{pmatrix} x'_1\\ x'_2\\ x'_3 \end{pmatrix}
+\tag{1.24d}
+\end{gather}
+
+The \textbf{identity matrix} is that matrix which, when multiplied by another matrix, leaves the latter unaffected. Thus
+\begin{equation}
+\mat{1A} = \mat{A}, \quad \mat{B1} = \mat{B}
+\tag{1.25}
+\end{equation}
+that is,
+\[
+\mat{1A} = \begin{pmatrix} 1 & 0\\ 0 & 1 \end{pmatrix}
+\begin{pmatrix} A_1\\ A_2 \end{pmatrix}
+= \begin{pmatrix} A_1\\ A_2 \end{pmatrix} = \mat{A}
+\]
+Let us consider the orthogonal rotation matrix $\bvec{\lambda}$ for the case of two dimensions:
+\[
+\bvec{\lambda} = \begin{pmatrix} \lambda_{11} & \lambda_{12}\\ \lambda_{21} & \lambda_{22} \end{pmatrix}
+\]
+% Source PDF 29
+\origpage{13}%
+Then
+\begin{align*}
+\bvec{\lambda}\bvec{\lambda}^{t} &= \begin{pmatrix} \lambda_{11} & \lambda_{12}\\ \lambda_{21} & \lambda_{22} \end{pmatrix}
+\begin{pmatrix} \lambda_{11} & \lambda_{21}\\ \lambda_{12} & \lambda_{22} \end{pmatrix}\\
+&= \begin{pmatrix}
+\lambda_{11}^2 + \lambda_{12}^2 & \lambda_{11}\lambda_{21} + \lambda_{12}\lambda_{22}\\
+\lambda_{21}\lambda_{11} + \lambda_{22}\lambda_{12} & \lambda_{21}^2 + \lambda_{22}^2
+\end{pmatrix}
+\end{align*}
+Using the orthogonality relation (Equation~1.13), we find
+\begin{gather*}
+\lambda_{11}^2 + \lambda_{12}^2 = \lambda_{21}^2 + \lambda_{22}^2 = 1\\
+\lambda_{21}\lambda_{11} + \lambda_{22}\lambda_{12} = \lambda_{11}\lambda_{21} + \lambda_{12}\lambda_{22} = 0
+\end{gather*}
+so that for the special case of the orthogonal rotation matrix $\bvec{\lambda}$ we have\fn{This result is not valid for matrices in general. It is true only for \emph{orthogonal} matrices.}
+\begin{equation}
+\bvec{\lambda}\bvec{\lambda}^{t} = \begin{pmatrix} 1 & 0\\ 0 & 1 \end{pmatrix} = \mat{1}
+\tag{1.26}
+\end{equation}
+
+The \textbf{inverse} of a matrix is defined as that matrix which, when multiplied by the original matrix, produces the identity matrix. The inverse of the matrix $\bvec{\lambda}$ is denoted by $\bvec{\lambda}^{-1}$:
+\begin{equation}
+\bvec{\lambda}\,\bvec{\lambda}^{-1} = \mathbf{1}
+\tag{1.27}
+\end{equation}
+By comparing Equations 1.26 and 1.27, we find
+\begin{equation}
+\boxed{\bvec{\lambda}^{t} = \bvec{\lambda}^{-1}}\qquad\text{for orthogonal matrices}
+\tag{1.28}
+\end{equation}
+Therefore, the transpose and the inverse of the rotation matrix $\bvec{\lambda}$ are identical. In fact, the transpose of \emph{any} orthogonal matrix is equal to its inverse.
+
+To summarize some of the rules of matrix algebra:
+\begin{enumerate}[label=\arabic*.]
+\item Matrix multiplication is not commutative in general:
+\begin{equation}
+\mat{AB} \neq \mat{BA}
+\tag{1.29a}
+\end{equation}
+The special case of the multiplication of a matrix and its inverse is commutative:
+\begin{equation}
+\mat{AA}^{-1} = \mat{A}^{-1}\mat{A} = \mat{1}
+\tag{1.29b}
+\end{equation}
+The identity matrix always commutes:
+\begin{equation}
+\mat{1A} = \mat{A1} = \mat{A}
+\tag{1.29c}
+\end{equation}
+\item Matrix multiplication is associative:
+\begin{equation}
+[\mat{AB}]\mat{C} = \mat{A}[\mat{BC}]
+\tag{1.30}
+\end{equation}
+\item Matrix addition is performed by adding corresponding elements of the two matrices. The components of $\mat{C}$ from the addition $\mat{C} = \mat{A} + \mat{B}$ are
+\begin{equation}
+C_{ij} = A_{ij} + B_{ij}
+\tag{1.31}
+\end{equation}
+Addition is defined only if $\mat{A}$ and $\mat{B}$ have the same dimensions.
+\end{enumerate}
+
+% Source PDF 30
+\origpage{14}%
+\section{Geometrical Significance of Transformation Matrices}
+
+Consider coordinate axes rotated counterclockwise\fn{We determine the sense of the rotation by looking along the positive portion of the axis of rotation at the plane being rotated. This definition is then consistent with the ``right-hand rule,'' in which the positive direction of advance of a right-hand screw when turned in the same sense.} through an angle of $90^\circ$ about the $x_3$-axis, as in Figure~1-6. In such a rotation, $x'_1 = x_2$, $x'_2 = -x_1$, $x'_3 = x_3$. The only nonvanishing cosines are
+\begin{align*}
+\cos(x'_1, x_2) &= \phantom{-}1 = \lambda_{12}\\
+\cos(x'_2, x_1) &= -1 = \lambda_{21}\\
+\cos(x'_3, x_3) &= \phantom{-}1 = \lambda_{33}
+\end{align*}
+so the $\bvec{\lambda}$ matrix for this case is
+\[
+\bvec{\lambda}_1 = \begin{pmatrix} 0 & 1 & 0\\ -1 & 0 & 0\\ 0 & 0 & 1\end{pmatrix}
+\]
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-06}
+  \figcaption{1-6}{Coordinate system $x_1$, $x_2$, $x_3$ is rotated $90^\circ$ counter-clockwise (ccw) about the $x_3$-axis. This is consistent with the right-hand rule of rotation.}
+\end{figure}
+
+Next consider the counterclockwise rotation through $90^\circ$ about the $x_1$-axis, as in Figure~1-7. We have $x'_1 = x_1$, $x'_2 = x_3$, $x'_3 = -x_2$, and the transformation matrix is
+\[
+\bvec{\lambda}_2 = \begin{pmatrix} 1 & 0 & 0\\ 0 & 0 & 1\\ 0 & -1 & 0\end{pmatrix}
+\]
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-07}
+  \figcaption{1-7}{Coordinate system $x_1$, $x_2$, $x_3$ is rotated $90^\circ$ ccw about the $x_1$-axis.}
+\end{figure}
+
+To find the transformation matrix for the combined transformation for rotation about the $x_3$-axis, followed by rotation about the new $x'_1$-axis (see Figure~1-8), we have
+\begin{equation}
+\mat{x}' = \bvec{\lambda}_1\mat{x}
+\tag{1.32a}
+\end{equation}
+and
+\begin{equation}
+\mat{x}'' = \bvec{\lambda}_2\mat{x}'
+\tag{1.32b}
+\end{equation}
+or
+\begin{gather}
+\mat{x}'' = \bvec{\lambda}_2\bvec{\lambda}_1\mat{x}
+\tag{1.33a}\\
+\begin{pmatrix} x''_1\\ x''_2\\ x''_3\end{pmatrix}
+= \begin{pmatrix} 1 & 0 & 0\\ 0 & 0 & 1\\ 0 & -1 & 0\end{pmatrix}
+\begin{pmatrix} 0 & 1 & 0\\ -1 & 0 & 0\\ 0 & 0 & 1\end{pmatrix}
+\begin{pmatrix} x_1\\ x_2\\ x_3\end{pmatrix}
+= \begin{pmatrix} 0 & 1 & 0\\ 0 & 0 & 1\\ 1 & 0 & 0\end{pmatrix}
+\begin{pmatrix} x_1\\ x_2\\ x_3\end{pmatrix}
+= \begin{pmatrix} x_2\\ x_3\\ x_1\end{pmatrix}
+\tag{1.33b}
+\end{gather}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-08}
+  \figcaption{1-8}{Coordinate system $x_1$, $x_2$, $x_3$ is rotated $90^\circ$ ccw about the $x_3$-axis followed by a $90^\circ$ rotation about the intermediate $x'_1$-axis.}
+\end{figure}
+
+% Source PDF 31
+\origpage{15}%
+% (Page 15 of the book consists of Figures 1-6, 1-7 and 1-8 only.)
+
+% Source PDF 32
+\origpage{16}%
+\noindent Therefore, the two rotations already described may be represented by a single transformation matrix:
+\begin{equation}
+\bvec{\lambda}_3 = \bvec{\lambda}_2\bvec{\lambda}_1 = \begin{pmatrix} 0 & 1 & 0\\ 0 & 0 & 1\\ 1 & 0 & 0\end{pmatrix}
+\tag{1.34}
+\end{equation}
+and the final orientation is specified by $x''_1 = x_2$, $x''_2 = x_3$, $x''_3 = x_1$. Note that the order in which the transformation matrices operate on $\mat{x}$ is important because the multiplication is not commutative. In the other order,
+\begin{align}
+\bvec{\lambda}_4 &= \bvec{\lambda}_1\bvec{\lambda}_2 \notag\\
+&= \begin{pmatrix} 0 & 1 & 0\\ -1 & 0 & 0\\ 0 & 0 & 1\end{pmatrix}
+\begin{pmatrix} 1 & 0 & 0\\ 0 & 0 & 1\\ 0 & -1 & 0\end{pmatrix} \notag\\
+&= \begin{pmatrix} 0 & 0 & 1\\ -1 & 0 & 0\\ 0 & -1 & 0\end{pmatrix} \neq \bvec{\lambda}_3
+\tag{1.35}
+\end{align}
+and an entirely different orientation results. Figure~1-9 illustrates the different final orientations of a parallelepiped that undergoes rotations corresponding to two rotation matrices $\bvec{\lambda}_A$, $\bvec{\lambda}_B$ when successive rotations are made in different order. The upper portion of the figure represents the matrix product $\bvec{\lambda}_B\,\bvec{\lambda}_A$, and the lower portion represents the product $\bvec{\lambda}_A\,\bvec{\lambda}_B$.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-09}
+  \figcaption{1-9}{A parallelepiped undergoes two successive rotations in different order. The results are different.}
+\end{figure}
+
+% Source PDF 33
+\origpage{17}%
+Next, consider the coordinate rotation pictured in Figure~1-10 (which is the same as that in Figure~1-2). The elements of the transformation matrix in two dimensions are given by the following cosines:
+\begin{align*}
+\cos(x'_1, x_1) &= \cos\theta = \lambda_{11}\\
+\cos(x'_1, x_2) &= \cos\left(\frac{\pi}{2} - \theta\right) = \sin\theta = \lambda_{12}\\
+\cos(x'_2, x_1) &= \cos\left(\frac{\pi}{2} + \theta\right) = -\sin\theta = \lambda_{21}\\
+\cos(x'_2, x_2) &= \cos\theta = \lambda_{22}
+\end{align*}
+Therefore, the matrix is
+\begin{equation}
+\bvec{\lambda}_5 = \begin{pmatrix} \cos\theta & \sin\theta\\ -\sin\theta & \cos\theta\end{pmatrix}
+\tag{1.36a}
+\end{equation}
+
+If this rotation were a three-dimensional rotation with $x'_3 = x_3$, we would have the following additional cosines:
+\begin{align*}
+\cos(x'_1, x_3) &= 0 = \lambda_{13}\\
+\cos(x'_2, x_3) &= 0 = \lambda_{23}\\
+\cos(x'_3, x_3) &= 1 = \lambda_{33}\\
+\cos(x'_3, x_1) &= 0 = \lambda_{31}\\
+\cos(x'_3, x_2) &= 0 = \lambda_{32}
+\end{align*}
+and the three-dimensional transformation matrix is
+\begin{equation}
+\bvec{\lambda}_5 = \begin{pmatrix} \cos\theta & \sin\theta & 0\\ -\sin\theta & \cos\theta & 0\\ 0 & 0 & 1\end{pmatrix}
+\tag{1.36b}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-10}
+  \figcaption{1-10}{Coordinate system $x_1$, $x_2$, $x_3$ is rotated an angle $\theta$ ccw about the $x_3$-axis.}
+\end{figure}
+
+% Source PDF 34
+\origpage{18}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-11}
+  \figcaption{1-11}{An object undergoes an inversion, which is a reflection about the origin of all the axes.}
+\end{figure}
+
+As a final example, consider the transformation that results in the reflection through the origin of all the axes, as in Figure~1-11. Such a transformation is called an \textbf{inversion}. In such a case, $x'_1 = -x_1$, $x'_2 = -x_2$, $x'_3 = -x_3$, and
+\begin{equation}
+\bvec{\lambda}_6 = \begin{pmatrix} -1 & 0 & 0\\ 0 & -1 & 0\\ 0 & 0 & -1\end{pmatrix}
+\tag{1.37}
+\end{equation}
+
+In the preceding examples, we defined the transformation matrix $\bvec{\lambda}_3$ to be the result of two successive rotations, each of which was an orthogonal transformation: $\bvec{\lambda}_3 = \bvec{\lambda}_2\bvec{\lambda}_1$. We can prove that the successive application of orthogonal transformations always results in an orthogonal transformation. We write
+\[
+x'_i = \sum_j \lambda_{ij}x_j,\qquad x''_k = \sum_i \mu_{ki}x'_i
+\]
+Combining these expressions, we obtain
+\begin{align*}
+x''_k &= \sum_j\left(\sum_i \mu_{ki}\lambda_{ij}\right)x_j\\
+&= \sum_j [\bvec{\mu}\bvec{\lambda}]_{kj}\,x_j
+\end{align*}
+Thus, we accomplish the transformation from $x_i$ to $x''_i$ by operating on $x_i$ with the $(\bvec{\mu}\bvec{\lambda})$ matrix. The combined transformation will then be shown to be orthogonal if $(\bvec{\mu}\bvec{\lambda})^{t} = (\bvec{\mu}\bvec{\lambda})^{-1}$. The transpose of a product matrix is the product of the transposed matrices taken in reverse order (see Problem~1-4); that is, $(\mat{AB})^{t} = \mat{B}^{t}\mat{A}^{t}$. Therefore
+\begin{equation}
+(\bvec{\mu}\bvec{\lambda})^{t} = \bvec{\lambda}^{t}\bvec{\mu}^{t}
+\tag{1.38}
+\end{equation}
+% Source PDF 35
+\origpage{19}%
+But, because $\bvec{\lambda}$ and $\bvec{\mu}$ are orthogonal, $\bvec{\lambda}^{t} = \bvec{\lambda}^{-1}$ and $\bvec{\mu}^{t} = \bvec{\mu}^{-1}$. Multiplying the above equation by $\bvec{\mu}\bvec{\lambda}$ from the right, we obtain
+\begin{align*}
+(\bvec{\mu}\bvec{\lambda})^{t}\bvec{\mu}\bvec{\lambda} &= \bvec{\lambda}^{t}\bvec{\mu}^{t}\bvec{\mu}\bvec{\lambda}\\
+&= \bvec{\lambda}^{t}\mathbf{1}\bvec{\lambda}\\
+&= \bvec{\lambda}^{t}\bvec{\lambda}\\
+&= \mathbf{1}\\
+&= (\bvec{\mu}\bvec{\lambda})^{-1}\bvec{\mu}\bvec{\lambda}
+\end{align*}
+Hence
+\begin{equation}
+(\bvec{\mu}\bvec{\lambda}^{t}) = (\bvec{\mu}\bvec{\lambda})^{-1}
+\tag{1.39}
+\end{equation}
+and the $\bvec{\mu}\bvec{\lambda}$ matrix is orthogonal.\ednote{Equation 1.39 is printed as $(\bvec{\mu}\bvec{\lambda}^{t})$; the derivation gives $(\bvec{\mu}\bvec{\lambda})^{t}$.}
+
+The determinants of all the rotation matrices in the preceding examples can be calculated according to the standard rule for the evaluation of determinants of second or third order:
+\begin{align}
+\lvert\bvec{\lambda}\rvert &= \begin{vmatrix} \lambda_{11} & \lambda_{12}\\ \lambda_{21} & \lambda_{22}\end{vmatrix} = \lambda_{11}\lambda_{22} - \lambda_{12}\lambda_{21}
+\tag{1.40}\\[1ex]
+\lvert\bvec{\lambda}\rvert &= \begin{vmatrix} \lambda_{11} & \lambda_{12} & \lambda_{13}\\ \lambda_{21} & \lambda_{22} & \lambda_{23}\\ \lambda_{31} & \lambda_{32} & \lambda_{33}\end{vmatrix} \notag\\
+&= \lambda_{11}\begin{vmatrix} \lambda_{22} & \lambda_{23}\\ \lambda_{32} & \lambda_{33}\end{vmatrix}
+- \lambda_{12}\begin{vmatrix} \lambda_{21} & \lambda_{23}\\ \lambda_{31} & \lambda_{33}\end{vmatrix}
++ \lambda_{13}\begin{vmatrix} \lambda_{21} & \lambda_{22}\\ \lambda_{31} & \lambda_{32}\end{vmatrix}
+\tag{1.41}
+\end{align}
+where the third-order determinant has been expanded in minors of the first row. Therefore, we find, for the rotation matrices used in this section,
+\[
+\lvert\bvec{\lambda}_1\rvert = \lvert\bvec{\lambda}_2\rvert = \cdots = \lvert\bvec{\lambda}_5\rvert = 1
+\]
+but
+\[
+\lvert\bvec{\lambda}_6\rvert = -1
+\]
+Thus, all those transformations resulting from \emph{rotations starting from the original set of axes} have determinants equal to $+1$. But an \emph{inversion} cannot be generated by any series of rotations, and the determinant of an inversion matrix is equal to $-1$. Orthogonal transformations, the determinant of whose matrices is $+1$, are called \textbf{proper rotations}; those with determinants equal to $-1$ are called \textbf{improper rotations}. \emph{All} orthogonal matrices must have a determinant equal to either $+1$ or $-1$. Here, we confine our attention to the effect of proper rotations and do not concern ourselves with the special properties of vectors manifest in improper rotations.
+
+% Source PDF 36
+\origpage{20}%
+\begin{example}{1.4}
+Show that $\lvert\bvec{\lambda}_2\rvert = 1$ and $\lvert\bvec{\lambda}_6\rvert = -1$.
+\solution
+\begin{align*}
+\lvert\bvec{\lambda}_2\rvert &= \begin{vmatrix} 1 & 0 & 0\\ 0 & 0 & 1\\ 0 & -1 & 0\end{vmatrix}
+= +1\begin{vmatrix} 0 & 1\\ -1 & 0\end{vmatrix} = 0 - (-1) = 1\\[1ex]
+\lvert\bvec{\lambda}_6\rvert &= \begin{vmatrix} -1 & 0 & 0\\ 0 & -1 & 0\\ 0 & 0 & -1\end{vmatrix}
+= -1\begin{vmatrix} -1 & 0\\ 0 & -1\end{vmatrix} = -1(1 - 0) = -1
+\end{align*}
+\end{example}
+
+\section{Definitions of a Scalar and a Vector in Terms of Transformation Properties}
+
+Consider a coordinate transformation of the type
+\begin{equation}
+x'_i = \sum_j \lambda_{ij}x_j
+\tag{1.42}
+\end{equation}
+with
+\begin{equation}
+\sum_j \lambda_{ij}\lambda_{kj} = \delta_{ik}
+\tag{1.43}
+\end{equation}
+If, under such a transformation, a quantity $\phi$ is unaffected, then $\phi$ is called a \textbf{scalar} (or \textbf{scalar invariant}).
+
+If a set of quantities $(A_1, A_2, A_3)$ is transformed from the $x_i$ system to the $x'_i$ system by a transformation matrix $\bvec{\lambda}$ with the result
+\begin{equation}
+\boxed{A'_i = \sum_j \lambda_{ij}A_j}
+\tag{1.44}
+\end{equation}
+then the quantities $A_i$ transform as the coordinates of a point (i.e., according to Equation 1.42), and the quantity $\vect{A} = (A_1, A_2, A_3)$ is termed a \textbf{vector}.
+
+\section{Elementary Scalar and Vector Operations}
+
+In the following, $\vect{A}$ and $\vect{B}$ are vectors (with components $A_i$ and $B_i$) and $\phi$, $\psi$, and $\xi$ are scalars.
+
+\par\medskip\noindent\textit{Addition}\par
+\begin{alignat}{2}
+A_i + B_i &= B_i + A_i &\qquad& \text{Commutative law} \tag{1.45}\\
+A_i + (B_i + C_i) &= (A_i + B_i) + C_i && \text{Associative law} \tag{1.46}
+\end{alignat}
+% Source PDF 37
+\origpage{21}%
+\begin{alignat}{2}
+\phi + \psi &= \psi + \phi &\qquad& \text{Commutative law} \tag{1.47}\\
+\phi + (\psi + \xi) &= (\phi + \psi) + \xi && \text{Associative law} \tag{1.48}
+\end{alignat}
+
+\par\medskip\noindent\textit{Multiplication by a scalar $\xi$}\par
+\begin{alignat}{2}
+\xi\vect{A} &= \vect{B} &\quad& \text{is a vector} \tag{1.49}\\
+\xi\phi &= \psi && \text{is a scalar} \tag{1.50}
+\end{alignat}
+Equation 1.49 can be proved as follows:
+\begin{align}
+B'_i &= \sum_j \lambda_{ij}B_j = \sum_j \lambda_{ij}\xi A_j \notag\\
+&= \xi\sum_j \lambda_{ij}A_j = \xi A'_i
+\tag{1.51}
+\end{align}
+and $\xi\vect{A}$ transforms as a vector. Similarly, $\xi\phi$ transforms as a scalar.
+
+\section{Scalar Product of Two Vectors}
+
+The multiplication of two vectors $\vect{A}$ and $\vect{B}$ to form the \textbf{scalar product} is defined to be
+\begin{equation}
+\boxed{\vect{A}\cdot\vect{B} = \sum_i A_iB_i}
+\tag{1.52}
+\end{equation}
+where the dot between $\vect{A}$ and $\vect{B}$ denotes scalar multiplication; this operation is sometimes called the \textbf{dot product}.
+
+The vector $\vect{A}$ has components $A_1$, $A_2$, $A_3$, and the magnitude (or length) of $\vect{A}$ is given by
+\begin{equation}
+\lvert\vect{A}\rvert = +\sqrt{A_1^2 + A_2^2 + A_3^2} \equiv A
+\tag{1.53}
+\end{equation}
+where the magnitude is indicated by $\lvert\vect{A}\rvert$ or, if there is no possibility of confusion, simply by $A$. Dividing both sides of Equation 1.52 by $AB$, we have
+\begin{equation}
+\frac{\vect{A}\cdot\vect{B}}{AB} = \sum_i \frac{A_i}{A}\,\frac{B_i}{B}
+\tag{1.54}
+\end{equation}
+$A_1/A$ is the cosine of the angle $\alpha$ between the vector $\vect{A}$ and the $x_1$-axis (see Figure~1-12). In general, $A_i/A$ and $B_i/B$ are the direction cosines $\Lambda_i^A$ and $\Lambda_i^B$ of the vectors $\vect{A}$ and $\vect{B}$:
+\begin{equation}
+\frac{\vect{A}\cdot\vect{B}}{AB} = \sum_i \Lambda_i^A\Lambda_i^B
+\tag{1.55}
+\end{equation}
+The sum $\sum_i\Lambda_i^A\Lambda_i^B$ is just the cosine of the angle between $\vect{A}$ and $\vect{B}$ (see Equation 1.11):
+\[
+\cos(\vect{A}, \vect{B}) = \sum_i \Lambda_i^A\Lambda_i^B
+\]
+or
+\begin{equation}
+\boxed{\vect{A}\cdot\vect{B} = AB\cos(\vect{A}, \vect{B})}
+\tag{1.56}
+\end{equation}
+
+% Source PDF 38
+\origpage{22}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-12}
+  \figcaption{1-12}{A vector $\vect{A}$ is shown in coordinate system $x_1$, $x_2$, $x_3$ with its vector components $A_1$, $A_2$, and $A_3$. The vector $\vect{A}$ is oriented at an angle $\alpha$ with the $x_1$-axis.}
+\end{figure}
+
+That the product $\vect{A}\cdot\vect{B}$ is indeed a scalar may be shown as follows. $\vect{A}$ and $\vect{B}$ transform as vectors:
+\begin{equation}
+A'_i = \sum_j \lambda_{ij}A_j,\qquad B'_i = \sum_k \lambda_{ik}B_k
+\tag{1.57}
+\end{equation}
+Therefore the product $\vect{A}'\cdot\vect{B}'$ becomes
+\begin{align*}
+\vect{A}'\cdot\vect{B}' &= \sum_i A'_iB'_i\\
+&= \sum_i\left(\sum_j \lambda_{ij}A_j\right)\left(\sum_k \lambda_{ik}B_k\right)
+\end{align*}
+Rearranging the summations, we can write
+\[
+\vect{A}'\cdot\vect{B}' = \sum_{j,k}\left(\sum_i \lambda_{ij}\lambda_{ik}\right)A_jB_k
+\]
+But according to the orthogonality condition, the term in parentheses is just $\delta_{jk}$. Thus,
+\begin{align}
+\vect{A}'\cdot\vect{B}' &= \sum_j\left(\sum_k \delta_{jk}A_jB_k\right) \notag\\
+&= \sum_j A_jB_j \notag\\
+&= \vect{A}\cdot\vect{B}
+\tag{1.58}
+\end{align}
+Because the value of the product is unaltered by the coordinate transformation, the product must be a scalar.
+
+Notice that the distance from the origin to the point $(x_1, x_2, x_3)$ defined by the vector $\vect{A}$, called the \textbf{position vector}, is given by
+\[
+\lvert\vect{A}\rvert = \sqrt{\vect{A}\cdot\vect{A}} = \sqrt{x_1^2 + x_2^2 + x_3^2} = \sqrt{\sum_i x_i^2}
+\]
+% Source PDF 39
+\origpage{23}%
+Similarly, the distance from the point $(x_1, x_2, x_3)$ to another point $(\bar{x}_1, \bar{x}_2, \bar{x}_3)$ defined by the vector $\vect{B}$ is
+\[
+\sqrt{\sum_i (x_i - \bar{x}_i)^2} = \sqrt{(\vect{A} - \vect{B})\cdot(\vect{A} - \vect{B})} = \lvert\vect{A} - \vect{B}\rvert
+\]
+That is, we can define the vector connecting any point with any other point as the difference of the position vectors that define the individual points, as in Figure~1-13. The distance between the points is then the magnitude of the difference vector. And because this magnitude is the square root of a scalar product, it is invariant to a coordinate transformation. This is an important fact and can be summarized by the statement that \emph{orthogonal transformations are distance-preserving transformations.} Also, the angle between two vectors is preserved under an orthogonal transformation. These two results are essential if we are to successfully apply transformation theory to physical situations.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-13}
+  \figcaption{1-13}{The vector $\vect{A}$ is the position vector of point $(x_1, x_2, x_3)$, and vector $\vect{B}$ is the position vector of point $(\bar{x}_1, \bar{x}_2, \bar{x}_3)$. The vector $\vect{A} - \vect{B}$ is the position vector from $(\bar{x}_1, \bar{x}_2, \bar{x}_3)$ to $(x_1, x_2, x_3)$.}
+\end{figure}
+
+The scalar product obeys the commutative and distributive laws:
+\begin{align}
+\vect{A}\cdot\vect{B} &= \sum_i A_iB_i = \sum_i B_iA_i = \vect{B}\cdot\vect{A}
+\tag{1.59}\\
+\vect{A}\cdot(\vect{B} + \vect{C}) &= \sum_i A_i(B + C)_i = \sum_i A_i(B_i + C_i) \notag\\
+&= \sum_i (A_iB_i + A_iC_i) = (\vect{A}\cdot\vect{B}) + (\vect{A}\cdot\vect{C})
+\tag{1.60}
+\end{align}
+
+\section{Unit Vectors}
+
+Sometimes we want to describe a vector in terms of the components along the three coordinate axes together with a convenient specification of these axes. For this purpose, we introduce \textbf{unit vectors}, which are vectors having a length equal to the unit of length used along the particular coordinate axes. For example, the unit vector along the radial direction described by the vector $\vect{R}$ is $\vect{e}_R = \vect{R}/(\lvert\vect{R}\rvert)$.
+% Source PDF 40
+\origpage{24}%
+There are several variants of the symbols for unit vectors; examples of the most common sets are $(\vect{i}, \vect{j}, \vect{k})$, $(\vect{e}_1, \vect{e}_2, \vect{e}_3)$, $(\vect{e}_r, \vect{e}_\theta, \vect{e}_\phi)$, and $(\hat{\vect{r}}, \hat{\bvec{\theta}}, \hat{\bvec{\phi}})$. The following ways of expressing the vector $\vect{A}$ are equivalent:
+\begin{equation}
+\left.\begin{aligned}
+\vect{A} = (A_1, A_2, A_3)\quad \text{or}\quad &\vect{A} = \vect{e}_1A_1 + \vect{e}_2A_2 + \vect{e}_3A_3 = \sum_i \vect{e}_iA_i\\
+\text{or}\quad &\vect{A} = A_1\vect{i} + A_2\vect{j} + A_3\vect{k}
+\end{aligned}\right\}
+\tag{1.61}
+\end{equation}
+Although the unit vectors $(\vect{i}, \vect{j}, \vect{k})$ and $(\hat{\vect{r}}, \hat{\bvec{\theta}}, \hat{\bvec{\phi}})$ are somewhat easier to use, we tend to use unit vectors such as $(\vect{e}_1, \vect{e}_2, \vect{e}_3)$, because of the ease of summation notation. We obtain the components of the vector $\vect{A}$ by projection onto the axes:
+\begin{equation}
+A_i = \vect{e}_i\cdot\vect{A}
+\tag{1.62}
+\end{equation}
+
+We have seen (Equation 1.56) that the scalar product of two vectors has a magnitude equal to the product of the individual magnitudes multiplied by the cosine of the angle between the vectors:
+\begin{equation}
+\vect{A}\cdot\vect{B} = AB\cos(\vect{A}, \vect{B})
+\tag{1.63}
+\end{equation}
+If any two unit vectors are orthogonal, we have
+\begin{equation}
+\boxed{\vect{e}_i\cdot\vect{e}_j = \delta_{ij}}
+\tag{1.64}
+\end{equation}
+
+\begin{example}{1.5}
+Two position vectors are expressed in Cartesian coordinates as $\vect{A} = \vect{i} + 2\vect{j} - 2\vect{k}$ and $\vect{B} = 4\vect{i} + 2\vect{j} - 3\vect{k}$. Find the magnitude of the vector from point $A$ to point $B$, the angle $\theta$ between $\vect{A}$ and $\vect{B}$, and the component of $\vect{B}$ in the direction of $\vect{A}$.
+\solution The vector from point $A$ to point $B$ is $\vect{B} - \vect{A}$ (see Figure~1-13).
+\begin{align*}
+\vect{B} - \vect{A} &= 4\vect{i} + 2\vect{j} - 3\vect{k} - (\vect{i} + 2\vect{j} - 2\vect{k}) = 3\vect{i} - \vect{k}\\
+\lvert\vect{B} - \vect{A}\rvert &= \sqrt{9 + 1} = \sqrt{10}
+\end{align*}
+From Equation 1.56
+\begin{align*}
+\cos\theta &= \frac{\vect{A}\cdot\vect{B}}{AB} = \frac{(\vect{i} + 2\vect{j} - 2\vect{k})\cdot(4\vect{i} + 2\vect{j} - 3\vect{k})}{\sqrt{9}\sqrt{29}}\\
+\cos\theta &= \frac{4 + 4 + 6}{3(\sqrt{29})} = 0.867\\
+\theta &= 30^\circ
+\end{align*}
+
+The component of $\vect{B}$ in the direction of $\vect{A}$ is $B\cos\theta$ and, from Equation 1.56,
+\[
+B\cos\theta = \frac{\vect{A}\cdot\vect{B}}{A} = \frac{14}{3} = 4.67
+\]
+\end{example}
+
+% Source PDF 41
+\origpage{25}%
+\section{Vector Product of Two Vectors}
+
+We next consider another method of combining two vectors---the \textbf{vector product} (sometimes called the \textbf{cross product}). In most respects, the vector product of two vectors behaves like a vector, and we shall treat it as such.\fn{The product actually produces an \emph{axial} vector, but the term \emph{vector product} is used to be consistent with popular usage.} The vector product of $\vect{A}$ and $\vect{B}$ is denoted by a bold cross $\boldsymbol{\times}$,
+\begin{equation}
+  \vect{C} = \vect{A} \times \vect{B} \tag{1.65}
+\end{equation}
+where $\vect{C}$ is the vector resulting from this operation. The components of $\vect{C}$ are defined by the relation
+\begin{equation}
+  \boxed{C_i \equiv \sum_{j,k} \varepsilon_{ijk} A_j B_k} \tag{1.66}
+\end{equation}
+where the symbol $\varepsilon_{ijk}$ is the \textbf{permutation symbol} or (\textbf{Levi-Civita density}) and has the following properties:
+\begin{equation}
+  \left.
+  \varepsilon_{ijk} =
+  \begin{aligned}
+    &\phantom{+}0, && \text{if any index is equal to any other index}\\
+    &+1, && \text{if $i$, $j$, $k$ form an \emph{even} permutation of 1, 2, 3}\\
+    &-1, && \text{if $i$, $j$, $k$ form an \emph{odd} permutation of 1, 2, 3}
+  \end{aligned}
+  \right\} \tag{1.67}
+\end{equation}
+An even permutation has an even number of exchanges of position of two symbols. Cyclic permutations (for example, $123 \rightarrow 231 \rightarrow 312$) are always even. Thus
+\begin{align*}
+  \varepsilon_{122} &= \varepsilon_{313} = \varepsilon_{211} = 0, \quad \text{etc.}\\
+  \varepsilon_{123} &= \varepsilon_{231} = \varepsilon_{312} = +1\\
+  \varepsilon_{132} &= \varepsilon_{213} = \varepsilon_{321} = -1
+\end{align*}
+Using the preceding notation, the components of $\vect{C}$ can be explicitly evaluated. For the first subscript equal to 1, the only nonvanishing $\varepsilon_{ijk}$ are $\varepsilon_{123}$ and $\varepsilon_{132}$---that is, for $j$, $k = 2$, 3 in either order. Therefore
+\begin{align}
+  C_1 &= \sum_{j,k} \varepsilon_{1jk} A_j B_k = \varepsilon_{123} A_2 B_3 + \varepsilon_{132} A_3 B_2 \notag\\
+      &= A_2 B_3 - A_3 B_2 \tag{1.68a}
+\end{align}
+Similarly,
+\begin{align}
+  C_2 &= A_3 B_1 - A_1 B_3 \tag{1.68b}\\
+  C_3 &= A_1 B_2 - A_2 B_1 \tag{1.68c}
+\end{align}
+Consider now the expansion of the quantity $[AB \sin(\vect{A}, \vect{B})]^2 = (AB \sin\theta)^2$:
+\begin{align}
+  A^2 B^2 \sin^2\theta &= A^2 B^2 - A^2 B^2 \cos^2\theta \notag\\
+  &= \Bigl(\sum_i A_i^2\Bigr)\Bigl(\sum_i B_i^2\Bigr) - \Bigl(\sum_i A_i B_i\Bigr)^2 \notag\\
+  &= (A_2 B_3 - A_3 B_2)^2 + (A_3 B_1 - A_1 B_3)^2 + (A_1 B_2 - A_2 B_1)^2 \tag{1.69}
+\end{align}
+
+% Source PDF 42
+\origpage{26}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-14}
+  \figcaption{1-14}{The magnitude of the vector $\vect{C}$ determined by $\vect{C} = \vect{A} \times \vect{B}$ has a magnitude given by the area of the parallelogram $AB \sin\theta$, where $\theta$ is the angle between the vectors $\vect{A}$ and $\vect{B}$.}
+\end{figure}
+
+\noindent where the last equality requires some algebra. Identifying the components of $\vect{C}$ in the last expression, we can write
+\begin{equation}
+  (AB \sin\theta)^2 = C_1^2 + C_2^2 + C_3^2 = \lvert \vect{C}^2 \rvert = C^2 \tag{1.70}
+\end{equation}
+If we take the positive square root of both sides of this equation,
+\begin{equation}
+  C = AB \sin\theta \tag{1.71}
+\end{equation}
+This equation states that if $\vect{C} = \vect{A} \times \vect{B}$, the magnitude of $\vect{C}$ is equal to the product of the magnitudes of $\vect{A}$ and $\vect{B}$ multiplied by the sine of the angle between them. Geometrically, $AB \sin\theta$ is the area of the parallelogram defined by the vectors $\vect{A}$ and $\vect{B}$ and the angle between them, as in Figure~1-14.
+
+\begin{example}{1.6}
+Show by using Equations 1.52 and 1.66 that
+\begin{equation}
+  \vect{A} \cdot (\vect{B} \times \vect{D}) = \vect{D} \cdot (\vect{A} \times \vect{B}) \tag{1.72}
+\end{equation}
+
+\solution Using Equation 1.66, we have
+\[
+  (\vect{B} \times \vect{D})_i = \sum_{j,k} \varepsilon_{ijk} B_j D_k
+\]
+\indent Using Equation 1.52, we have
+\begin{equation}
+  \vect{A} \cdot (\vect{B} \times \vect{D}) = \sum_{i,j,k} \varepsilon_{ijk} A_i B_j D_k \tag{1.73}
+\end{equation}
+Similarly, for the right-hand side of Equation 1.72, we have
+\[
+  \vect{D} \cdot (\vect{A} \times \vect{B}) = \sum_{i,j,k} \varepsilon_{ijk} D_i A_j B_k
+\]
+From the definition (Equation 1.67) of $\varepsilon_{ijk}$, we can interchange two adjacent indices of $\varepsilon_{ijk}$, which changes the sign.
+\begin{align}
+  \vect{D} \cdot (\vect{A} \times \vect{B}) &= \sum_{i,j,k} - \varepsilon_{jik} D_i A_j B_k \notag\\
+  &= \sum_{i,j,k} \varepsilon_{jki} A_j B_k D_i \tag{1.74}
+\end{align}
+Because the indices $i$, $j$, $k$ are dummy and can be renamed, the right-hand sides of Equations 1.73 and 1.74 are identical, and Equation 1.72 is proved. Equation
+% Source PDF 43
+\origpage{27}%
+1.72 can also be written as $\vect{A} \cdot (\vect{B} \times \vect{D}) = (\vect{A} \times \vect{B}) \cdot \vect{D}$, indicating that the scalar and vector products can be interchanged as long as the vectors stay in the order $\vect{A}$, $\vect{B}$, $\vect{D}$. Notice that, if we let $\vect{B} = \vect{A}$, we have
+\[
+  \vect{A} \cdot (\vect{A} \times \vect{D}) = \vect{D} \cdot (\vect{A} \times \vect{A}) = 0
+\]
+showing that $\vect{A} \times \vect{D}$ must be perpendicular to $\vect{A}$.
+\end{example}
+
+$\vect{A} \times \vect{B}$ (i.e., $\vect{C}$) is perpendicular to the plane defined by $\vect{A}$ and $\vect{B}$ because $\vect{A} \cdot (\vect{A} \times \vect{B}) = 0$ and $\vect{B} \cdot (\vect{A} \times \vect{B}) = 0$. Because a plane area can be represented by a vector normal to the plane and of magnitude equal to the area, $\vect{C}$ is evidently such a vector. The positive direction of $\vect{C}$ is chosen to be the direction of advance of a right-hand screw when rotated from $\vect{A}$ to $\vect{B}$.
+
+The definition of the vector product is now complete; components, magnitude, and geometrical interpretation have been given. We may therefore reasonably expect that $\vect{C}$ is indeed a vector. The ultimate test, however, is to examine the transformation properties of $\vect{C}$, and $\vect{C}$ does, in fact, transform as a vector under a proper rotation.
+
+We should note the following properties of the vector product that result from the definitions:
+\begin{equation}
+  \text{(a)}\qquad \vect{A} \times \vect{B} = -\vect{B} \times \vect{A} \tag{1.75}
+\end{equation}
+but, in general,
+\begin{equation}
+  \text{(b)}\qquad \vect{A} \times (\vect{B} \times \vect{C}) \neq (\vect{A} \times \vect{B}) \times \vect{C} \tag{1.76}
+\end{equation}
+Another important result (see Problem 1-22) is
+\begin{equation}
+  \vect{A} \times (\vect{B} \times \vect{C}) = (\vect{A} \cdot \vect{C})\vect{B} - (\vect{A} \cdot \vect{B})\vect{C} \tag{1.77}
+\end{equation}
+
+\begin{example}{1.7}
+Find the product of $(\vect{A} \times \vect{B}) \cdot (\vect{C} \times \vect{D})$.
+
+\solution
+\begin{align*}
+  (\vect{A} \times \vect{B})_i &= \sum_{j,k} \varepsilon_{ijk} A_j B_k\\
+  (\vect{C} \times \vect{D})_i &= \sum_{l,m} \varepsilon_{ilm} C_l D_m
+\end{align*}
+The scalar product is then computed according to Equation 1.52:
+\[
+  (\vect{A} \times \vect{B}) \cdot (\vect{C} \times \vect{D}) = \sum_i \Bigl(\sum_{j,k} \varepsilon_{ijk} A_j B_k\Bigr)\Bigl(\sum_{l,m} \varepsilon_{ilm} C_l D_m\Bigr)
+\]
+Rearranging the summations, we have
+\[
+  (\vect{A} \times \vect{B}) \cdot (\vect{C} \times \vect{D}) = \sum_{\substack{l,m\\ j,k}} \Bigl(\sum_i \varepsilon_{jki} \varepsilon_{lmi}\Bigr) A_j B_k C_l D_m
+\]
+where the indices of the $\varepsilon$'s have been permuted (twice each so that no sign change occurs) to place in the third position the index over which the sum is
+% Source PDF 44
+\origpage{28}%
+carried out. We can now use an important property of the $\varepsilon_{ijk}$ (see Problem 1-22):
+\begin{equation}
+  \boxed{\sum_k \varepsilon_{ijk} \varepsilon_{lmk} = \delta_{il} \delta_{jm} - \delta_{im} \delta_{jl}} \tag{1.78}
+\end{equation}
+We therefore have
+\[
+  (\vect{A} \times \vect{B}) \cdot (\vect{C} \times \vect{D}) = \sum_{\substack{j,k\\ l,m}} (\delta_{jl} \delta_{km} - \delta_{jm} \delta_{kl})\, A_j B_k C_l D_m
+\]
+Carrying out the summations over $j$ and $k$, the Kronecker deltas reduce the expression to
+\[
+  (\vect{A} \times \vect{B}) \cdot (\vect{C} \times \vect{D}) = \sum_{l,m} (A_l B_m C_l D_m - A_m B_l C_l D_m)
+\]
+This equation can be rearranged to obtain
+\[
+  (\vect{A} \times \vect{B}) \cdot (\vect{C} \times \vect{D}) = \Bigl(\sum_l A_l C_l\Bigr)\Bigl(\sum_m B_m D_m\Bigr) - \Bigl(\sum_l B_l C_l\Bigr)\Bigl(\sum_m A_m D_m\Bigr)
+\]
+Because each term in parentheses on the right-hand side is just a scalar product, we have, finally,
+\[
+  (\vect{A} \times \vect{B}) \cdot (\vect{C} \times \vect{D}) = (\vect{A} \cdot \vect{C})(\vect{B} \cdot \vect{D}) - (\vect{B} \cdot \vect{C})(\vect{A} \cdot \vect{D})
+\]
+\end{example}
+
+The orthogonality of the unit vectors $\vect{e}_i$ requires the vector product to be
+\begin{equation}
+  \vect{e}_i \times \vect{e}_j = \vect{e}_k \qquad \text{$i$, $j$, $k$ in cyclic order} \tag{1.79a}
+\end{equation}
+We can now use the permutation symbol to express this result as
+\begin{equation}
+  \boxed{\vect{e}_i \times \vect{e}_j = \sum_k \vect{e}_k \, \varepsilon_{ijk}} \tag{1.79b}
+\end{equation}
+The vector product $\vect{C} = \vect{A} \times \vect{B}$, for example, can now be expressed as
+\begin{equation}
+  \vect{C} = \sum_{i,j,k} \varepsilon_{ijk} \vect{e}_i A_j B_k \tag{1.80a}
+\end{equation}
+
+By direct expansion and comparison with Equation 1.80a, we can verify a determinantal expression for the vector product:
+\begin{equation}
+  \vect{C} = \vect{A} \times \vect{B} =
+  \begin{vmatrix}
+    \vect{e}_1 & \vect{e}_2 & \vect{e}_3\\
+    A_1 & A_2 & A_3\\
+    B_1 & B_2 & B_3
+  \end{vmatrix} \tag{1.80b}
+\end{equation}
+We state the following identities without proof:
+\begin{center}
+\fbox{\begin{minipage}{0.97\linewidth}
+\setlength{\abovedisplayskip}{0pt}\setlength{\belowdisplayskip}{2pt}\vspace{-\baselineskip}
+\begin{align}
+  \vect{A} \cdot (\vect{B} \times \vect{C}) &= \vect{B} \cdot (\vect{C} \times \vect{A}) = \vect{C} \cdot (\vect{A} \times \vect{B}) \equiv \vect{ABC} && \tag{1.81}\\
+  \vect{A} \times (\vect{B} \times \vect{C}) &= (\vect{A} \cdot \vect{C})\vect{B} - (\vect{A} \cdot \vect{B})\vect{C} && \tag{1.82}\\
+  (\vect{A} \times \vect{B}) \cdot (\vect{C} \times \vect{D}) &= \vect{A} \cdot [\vect{B} \times (\vect{C} \times \vect{D})] && \notag\\
+  &= \vect{A} \cdot [(\vect{B} \cdot \vect{D})\vect{C} - (\vect{B} \cdot \vect{C})\vect{D}] && \smash{\left.\vphantom{\begin{matrix}A\\[2pt]A\\[2pt]A\end{matrix}}\right\}} \tag{1.83}\\
+  &= (\vect{A} \cdot \vect{C})(\vect{B} \cdot \vect{D}) - (\vect{A} \cdot \vect{D})(\vect{B} \cdot \vect{C}) && \notag\\
+  (\vect{A} \times \vect{B}) \times (\vect{C} \times \vect{D}) &= [(\vect{A} \times \vect{B}) \cdot \vect{D}]\vect{C} - [(\vect{A} \times \vect{B}) \cdot \vect{C}]\vect{D} && \smash{\raisebox{-0.55\baselineskip}{$\left.\vphantom{\begin{matrix}A\\[2pt]A\end{matrix}}\right\}$}} \tag{1.84}\\
+  &= (\vect{ABD})\vect{C} - (\vect{ABC})\vect{D} = (\vect{ACD})\vect{B} - (\vect{BCD})\vect{A} && \notag
+\end{align}
+\end{minipage}}
+\end{center}
+
+% Source PDF 45
+\origpage{29}%
+\section{Differentiation of a Vector with Respect to a Scalar}
+
+If a scalar function $\phi = \phi(s)$ is differentiated with respect to the scalar variable $s$, then, because neither part of the derivative can change under a coordinate transformation, the derivative itself cannot change and must therefore be a scalar; that is, in the $x_i$ and $x_i'$ coordinate systems, $\phi = \phi'$ and $s = s'$, so $d\phi = d\phi'$ and $ds = ds'$. Hence
+\[
+  \frac{d\phi}{ds} = \frac{d\phi'}{ds'} = \left(\frac{d\phi}{ds}\right)'
+\]
+
+Similarly, we can formally define the differentiation of a vector $\vect{A}$ with respect to a scalar $s$. The components of $\vect{A}$ transform according to
+\begin{equation}
+  A_i' = \sum_j \lambda_{ij} A_j \tag{1.85}
+\end{equation}
+\indent Therefore, on differentiation, we obtain (because the $\lambda_{ij}$ are independent of $s'$)
+\[
+  \frac{dA_i'}{ds'} = \frac{d}{ds'} \sum_j \lambda_{ij} A_j = \sum_j \lambda_{ij} \frac{dA_j}{ds'}
+\]
+Because $s$ and $s'$ are identical, we have
+\[
+  \frac{dA_i'}{ds'} = \left(\frac{dA_i}{ds}\right)' = \sum_j \lambda_{ij} \left(\frac{dA_j}{ds}\right)
+\]
+Thus the quantities $dA_j/ds$ transform as do the components of a vector and hence \emph{are} the components of a vector, which we can write as $d\vect{A}/ds$.
+
+We can give a geometrical interpretation to the vector $d\vect{A}/ds$ as follows. First, for $d\vect{A}/ds$ to exist, $\vect{A}$ must be a continuous function of the variable $s$: $\vect{A} = \vect{A}(s)$. Suppose this function is represented by the continuous curve $\Gamma$ in Figure~1-15; at the point $P$, the variable has the value $s$, and at $Q$ it has the value $s + \Delta s$. The derivative of $\vect{A}$ with respect to $s$ is then given in standard fashion by
+\begin{equation}
+  \frac{d\vect{A}}{ds} = \lim_{\Delta s \to 0} \frac{\Delta\vect{A}}{\Delta s} = \lim_{\Delta s \to 0} \frac{\vect{A}(s + \Delta s) - \vect{A}(s)}{\Delta s} \tag{1.86a}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-15}
+  \figcaption{1-15}{The vector $\vect{A}(s)$ traces out the function $\Gamma(s)$ as the variable $s$ changes.}
+\end{figure}
+
+% Source PDF 46
+\origpage{30}%
+The derivatives of vector sums and products obey the rules of ordinary vector calculus. For example,
+\begin{align}
+  \frac{d}{ds}(\vect{A} + \vect{B}) &= \frac{d\vect{A}}{ds} + \frac{d\vect{B}}{ds} \tag{1.86b}\\[1ex]
+  \frac{d}{ds}(\vect{A} \cdot \vect{B}) &= \vect{A} \cdot \frac{d\vect{B}}{ds} + \frac{d\vect{A}}{ds} \cdot \vect{B} \tag{1.86c}\\[1ex]
+  \frac{d}{ds}(\vect{A} \times \vect{B}) &= \vect{A} \times \frac{d\vect{B}}{ds} + \frac{d\vect{A}}{ds} \times \vect{B} \tag{1.86d}\\[1ex]
+  \frac{d}{ds}(\phi\vect{A}) &= \phi\frac{d\vect{A}}{ds} + \frac{d\phi}{ds}\vect{A} \tag{1.86e}
+\end{align}
+and similarly for total differentials and for partial derivatives.
+
+\section{Examples of Derivatives---Velocity and Acceleration}
+
+Of particular importance in the development of the dynamics of point particles (and of systems of particles) is the representation of the motion of these particles by vectors. For such an approach, we require vectors to represent the position, velocity, and acceleration of a given particle. It is customary to specify the \emph{position} of a particle with respect to a certain reference frame by a vector $\vect{r}$, which is in general a function of time: $\vect{r} = \vect{r}(t)$. The \emph{velocity} vector $\vect{v}$ and the \emph{acceleration} vector $\vect{a}$ are defined according to
+\begin{align}
+  \vect{v} &\equiv \frac{d\vect{r}}{dt} = \dot{\vect{r}} \tag{1.87}\\[1ex]
+  \vect{a} &\equiv \frac{d\vect{v}}{dt} = \frac{d^2\vect{r}}{dt^2} = \ddot{\vect{r}} \tag{1.88}
+\end{align}
+where a single dot above a symbol denotes the first time derivative, and two dots denote the second time derivative. In rectangular coordinates, the expressions for $\vect{r}$, $\vect{v}$, and $\vect{a}$ are
+\begin{equation}
+  \left.\begin{alignedat}{2}
+    \vect{r} &= x_1\vect{e}_1 + x_2\vect{e}_2 + x_3\vect{e}_3 = \sum_i x_i\vect{e}_i &\qquad& \text{Position}\\
+    \vect{v} &= \dot{\vect{r}} = \sum_i \dot{x}_i\vect{e}_i = \sum_i \frac{dx_i}{dt}\vect{e}_i && \text{Velocity}\\
+    \vect{a} &= \dot{\vect{v}} = \ddot{\vect{r}} = \sum_i \ddot{x}_i\vect{e}_i = \sum_i \frac{d^2x_i}{dt^2}\vect{e}_i && \text{Acceleration}
+  \end{alignedat}\right\} \tag{1.89}
+\end{equation}
+Calculating these quantities in rectangular coordinates is straightforward because the unit vectors $\vect{e}_i$ are constant in time. In nonrectangular coordinate systems, however, the unit vectors at the position of the particle as it moves in space are
+% Source PDF 47
+\origpage{31}%
+not necessarily constant in time, and the components of the time derivatives of $\vect{r}$ are no longer simple relations, as in Equation 1.89. We do not discuss general curvilinear coordinate systems here, but \emph{plane polar} coordinates, \emph{spherical} coordinates, and \emph{cylindrical} coordinates are of sufficient importance to warrant a discussion of velocity and acceleration in these coordinate systems.\fn{Refer to the figures in Appendix F for the geometry of these coordinate systems.}
+
+To express $\vect{v}$ and $\vect{a}$ in plane polar coordinates, consider the situation in Figure~1-16. A point moves along the curve $s(t)$ and in the time interval $t_2 - t_1 = dt$ moves from $P^{(1)}$ to $P^{(2)}$. The unit vectors, $\vect{e}_r$ and $\vect{e}_\theta$, which are orthogonal, change from $\vect{e}_r^{(1)}$ to $\vect{e}_r^{(2)}$ and from $\vect{e}_\theta^{(1)}$ to $\vect{e}_\theta^{(2)}$. The change in $\vect{e}_r$ is
+\begin{equation}
+  \vect{e}_r^{(2)} - \vect{e}_r^{(1)} = d\vect{e}_r \tag{1.90}
+\end{equation}
+which is a vector normal to $\vect{e}_r$ (and, therefore, in the direction of $\vect{e}_\theta$). Similarly, the change in $\vect{e}_\theta$ is
+\begin{equation}
+  \vect{e}_\theta^{(2)} - \vect{e}_\theta^{(1)} = d\vect{e}_\theta \tag{1.91}
+\end{equation}
+which is a vector normal to $\vect{e}_\theta$. We can then write
+\begin{equation}
+  d\vect{e}_r = d\theta\vect{e}_\theta \tag{1.92}
+\end{equation}
+and
+\begin{equation}
+  d\vect{e}_\theta = -d\theta\vect{e}_r \tag{1.93}
+\end{equation}
+where the minus sign enters the second relation because $d\vect{e}_\theta$ is directed \emph{opposite} to $\vect{e}_r$ (see Figure~1-16).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-16}
+  \figcaption{1-16}{An object traces out the curve $s(t)$ over time. The unit vectors $\vect{e}_r$ and $\vect{e}_\theta$ and their differentials are shown for two position vectors $\vect{r}_1$ and $\vect{r}_2$.}
+\end{figure}
+
+% Source PDF 48
+\origpage{32}%
+Equations 1.92 and 1.93 are perhaps easier to see by referring to Figure~1-16. In this case, $d\vect{e}_r$ subtends an angle $d\theta$ with unit sides, so it has a magnitude of $d\theta$. It also points in the direction of $\vect{e}_\theta$, so we have $d\vect{e}_r = d\theta\vect{e}_\theta$. Similarly, $d\vect{e}_\theta$ subtends an angle $d\theta$ with unit sides, so it also has a magnitude of $d\theta$, but from Figure~1-16 we see that $d\vect{e}_\theta$ points in the direction of $-\vect{e}_r$ so we have $d\vect{e}_\theta = -d\theta\vect{e}_r$.
+
+Dividing each side of Equations 1.92 and 1.93 by $dt$, we have
+\begin{align}
+  \Aboxed{\dot{\vect{e}}_r &= \dot{\theta}\vect{e}_\theta} \tag{1.94}\\
+  \Aboxed{\dot{\vect{e}}_\theta &= -\dot{\theta}\vect{e}_r} \tag{1.95}
+\end{align}
+If we express $\vect{v}$ as
+\begin{align}
+  \vect{v} &= \frac{d\vect{r}}{dt} = \frac{d}{dt}(r\vect{e}_r) \notag\\
+  &= \dot{r}\vect{e}_r + r\dot{\vect{e}}_r \tag{1.96}
+\end{align}
+we have immediately, using Equation 1.94,
+\begin{equation}
+  \boxed{\vect{v} = \dot{\vect{r}} = \dot{r}\vect{e}_r + r\dot{\theta}\vect{e}_\theta} \tag{1.97}
+\end{equation}
+so that the velocity is resolved into a \emph{radial} component $\dot{r}$ and an \emph{angular} (or \emph{transverse}) component $r\dot{\theta}$.
+
+A second differentiation yields the acceleration:
+\begin{align}
+  \vect{a} &= \frac{d}{dt}(\dot{r}\vect{e}_r + r\dot{\theta}\vect{e}_\theta) \notag\\
+  &= \ddot{r}\vect{e}_r + \dot{r}\dot{\vect{e}}_r + \dot{r}\dot{\theta}\vect{e}_\theta + r\ddot{\theta}\vect{e}_\theta + r\dot{\theta}\dot{\vect{e}}_\theta \notag\\
+  &= (\ddot{r} - r\dot{\theta}^2)\vect{e}_r + (r\ddot{\theta} + 2\dot{r}\dot{\theta})\vect{e}_\theta \tag{1.98}
+\end{align}
+so that the acceleration is resolved into a radial component $(\ddot{r} - r\dot{\theta}^2)$ and an angular (or transverse) component $(r\ddot{\theta} + 2\dot{r}\dot{\theta})$.
+
+The expressions for $ds$, $ds^2$, $v^2$, and $\vect{v}$ in the three most important coordinate systems (see also Appendix F) are
+
+\par\medskip\noindent\textit{Rectangular coordinates $(x, y, z)$}\par
+\begin{equation}
+  \left.\begin{aligned}
+    d\vect{s} &= dx_1\vect{e}_1 + dx_2\vect{e}_2 + dx_3\vect{e}_3\\
+    ds^2 &= dx_1^2 + dx_2^2 + dx_3^2\\
+    v^2 &= \dot{x}_1^2 + \dot{x}_2^2 + \dot{x}_3^2\\
+    \vect{v} &= \dot{x}_1\vect{e}_1 + \dot{x}_2\vect{e}_2 + \dot{x}_3\vect{e}_3
+  \end{aligned}\right\} \tag{1.99}
+\end{equation}
+
+\par\medskip\noindent\textit{Spherical coordinates $(r, \theta, \phi)$}\par
+\begin{equation}
+  \left.\begin{aligned}
+    d\vect{s} &= dr\vect{e}_r + r\,d\theta\vect{e}_\theta + r\sin\theta\, d\phi\vect{e}_\phi\\
+    ds^2 &= dr^2 + r^2 d\theta^2 + r^2\sin^2\theta\, d\phi^2\\
+    v^2 &= \dot{r}^2 + r^2\dot{\theta}^2 + r^2\sin^2\theta\,\dot{\phi}^2\\
+    \vect{v} &= \dot{r}\vect{e}_r + r\dot{\theta}\vect{e}_\theta + r\sin\theta\,\dot{\phi}\vect{e}_\phi
+  \end{aligned}\right\} \tag{1.100}
+\end{equation}
+% Source PDF 49
+\origpage{33}%
+(The expressions for plane polar coordinates result from Equation 1.100 by setting $d\phi = 0$.)
+
+\par\medskip\noindent\textit{Cylindrical coordinates $(r, \phi, z)$}\par
+\begin{equation}
+  \left.\begin{aligned}
+    d\vect{s} &= dr\vect{e}_r + r\,d\phi\vect{e}_\phi + dz\vect{e}_z\\
+    ds^2 &= dr^2 + r^2 d\phi^2 + dz^2\\
+    v^2 &= \dot{r}^2 + r^2\dot{\phi}^2 + \dot{z}^2\\
+    \vect{v} &= \dot{r}\vect{e}_r + r\dot{\phi}\vect{e}_\phi + \dot{z}\vect{e}_z
+  \end{aligned}\right\} \tag{1.101}
+\end{equation}
+
+\begin{example}{1.8}
+Find the components of the acceleration vector $\vect{a}$ in cylindrical coordinates.
+
+\solution The velocity components in cylindrical coordinates were given in Equation 1.101. The acceleration is determined by taking the time derivative of $\vect{v}$.
+\begin{align*}
+  \vect{a} &= \frac{d}{dt}\,\vect{v} = \frac{d}{dt}(\dot{r}\vect{e}_r + r\dot{\phi}\vect{e}_\phi + \dot{z}\vect{e}_z)\\
+  &= \ddot{r}\vect{e}_r + \dot{r}\dot{\vect{e}}_r + \dot{r}\dot{\phi}\vect{e}_\phi + r\ddot{\phi}\vect{e}_\phi + r\dot{\phi}\dot{\vect{e}}_\phi + \ddot{z}\vect{e}_z + \dot{z}\dot{\vect{e}}_z
+\end{align*}
+
+\indent We need to find the time derivative of the unit vectors $\vect{e}_r$, $\vect{e}_\phi$, and $\vect{e}_z$. The cylindrical coordinate system is shown in Figure~1-17, and in terms of the $(x, y, z)$ components, the unit vectors $\vect{e}_r$, $\vect{e}_\phi$, and $\vect{e}_z$ are
+\begin{align*}
+  \vect{e}_r &= (\cos\phi, \sin\phi, 0)\\
+  \vect{e}_\phi &= (-\sin\phi, \cos\phi, 0)\\
+  \vect{e}_z &= (0, 0, 1)
+\end{align*}
+% Source PDF 50
+\origpage{34}%
+The time derivatives of the unit vectors are found by taking the derivatives of the components.
+\begin{align*}
+  \dot{\vect{e}}_r &= (-\dot{\phi}\sin\phi, \dot{\phi}\cos\phi, 0) = -\dot{\phi}\vect{e}_\phi\ednote{The scan prints $-\dot{\phi}\vect{e}_\phi$ here; the components given equal $+\dot{\phi}\vect{e}_\phi$, which is the form used in the next step.}\\
+  \dot{\vect{e}}_\phi &= (-\dot{\phi}\cos\phi, -\dot{\phi}\sin\phi, 0) = -\dot{\phi}\vect{e}_r\\
+  \dot{\vect{e}}_z &= 0
+\end{align*}
+\indent We substitute the unit vector time derivatives into the above expression for $\vect{a}$.
+\begin{align*}
+  \vect{a} &= \ddot{r}\vect{e}_r + \dot{r}\dot{\phi}\vect{e}_\phi + \dot{r}\dot{\phi}\vect{e}_\phi + r\ddot{\phi}\vect{e}_\phi - r\dot{\phi}^2\vect{e}_r + \ddot{z}\vect{e}_z\\
+  &= (\ddot{r} - r\dot{\phi}^2)\vect{e}_r + (r\ddot{\phi} + 2\dot{r}\dot{\phi})\vect{e}_\phi + \ddot{z}\vect{e}_z
+\end{align*}
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-17}
+  \figcaption{1-17}{The cylindrical coordinate system $(r, \phi, z)$ are shown with respect to the Cartesian system $(x, y, z)$.}
+\end{figure}
+
+\section{Angular Velocity}
+
+A point or a particle moving arbitrarily in space may always be considered, \emph{at a given instant}, to be moving in a plane, circular path about a certain axis; that is, the path a particle describes during an infinitesimal time interval $\delta t$ may be represented as an infinitesimal arc of a circle. The line passing through the center of the circle and perpendicular to the instantaneous direction of motion is called the \textbf{instantaneous axis of rotation}. As the particle moves in the circular path, the rate of change of the angular position is called the \textbf{angular velocity}:
+\begin{equation}
+  \omega = \frac{d\theta}{dt} = \dot{\theta} \tag{1.102}
+\end{equation}
+
+Consider a particle that moves instantaneously in a circle of radius $R$ about an axis perpendicular to the plane of motion, as in Figure~1-18. Let the position vector $\vect{r}$ of the particle be drawn from an origin located at an arbitrary point $O$ on the axis of rotation. The time rate of change of the position vector is the linear velocity vector of the particle, $\dot{\vect{r}} = \vect{v}$. For motion in a circle of radius $R$, the instantaneous \emph{magnitude} of the linear velocity is given by
+\begin{equation}
+  v = R\frac{d\theta}{dt} = R\omega \tag{1.103}
+\end{equation}
+The \emph{direction} of the linear velocity $\vect{v}$ is perpendicular to $\vect{r}$ and in the plane of the circle.
+
+It would be very convenient if we could devise a vector representation of the angular velocity (say, $\bvec{\omega}$) so that all the quantities of interest in the motion of the particle could be described on a common basis. We can define a \emph{direction} for the angular velocity in the following manner. If the particle moves instantaneously in a plane, the normal to that plane defines a precise direction in space---or, rather---\emph{two} directions. We may choose as \emph{positive} that direction corresponding to the direction of advance of a right-hand screw when turned in the same sense as the rotation of the particle (see Figure~1-18). We can also write the magnitude of the linear velocity by noting that $R = r\sin\alpha$. Thus
+\begin{equation}
+  v = r\omega\sin\alpha \tag{1.104}
+\end{equation}
+
+% Source PDF 51
+\origpage{35}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-18}
+  \figcaption{1-18}{A particle moving ccw about an axis according to the right-hand rule has an angular velocity $\bvec{\omega} = \vect{v} \times \vect{r}$ about that axis.}
+\end{figure}
+
+\noindent Having defined a direction and a magnitude for the angular velocity, we note that if we write\ednote{The caption of Figure~1-18 reads $\bvec{\omega} = \vect{v} \times \vect{r}$ as printed; the relation actually used in the text is $\vect{v} = \bvec{\omega} \times \vect{r}$ (Equation 1.105).}
+\begin{equation}
+  \boxed{\vect{v} = \bvec{\omega} \times \vect{r}} \tag{1.105}
+\end{equation}
+then both of these definitions are satisfied, and we have the desired vector representation of the angular velocity.
+
+We should note at this point an important distinction between finite and infinitesimal rotations. An \textbf{infinitesimal rotation} can be represented by a vector (actually, an \emph{axial} vector), but a \textbf{finite rotation} cannot. The impossibility of describing a finite rotation by a vector results from the fact that such rotations do not commute (see the example of Figure~1-9), and therefore, in general, different results will be obtained depending on the order in which the rotations are made. To illustrate this statement, consider the successive application of two finite rotations described by the rotation matrices $\bvec{\lambda}_1$ and $\bvec{\lambda}_2$. Let us associate the vectors $\vect{A}$ and $\vect{B}$ in a one-to-one manner with these rotations. The vector sum is $\vect{C} = \vect{A} + \vect{B}$, which is equivalent to the matrix $\bvec{\lambda}_3 = \bvec{\lambda}_2\bvec{\lambda}_1$. But because vector addition is commutative, we also have $\vect{C} = \vect{B} + \vect{A}$, with $\bvec{\lambda}_4 = \bvec{\lambda}_1\bvec{\lambda}_2$. But we know that matrix operations are not commutative, so that in general $\bvec{\lambda}_3 \neq \bvec{\lambda}_4$. Hence, the vector $\vect{C}$ is not unique, and therefore we cannot associate a vector with a finite rotation.
+
+\emph{Infinitesimal} rotations do not suffer from this defect of noncommutation. We are therefore led to expect that an infinitesimal rotation can be represented by a vector. Although this expectation is, in fact, fulfilled, the ultimate test of the vector nature of a quantity is contained in its transformation properties. We give only a qualitative argument here.
+
+Refer to Figure~1-19. If the position vector of a point changes from $\vect{r}$ to $\vect{r} + \delta\vect{r}$, the geometrical situation is correctly represented if we write
+\begin{equation}
+  \delta\vect{r} = \delta\bvec{\theta} \times \vect{r} \tag{1.106}
+\end{equation}
+% Source PDF 52
+\origpage{36}%
+where $\delta\bvec{\theta}$ is a quantity whose magnitude is equal to the infinitesimal rotation angle and that has a direction along the instantaneous axis of rotation. The mere fact that Equation 1.106 correctly describes the situation illustrated in Figure~1-19 is not sufficient to establish that $\delta\bvec{\theta}$ is a vector. (We reiterate that the true test must be based on the transformation properties of $\delta\bvec{\theta}$.) But if we show that two infinitesimal rotation ``vectors''---$\delta\bvec{\theta}_1$ and $\delta\bvec{\theta}_2$---actually \emph{commute}, the sole objection to representing a finite rotation by a vector will have been removed.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-19}
+  \figcaption{1-19}{The position vector $\vect{r}$ changes to $\vect{r}+\delta\vect{r}$ by an infinitesimal rotation angle $\delta\theta$.}
+\end{figure}
+
+Let us consider that a rotation $\delta\bvec{\theta}_1$ takes $\vect{r}$ into $\vect{r}+\delta\vect{r}_1$, where $\delta\vect{r}_1=\delta\bvec{\theta}_1\times\vect{r}$. If this is followed by a second rotation $\delta\bvec{\theta}_2$ around a different axis, the initial position vector for this rotation is $\vect{r}+\delta\vect{r}_1$. Thus
+\[
+\delta\vect{r}_2=\delta\bvec{\theta}_2\times(\vect{r}+\delta\vect{r}_1)
+\]
+and the final position vector for $\delta\bvec{\theta}_1$ followed by $\delta\bvec{\theta}_2$ is
+\[
+\vect{r}+\delta\vect{r}_{12}=\vect{r}+[\delta\bvec{\theta}_1\times\vect{r}+\delta\bvec{\theta}_2\times(\vect{r}+\delta\vect{r}_1)]
+\]
+Neglecting second-order infinitesimals, then,
+\begin{equation}
+\delta\vect{r}_{12}=\delta\bvec{\theta}_1\times\vect{r}+\delta\bvec{\theta}_2\times\vect{r}
+\tag{1.107}
+\end{equation}
+Similarly, if $\delta\bvec{\theta}_2$ is followed by $\delta\bvec{\theta}_1$, we have
+\[
+\vect{r}+\delta\vect{r}_{21}=\vect{r}+[\delta\bvec{\theta}_2\times\vect{r}+\delta\bvec{\theta}_1\times(\vect{r}+\delta\vect{r}_2)]
+\]
+or
+\begin{equation}
+\delta\vect{r}_{21}=\delta\bvec{\theta}_2\times\vect{r}+\delta\bvec{\theta}_1\times\vect{r}
+\tag{1.108}
+\end{equation}
+Rotation vectors $\delta\vect{r}_{12}$ and $\delta\vect{r}_{21}$ are equal, so the rotation ``vectors'' $\delta\bvec{\theta}_1$ and $\delta\bvec{\theta}_2$ do commute. It therefore seems reasonable that $\delta\bvec{\theta}$ in Equation~1.106 is indeed a vector.
+
+% Source PDF 53
+\origpage{37}%
+It is the fact that $\delta\bvec{\theta}$ is a vector that allows angular velocity to be represented by a vector, because angular velocity is the ratio of an infinitesimal rotation angle to an infinitesimal time:
+\[
+\bvec{\omega}=\frac{\delta\bvec{\theta}}{\delta t}
+\]
+Therefore, dividing Equation~1.106 by $\delta t$, we have
+\[
+\frac{\delta\vect{r}}{\delta t}=\frac{\delta\bvec{\theta}}{\delta t}\times\vect{r}
+\]
+or, in passing to the limit, $\delta t\to 0$,
+\[
+\vect{v}=\bvec{\omega}\times\vect{r}
+\]
+as before.
+
+\section{Gradient Operator}
+
+We now turn to the most important member of a class called \textbf{vector differential operators}---the \textbf{gradient operator}.
+
+Consider a scalar $\phi$ that is an explicit function of the coordinates $x_i$ and, moreover, is a continuous, single-valued function of these coordinates throughout a certain region of space. Under a coordinate transformation that carries the $x_i$ into the $x'_i$, $\phi'(x'_1,x'_2,x'_3)=\phi(x_1,x_2,x_3)$, and by the chain rule of differentiation, we can write
+\begin{equation}
+\frac{\partial\phi'}{\partial x'_1}=\sum_j\frac{\partial\phi}{\partial x_j}\frac{\partial x_j}{\partial x'_1}
+\tag{1.109}
+\end{equation}
+The case is similar for $\partial\phi'/\partial x'_2$ and $\partial\phi'/\partial x'_3$, so in general we have
+\begin{equation}
+\frac{\partial\phi'}{\partial x'_i}=\sum_j\frac{\partial\phi}{\partial x_j}\frac{\partial x_j}{\partial x'_i}
+\tag{1.110}
+\end{equation}
+The inverse coordinate transformation is
+\begin{equation}
+x_j=\sum_k\lambda_{kj}x'_k
+\tag{1.111}
+\end{equation}
+Differentiating,
+\begin{equation}
+\frac{\partial x_j}{\partial x'_i}=\frac{\partial}{\partial x'_i}\biggl(\sum_k\lambda_{kj}x'_k\biggr)=\sum_k\lambda_{kj}\biggl(\frac{\partial x'_k}{\partial x'_i}\biggr)
+\tag{1.112}
+\end{equation}
+But the term in the last parentheses is just $\delta_{ik}$, so
+\begin{equation}
+\frac{\partial x_j}{\partial x'_i}=\sum_k\lambda_{kj}\delta_{ik}=\lambda_{ij}
+\tag{1.113}
+\end{equation}
+
+% Source PDF 54
+\origpage{38}%
+Substituting Equation~1.113 into Equation~1.110, we obtain
+\begin{equation}
+\frac{\partial\phi'}{\partial x'_i}=\sum_j\lambda_{ij}\frac{\partial\phi}{\partial x_j}
+\tag{1.114}
+\end{equation}
+Because it follows the correct transformation equation of a vector (Equation~1.44), the function $\partial\phi/\partial x_j$ is the $j$th component of a vector termed the \textbf{gradient} of the function $\phi$. Note that even though $\phi$ is a scalar, the \emph{gradient} of $\phi$ is a \emph{vector}. The gradient of $\phi$ is written either as $\grad\phi$ or as $\bm{\nabla}\phi$ (``del'' $\phi$).
+
+Because the function $\phi$ is an arbitrary scalar function, it is convenient to define the differential operator described in the preceding in terms of the \emph{gradient operator}:
+\begin{equation}
+(\grad)_i=\bm{\nabla}_i=\frac{\partial}{\partial x_i}
+\tag{1.115}
+\end{equation}
+We can express the complete vector gradient operator as
+\begin{equation}
+\boxed{\grad=\bm{\nabla}=\sum_i\vect{e}_i\frac{\partial}{\partial x_i}}\qquad\text{Gradient}
+\tag{1.116}
+\end{equation}
+
+The gradient operator can (a) operate directly on a scalar function, as in $\bm{\nabla}\phi$; (b) be used in a scalar product with a vector function, as in $\bm{\nabla}\cdot\vect{A}$ (the \emph{divergence} (div) of $\vect{A}$); or (c) be used in a vector product with a vector function, as in $\bm{\nabla}\times\vect{A}$ (the \emph{curl} of $\vect{A}$). We present the grad, divergence, and curl:
+\begin{align}
+\grad\phi&=\bm{\nabla}\phi=\sum_i\vect{e}_i\frac{\partial\phi}{\partial x_i} \tag{1.117a}\\[1ex]
+\div\vect{A}&=\bm{\nabla}\cdot\vect{A}=\sum_i\frac{\partial A_i}{\partial x_i} \tag{1.117b}\\[1ex]
+\curl\vect{A}&=\bm{\nabla}\times\vect{A}=\sum_{i,j,k}\varepsilon_{ijk}\frac{\partial A_k}{\partial x_j}\vect{e}_i \tag{1.117c}
+\end{align}
+
+To see a physical interpretation of the gradient of a scalar function, consider the three-dimensional and topographical maps of Figure~1-20. The closed loops of part b represent lines of constant height. Let $\phi$ denote the height at any point $\phi=\phi(x_1,x_2,x_3)$. Then
+\[
+d\phi=\sum_i\frac{\partial\phi}{\partial x_i}\,dx_i=\sum_i(\bm{\nabla}\phi)_i\,dx_i
+\]
+The components of the displacement vector $d\vect{s}$ are the incremental displacements in the direction of the three orthogonal axes:
+\begin{equation}
+d\vect{s}=(dx_1,dx_2,dx_3)
+\tag{1.118}
+\end{equation}
+Therefore
+\begin{equation}
+\boxed{d\phi=(\bm{\nabla}\phi)\cdot d\vect{s}}
+\tag{1.119}
+\end{equation}
+
+% Source PDF 55
+\origpage{39}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-20}
+  \figcaption{1-20}{(a) A three-dimensional contour map can be represented by (b) a topographical map of lines $\phi$ representing constant height. The gradient $\bm{\nabla}\phi$ represents the direction perpendicular to the constant $\phi$ lines.}
+\end{figure}
+
+Let $d\vect{s}$ be directed tangentially along one of the isolatitude lines (i.e., along a line for which $\phi=\const$), as indicated in Figure~1-20. Because $\phi=\const$ for this case, $d\phi=0$. But, because neither $\bm{\nabla}\phi$ nor $d\vect{s}$ is in general zero, they must therefore be perpendicular to each other. Thus $\bm{\nabla}\phi$ is normal to the line (or in three dimensions, to the surface) for which $\phi=\const$
+
+% Source PDF 56
+\origpage{40}%
+The maximum value of $d\phi$ results when $\bm{\nabla}\phi$ and $d\vect{s}$ are in the same direction; then,
+\[
+(d\phi)_{\max}=\lvert\bm{\nabla}\phi\rvert\,ds,\quad\text{for}\quad\bm{\nabla}\phi\parallel d\vect{s}
+\]
+or
+\begin{equation}
+\lvert\bm{\nabla}\phi\rvert=\left(\frac{d\phi}{ds}\right)_{\max}
+\tag{1.120}
+\end{equation}
+Therefore, $\bm{\nabla}\phi$ is in the direction of the greatest change in $\phi$.
+
+We can summarize these results as follows:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item The vector $\bm{\nabla}\phi$ is, at any point, normal to the lines or surfaces for which $\phi=\const$
+\item The vector $\bm{\nabla}\phi$ has the direction of the maximum change in $\phi$.
+\item Because any direction in space can be specified in terms of the unit vector $\vect{n}$ in that direction, the rate of change of $\phi$ in the direction of $\vect{n}$ (the \emph{directional derivative} of $\phi$) can be found from $\vect{n}\cdot\bm{\nabla}\phi\equiv\partial\phi/\partial n$.
+\end{enumerate}
+
+The successive operation of the gradient operator produces
+\begin{equation}
+\bm{\nabla}\cdot\bm{\nabla}=\sum_i\frac{\partial}{\partial x_i}\frac{\partial}{\partial x_i}=\sum_i\frac{\partial^2}{\partial x_i^2}
+\tag{1.121}
+\end{equation}
+This important product operator, called the \textbf{Laplacian},\fn{After Pierre Simon Laplace (1749--1827); the notation $\bm{\nabla}^2$ is ascribed to Sir William Rowan Hamilton.} is also written
+\begin{equation}
+\boxed{\bm{\nabla}^2=\sum_i\frac{\partial^2}{\partial x_i^2}}
+\tag{1.122}
+\end{equation}
+When the Laplacian operates on a scalar, we have, for example,
+\begin{equation}
+\bm{\nabla}^2\psi=\sum_i\frac{\partial^2\psi}{\partial x_i^2}
+\tag{1.123}
+\end{equation}
+
+\section{Integration of Vectors}
+
+The vector resulting from the volume integration of a vector function $\vect{A}=\vect{A}(x_i)$ throughout a volume $V$ is given by\fn{The symbol $\int_V$ actually represents a \emph{triple} integral over a certain volume $V$. Similarly, the symbol $\int_S$ stands for a \emph{double} integral over a certain surface $S$.}
+\begin{equation}
+\int_V\vect{A}\,dv=\left(\int_V A_1\,dv,\int_V A_2\,dv,\int_V A_3\,dv\right)
+\tag{1.124}
+\end{equation}
+
+% Source PDF 57
+\origpage{41}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-21}
+  \figcaption{1-21}{The differential $d\vect{a}$ is an element of area of the surface. Its direction is normal to the surface.}
+\end{figure}
+
+Thus, we integrate the vector $\vect{A}$ throughout $V$ simply by performing three separate, ordinary integrations.
+
+The integral over a surface $S$ of the projection of a vector function $\vect{A}=\vect{A}(x_i)$ onto the normal to that surface is defined to be
+\[
+\int_S\vect{A}\cdot d\vect{a}
+\]
+where $d\vect{a}$ is an element of area of the surface (Figure~1-21). We write $d\vect{a}$ as a vector quantity because we may attribute to it not only a magnitude $da$ but also a direction corresponding to the normal to the surface at the point in question. If the unit normal vector is $\vect{n}$, then
+\begin{equation}
+d\vect{a}=\vect{n}\,da
+\tag{1.125}
+\end{equation}
+Thus, the components of $d\vect{a}$ are the projections of the element of area on the three mutually perpendicular planes defined by the rectangular axes:
+\begin{equation}
+da_1=dx_2\,dx_3,\quad\text{etc.}
+\tag{1.126}
+\end{equation}
+Therefore, we have
+\begin{equation}
+\int_S\vect{A}\cdot d\vect{a}=\int_S\vect{A}\cdot\vect{n}\,da
+\tag{1.127}
+\end{equation}
+or
+\begin{equation}
+\int_S\vect{A}\cdot d\vect{a}=\int_S\sum_i A_i\,da_i
+\tag{1.128}
+\end{equation}
+Equation~1.127 states that the integral of $\vect{A}$ over the surface $S$ is the integral of the normal component of $\vect{A}$ over this surface.
+
+The normal to a surface may be taken to lie in either of two possible directions (``up'' or ``down''); thus the sign of $\vect{n}$ is ambiguous. If the surface is \emph{closed}, we adopt the convention that the \emph{outward} normal is positive.
+
+The \textbf{line integral} of a vector function $\vect{A}=\vect{A}(x_i)$ along a given path extending from the point $B$ to the point $C$ is given by the integral of the component of
+% Source PDF 58
+\origpage{42}%
+$\vect{A}$ along the path
+\begin{equation}
+\int_{BC}\vect{A}\cdot d\vect{s}=\int_{BC}\sum_i A_i\,dx_i
+\tag{1.129}
+\end{equation}
+The quantity $d\vect{s}$ is an element of length along the given path (Figure~1-22). The direction of $d\vect{s}$ is taken to be positive along the direction the path is traversed. In Figure~1-22 at point $P$, the angle between $d\vect{s}$ and $\vect{A}$ is less than $\pi/2$, so $\vect{A}\cdot d\vect{s}$ is positive at this point. At point $Q$, the angle is greater than $\pi/2$, and the contribution to the integral at this point is negative.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-22}
+  \figcaption{1-22}{The element $d\vect{s}$ is an element of length along the given path from $B$ to $C$. Its direction is along the path at a given point.}
+\end{figure}
+
+It is often useful to relate certain surface integrals to either volume integrals (\textbf{Gauss's theorem}) or line integrals (\textbf{Stokes's theorem}). Consider Figure~1-23, which shows a closed volume $V$ enclosed by the surface $S$. Let the vector $\vect{A}$ and its first derivatives be continuous throughout the volume. Gauss's theorem states that the surface integral of $\vect{A}$ over the closed surface $S$ is equal to the volume integral of the divergence of $\vect{A}$ $(\bm{\nabla}\cdot\vect{A})$ throughout the volume $V$ enclosed by the surface $S$. We write this mathematically as
+\begin{equation}
+\int_S\vect{A}\cdot d\vect{a}=\int_V\bm{\nabla}\cdot\vect{A}\,dv
+\tag{1.130}
+\end{equation}
+Gauss's theorem is sometimes also called the \emph{divergence theorem}. The theorem is particularly useful in dealing with the mechanics of continuous media.
+
+See Figure~1-24 for the physical description needed for Stokes's theorem, which applies to an open surface $S$ and the contour path $C$ that defines the surface. The curl of the vector $\vect{A}$ $(\bm{\nabla}\times\vect{A})$ must exist and be integrable over the entire surface $S$. Stokes's theorem states that the line integral of the vector $\vect{A}$ around the contour path $C$ is equal to the surface integral of the curl of $\vect{A}$ over the surface defined by $C$. We write it mathematically as
+\begin{equation}
+\int_C\vect{A}\cdot d\vect{s}=\int_S(\bm{\nabla}\times\vect{A})\cdot d\vect{a}
+\tag{1.131}
+\end{equation}
+where the line integral is around the closed contour path $C$. Stokes's theorem is particularly useful in reducing certain surface integrals (two dimensional) to, it
+% Source PDF 59
+\origpage{43}%
+is hoped, a simpler line integral (one dimensional). Both Gauss's and Stokes's theorems have wide application in vector calculus. In addition to mechanics, they are also useful in electromagnetic applications and in potential theory.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-23}
+  \figcaption{1-23}{The differential $d\vect{a}$ is an element of area on a surface $S$ that surrounds a closed volume $V$.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig1-24}
+  \figcaption{1-24}{A contour path $C$ defines an open surface $S$. A line integral around the path $C$ and a surface integral over the surface $S$ is required for Stokes's theorem.}
+\end{figure}
+
+\problems
+
+\problem{1-1} Find the transformation matrix that rotates the axis $x_3$ of a rectangular coordinate system $45^\circ$ toward $x_1$ around the $x_2$-axis.
+
+\problem{1-2} Prove Equations 1.10 and 1.11 from trigonometric considerations.
+
+\problem{1-3} Find the transformation matrix that rotates a rectangular coordinate system through an angle of $120^\circ$ about an axis making equal angles with the original three coordinate axes.
+
+\problem{1-4} Show\\
+\textbf{(a)} $(\mat{AB})^{t}=\mat{B}^{t}\mat{A}^{t}$\qquad\textbf{(b)} $(\mat{AB})^{-1}=\mat{B}^{-1}\mat{A}^{-1}$
+
+\problem{1-5} Show by direct expansion that $\lvert\bvec{\lambda}\rvert^2=1$. For simplicity, take $\bvec{\lambda}$ to be a two-dimensional orthogonal transformation matrix.
+
+% Source PDF 60
+\origpage{44}%
+\problem{1-6} Show that Equation 1.15 can be obtained by using the requirement that the transformation leaves unchanged the length of a line segment.
+
+\problem{1-7} Consider a unit cube with one corner at the origin and three adjacent sides lying along the three axes of a rectangular coordinate system. Find the vectors describing the diagonals of the cube. What is the angle between any pair of diagonals?
+
+\problem{1-8} Let $\vect{A}$ be a vector from the origin to a point $P$ fixed in space. Let $\vect{r}$ be a vector from the origin to a variable point $Q(x_1,x_2,x_3)$. Show that
+\[
+\vect{A}\cdot\vect{r}=A^2
+\]
+is the equation of a plane perpendicular to $\vect{A}$ and passing through the point $P$.
+
+\problem{1-9} For the two vectors
+\[
+\vect{A}=\vect{i}+2\vect{j}-\vect{k},\quad\vect{B}=-2\vect{i}+3\vect{j}+\vect{k}
+\]
+find\\
+\begin{tabular}{@{}lll@{}}
+\textbf{(a)} $\vect{A}-\vect{B}$ and $\lvert\vect{A}-\vect{B}\rvert$ & \textbf{(b)} component of $\vect{B}$ along $\vect{A}$ & \textbf{(c)} angle between $\vect{A}$ and $\vect{B}$\\
+\textbf{(d)} $\vect{A}\times\vect{B}$ & \textbf{(e)} $(\vect{A}-\vect{B})\times(\vect{A}+\vect{B})$ &
+\end{tabular}
+
+\problem{1-10} A particle moves in a plane elliptical orbit described by the position vector
+\[
+\vect{r}=2b\sin\omega t\,\vect{i}+b\cos\omega t\,\vect{j}
+\]
+\textbf{(a)} Find $\vect{v}$, $\vect{a}$, and the particle speed.\\
+\textbf{(b)} What is the angle between $\vect{v}$ and $\vect{a}$ at time $t=\pi/2\omega$?
+
+\problem{1-11} Show that the \emph{triple scalar product} $(\vect{A}\times\vect{B})\cdot\vect{C}$ can be written as
+\[
+(\vect{A}\times\vect{B})\cdot\vect{C}=\begin{vmatrix}A_1&A_2&A_3\\B_1&B_2&B_3\\C_1&C_2&C_3\end{vmatrix}
+\]
+Show also that the product is unaffected by an interchange of the scalar and vector product operations or by a change in the order of $\vect{A}$, $\vect{B}$, $\vect{C}$, as long as they are in cyclic order; that is,
+\[
+(\vect{A}\times\vect{B})\cdot\vect{C}=\vect{A}\cdot(\vect{B}\times\vect{C})=\vect{B}\cdot(\vect{C}\times\vect{A})=(\vect{C}\times\vect{A})\cdot\vect{B},\qquad\text{etc.}
+\]
+We may therefore use the notation $\vect{ABC}$ to denote the triple scalar product. Finally, give a geometric interpretation of $\vect{ABC}$ by computing the volume of the parallelepiped defined by the three vectors $\vect{A}$, $\vect{B}$, $\vect{C}$.
+
+\problem{1-12} Let $\vect{a}$, $\vect{b}$, $\vect{c}$ be three constant vectors drawn from the origin to the points $A$, $B$, $C$. What is the distance from the origin to the plane defined by the points $A$, $B$, $C$? What is the area of the triangle $ABC$?
+
+\problem{1-13} $\vect{X}$ is an unknown vector satisfying the following relations involving the known vectors $\vect{A}$ and $\vect{B}$ and the scalar $\phi$,
+\[
+\vect{A}\times\vect{X}=\vect{B},\quad\vect{A}\cdot\vect{X}=\phi.
+\]
+Express $\vect{X}$ in terms of $\vect{A}$, $\vect{B}$, $\phi$, and the magnitude of $\vect{A}$.
+
+% Source PDF 61
+\origpage{45}%
+\problem{1-14} Consider the following matrices:
+\[
+\mat{A}=\begin{pmatrix}1&2&-1\\0&3&1\\2&0&1\end{pmatrix},\quad
+\mat{B}=\begin{pmatrix}2&1&0\\0&-1&2\\1&1&3\end{pmatrix},\quad
+\mat{C}=\begin{pmatrix}2&1\\4&3\\1&0\end{pmatrix}
+\]
+Find the following\\
+\textbf{(a)} $\lvert\mat{AB}\rvert$\qquad\textbf{(b)} $\mat{AC}$\qquad\textbf{(c)} $\mat{ABC}$\qquad\textbf{(d)} $\mat{AB}-\mat{B}^{t}\mat{A}^{t}$
+
+\problem{1-15} Find the values of $\alpha$ needed to make the following transformation orthogonal.
+\[
+\begin{pmatrix}1&0&0\\0&\alpha&-\alpha\\0&\alpha&\alpha\end{pmatrix}
+\]
+
+\problem{1-16} What surface is represented by $\vect{r}\cdot\vect{a}=\const$ that is described if $\vect{a}$ is a vector of constant magnitude and direction from the origin and $\vect{r}$ is the position vector to the point $P(x_1,x_2,x_3)$ on the surface?
+
+\problem{1-17} Obtain the cosine law of plane trigonometry by interpreting the product $(\vect{A}-\vect{B})\cdot(\vect{A}-\vect{B})$ and the expansion of the product.
+
+\problem{1-18} Obtain the sine law of plane trigonometry by interpreting the product $\vect{A}\times\vect{B}$ and the alternate representation $(\vect{A}-\vect{B})\times\vect{B}$.
+
+\problem{1-19} Derive the following expressions by using vector algebra:\\
+\textbf{(a)} $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$\\
+\textbf{(b)} $\sin(\alpha-\beta)=\sin\alpha\cos\beta-\cos\alpha\sin\beta$
+
+\problem{1-20} Show that
+\[
+\textbf{(a)}\ \sum_{i,j}\varepsilon_{ijk}\delta_{ij}=0\qquad
+\textbf{(b)}\ \sum_{j,k}\varepsilon_{ijk}\varepsilon_{ljk}=2\delta_{il}\qquad
+\textbf{(c)}\ \sum_{i,j,k}\varepsilon_{ijk}\varepsilon_{ijk}=6
+\]
+
+\problem{1-21} Show (see also Problem 1-11) that
+\[
+\vect{ABC}=\sum_{i,j,k}\varepsilon_{ijk}A_iB_jC_k
+\]
+
+\problem{1-22} Evaluate the sum $\sum_k\varepsilon_{ijk}\varepsilon_{lmk}$ (which contains 3 terms) by considering the result for all possible combinations of $i,j,l,m$; that is,\\
+\textbf{(a)} $i=j$\quad\ \textbf{(b)} $i=l$\quad\ \textbf{(c)} $i=m$\quad\ \textbf{(d)} $j=l$\quad\ \textbf{(e)} $j=m$\quad\ \textbf{(f)} $l=m$\\
+\textbf{(g)} $i\neq l$ or $m$\quad\ \textbf{(h)} $j\neq l$ or $m$
+
+Show that
+\[
+\sum_k\varepsilon_{ijk}\varepsilon_{lmk}=\delta_{il}\delta_{jm}-\delta_{im}\delta_{jl}
+\]
+and then use this result to prove
+\[
+\vect{A}\times(\vect{B}\times\vect{C})=(\vect{A}\cdot\vect{C})\vect{B}-(\vect{A}\cdot\vect{B})\vect{C}
+\]
+
+% Source PDF 62
+\origpage{46}%
+\problem{1-23} Use the $\varepsilon_{ijk}$ notation and derive the identity
+\[
+(\vect{A}\times\vect{B})\times(\vect{C}\times\vect{D})=(\vect{ABD})\vect{C}-(\vect{ABC})\vect{D}
+\]
+
+\problem{1-24} Let $\vect{A}$ be an arbitrary vector, and let $\vect{e}$ be a unit vector in some fixed direction. Show that
+\[
+\vect{A}=\vect{e}(\vect{A}\cdot\vect{e})+\vect{e}\times(\vect{A}\times\vect{e})
+\]
+What is the geometrical significance of each of the two terms of the expansion?
+
+\problem{1-25} Find the components of the acceleration vector $\vect{a}$ in spherical coordinates.
+
+\problem{1-26} A particle moves with $v=\const$ along the curve $r=k(1+\cos\theta)$ (a \emph{cardioid}). Find $\ddot{\vect{r}}\cdot\vect{e}_r=\vect{a}\cdot\vect{e}_r$, $\lvert\vect{a}\rvert$, and $\dot{\theta}$.
+
+\problem{1-27} If $\vect{r}$ and $\dot{\vect{r}}=\vect{v}$ are both explicit functions of time, show that
+\[
+\frac{d}{dt}[\vect{r}\times(\vect{v}\times\vect{r})]=r^2\vect{a}+(\vect{r}\cdot\vect{v})\vect{v}-(v^2+\vect{r}\cdot\vect{a})\vect{r}
+\]
+
+\problem{1-28} Show that
+\[
+\bm{\nabla}(\ln\lvert\vect{r}\rvert)=\frac{\vect{r}}{r^2}
+\]
+
+\problem{1-29} Find the angle between the surfaces defined by $r^2=9$ and $x+y+z^2=1$ at the point $(2,-2,1)$.
+
+\problem{1-30} Show that $\bm{\nabla}(\phi\psi)=\phi\bm{\nabla}\psi+\psi\bm{\nabla}\phi$.
+
+\problem{1-31} Show that
+\[
+\textbf{(a)}\ \bm{\nabla}r^n=nr^{(n-2)}\vect{r}\qquad
+\textbf{(b)}\ \bm{\nabla}f(r)=\frac{\vect{r}}{r}\frac{df}{dr}\qquad
+\textbf{(c)}\ \bm{\nabla}^2(\ln r)=\frac{1}{r^2}
+\]
+
+\problem{1-32} Show that
+\[
+\int(2a\vect{r}\cdot\dot{\vect{r}}+2b\dot{\vect{r}}\cdot\ddot{\vect{r}})\,dt=a\vect{r}^2+b\dot{r}^2+\const
+\]
+where $\vect{r}$ is the vector from the origin to the point $(x_1,x_2,x_3)$. The quantities $r$ and $\dot{r}$ are the magnitudes of the vectors $\vect{r}$ and $\dot{\vect{r}}$, respectively, and $a$ and $b$ are constants.
+
+\problem{1-33} Show that
+\[
+\int\left(\frac{\dot{\vect{r}}}{r}-\frac{\vect{r}\dot{r}}{r^2}\right)dt=\frac{\vect{r}}{r}+\vect{C}
+\]
+where $\vect{C}$ is a constant vector.
+
+% Source PDF 63
+\origpage{47}%
+\problem{1-34} Evaluate the integral
+\[
+\int\vect{A}\times\ddot{\vect{A}}\,dt
+\]
+
+\problem{1-35} Show that the volume common to the intersecting cylinders defined by $x^2+y^2=a^2$ and $x^2+z^2=a^2$ is $V=16a^3/3$.
+
+\problem{1-36} Find the value of the integral $\int_S\vect{A}\cdot d\vect{a}$, where $\vect{A}=x\vect{i}-y\vect{j}+z\vect{k}$ and $S$ is the closed surface defined by the cylinder $c^2=x^2+y^2$. The top and bottom of the cylinder are at $z=d$ and $0$, respectively.
+
+\problem{1-37} Find the value of the integral $\int_S\vect{A}\cdot d\vect{a}$, where $\vect{A}=(x^2+y^2+z^2)(x\vect{i}+y\vect{j}+z\vect{k})$ and the surface $S$ is defined by the sphere $R^2=x^2+y^2+z^2$. Do the integral directly and also by using Gauss's theorem.
+
+\problem{1-38} Find the value of the integral $\int_S(\bm{\nabla}\times\vect{A})\cdot d\vect{a}$ if the vector $\vect{A}=y\vect{i}+z\vect{j}+x\vect{k}$ and $S$ is the surface defined by the paraboloid $z=1-x^2-y^2$, where $z\geq 0$.
+
+\problem{1-39} A plane passes through the three points $(x,y,z)=(1,0,0)$, $(0,2,0)$, $(0,0,3)$. \textbf{(a)} Find a unit vector perpendicular to the plane. \textbf{(b)} Find the distance from the point $(1,1,1)$ to the closest point of the plane and the coordinates of the closest point.
+
+\problem{1-40} The height of a hill in meters is given by $z=2xy-3x^2-4y^2-18x+28y+12$, where $x$ is the distance east and $y$ is the distance north of the origin. \textbf{(a)} Where is the top of the hill and how high is it? \textbf{(b)} How steep is the hill at $x=y=1$, that is, what is the angle between a vector perpendicular to the hill and the $z$ axis? \textbf{(c)} In which compass direction is the slope at $x=y=1$ steepest?
+
+\problem{1-41} For what values of $a$ are the vectors $\vect{A}=2a\vect{i}-2\vect{j}+a\vect{k}$ and $\vect{B}=a\vect{i}+2a\vect{j}+2\vect{k}$ perpendicular?
+

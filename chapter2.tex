@@ -1,0 +1,1724 @@
+% Thornton & Marion, Classical Dynamics of Particles and Systems, 5th ed.
+% Chapter 2 (book pages 48--98, source PDF 64--114)
+% Source PDF 64
+\chapter{Newtonian Mechanics---Single Particle}
+\origpage{48}%
+
+\section{Introduction}
+
+The science of mechanics seeks to provide a precise and consistent description of the dynamics of particles and systems of particles, that is, a set of physical laws mathematically describing the motions of bodies and aggregates of bodies. For this, we need certain fundamental concepts such as distance and time. The combination of the concepts of distance and time allows us to define the \textbf{velocity} and \textbf{acceleration} of a particle. The third fundamental concept, \textbf{mass,} requires some elaboration, which we give when we discuss Newton's laws.
+
+\emph{Physical laws} must be based on experimental fact. We cannot expect \emph{a priori} that the gravitational attraction between two bodies must vary exactly as the inverse square of the distance between them. But experiment indicates that this is so. Once a set of experimental data has been correlated and a postulate has been formulated regarding the phenomena to which the data refer, then various implications can be worked out. If these implications are all verified by experiment, we may believe that the postulate is generally true. The postulate then assumes the status of a \textbf{physical law}. If some experiments disagree with the predictions of the law, the theory must be modified to be consistent with the facts.
+
+Newton provided us with the fundamental laws of mechanics. We state these laws here in modern terms, discuss their meaning, and then derive the implications
+% Source PDF 65
+\origpage{49}%
+of the laws in various situations.\fn{Truesdell (Tr68) points out that Leonhard Euler (1707--1783) clarified and developed the Newtonian concepts. Euler ``put most of mechanics into its modern form'' and ``made mechanics simple and easy'' (p.~106).} But the logical structure of the science of mechanics is not straightforward. Our line of reasoning in interpreting Newton's laws is not the only one possible.\fn{Ernst Mach (1838--1916) expressed his view in his famous book first published in 1883; E. Mach, \emph{Die Mechanic in ihrer Entwicklung historisch-kritisch dargestellt} [The science of mechanics] (Prague, 1883). A translation of a later edition is available (Ma60). Interesting discussions are also given by R.~B. Lindsay and H. Margeneau (Li36) and N. Feather (Fe59).} We do not pursue in any detail the philosophy of mechanics but rather give only sufficient elaboration of Newton's laws to allow us to continue with the discussion of classical dynamics. We devote our attention in this chapter to the motion of a single particle, leaving systems of particles to be discussed in Chapters 9 and 11--13.
+
+\section{Newton's Laws}
+
+We begin by simply stating in conventional form Newton's laws of mechanics\fn{Enunciated in 1687 by Sir Isaac Newton (1642--1727) in his \emph{Philosophiae naturalis principia mathematica} [\emph{Mathematical principles of natural philosophy}, normally called \emph{Principia}] (London, 1687). Previously, Galileo (1564--1642) generalized the results of his own mathematical experiments with statements equivalent to Newton's First and Second Laws. But Galileo was unable to complete the description of dynamics because he did not appreciate the significance of what would become Newton's Third Law---and therefore lacked a precise meaning of force.}:
+\begin{description}[font=\normalfont\bfseries,labelwidth=2.2em,leftmargin=2.6em,labelsep=.4em,align=left]
+\item[I.] \emph{A body remains at rest or in uniform motion unless acted upon by a force.}
+\item[II.] \emph{A body acted upon by a force moves in such a manner that the time rate of change of momentum equals the force.}
+\item[III.] \emph{If two bodies exert forces on each other, these forces are equal in magnitude and opposite in direction.}
+\end{description}
+
+These laws are so familiar that we sometimes tend to lose sight of their true significance (or lack of it) as physical laws. The First Law, for example, is meaningless without the concept of ``force,'' a word Newton used in all three laws. In fact, standing alone, the First Law conveys a precise meaning only for \emph{zero force}; that is, a body remaining at rest or in uniform (i.e., unaccelerated, rectilinear) motion is subject to no force whatsoever. A body moving in this manner is termed a \textbf{free body} (or \textbf{free particle}). The question of the frame of reference with respect to which the ``uniform motion'' is to be measured is discussed in the following section.
+
+In pointing out the lack of content in Newton's First Law, Sir Arthur Eddington\fn{Sir Arthur Eddington (Ed30, p.~124).} observed, somewhat facetiously, that all the law actually says is that ``every particle continues in its state of rest or uniform motion in a straight line
+% Source PDF 66
+\origpage{50}%
+except insofar as it doesn't.'' This is hardly fair to Newton, who meant something very definite by his statement. But it does emphasize that the First Law by itself provides us with only a qualitative notion regarding ``force.''
+
+The Second Law provides an explicit statement: Force is related to the time rate of change of \emph{momentum}. Newton appropriately defined \textbf{momentum} (although he used the term \emph{quantity of motion}) to be the product of mass and velocity, such that
+\begin{equation}
+\vect{p} \equiv m\vect{v}
+\tag{2.1}
+\end{equation}
+Therefore, Newton's Second Law can be expressed as
+\begin{equation}
+\vect{F} = \frac{d\vect{p}}{dt} = \frac{d}{dt}(m\vect{v})
+\tag{2.2}
+\end{equation}
+The definition of force becomes complete and precise only when ``mass'' is defined. Thus the First and Second Laws are not really ``laws'' in the usual sense; rather, they may be considered \emph{definitions}. Because length, time, and mass are concepts normally already understood, we use Newton's First and Second Laws as the operational definition of force. Newton's Third Law, however, is indeed a \emph{law}. It is a statement concerning the real physical world and contains all of the physics in Newton's laws of motion.\fn{The reasoning presented here, viz., that the First and Second Laws are actually definitions and that the Third Law contains the physics, is not the only possible interpretation. Lindsay and Margenau (Li36), for example, present the first two Laws as physical laws and then derive the Third Law as a consequence.}
+
+We must hasten to add, however, that the Third Law is not a \emph{general} law of nature. The law does apply when the force exerted by one (point) object on another (point) object is directed along the line connecting the objects. Such forces are called \textbf{central forces;} the Third Law applies whether a central force is attractive or repulsive. Gravitational and electrostatic forces are central forces, so Newton's laws can be used in problems involving these types of forces. Sometimes, elastic forces (which are actually macroscopic manifestations of microscopic electrostatic forces) are central. For example, two point objects connected by a straight spring or elastic string are subject to forces that obey the Third Law. Any force that depends on the velocities of the interacting bodies is noncentral, and the Third Law may not apply. Velocity-dependent forces are characteristic of interactions that propagate with finite velocity. Thus the force between \emph{moving} electric charges does not obey the Third Law, because the force propagates with the velocity of light. Even the gravitational force between \emph{moving} bodies is velocity dependent, but the effect is small and difficult to detect. The only observable effect is the precession of the perihelia of the inner planets (see Section 8.9). We will return to a discussion of Newton's Third Law in Chapter 9.
+
+To demonstrate the significance of Newton's Third Law, let us paraphrase it in the following way, which incorporates the appropriate definition of mass:
+% Source PDF 67
+\origpage{51}%
+\begin{description}[font=\normalfont\bfseries,labelwidth=2.2em,leftmargin=2.6em,labelsep=.4em,align=left]
+\item[III$'$.] \emph{If two bodies constitute an ideal, isolated system, then the accelerations of these bodies are always in opposite directions, and the ratio of the magnitudes of the accelerations is constant. This constant ratio is the inverse ratio of the masses of the bodies.}
+\end{description}
+
+\noindent With this statement, we can give a practical definition of mass and therefore give precise meaning to the equations summarizing Newtonian dynamics. For two isolated bodies, 1 and 2, the Third Law states that
+\begin{equation}
+\vect{F}_1 = -\vect{F}_2
+\tag{2.3}
+\end{equation}
+Using the definition of force as given by the Second Law, we have
+\begin{equation}
+\frac{d\vect{p}_1}{dt} = -\frac{d\vect{p}_2}{dt}
+\tag{2.4a}
+\end{equation}
+or, with constant masses,
+\begin{equation}
+m_1\left(\frac{d\vect{v}_1}{dt}\right) = m_2\left(-\frac{d\vect{v}_2}{dt}\right)
+\tag{2.4b}
+\end{equation}
+and, because acceleration is the time derivative of velocity,
+\begin{equation}
+m_1(\vect{a}_1) = m_2(-\vect{a}_2)
+\tag{2.4c}
+\end{equation}
+Hence,
+\begin{equation}
+\frac{m_2}{m_1} = -\frac{a_1}{a_2}
+\tag{2.5}
+\end{equation}
+where the negative sign indicates only that the two acceleration vectors are oppositely directed. Mass is taken to be a positive quantity.
+
+We can always select, say, $m_1$ as the \emph{unit mass}. Then, by comparing the ratio of accelerations when $m_1$ is allowed to interact with any other body, we can determine the mass of the other body. To measure the accelerations, we must have appropriate clocks and measuring rods; also, we must choose a suitable coordinate system or reference frame. The question of a ``suitable reference frame'' is discussed in the next section.
+
+One of the more common methods of determining the mass of an object is by \emph{weighing}---for example, by comparing its weight to that of a standard by means of a beam balance. This procedure makes use of the fact that in a gravitational field the weight of a body is just the gravitational force acting on the body; that is, Newton's equation $\vect{F} = m\vect{a}$ becomes $\vect{W} = m\vect{g}$, where $\vect{g}$ is the acceleration due to gravity. The validity of using this procedure rests on a fundamental assumption: that the mass $m$ appearing in Newton's equation and defined according to Statement III$'$ is equal to the mass $m$ that appears in the gravitational force equation. These two masses are called the \textbf{inertial mass} and \textbf{gravitational mass,} respectively. The definitions may be stated as follows:
+\begin{list}{}{\setlength{\leftmargin}{3.5em}\setlength{\itemindent}{-2em}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\itemsep}{0pt}}
+\item Inertial Mass: \emph{That mass determining the acceleration of a body under the action of a given force.}
+\item Gravitational Mass: \emph{That mass determining the gravitational forces between a body and other bodies.}
+\end{list}
+% Source PDF 68
+\origpage{52}%
+
+Galileo was the first to test the equivalence of inertial and gravitational mass in his (perhaps apocryphal) experiment with falling weights at the Tower of Pisa. Newton also considered the problem and measured the periods of pendula of equal lengths but with bobs of different materials. Neither Newton nor Galileo found any difference, but the methods were quite crude.\fn{In Newton's experiment, he could have detected a difference of only one part in $10^3$.} In 1890 E\"otv\"os\fn{Roland von E\"otv\"os (1848-1919), a Hungarian baron; his research in gravitational problems led to the development of a gravimeter, which was used in geological studies.} devised an ingenious method to test the equivalence of inertial and gravitational masses. Using two objects made of different materials, he compared the effect of the Earth's gravitational force (i.e., the weight) with the effect of the inertial force caused by the Earth's rotation. The experiment involved a \emph{null} method using a sensitive torsion balance and was therefore highly accurate. More recent experiments (notably those of Dicke\fn{P.~G. Roll, R. Krotkov, and R.~H. Dicke, Ann.\ Phys.\ (N.Y.) \textbf{26}, 442 (1964). See also Braginsky and Pavov, Sov.\ Phys.-JETP \textbf{34}, 463 (1972).}), using essentially the same method, have improved the accuracy, and we know now that inertial and gravitational mass are identical to within a few parts in $10^{12}$. This result is considerably important in the general theory of relativity.\fn{See, for example, the discussions by P.~G. Bergmann (Be46) and J. Weber (We61). Weber's book also provides an analysis of the E\"otv\"os experiment.} The assertion of the \emph{exact} equality of inertial and gravitational mass is termed the \textbf{principle of equivalence.}
+
+Newton's Third Law is stated in terms of two bodies that constitute an isolated system. It is impossible to achieve such an ideal condition; every body in the universe interacts with every other body, although the force of interaction may be far too weak to be of any practical importance if great distances are involved. Newton avoided the question of how to disentangle the desired effects from all the extraneous effects. But this practical difficulty only emphasizes the enormity of Newton's assertion made in the Third Law. It is a tribute to the depth of his perception and physical insight that the conclusion, based on limited observations, has successfully borne the test of experiment for 300 years. Only within the 20th century did measurements of sufficient detail reveal certain discrepancies with the predictions of Newtonian theory. The pursuit of these details led to the development of relativity theory and quantum mechanics.\fn{See also Section 2.8.}
+
+Another interpretation of Newton's Third Law is based on the concept of momentum. Rearranging Equation 2.4a gives
+\[
+\frac{d}{dt}(\vect{p}_1 + \vect{p}_2) = 0
+\]
+or
+\begin{equation}
+\vect{p}_1 + \vect{p}_2 = \textit{constant}
+\tag{2.6}
+\end{equation}
+The statement that momentum is conserved in the isolated interaction of two particles is a special case of the more general \textbf{conservation of linear momentum.} Physicists cherish general conservation laws, and the conservation of linear momentum is believed always to be obeyed. Later we shall modify our defi-
+% Source PDF 69
+\origpage{53}%
+nition of momentum from Equation 2.1 for high velocities approaching the speed of light.
+
+\section{Frames of Reference}
+
+Newton realized that, for the laws of motion to have meaning, the motion of bodies must be measured relative to some reference frame. A reference frame is called an \textbf{inertial frame} if Newton's laws are indeed valid in that frame; that is, if a body subject to no external force moves in a straight line with constant velocity (or remains at rest), then the coordinate system establishing this fact is an inertial reference frame. This is a clear-cut operational definition and one that also follows from the general theory of relativity.
+
+If Newton's laws are valid in one reference frame, then they are also valid in any reference frame in uniform motion (i.e., not accelerated) with respect to the first system.\fn{In Chapter 10, we discuss the modification of Newton's equations that must be made if it is desired to describe the motion of a body with respect to a \emph{noninertial} frame of reference, that is, a frame that is accelerated with respect to an inertial frame.} This is a result of the fact that the equation $\vect{F} = m\ddot{\vect{r}}$ involves the second time derivative of $\vect{r}$: A change of coordinates involving a constant velocity does not influence the equation. This result is called \textbf{Galilean invariance} or the \textbf{principle of Newtonian relativity.}
+
+Relativity theory has shown us that the concepts of \emph{absolute rest} and an \emph{absolute} inertial reference frame are meaningless. Therefore, even though we conventionally adopt a reference frame described with respect to the ``fixed'' stars---and, indeed, in such a frame the Newtonian equations are valid to a high degree of accuracy---such a frame is, in fact, not an absolute inertial frame. We may, however, consider the ``fixed'' stars to define a reference frame that approximates an ``absolute'' inertial frame to an extent quite sufficient for our present purposes.
+
+Although the fixed-star reference frame is a conveniently definable system and one suitable for many purposes, we must emphasize that the fundamental definition of an inertial frame makes no mention of stars, fixed or otherwise. If a body subject to no force moves with constant velocity in a certain coordinate system, that system is, by definition, an inertial frame. Because precisely describing the motion of a real physical object in the real physical world is normally difficult, we usually resort to idealizations and approximations of varying degree; that is, we ordinarily neglect the lesser forces on a body if these forces do not significantly affect the body's motion.
+
+If we wish to describe the motion of, say, a free particle and if we choose for this purpose some coordinate system in an inertial frame, then we require that the (vector) equation of motion of the particle be independent of the \emph{position} of the origin of the coordinate system and independent of its \emph{orientation} in \textbf{space.} We further require that \textbf{time} be homogeneous; that is, a free particle moving with a certain constant velocity in the coordinate system during a certain time
+% Source PDF 70
+\origpage{54}%
+interval must not, during a later time interval, be found to move with a different velocity.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-01}
+  \figcaption{2-1}{We choose to describe the path of a free particle moving along the path $AC$ in a rectangular coordinate system whose origin moves in a circle. Such a system is not an inertial reference frame.}
+\end{figure}
+
+We can illustrate the importance of these properties by the following example. Consider, as in Figure~2-1, a free particle moving along a certain path $AC$. To describe the particle's motion, let us choose a rectangular coordinate system whose origin moves in a circle, as shown. For simplicity, we let the orientation of the axes be fixed in space. The particle moves with a velocity $\vect{v}_p$ relative to an inertial reference frame. If the coordinate system moves with a linear velocity $\vect{v}_c$ when at the point $B$, and if $\vect{v}_c = \vect{v}_p$, then to an observer in the moving coordinate system the particle (at $A$) will appear to be \emph{at rest}. At some later time, however, when the particle is at $C$ and the coordinate system is at $D$, the particle will appear to accelerate with respect to the observer. We must, therefore, conclude that the rotating coordinate system does not qualify as an inertial reference frame.
+
+These observations are not sufficient to decide whether time is homogeneous. To reach such a conclusion, repeated measurements must be made in identical situations at various times; identical results would indicate the homogeneity of time.
+
+Newton's equations do not describe the motion of bodies in noninertial systems. We can devise a method to describe the motion of a particle by a rotating coordinate system, but, as we shall see in Chapter 10, the resulting equations contain several terms that do not appear in the simple Newtonian equation $\vect{F} = m\vect{a}$. For the moment, then, we restrict our attention to inertial reference frames to describe the dynamics of particles.
+
+% Source PDF 71
+\origpage{55}%
+\section{The Equation of Motion for a Particle}
+
+Newton's equation $\vect{F} = d\vect{p}/dt$ can be expressed alternatively as
+\begin{equation}
+\vect{F} = \frac{d}{dt}(m\vect{v}) = m\frac{d\vect{v}}{dt} = m\ddot{\vect{r}}
+\tag{2.7}
+\end{equation}
+if we assume that the mass $m$ does not vary with time. This is a second-order differential equation that may be integrated to find $\vect{r} = \vect{r}(t)$ if the function $\vect{F}$ is known. Specifying the initial values of $\vect{r}$ and $\dot{\vect{r}} = \vect{v}$ then allows us to evaluate the two arbitrary constants of integration. We then determine the motion of a particle by the force function $\vect{F}$ and the initial values of position $\vect{r}$ and velocity $\vect{v}$.
+
+The force $\vect{F}$ may be a function of any combination of position, velocity, and time and is generally denoted as $\vect{F}(\vect{r}, \vect{v}, t)$. For a given dynamic system, we normally want to know $\vect{r}$ and $\vect{v}$ as a function of time. Solving Equation 2.7 will help us do this by solving for $\ddot{\vect{r}}$. Applying Equation 2.7 to physical situations is an important part of mechanics.
+
+In this chapter, we examine several examples in which the force function is known. We begin by looking at simple force functions (either constant or dependent on only one of $\vect{r}$, $\vect{v}$, and $t$) in only one spatial dimension as a refresher of earlier physics courses. It is important to form good habits in problem solving. Here are some useful problem-solving techniques.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item Make a sketch of the problem, indicating forces, velocities, and so forth.
+\item Write down the given quantities.
+\item Write down useful equations and what is to be determined.
+\item Strategy and the principles of physics must be used to manipulate the equations to find the quantity sought. Algebraic manipulations as well as differentiation or integration is usually required. Sometimes numerical calculations using a computer are the easiest, if not the only, method of solution.
+\item Finally, put in the actual values for the assumed variable names to determine the quantity sought.
+\end{enumerate}
+
+Let us first consider the problem of a block sliding on an inclined plane. Let the angle of the inclined plane be $\theta$ and the mass of the block be 100~g. The sketch of the problem is shown in Figure~2-2a.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-02}
+  \figcaption{2-2}{Examples 2.1 and 2.2.}
+\end{figure}
+
+% Source PDF 72
+\origpage{56}%
+\begin{example}{2.1}
+If a block slides without friction down a fixed, inclined plane with $\theta = 30^\circ$, what is the block's acceleration?
+\solution Two forces act on the block (see Figure~2-2a): the gravitational force $\vect{F}_g$ and the plane's normal force $\vect{N}$ pushing upward on the block (no friction in this example). The block is constrained to be on the plane, and the only direction the block can move is the $x$-direction, up and down the plane. We take the $+$ $x$-direction to be down the plane. The total force $\vect{F}_{\text{net}}$ is constant; Equation 2.7 becomes
+\[
+\vect{F}_{\text{net}} = \vect{F}_g + \vect{N}
+\]
+and because $\vect{F}_{\text{net}}$ is the net resultant force acting on the block,
+\[
+\vect{F}_{\text{net}} = m\ddot{\vect{r}}
+\]
+or
+\begin{equation}
+\vect{F}_g + \vect{N} = m\ddot{\vect{r}}
+\tag{2.8}
+\end{equation}
+
+This vector must be applied in two directions: $x$ and $y$ (perpendicular to $x$). The component of force in the $y$-direction is zero, because no acceleration occurs in this direction. The force $\vect{F}_g$ is divided vectorially into its $x$- and $y$-components (dashed lines in Figure~2-2a). Equation 2.8 becomes
+
+\par\medskip\noindent\textit{y-direction}\par
+\begin{equation}
+-F_g\cos\theta + N = 0
+\tag{2.9}
+\end{equation}
+
+\par\medskip\noindent\textit{x-direction}\par
+\begin{equation}
+F_g\sin\theta = m\ddot{x}
+\tag{2.10}
+\end{equation}
+with the required result
+\begin{align}
+\ddot{x} &= \frac{F_g}{m}\sin\theta = \frac{mg\sin\theta}{m} = g\sin\theta \notag\\
+\ddot{x} &= g\sin(30^\circ) = \frac{g}{2} = 4.9\ \text{m/s}^2
+\tag{2.11}
+\end{align}
+Therefore the acceleration of the block is a constant.
+
+We can find the velocity of the block after it moves from rest a distance $x_0$ down the plane by multiplying Equation 2.11 by $2\dot{x}$ and integrating
+\begin{align*}
+2\dot{x}\ddot{x} &= 2\dot{x}g\sin\theta\\
+\frac{d}{dt}(\dot{x}^2) &= 2g\sin\theta\,\frac{dx}{dt}\\
+\int_0^{v_0^2} d(\dot{x}^2) &= 2g\sin\theta\int_0^{x_0} dx
+\end{align*}
+% Source PDF 73
+\origpage{57}%
+At $t = 0$, both $x = \dot{x} = 0$, and, at $t = t_{\text{final}}$, $x = x_0$, and the velocity $\dot{x} = v_0$.
+\begin{align*}
+v_0^2 &= 2g\sin\theta\ x_0\\
+v_0 &= \sqrt{2g\sin\theta\ x_0}
+\end{align*}
+\end{example}
+
+\begin{example}{2.2}
+If the coefficient of static friction between the block and plane in the previous example is $\mu_s = 0.4$, at what angle $\theta$ will the block start sliding if it is initially at rest?
+\solution We need a new sketch to indicate the additional frictional force $f$ (see Figure~2-2b). The static frictional force has the approximate maximum value
+\begin{equation}
+f_{\text{max}} = \mu_s N
+\tag{2.12}
+\end{equation}
+and Equation 2.7 becomes, in component form,
+
+\par\medskip\noindent\textit{y-direction}\par
+\begin{equation}
+-F_g\cos\theta + N = 0
+\tag{2.13}
+\end{equation}
+
+\par\medskip\noindent\textit{x-direction}\par
+\begin{equation}
+-f_s + F_g\sin\theta = m\ddot{x}
+\tag{2.14}
+\end{equation}
+The static frictional force $f_s$ will be some value $f_s \leq f_{\text{max}}$ required to keep $\ddot{x} = 0$---that is, to keep the block at rest. However, as the angle $\theta$ of the plane increases, eventually the static frictional force will be unable to keep the block at rest. At that angle $\theta'$, $f_s$ becomes
+\[
+f_s(\theta = \theta') = f_{\text{max}} = \mu_s N = \mu_s F_g\cos\theta
+\]
+and
+\begin{align}
+m\ddot{x} &= F_g\sin\theta - f_{max} \notag\\
+m\ddot{x} &= F_g\sin\theta - \mu_s F_g\cos\theta \tag{2.15}\\
+\ddot{x} &= g(\sin\theta - \mu_s\cos\theta) \notag
+\end{align}
+Just before the block starts to slide, the acceleration $\ddot{x} = 0$, so
+\begin{align*}
+\sin\theta - \mu_s\cos\theta &= 0\\
+\tan\theta = \mu_s &= 0.4\\
+\theta = \tan^{-1}(0.4) &= 22^\circ
+\end{align*}
+\end{example}
+
+\begin{example}{2.3}
+After the block in the previous example begins to slide, the coefficient of kinetic (sliding) friction becomes $\mu_k = 0.3$. Find the acceleration for the angle $\theta = 30^\circ$.
+% Source PDF 74
+\origpage{58}%
+\solution Similarly to Example 2.2, the kinetic friction becomes (approximately)
+\begin{equation}
+f_k = \mu_k N = \mu_k F_g\cos\theta
+\tag{2.16}
+\end{equation}
+and
+\begin{align}
+m\ddot{x} &= F_g\sin\theta - f_k = mg\,(\sin\theta - \mu_k\cos\theta) \tag{2.17}\\
+\ddot{x} &= g\,(\sin\theta - \mu_k\cos\theta) = 0.24\,g \tag{2.18}
+\end{align}
+
+Generally, the force of static friction ($f_{\text{max}} = \mu_s N$) is greater than that of kinetic friction ($f_k = \mu_k N$). This can be observed in a simple experiment. If we lower the angle $\theta$ below $16.7^\circ$, we find that $\ddot{x} < 0$, and the block eventually stops. If we raise the block back up above $\theta = 16.7^\circ$, we find that the block does not start sliding again until $\theta \geq 22^\circ$ (Example 2.2). The static friction determines when it starts moving again. There is not a discontinuous acceleration as the block starts moving, because of the difference between $\mu_s$ and $\mu_k$. For small speeds, the coefficient of friction changes rather quickly from $\mu_s$ to $\mu_k$.
+
+The subject of friction is still an interesting and important area of research. There are still surprises. For example, even though we calculate the absolute value of the frictional force as $f = \mu N$, research has shown that the frictional force is directly proportional, not to the load, but to the microscopic area of contact between the two objects (as opposed to the apparent contact area). We use $\mu N$ as an approximation because, as $N$ increases, so does the actual contact area on a microscopic level. For hundreds of years before the 1940s, it was accepted that the load---and not the area---was directly responsible. We also believe that the static frictional force is larger than that of kinetic friction because the bonding of atoms between the two objects does not have as much time to develop in kinetic motion.
+\end{example}
+
+\par\bigskip\noindent{\large\bfseries Effects of Retarding Forces}\par\nobreak\smallskip\noindent
+We should emphasize that the force $\vect{F}$ in Equation 2.7 is not necessarily constant, and indeed, it may consist of several distinct parts, as seen in the previous examples. For example, if a particle falls in a constant gravitational field, the gravitational force is $\vect{F}_g = m\vect{g}$, where $\vect{g}$ is the acceleration of gravity. If, in addition, a retarding force $\vect{F}_r$ exists that is some function of the instantaneous speed, then the total force is
+\begin{equation}
+\left.\begin{aligned}
+\vect{F} &= \vect{F}_g + \vect{F}_r\\
+&= m\vect{g} + \vect{F}_r(v)
+\end{aligned}\right.
+\tag{2.19}
+\end{equation}
+It is frequently sufficient to consider that $\vect{F}_r(v)$ is simply proportional to some power of the speed. In general, \emph{real} retarding forces are more complicated, but the power-law approximation is useful in many instances in which the speed does not vary greatly. Even more to the point, if $F_r \propto v^n$, then the equation of motion can usually be integrated directly, whereas, if the true velocity dependence were used, numerical integration would probably be necessary. With the
+% Source PDF 75
+\origpage{59}%
+power-law approximation, we can then write
+\begin{equation}
+\vect{F} = m\vect{g} - mkv^n\frac{\vect{v}}{v}
+\tag{2.20}
+\end{equation}
+where $k$ is a positive constant that specifies the strength of the retarding force and where $\vect{v}/v$ is a unit vector in the direction of $\vect{v}$. Experimentally, we find that, for a relatively small object moving in air, $n \cong 1$ for velocities less than about 24~m/s (${\sim}\,80$~ft/s). For higher velocities but below the velocity of sound (${\sim}\,330$~m/s or 1,100~ft/s), the retarding force is approximately proportional to the square of the velocity.\fn{The motion of a particle in a medium in which there is a resisting force proportional to the speed or to the square of the speed (or to a linear combination of the two) was examined by Newton in his \emph{Principia} (1687). The extension to any power of the speed was made by Johann Bernoulli in 1711. The term \emph{Stokes' law of resistance} is sometimes applied to a resisting force proportional to the speed; Newton's law of resistance is a retarding force proportional to the square of the speed.} For simplicity, the $v^2$ dependence is usually taken for speeds up to the speed of sound.
+
+The effect of air resistance is important for a ping-pong ball smashed to an opponent, a high-flying softball hit deep to the outfield, a golfer's chip shot, and a mortar shell lofted against an enemy. Extensive tabulations have been made for military ballistics of projectiles of various sorts for the velocity as a function of flight time. There are several forces on an actual projectile in flight. The air resistance force is called the drag $\vect{W}$ and is opposite to the projectile's velocity as shown in Figure~2-3a. The velocity $\vect{v}$ is normally not along the symmetry axis of the shell. The component of force acting perpendicular to the drag is called the lift $\vect{L}_a$. There may also be various other forces due to the projectile's spin and oscillation, and a calculation of a projectile's ballistic trajectory is quite complex. The Prandtl expression for the air resistance\fn{See the article by E. Melchior and M. Reuschel in \emph{Handbook on Weaponry} (Rh82, p.~137).} is
+\begin{equation}
+W = \frac{1}{2}c_W\rho Av^2
+\tag{2.21}
+\end{equation}
+where $c_W$ is the dimensionless drag coefficient, $\rho$ is the air density, $v$ is the velocity, and $A$ is the cross-sectional area of the object (projectile) measured perpendicularly to the velocity. In Figure~2-3b, we plot some typical values for $c_W$, and in Figures~2-3c and d we display the calculated air resistance $W$ using Equation 2.21 for a projectile diameter of 10~cm and using the values of $c_W$ shown. The air resistance increases dramatically near the speed of sound (Mach number $\mathrm{M} =$ speed/speed of sound). Below speeds of about 400~m/s it is evident that an equation of at least second degree is necessary to describe the resistive force. For higher speeds, the retarding force varies approximately linearly with speed.
+
+Several examples of the motion of a particle subjected to various forces are given below. These examples are particularly good to begin computer calculations using any of the available commercial math programs and spreadsheets or for the students to write their own programs. The computer results, especially the plots, can often be compared with the analytical results presented here. Some of the figures shown in this section were produced using a computer, and
+% Source PDF 76
+\origpage{60}%
+several end-of-chapter problems are meant to develop the student's computer experience if so desired by the instructor or student.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-03}
+  \figcaption{2-3}{(a) Aerodynamic forces acting on projectile. $\vect{W}$ is the drag (air resistive force) and is opposite the velocity of the projectile $\vect{v}$. Notice that $\vect{v}$ may be at an angle $\alpha$ from the symmetry axis of projectile. The component of force acting perpendicular to the drag is called the lift $\vect{L}_a$. The point $D$ is the center of pressure. Finally, the gravitational force $\vect{F}_g$ acts down. If the center of pressure is not at the projectile's center of mass, there is also a torque about the center of mass. (b) The drag coefficient $c_W$, from the Rheinmetall resistance law (Rh82), is plotted versus the Mach number M. Notice the large change near the speed of sound where $\mathrm{M} = 1$. (c) The air resistive force $W$ (drag) is shown as a function of velocity for a projectile diameter of 10~cm. Notice the inflection near the speed of sound. (d) Same as (c) for higher velocities.}
+\end{figure}
+
+\begin{example}{2.4}
+As the simplest example of the resisted motion of a particle, find the displacement and velocity of horizontal motion in a medium in which the retarding force is proportional to the velocity.
+\solution A sketch of the problem is shown in Figure~2-4. The Newtonian equation $F = ma$ provides us with the equation of motion:
+% Source PDF 77
+\origpage{61}%
+
+\par\medskip\noindent\textit{x-direction}\par
+\begin{equation}
+ma = m\frac{dv}{dt} = -kmv
+\tag{2.22}
+\end{equation}
+where $kmv$ is the magnitude of the resisting force ($k = $ constant). We are not implying by this form that the retarding force depends on the mass $m$; this form simply makes the math easier. Then
+\begin{equation}
+\left.\begin{aligned}
+\int\frac{dv}{v} &= -k\int dt\\
+\ln v &= -kt + C_1
+\end{aligned}\right.
+\tag{2.23}
+\end{equation}
+The integration constant in Equation 2.23 can be evaluated if we prescribe the initial condition $v(t = 0) \equiv v_0$. The $C_1 = \ln v_0$, and
+\begin{equation}
+v = v_0e^{-kt}
+\tag{2.24}
+\end{equation}
+We can integrate this equation to obtain the displacement $x$ as a function of time:
+\begin{align}
+v &= \frac{dx}{dt} = v_0e^{-kt} \notag\\
+x &= v_0\int e^{-kt}dt = -\frac{v_0}{k}e^{-kt} + C_2 \tag{2.25a}
+\end{align}
+The initial condition $x(t = 0) \equiv 0$ implies $C_2 = v_0/k$. Therefore
+\begin{equation}
+x = \frac{v_0}{k}(1 - e^{-kt})
+\tag{2.25b}
+\end{equation}
+This result shows that $x$ asymptotically approaches the value $v_0/k$ as $t \to \infty$.
+
+We can also obtain the velocity as a function of displacement by writing
+\[
+\frac{dv}{dx} = \frac{dv}{dt}\frac{dt}{dx} = \frac{dv}{dt}\cdot\frac{1}{v}
+\]
+so that
+\[
+v\frac{dv}{dx} = \frac{dv}{dt} = -kv
+\]
+or
+\[
+\frac{dv}{dx} = -k
+\]
+% Source PDF 78
+\origpage{62}%
+from which we find, by using the same initial conditions,
+\begin{equation}
+v = v_0 - kx
+\tag{2.26}
+\end{equation}
+
+Therefore, the velocity decreases linearly with displacement.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-04}
+  \figcaption{2-4}{Example 2.4.}
+\end{figure}
+
+% ch2_b: PDF pages 078 (from Example 2.5) -- 089, plus the end of Example 2.10 (PDF 090--092).
+% Example 2.4, Figure 2-4 and the markers for PDF 077/078 are in ch2_a.
+\begin{example}{2.5}
+Find the displacement and velocity of a particle undergoing vertical motion in a medium having a retarding force proportional to the velocity.
+\solution
+Let us consider that the particle is falling downward with an initial velocity $v_0$ from a height $h$ in a constant gravitational field (Figure~2-5). The equation of motion is
+
+\par\medskip\noindent\textit{z-direction}\par
+\begin{equation}
+F = m\frac{dv}{dt} = -mg - kmv
+\tag{2.27}
+\end{equation}
+where $-kmv$ represents a positive \emph{upward} force since we take $z$ and $v = \dot{z}$ to be positive upward, and the motion is downward---that is, $v < 0$, so that $-kmv > 0$. From Equation 2.27, we have
+\begin{equation}
+\frac{dv}{kv + g} = -dt
+\tag{2.28}
+\end{equation}
+Integrating Equation 2.28 and setting $v(t = 0) \equiv v_0$, we have (noting that $v_0 < 0$)
+\begin{align}
+\frac{1}{k}\ln(kv + g) &= -t + c \notag\\
+kv + g &= e^{-kt + kc} \notag\\
+v = \frac{dz}{dt} &= -\frac{g}{k} + \frac{kv_0 + g}{k}e^{-kt}
+\tag{2.29}
+\end{align}
+% Source PDF 79
+\origpage{63}%
+Integrating once more and evaluating the constant by setting $z(t = 0) \equiv h$, we find
+\begin{equation}
+z = h - \frac{gt}{k} + \frac{kv_0 + g}{k^2}(1 - e^{-kt})
+\tag{2.30}
+\end{equation}
+
+Equation 2.29 shows that as the time becomes very long, the velocity approaches the limiting value $-g/k$; this is called the \textbf{terminal velocity,} $v_t$. Equation 2.27 yields the same result, because the force will vanish---and hence no further acceleration will occur---when $v = -g/k$. If the initial velocity exceeds the terminal velocity in magnitude, then the body immediately begins to slow down and $v$ approaches the terminal speed from the opposite direction. Figure~2-6 illustrates these results for the downward speeds (positive values).
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-05}
+  \figcaption{2-5}{Example 2.5.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-06}
+  \figcaption{2-6}{Results for Example 2.5 indicating the downward speeds for various initial speeds $\vect{v}_0$ as they approach the terminal velocity.}
+\end{figure}
+
+\begin{example}{2.6}
+Next, we treat projectile motion in two dimensions, first without considering air resistance. Let the muzzle velocity of the projectile be $v_0$ and the angle of elevation be $\theta$ (Figure~2-7). Calculate the projectile's displacement, velocity, and range.
+\solution
+Using $\vect{F} = m\vect{g}$, the force components become
+
+\par\medskip\noindent\textit{x-direction}\par
+\begin{equation}
+0 = m\ddot{x}
+\tag{2.31a}
+\end{equation}
+
+\par\medskip\noindent\textit{y-direction}\par
+\begin{equation}
+-mg = m\ddot{y}
+\tag{2.31b}
+\end{equation}
+% Source PDF 80
+\origpage{64}%
+Neglect the height of the gun, and assume $x = y = 0$ at $t = 0$. Then
+\begin{align}
+\ddot{x} &= 0 \notag\\
+\dot{x} &= v_0\cos\theta \notag\\
+x &= v_0t\cos\theta
+\tag{2.32}
+\end{align}
+and
+\begin{align}
+\ddot{y} &= -g \notag\\
+\dot{y} &= -gt + v_0\sin\theta \notag\\
+y &= \frac{-gt^2}{2} + v_0t\sin\theta
+\tag{2.33}
+\end{align}
+The speed and total displacement as functions of time are found to be
+\begin{equation}
+v = \sqrt{\dot{x}^2 + \dot{y}^2} = (v_0^2 + g^2t^2 - 2v_0gt\sin\theta)^{1/2}
+\tag{2.34}
+\end{equation}
+and
+\begin{equation}
+r = \sqrt{x^2 + y^2} = \left(v_0^2t^2 + \frac{g^2t^2}{4} - v_0gt^3\sin\theta\right)^{1/2}
+\tag{2.35}
+\end{equation}
+We can find the range by determining the value of $x$ when the projectile falls back to ground, that is, when $y = 0$.\ednote{Equation 2.35 is printed with $g^2t^2/4$; from Equation 2.33 the term should read $g^2t^4/4$.}
+\begin{equation}
+y = t\left(\frac{-gt}{2} + v_0\sin\theta\right) = 0
+\tag{2.36}
+\end{equation}
+
+One value of $y = 0$ occurs for $t = 0$ and the other one for $t = T$.
+\begin{align}
+\frac{-gT}{2} + v_0\sin\theta &= 0 \notag\\
+T &= \frac{2v_0\sin\theta}{g}
+\tag{2.37}
+\end{align}
+% Source PDF 81
+\origpage{65}%
+The range $R$ is found from
+\begin{align}
+x(t = T) = \text{range} &= \frac{2v_0^2}{g}\sin\theta\cos\theta
+\tag{2.38}\\
+R = \text{range} &= \frac{v_0^2}{g}\sin 2\theta
+\tag{2.39}
+\end{align}
+Notice that the maximum range occurs for $\theta = 45^\circ$.
+
+Let us use some actual numbers in these calculations. The Germans used a long-range gun named Big Bertha in World War I to bombard Paris. Its muzzle velocity was 1,450~m/s. Find its predicted range, maximum projectile height, and projectile time of flight if $\theta = 55^\circ$. We have $v_0 = 1450$~m/s and $\theta = 55^\circ$, so the range (from Equation 2.39) becomes
+\[
+R = \frac{(1450\ \text{m/s})^2}{9.8\ \text{m/s}^2}[\sin(110^\circ)] = 202\ \text{km}
+\]
+Big Bertha's actual range was 120~km. The difference is a result of the real effect of air resistance.
+
+To find the maximum predicted height, we need to calculated $y$ for the time $T/2$ where $T$ is the projectile time of flight:\ednote{The unit of $g$ in the numerical line is printed as m/s (rather than m/s$^2$).}
+\begin{align*}
+T &= \frac{(2)(1450\ \text{m/s})(\sin 55^\circ)}{9.8\ \text{m/s}^2} = 242\ \text{s}\\
+y_{\text{max}}\left(t = \frac{T}{2}\right) &= \frac{-gT^2}{8} + \frac{v_0T}{2}\sin\theta\\
+&= \frac{-(9.8\ \text{m/s})(242\ \text{s})^2}{8} + \frac{(1450\ \text{m/s})(242\ \text{s})\sin(55^\circ)}{2}\\
+&= 72\ \text{km}
+\end{align*}
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-07}
+  \figcaption{2-7}{Example 2.6.}
+\end{figure}
+
+\begin{example}{2.7}
+Next, we add the effect of air resistance to the motion of the projectile in the previous example. Calculate the decrease in range under the assumption that the force caused by air resistance is directly proportional to the projectile's velocity.
+\solution
+The initial conditions are the same as in the previous example.
+\begin{equation}
+\left.\begin{aligned}
+x(t = 0) &= 0 = y(t = 0)\\
+\dot{x}(t = 0) &= v_0\cos\theta \equiv U\\
+\dot{y}(t = 0) &= v_0\sin\theta \equiv V
+\end{aligned}\right\}
+\tag{2.40}
+\end{equation}
+However, the equations of motion, Equation 2.31, become
+\begin{align}
+m\ddot{x} &= -km\dot{x}
+\tag{2.41}\\
+m\ddot{y} &= -km\dot{y} - mg
+\tag{2.42}
+\end{align}
+% Source PDF 82
+\origpage{66}%
+Equation 2.41 is exactly that used in Example 2.4. The solution is therefore
+\begin{equation}
+x = \frac{U}{k}(1 - e^{-kt})
+\tag{2.43}
+\end{equation}
+Similarly, Equation 2.42 is the same as the equation of the motion in Example 2.5. We can use the solution found in that example by letting $h = 0$. (The fact that we considered the particle to be projected \emph{downward} in Example 2.5 is of no consequence. The sign of the initial velocity automatically takes this into account.) Therefore
+\begin{equation}
+y = -\frac{gt}{k} + \frac{kV + g}{k^2}(1 - e^{-kt})
+\tag{2.44}
+\end{equation}
+The trajectory is shown in Figure~2-8 for several values of the retarding force constant $k$ for a given projectile flight.
+
+The range $R'$, which is the range including air resistance, can be found as previously by calculating the time $T$ required for the entire trajectory and then substituting this value into Equation 2.43 for $x$. The time $T$ is found as previously by finding $t = T$ when $y = 0$. From Equation 2.44, we find
+\begin{equation}
+T = \frac{kV + g}{gk}(1 - e^{-kT})
+\tag{2.45}
+\end{equation}
+This is a transcendental equation, and therefore we cannot obtain an analytic expression for $T$. Nonetheless, we still have powerful methods to use to solve
+% Source PDF 83
+\origpage{67}%
+such problems. We present two of them here: (1) a \emph{perturbation method} to find an approximate solution, and (2) a \emph{numerical method,} which can normally be as accurate as desired. We will compare the results.
+
+\par\medskip\noindent\textbf{\textit{Perturbation Method}}\quad To use the perturbation method, we find an \emph{expansion parameter} or \emph{coupling constant} that is normally small. In the present case, this parameter is the retarding force constant $k$, because we have already solved the present problem with $k = 0$, and now we would like to turn on the retarding force, but let $k$ be small. We therefore expand the exponential term of Equation 2.45 (see Equation D.34 of Appendix D) in a power series with the intention of keeping only the lowest terms of $k^n$, where $k$ is our expansion parameter.
+\begin{equation}
+T = \frac{kV + g}{gk}\left(kT - \frac{1}{2}k^2T^2 + \frac{1}{6}k^3T^3 - \cdots\right)
+\tag{2.46}
+\end{equation}
+If we keep only terms in the expansion through $k^3$, this equation can be rearranged to yield
+\begin{equation}
+T = \frac{2V/g}{1 + kV/g} + \frac{1}{3}kT^2
+\tag{2.47}
+\end{equation}
+We now have the expansion parameter $k$ in the denominator of the first term on the right-hand side of this equation. We need to expand this term in a power series (Taylor series, see Equation D.8 of Appendix D):
+\begin{equation}
+\frac{1}{1 + kV/g} = 1 - (kV/g) + (kV/g)^2 - \cdots
+\tag{2.48}
+\end{equation}
+where we have kept only terms through $k^2$, because we only have terms through $k$ in Equation 2.47. If we insert this expansion of Equation 2.48 into the first term on the right-hand side of Equation 2.47 and keep only the terms in $k$ to first order, we have
+\begin{equation}
+T = \frac{2V}{g} + \left(\frac{T^2}{3} - \frac{2V^2}{g^2}\right)k + O(k^2)
+\tag{2.49}
+\end{equation}
+where we choose to neglect $O(k^2)$, the terms of order $k^2$ and higher. In the limit $k \to 0$ (no air resistance), Equation 2.49 gives us the same result as in the previous example:
+\[
+T(k = 0) = T_0 = \frac{2V}{g} = \frac{2v_0\sin\theta}{g}
+\]
+Therefore, if $k$ is small (but nonvanishing), the flight time will be \emph{approximately} equal to $T_0$. If we then use this approximate value for $T = T_0$ in the right-hand side of Equation 2.49, we have
+\begin{equation}
+T \cong \frac{2V}{g}\left(1 - \frac{kV}{3g}\right)
+\tag{2.50}
+\end{equation}
+which is the desired approximate expression for the flight time.
+% Source PDF 84
+\origpage{68}%
+
+Next, we write the equation for $x$ (Equation 2.43) in expanded form:
+\begin{equation}
+x = \frac{U}{k}\left(kt - \frac{1}{2}k^2t^2 + \frac{1}{6}k^3t^3 - \cdots\right)
+\tag{2.51}
+\end{equation}
+Because $x(t = T) \equiv R'$, we have approximately for the range
+\begin{equation}
+R' \cong U\left(T - \frac{1}{2}kT^2\right)
+\tag{2.52}
+\end{equation}
+where again we keep terms only through the first order of $k$. We can now evaluate this expression by using the value of $T$ from Equation 2.50. If we retain only terms linear in $k$, we find
+\begin{equation}
+R' \cong \frac{2UV}{g}\left(1 - \frac{4kV}{3g}\right)
+\tag{2.53}
+\end{equation}
+The quantity $2UV/g$ can now be written (using Equations 2.40) as
+\begin{equation}
+\frac{2UV}{g} = \frac{2v_0^2}{g}\sin\theta\cos\theta = \frac{v_0^2}{g}\sin 2\theta = R
+\tag{2.54}
+\end{equation}
+which will be recognized as the range $R$ of the projectile when air resistance is neglected. Therefore
+\begin{equation}
+R' \cong R\left(1 - \frac{4kV}{3g}\right)
+\tag{2.55}
+\end{equation}
+Over what range of values for $k$ would we expect our perturbation method to be correct? If we look at the expansion in Equation 2.48, we see that the expansion will not converge unless $kV/g < 1$ or $k < g/V$, and in fact, we would like $k \ll g/V = g/(v_0\sin\theta)$.
+
+\par\medskip\noindent\textbf{\textit{Numerical Method}}\quad Equation 2.45 can be solved numerically using a computer by a variety of methods. We set up a loop to solve the equation for $T$ for many values of $k$ up to 0.08~s$^{-1}$: $T_i(k_i)$. These values of $T_i$ and $k_i$ are inserted into Equation 2.43 to find the range $R_i'$, which is displayed in Figure~2-9. The range drops rapidly for increased air resistance, just as one would expect, but it does not display the linear dependence suggested by the perturbation method solution of Equation 2.55.
+
+For the projectile motion described in Figures 2-8 and 2-9, the linear approximation is inaccurate for $k$ values as low as 0.01~s$^{-1}$ and incorrectly shows the range is zero for all values of $k$ larger than 0.014~s$^{-1}$. This disagreement with the perturbation method is not surprising because the linear result for the range $R'$ was dependent on $k \ll g/(v_0\sin\theta) = 0.02$~s$^{-1}$, which is hardly true for even $k = 0.01$~s$^{-1}$. The agreement should be adequate for $k = 0.005$~s$^{-1}$. The results shown in Figure~2-8 indicate that for values of $k > 0.005$~s$^{-1}$, the drag can hardly be considered a perturbation. In fact, for $k > 0.01$~s$^{-1}$ the drag becomes the dominant factor in the projectile motion.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-08}
+  \figcaption{2-8}{The calculated trajectories of a particle in air resistance ($F_{\text{res}} = -kmv$) for various values of $k$ (in units of s$^{-1}$). The calculations were performed for values of $\theta = 60^\circ$ and $v_0 = 600$~m/s. The values of $y$ (Equation 2.44) are plotted versus $x$ (Equation 2.43).}
+\end{figure}
+
+% Source PDF 85
+\origpage{69}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-09}
+  \figcaption{2-9}{The range values calculated approximately and numerically for the projectile data given in Figure 2-8 are plotted as a function of the retarding force constant $k$.}
+\end{figure}
+
+The previous example indicates how complicated the real world can be. In that example, we still had to make assumptions that were nonphysical---in assuming, for example, that the retarding force is always linearly proportional to the velocity. Even our numerical calculation is not accurate, because Figure~2-3 shows us that a better assumption would be to include a $v^2$ retarding term as well. Adding such a term would not be difficult with the numerical calculation, and we shall do a similar calculation in the next example. We have included the author's Mathcad file that produced Figures 2-8 and 2-9 in Appendix H for those students who might want to reproduce the calculation. We emphasize that there are many ways to perform numerical calculations with computers, and the student will probably want to become proficient with several.
+
+\begin{example}{2.8}
+Use the data shown in Figure~2-3 to calculate the trajectory for an actual projectile. Assume a muzzle velocity of 600~m/s, gun elevation of $45^\circ$, and a projectile mass of 30~kg. Plot the height $y$ versus the horizontal distance $x$ and plot $y$, $\dot{x}$, and $\dot{y}$ versus time both with and without air resistance. Include only the air resistance and gravity, and ignore other possible forces such as the lift.
+\solution
+First, we make a table of retarding force versus velocity by reading Figure~2-3. Read the force every 50~m/s for Figure~2-3c and every 100~m/s for Figure~2-3d. We can then use a straight line interpolation between the tabular
+% Source PDF 86
+\origpage{70}%
+values. We use the coordinate system shown in Figure~2-7. The equations of motion become
+\begin{align}
+\ddot{x} &= -\frac{F_x}{m}
+\tag{2.56}\\
+\ddot{y} &= -\frac{F_y}{m} - g
+\tag{2.57}
+\end{align}
+where $F_x$ and $F_y$ are the retarding forces. Assume $g$ is constant. $F_x$ will always be a positive number, but $F_y > 0$ for the projectile going up, and $F_y < 0$ for the projectile coming back down. Let $\theta$ be the projectile's elevation angle from the horizontal at any instant.
+\begin{align}
+v &= \sqrt{\dot{x}^2 + \dot{y}^2}
+\tag{2.58}\\
+\tan\theta &= \frac{\dot{y}}{\dot{x}}
+\tag{2.59}\\
+F_x &= F\cos\theta
+\tag{2.60}\\
+F_y &= F\sin\theta
+\tag{2.61}
+\end{align}
+We can calculate $F_x$ and $F_y$ at any instant by knowing $\dot{x}$ and $\dot{y}$. Over a small time interval, the next $\dot{x}$ and $\dot{y}$ can be calculated.
+\begin{align}
+\dot{x} &= \int_0^t \ddot{x}\,dt + v_0\cos\theta
+\tag{2.62}\\
+\dot{y} &= \int_0^t \ddot{y}\,dt + v_0\sin\theta
+\tag{2.63}\\
+x &= \int_0^t \dot{x}\,dt
+\tag{2.64}\\
+y &= \int_0^t \dot{y}\,dt
+\tag{2.65}
+\end{align}
+
+We wrote a short computer program to contain our table for the retarding forces and to perform the calculations for $\dot{x}$, $\dot{y}$, $x$, and $y$ as a function of time. We must perform the integrals by summations over small time intervals, because the forces are time dependent. Figure~2-10 shows the results.
+
+Notice the large difference that the air resistance makes. In Figure~2-10a, the horizontal distance (range) that the projectile travels is about 16~km compared to almost 37~km with no air resistance. Our calculation ignored the fact that the air density depends on the altitude. If we take account of the decrease in the air density with altitude, we obtain the third curve with a range of 18~km shown in Figure~2-10a. If we also included the lift, the range would be still greater. Notice that the change in velocities in Figures 2-10c and 2-10d mirror the air resistive force of Figure~2-3. The speeds decrease rapidly until the speed reaches the speed of sound, and then the rate of change of the speeds levels off somewhat.
+% Source PDF 87
+\origpage{71}%
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-10}
+  \figcaption{2-10}{The results of Example 2.8. The solid lines are the results if no air resistance is included, whereas the dashed lines include the results of adding the air resistive force. In (a) we also include the effect of the air density dependence, which becomes smaller as the projectile rises higher.}
+\end{figure}
+
+This concludes our subsection on the effects of retarding forces. Much more could be done to include realistic effects, but the method is clear. Normally, one effect is added at a time, and the results are analyzed before another effect is added.
+
+\par\bigskip\noindent{\large\bfseries Other Examples of Dynamics}\par\nobreak\smallskip\noindent
+We conclude this section with two additional standard examples of dynamical particle-like behavior.
+
+\begin{example}{2.9}
+Atwood's machine consists of a smooth pulley with two masses suspended from a light string at each end (Figure~2-11). Find the acceleration of the masses and the tension of the string (a) when the pulley center is at rest and (b) when the pulley is descending in an elevator with constant acceleration $\alpha$.
+% Source PDF 88
+\origpage{72}%
+\solution
+We neglect the mass of the string and assume that the pulley is smooth---that is, no friction on the string. The tension $T$ must be the same throughout the string. The equations of motion become, for each mass, for case (a),\ednote{The left-hand side of Equation 2.67 is printed $m_2\ddot{x}$ (subscript 2 missing on $\ddot{x}$).}
+\begin{align}
+m_1\ddot{x}_1 &= m_1g - T
+\tag{2.66}\\
+m_2\ddot{x} &= m_2g - T
+\tag{2.67}
+\end{align}
+Notice again the advantage of the force concept: We need only identify the forces acting on each mass. The tension $T$ is the same in both equations. If the string is inextensible, then $\ddot{x}_2 = -\ddot{x}_1$, and Equations 2.66 and 2.67 may be combined
+\begin{align*}
+m_1\ddot{x}_1 &= m_1g - (m_2g - m_2\ddot{x}_2)\\
+&= m_1g - (m_2g + m_2\ddot{x}_1)
+\end{align*}
+Rearranging,
+\begin{equation}
+\ddot{x}_1 = \frac{g(m_1 - m_2)}{m_1 + m_2} = -\ddot{x}_2
+\tag{2.68}
+\end{equation}
+If $m_1 > m_2$, then $\ddot{x}_1 > 0$, and $\ddot{x}_2 < 0$. The tension can be obtained from Equations 2.68 and 2.66:
+\begin{align}
+T &= m_1g - m_1\ddot{x}_1 \notag\\
+T &= m_1g - m_1g\frac{(m_1 - m_2)}{m_1 + m_2} \notag\\
+T &= \frac{2m_1m_2g}{m_1 + m_2}
+\tag{2.69}
+\end{align}
+% Source PDF 89
+\origpage{73}%
+
+For case (b), in which the pulley is in an elevator, the coordinate system with origins at the pulley center is no longer an inertial system. We need an inertial system with the origin at the top of the elevator shaft (Figure~2-11b). The equations of motion in the inertial system ($x_1'' = x_1' + x_1$, $x_2'' = x_2' + x_2$) are
+\begin{align*}
+m_1\ddot{x}_1'' &= m_1(\ddot{x}_1' + \ddot{x}_1) = m_1g - T\\
+m_2\ddot{x}_2'' &= m_2(\ddot{x}_2' + \ddot{x}_2) = m_2g - T
+\end{align*}
+so
+\begin{equation}
+\left.\begin{aligned}
+m_1\ddot{x}_1 &= m_1g - T - m_1\ddot{x}_1' = m_1(g - \alpha) - T\\
+m_2\ddot{x}_2 &= m_2g - T - m_2\ddot{x}_2' = m_2(g - \alpha) - T
+\end{aligned}\right\}
+\tag{2.70}
+\end{equation}
+where $\ddot{x}_1' = \ddot{x}_2' = \alpha$. We have $\ddot{x}_2 = -\ddot{x}_1$, so we solve for $\ddot{x}_1$ as before by eliminating $T$:
+\begin{equation}
+\ddot{x}_1 = -\ddot{x}_2 = (g - \alpha)\frac{(m_1 - m_2)}{m_1 + m_2}
+\tag{2.71}
+\end{equation}
+and
+\begin{equation}
+T = \frac{2m_1m_2(g - \alpha)}{m_1 + m_2}
+\tag{2.72}
+\end{equation}
+Notice that the results for the acceleration and tension are just as if the acceleration of gravity were reduced by the amount of the elevator acceleration $\alpha$. The change for an ascending elevator should be obvious.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-11}
+  \figcaption{2-11}{Example 2.9; Atwood's machine.}
+\end{figure}
+
+\begin{example}{2.10}
+In our last example in this lengthy review of the equations of motion for a particle, let us examine particle motion in an electromagnetic field. Consider a charged particle entering a region of uniform magnetic field $\vect{B}$---for example, the earth's field---as shown in Figure~2-12. Determine its subsequent motion.
+\solution
+Choose a Cartesian coordinate system with its $y$-axis parallel to the magnetic field. If $q$ is the charge on the particle, $\vect{v}$ its velocity, $\vect{a}$ its acceleration, and $\vect{B}$ the earth's magnetic field, then
+\begin{align*}
+\vect{v} &= \dot{x}\vect{i} + \dot{y}\vect{j} + \dot{z}\vect{k}\\
+\vect{a} &= \ddot{x}\vect{i} + \ddot{y}\vect{j} + \ddot{z}\vect{k}\\
+\vect{B} &= B_0\vect{j}
+\end{align*}
+The magnetic force $\vect{F} = q\vect{v}\times\vect{B} = m\vect{a}$, so
+\[
+m(\ddot{x}\vect{i} + \ddot{y}\vect{j} + \ddot{z}\vect{k}) = q(\dot{x}\vect{i} + \dot{y}\vect{j} + \dot{z}\vect{k})\times B_0\vect{j} = qB_0(\dot{x}\vect{k} - \dot{z}\vect{i})
+\]
+% Source PDF 90
+\origpage{74}%
+Equating like vector components gives
+\begin{equation}
+\left.\begin{aligned}
+m\ddot{x} &= -qB_0\dot{z}\\
+m\ddot{y} &= 0\\
+m\ddot{z} &= qB_0\dot{x}
+\end{aligned}\right\}
+\tag{2.73}
+\end{equation}
+Integrating the second of these equations, $m\ddot{y} = 0$, yields
+\[
+\dot{y} = \dot{y}_0
+\]
+where $\dot{y}_0$ is a constant and is the initial value of $\dot{y}$. Integrating a second time gives
+\[
+y = \dot{y}_0t + y_0
+\]
+where $y_0$ is also a constant.
+
+To integrate the first and last equations of Equation 2.73, let $\alpha = qB_0/m$, so that
+\begin{equation}
+\left.\begin{aligned}
+\ddot{x} &= -\alpha\dot{z}\\
+\ddot{z} &= \alpha\dot{x}
+\end{aligned}\right\}
+\tag{2.74}
+\end{equation}
+These coupled, simultaneous differential equations can be easily uncoupled by differentiating one and substituting it into the other, giving
+\begin{align*}
+\dddot{z} &= \alpha\ddot{x} = -\alpha^2\dot{z}\\
+\dddot{x} &= -\alpha\ddot{z} = -\alpha^2\dot{x}
+\end{align*}
+so that
+\begin{equation}
+\left.\begin{aligned}
+\dddot{z} &= -\alpha^2\dot{z}\\
+\dddot{x} &= -\alpha^2\dot{x}
+\end{aligned}\right\}
+\tag{2.75}
+\end{equation}
+% Source PDF 91
+\origpage{75}%
+Both of these differential equations have the same form of solution. Using the technique of Example C.2 of Appendix C, we have
+\begin{align*}
+x &= A\cos\alpha t + B\sin\alpha t + x_0\\
+z &= A'\cos\alpha t + B'\sin\alpha t + z_0
+\end{align*}
+where $A$, $A'$, $B$, $B'$, $x_0$, and $z_0$ are constants of integration that are determined by the particle's initial position and velocity and by the equations of motion, Equation 2.74. These solutions can be rewritten
+\begin{equation}
+\left.\begin{aligned}
+(x - x_0) &= A\cos\alpha t + B\sin\alpha t\\
+(y - y_0) &= \dot{y}_0t\\
+(z - z_0) &= A'\cos\alpha t + B'\sin\alpha t
+\end{aligned}\right\}
+\tag{2.76}
+\end{equation}
+The $x$- and $z$-coordinates are connected by Equation 2.74, so substituting Equations 2.76 into the first equation of Equation 2.74 gives
+\begin{equation}
+-\alpha^2A\cos\alpha t - \alpha^2B\sin\alpha t = -\alpha(-\alpha A'\sin\alpha t + \alpha B'\cos\alpha t)
+\tag{2.77}
+\end{equation}
+Because Equation 2.77 is valid for all $t$, in particular $t = 0$ and $t = \pi/2\alpha$, Equation 2.77 yields
+\[
+-\alpha^2A = -\alpha^2B'
+\]
+so that
+\[
+A = B'
+\]
+and
+\[
+-\alpha^2B = \alpha^2A'
+\]
+gives
+\[
+B = -A'
+\]
+We now have
+\begin{equation}
+\left.\begin{aligned}
+(x - x_0) &= A\cos\alpha t + B\sin\alpha t\\
+(y - y_0) &= \dot{y}_0\,t\\
+(z - z_0) &= -B\cos\alpha t + A\sin\alpha t
+\end{aligned}\right\}
+\tag{2.78}
+\end{equation}
+If at $t = 0$, $\dot{z} = \dot{z}_0$ and $\dot{x} = 0$, then from Equation 2.78, differentiating and setting $t = 0$ gives
+\[
+\alpha B = 0
+\]
+and
+\[
+\alpha A = \dot{z}_0
+\]
+% Source PDF 92
+\origpage{76}%
+so
+\begin{align*}
+(x - x_0) &= \frac{\dot{z}_0}{\alpha}\cos\alpha t\\
+(y - y_0) &= \dot{y}_0t\\
+(z - z_0) &= \frac{\dot{z}_0}{\alpha}\sin\alpha t
+\end{align*}
+Finally,
+\begin{equation}
+\left.\begin{aligned}
+x - x_0 &= \left(\frac{\dot{z}_0m}{qB_0}\right)\cos\left(\frac{qB_0t}{m}\right)\\
+(y - y_0) &= \dot{y}_0t\\
+(z - z_0) &= \left(\frac{\dot{z}_0m}{qB_0}\right)\sin\left(\frac{qB_0t}{m}\right)
+\end{aligned}\right\}
+\tag{2.79}
+\end{equation}
+These are the parametric equations of a circular helix of radius $\dot{z}_0m/qB_0$. Thus, the faster the particle enters the field or the greater its mass, the larger the radius of the helix. And the greater the charge on the particle or the stronger the magnetic field, the tighter the helix. Notice also how the charged particle is captured by the magnetic field---just drifting along the field direction. In this example, the particle had no initial component of its velocity along the $x$-axis, but even if it had it would not drift along this axis (see Problem 2-31). Finally, notice that the magnetic force on the particle always acts perpendicular to its velocity and hence cannot speed it up. Equation 2.79 verifies this fact.
+
+The earth's magnetic field is not as simple as the uniform field of this example. Nevertheless, this example gives some insight into one of the mechanisms by which the earth's magnetic field traps low-energy cosmic rays and the solar wind to create the Van Allen belts.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-12}
+  \figcaption{2-12}{Example 2.10; a moving particle enters a region of magnetic field.}
+\end{figure}
+
+\section{Conservation Theorems}
+
+We now turn to a detailed discussion of the Newtonian mechanics of a single
+particle and derive the important theorems regarding conserved quantities. We
+must emphasize that we are not \emph{proving} the conservation of the various
+quantities. We are merely deriving the consequences of Newton's laws of
+dynamics. These implications must be put to the test of experiment, and their
+verification then supplies a measure of confirmation of the original dynamical
+laws. The fact that these conservation theorems have indeed been found to be
+valid in many instances furnishes an important part of the proof for the
+correctness of Newton's laws, at least in classical physics.
+
+The first of the conservation theorems concerns the \textbf{linear momentum}
+of a particle. If the particle is \emph{free,} that is, if the particle
+encounters no force, then Equation~2.2 becomes simply $\dot{\vect{p}} = 0$.
+Therefore, $\vect{p}$ is a vector constant in time, and the first conservation
+theorem becomes
+
+% Source PDF 93
+\origpage{77}%
+\par\medskip\noindent\textbf{I.}\quad\emph{The total linear momentum $\vect{p}$
+of a particle is conserved when the total force on it is zero.}\par\medskip
+
+Note that this result is derived from a vector equation, $\dot{\vect{p}} = 0$,
+and therefore applies for each component of the linear momentum. To state the
+result in other terms, we let $\vect{s}$ be some constant vector such that
+$\vect{F}\cdot\vect{s} = 0$, independent of time. Then
+\[
+\dot{\vect{p}}\cdot\vect{s} = \vect{F}\cdot\vect{s} = 0
+\]
+or, integrating with respect to time,
+\begin{equation}
+\vect{p}\cdot\vect{s} = \text{constant}
+\tag{2.80}
+\end{equation}
+which states that the \emph{component of linear momentum in a direction in
+which the force vanishes is constant in time.}
+
+The \textbf{angular momentum} $\vect{L}$ of a particle with respect to an
+origin from which the position vector $\vect{r}$ is measured is defined to be
+\begin{equation}
+\boxed{\vect{L} \equiv \vect{r}\times\vect{p}}
+\tag{2.81}
+\end{equation}
+
+The \textbf{torque} or \textbf{moment of force} $\vect{N}$ with respect to the
+same origin is defined to be
+\begin{equation}
+\boxed{\vect{N} \equiv \vect{r}\times\vect{F}}
+\tag{2.82}
+\end{equation}
+where $\vect{r}$ is the position vector from the origin to the point where the
+force $\vect{F}$ is applied. Because $\vect{F} = m\dot{\vect{v}}$ for the
+particle, the torque becomes
+\[
+\vect{N} = \vect{r}\times m\dot{\vect{v}} = \vect{r}\times\dot{\vect{p}}
+\]
+Now
+\[
+\dot{\vect{L}} = \frac{d}{dt}(\vect{r}\times\vect{p})
+= (\dot{\vect{r}}\times\vect{p}) + (\vect{r}\times\dot{\vect{p}})
+\]
+but
+\[
+\dot{\vect{r}}\times\vect{p} = \dot{\vect{r}}\times m\vect{v}
+= m(\dot{\vect{r}}\times\dot{\vect{r}}) \equiv 0
+\]
+so
+\begin{equation}
+\boxed{\dot{\vect{L}} = \vect{r}\times\dot{\vect{p}} = \vect{N}}
+\tag{2.83}
+\end{equation}
+If no torques act on a particle (i.e., if $\vect{N} = 0$), then
+$\dot{\vect{L}} = 0$ and $\vect{L}$ is a vector constant in time. The second
+important conservation theorem is
+
+\par\medskip\noindent\textbf{II.}\quad\emph{The angular momentum of a particle
+subject to no torque is conserved.}\par\medskip
+
+We remind the student that a judicious choice of the origin of a coordinate
+system will often allow a problem to be solved much more easily than a poor
+choice. For example, the torque will be zero in coordinate systems centered
+% Source PDF 94
+\origpage{78}%
+along the resultant line of force. The angular momentum will be conserved in
+this case.
+
+If work is done on a particle by a force $\vect{F}$ in transforming the
+particle from Condition~1 to Condition~2, then this \textbf{work} is defined to
+be
+\begin{equation}
+\boxed{W_{12} \equiv \int_1^2 \vect{F}\cdot d\vect{r}}
+\tag{2.84}
+\end{equation}
+If $\vect{F}$ is the net resultant force acting on the particle,
+\begin{align}
+\vect{F}\cdot d\vect{r}
+&= m\frac{d\vect{v}}{dt}\cdot\frac{d\vect{r}}{dt}\,dt
+ = m\frac{d\vect{v}}{dt}\cdot\vect{v}\,dt \notag\\
+&= \frac{m}{2}\frac{d}{dt}(\vect{v}\cdot\vect{v})\,dt
+ = \frac{m}{2}\frac{d}{dt}(v^2)\,dt = d\left(\frac{1}{2}mv^2\right)
+\tag{2.85}
+\end{align}
+The integrand in Equation~2.84 is thus an exact differential, and the work done
+by the total force $\vect{F}$ acting on a particle is equal to its change in
+kinetic energy:
+\begin{equation}
+W_{12} = \left.\left(\frac{1}{2}mv^2\right)\right|_1^2
+= \frac{1}{2}m(v_2^2 - v_1^2) = T_2 - T_1
+\tag{2.86}
+\end{equation}
+where $T \equiv \frac{1}{2}mv^2$ is the \textbf{kinetic energy} of the
+particle. If $T_1 > T_2$ then $W_{12} < 0$, and the particle has done work with
+a resulting decrease in kinetic energy. It is important to realize that the
+force $\vect{F}$ leading to Equation~2.85 is the \textbf{total} (i.e., net
+resultant) \textbf{force} on the particle.
+
+Let us now examine the integral appearing in Equation~2.84 from a different
+standpoint. In many physical problems, the force $\vect{F}$ has the property
+that the work required to move a particle from one position to another without
+any change in kinetic energy depends only on the original and final positions
+and not on the exact path taken by the particle. For example, assume the work
+done to move the particle from point~1 in Figure~2-13 to point~2 is independent
+of the actual paths $a$, $b$, or $c$ taken. This property is exhibited, for
+example, by a constant gravitational force field. Thus, if a particle of mass
+$m$ is raised through a height $h$ (by \emph{any} path), then an amount of work
+$mgh$ has been done on the particle, and the particle can do an equal amount of
+work in returning to its original position. This capacity to do work is called
+the \textbf{potential energy} of the particle.
+
+We may define the potential energy of a particle in terms of the work (done by
+the force $\vect{F}$) required to transport the particle from a point~1 to a
+point~2 (with no net change in kinetic energy):
+\begin{equation}
+\int_1^2 \vect{F}\cdot d\vect{r} \equiv U_1 - U_2
+\tag{2.87}
+\end{equation}
+The work done in moving the particle is thus simply the difference in the
+potential energy $U$ at the two points. For example, if we lift a suitcase from
+position~1 on the ground to position~2 in a car trunk, we as the external agent
+are doing
+% Source PDF 95
+\origpage{79}%
+work against the force of gravity. Let the force $\vect{F}$ in Equation~2.87 be
+the gravitational force, and in raising the suitcase, $\vect{F}\cdot d\vect{r}$
+becomes negative. The result of the integration in Equation~2.87 is that
+$U_1 - U_2$ is negative, so that the potential energy at position~2 in the
+car's trunk is greater than that at position~1 on the ground. The change in
+potential energy $U_2 - U_1$ is the negative of the work done by the
+gravitational force, as can be seen by multiplying both sides of
+Equation~2.87 by $-1$. As the external agent, we do positive work (against
+gravity) to raise the potential energy of the suitcase.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-13}
+  \figcaption{2-13}{For some forces (identified later as \emph{conservative}),
+  the work done by the force to move a particle from one position~1 to another
+  position~2 is independent of the path ($a$, $b$, or $c$).}
+\end{figure}
+
+Equation~2.87 can be reproduced\fn{The necessary and sufficient condition that
+permits a vector function to be represented by the gradient of a scalar function
+is that the \emph{curl} of the vector function vanishes identically.} if we
+write $\vect{F}$ as the gradient of the scalar function $U$:
+\begin{equation}
+\boxed{\vect{F} = -\grad U = -\nabla U}
+\tag{2.88}
+\end{equation}
+Then
+\begin{equation}
+\int_1^2 \vect{F}\cdot d\vect{r} = -\int_1^2 (\nabla U)\cdot d\vect{r}
+= -\int_1^2 dU = U_1 - U_2
+\tag{2.89}
+\end{equation}
+
+In most systems of interest, the potential energy is a function of position
+and, possibly, time: $U = U(\vect{r})$ or $U = U(\vect{r}, t)$. We do not
+consider cases in which the potential energy is a function of the
+velocity.\fn{Velocity-dependent potentials are neccessary in certain situations,
+e.g., in electromagnetism (the so-called Li\'enard--Wiechert potentials).}
+
+It is important to realize that the potential energy is defined only to within
+an additive constant; that is, the force defined by $-\nabla U$ is no different
+from that defined by $-\nabla(U + \text{constant})$. Potential energy therefore
+has no absolute meaning; only \emph{differences} of potential energy are
+physically meaningful (as in Equation~2.87).
+
+% Source PDF 96
+\origpage{80}%
+If we choose a certain inertial frame of reference to describe a mechanical
+process, the laws of motion are the same as in any other reference frame in
+uniform motion relative to the original frame. The velocity of a particle is in
+general different depending on which inertial reference frame we chose as the
+basis for describing the motion. We therefore find that it is impossible to
+ascribe an \emph{absolute kinetic energy} to a particle in much the same way
+that it is impossible to assign any absolute meaning to potential energy. Both
+of these limitations are the result of the fact that selecting an
+\emph{origin} of the coordinate system used to describe physical processes is
+always arbitrary. The nineteenth-century Scottish physicist James Clerk Maxwell
+(1831--1879) summarized the situation as follows.\fn{J. C. Maxwell,
+\emph{Matter and Motion} (Cambridge, 1877), p.~91.}
+\begin{quote}\small
+We must, therefore, regard the energy of a material system as a quantity of
+which we may ascertain the increase or diminution as the system passes from one
+definite condition to another. The absolute value of the energy in the standard
+condition is unknown to us, and it would be of no value to us if we did know
+it, as all phenomena depend on the variations of energy and not on its absolute
+value.
+\end{quote}
+
+Next, we define the \textbf{total energy} of a particle to be the sum of the
+kinetic and potential energies:
+\begin{equation}
+\boxed{E \equiv T + U}
+\tag{2.90}
+\end{equation}
+The total time derivative of $E$ is
+\begin{equation}
+\frac{dE}{dt} = \frac{dT}{dt} + \frac{dU}{dt}
+\tag{2.91}
+\end{equation}
+To evaluate the time derivatives appearing on the right-hand side of this
+equation, we first note that Equation~2.85 can be written as
+\begin{equation}
+\vect{F}\cdot d\vect{r} = d\left(\frac{1}{2}mv^2\right) = dT
+\tag{2.92}
+\end{equation}
+Dividing through by $dt$,
+\begin{equation}
+\frac{dT}{dt} = \vect{F}\cdot\frac{d\vect{r}}{dt} = \vect{F}\cdot\dot{\vect{r}}
+\tag{2.93}
+\end{equation}
+We have also
+\begin{align}
+\frac{dU}{dt} &= \sum_i \frac{\partial U}{\partial x_i}\frac{dx_i}{dt}
+  + \frac{\partial U}{\partial t} \notag\\
+&= \sum_i \frac{\partial U}{\partial x_i}\dot{x}_i + \frac{\partial U}{\partial t}
+  \notag\\
+&= (\nabla U)\cdot\dot{\vect{r}} + \frac{\partial U}{\partial t}
+\tag{2.94}
+\end{align}
+% Source PDF 97
+\origpage{81}%
+Substituting Equations 2.93 and 2.94 into 2.91, we find\ednote{The last line of Equation 2.95 is printed as ``$p = \partial U/\partial t$''; the stray ``$p$'' is evidently a misprint (the line should read ``$= \partial U/\partial t$'').}
+\begin{align}
+\frac{dE}{dt} &= \vect{F}\cdot\dot{\vect{r}} + (\nabla U)\cdot\dot{\vect{r}}
+  + \frac{\partial U}{\partial t} \notag\\
+&= (\vect{F} + \nabla U)\cdot\dot{\vect{r}} + \frac{\partial U}{\partial t}
+  \notag\\
+p &= \frac{\partial U}{\partial t}
+\tag{2.95}
+\end{align}
+because the term $\vect{F} + \nabla U$ vanishes in view of the definition of
+the potential energy (Equation~2.88) if the total force is the conservative
+force $\vect{F} = -\nabla U$.
+
+If $U$ is not an explicit function of the time (i.e., if
+$\partial U/\partial t = 0$; recall that we do not consider velocity-dependent
+potentials), the force field represented by $\vect{F}$ is
+\textbf{conservative}. Under these conditions, we have the third important
+conservation theorem:
+
+\par\medskip\noindent\textbf{III.}\quad\emph{The total energy $E$ of a particle
+in a conservative force field is a constant in time.}\par\medskip
+
+It must be reiterated that we have not \emph{proved} the conservation laws of
+linear momentum, angular momentum, and energy. We have only derived various
+consequences of Newton's laws; that is, \emph{if} these laws are valid in a
+certain situation, then momentum and energy will be conserved. But we have
+become so enamored with these conservation theorems that we have elevated them
+to the status of laws and we have come to \emph{insist} that they be valid in
+any physical theory, even those that apply to situations in which Newtonian
+mechanics is not valid, as, for example, in the interaction of moving charges
+or in quantum-mechanical systems. We do not actually have conservation laws in
+such situations, but rather conservation \emph{postulates} that we force on the
+theory. For example, if we have two isolated moving electric charges, the
+electromagnetic forces between them are not conservative. We therefore endow
+the electromagnetic field with a certain amount of energy so that energy
+conservation will be valid. This procedure is satisfactory only if the
+consequences do not contradict any experimental fact, and this is indeed the
+case for moving charges. We therefore extend the usual concept of energy to
+include ``electromagnetic energy'' to satisfy our preconceived notion that
+energy must be conserved. This may seem an arbitrary and drastic step to take,
+but nothing, it is said, succeeds as does success, and these conservation
+``laws'' have been the most successful set of principles in physics. The
+refusal to relinquish energy and momentum conservation led Wolfgang Pauli
+(1900--1958) to postulate in 1930 the existence of the neutrino to account for
+the ``missing'' energy and momentum in radioactive $\beta$ decay. This
+postulate allowed Enrico Fermi (1901--1954) to construct a successful theory of
+$\beta$ decay in 1934, but direct observation of the neutrino was not made
+until 1953 when Reines and Cowan performed their famous experiment.\fn{C. L.
+Cowan, F. Reines, F. B. Harrison, H. W. Kruse, and A. D. McGuire,
+\emph{Science} \textbf{124}, 103 (1956).} By adhering to the conviction that
+energy and momentum must be conserved, a new elementary
+% Source PDF 98
+\origpage{82}%
+particle was discovered, one that is of great importance in modern theories of
+nuclear and particle physics. This discovery is only one of the many advances
+in the understanding of the properties of matter that have resulted directly
+from the application of the conservation laws.
+
+We shall apply these conservation theorems to several physical situations in
+the remainder of this book, among them Rutherford scattering and planetary
+motion. A simple example here indicates the usefulness of the conservation
+theorems.
+
+\begin{example}{2.11}
+A mouse of mass $m$ jumps on the outside edge of a freely turning ceiling fan
+of rotational inertia $I$ and radius $R$. By what ratio does the angular
+velocity change?
+\solution
+Angular momentum must be conserved during the process. We are using the
+concept of rotational inertia learned in elementary physics to relate angular
+momentum $L$ to angular velocity $\omega$: $L = I\omega$. The initial angular
+momentum $L_0 = I\omega_0$ must be equal to the angular momentum $L$ (fan plus
+mouse) after the mouse jumps on. The velocity of the outside edge is
+$v = \omega R$.
+\begin{align*}
+L &= I\omega + mvR = \frac{v}{R}(I + mR^2)\\
+L &= L_0 = I\omega_0\\
+\frac{v}{R}(I + mR^2) &= I\frac{v_0}{R}\\
+\frac{v}{v_0} &= \frac{I}{I + mR^2}
+\end{align*}
+and
+\[
+\frac{\omega}{\omega_0} = \frac{I}{I + mR^2}
+\]
+\end{example}
+
+\section{Energy}
+
+The concept of energy was not nearly as popular in Newton's time as it is
+today. Later we shall study two new formulations of dynamics, different from
+Newton's, based on energy---the Lagrangian and Hamiltonian methods.
+
+Early in the nineteenth century, it became clear that heat was another form of
+energy and not a form of fluid (called ``caloric'') that flowed between hot and
+cold bodies. Count Rumford\fn{Benjamin Thompson (1753--1814) was born in
+Massachusetts and emigrated to Europe in 1776 as a loyalist refugee. Among the
+activities of his distinguished military and, later, scientific career, he
+supervised the boring of cannons as head of the Bavarian war department.} is
+generally given credit for realizing that the
+% Source PDF 99
+\origpage{83}%
+great amount of heat generated during the boring of a cannon was caused by
+friction and not the caloric. If frictional energy is just heat energy,
+interchangeable with mechanical energy, then a total conservation of energy can
+occur.
+
+Throughout the nineteenth century, scientists performed experiments on the
+conservation of energy, resulting in the prominence given energy today.
+Hermann von Helmholtz (1821--1894) formulated the general law of conservation
+of energy in 1847. He based his conclusion largely on the calorimetric
+experiments of James Prescott Joule (1818--1889) begun in 1840.
+
+Consider a point particle under the influence of a conservative force with
+potential $U$. The conservation of energy (actually, mechanical energy, to be
+precise in this case) is reflected in Equation~2.90.
+\begin{equation}
+E = T + U = \frac{1}{2}mv^2 + U(x)
+\tag{2.96}
+\end{equation}
+where we consider only the one-dimensional case. We can rewrite
+Equation~2.96 as
+\begin{equation}
+v(t) = \frac{dx}{dt} = \pm\sqrt{\frac{2}{m}[E - U(x)]}
+\tag{2.97}
+\end{equation}
+and by integrating
+\begin{equation}
+t - t_0 = \int_{x_0}^{x}\frac{\pm\,dx}{\sqrt{\dfrac{2}{m}[E - U(x)]}}
+\tag{2.98}
+\end{equation}
+where $x = x_0$ at $t = t_0$. We have formally solved the one-dimensional case
+in Equation~2.98; that is, we have found $x(t)$. All that remains is to insert
+the potential $U(x)$ into Equation~2.98 and integrate, using computer
+techniques if necessary. We shall study later in some detail the potentials
+$U = \frac{1}{2}kx^2$ for harmonic oscillations and $U = -k/x$ for the
+gravitational force.
+
+We can learn a good deal about the motion of a particle simply by examining a
+plot of an example of $U(x)$ as shown in Figure~2-14. First, notice that,
+because $\frac{1}{2}mv^2 = T \geq 0$, $E \geq U(x)$ for any real physical
+motion. We see in Figure~2-14 that the motion is \emph{bounded} for energies
+$E_1$ and $E_2$. For $E_1$, the motion is \emph{periodic} between the
+\emph{turning points} $x_a$ and $x_b$. Similarly, for $E_2$ the motion is
+periodic, but there are two possible regions: $x_c \leq x \leq x_d$ and
+$x_e \leq x \leq x_f$. The particle cannot ``jump'' from one ``pocket'' to the
+other; once in a pocket, it must remain there forever if its energy remains at
+$E_2$. The motion for a particle with energy $E_0$ has only one value,
+$x = x_0$. The particle is at rest with $T = 0$ $[E_0 = U(x_0)]$.
+
+The motion for a particle with energy $E_3$ is simple: The particle comes in
+from infinity, stops and turns at $x = x_g$, and returns to infinity---much like
+a tennis ball bouncing against a practice wall. For the energy $E_4$, the
+motion is unbounded and the particle may be at any position. Its speed will
+change because it depends on the difference between $E_4$ and $U(x)$. If it is
+moving to the right, it will speed up and slow down but continue to infinity.
+
+% Source PDF 100
+\origpage{84}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-14}
+  \figcaption{2-14}{Potential energy $U(x)$ curve with various energies $E$
+  indicated. For certain energies, for example $E_1$ and $E_2$, the motion is
+  bounded.}
+\end{figure}
+
+The motion of a particle of energy $E_1$ is similar to that of a mass at the
+end of a spring. The potential in the region $x_a < x < x_b$ can be
+approximated by $U(x) = \frac{1}{2}k(x - x_0)^2$. A particle with energy barely
+above $E_0$ will oscillate about the point $x = x_0$. We refer to such a point
+as an \textbf{equilibrium point,} because if the particle is placed at
+$x = x_0$ it remains there. Equilibrium may be stable, unstable, or neutral.
+The equilibrium just discussed is \emph{stable} because if the particle were
+placed on either side of $x = x_0$ it would eventually return there. We can use
+a hemispherical mixing bowl with a steel ball as an example. With the bowl
+right side up, the ball can roll around inside the bowl; but it will eventually
+settle to the bottom---in other words, there is a stable equilibrium. If we
+turn the bowl upside down and place the ball precisely outside at $x = x_0$,
+the ball remains there in equilibrium. If we place the ball on either side of
+$x = x_0$ on the rounded surface, it rolls off; we call this \emph{unstable}
+equilibrium. \emph{Neutral} equilibrium would apply when the ball rolls on a
+flat, smooth, horizontal surface.
+
+In general, we can express the potential $U(x)$ in a Taylor series about a
+certain equilibrium point. For mathematical simplicity, let us assume that the
+equilibrium point is at $x = 0$ rather than $x = x_0$ (if not, we can always
+redefine the coordinate system to make it so). Then we have
+\begin{equation}
+U(x) = U_0 + x\left(\frac{dU}{dx}\right)_0
++ \frac{x^2}{2!}\left(\frac{d^2U}{dx^2}\right)_0
++ \frac{x^3}{3!}\left(\frac{d^3U}{dx^3}\right)_0 + \cdots
+\tag{2.99}
+\end{equation}
+The zero subscript indicates that the quantity is to be evaluated at $x = 0$.
+The potential energy $U_0$ at $x = 0$ is simply a constant that we can define
+to be zero without any loss of generality. If $x = 0$ is an equilibrium point,
+then
+% Source PDF 101
+\origpage{85}%
+\begin{equation}
+\left(\frac{dU}{dx}\right)_0 = 0 \qquad \text{Equilibrium point}
+\tag{2.100}
+\end{equation}
+and Equation~2.99 becomes
+\begin{equation}
+U(x) = \frac{x^2}{2!}\left(\frac{d^2U}{dx^2}\right)_0
++ \frac{x^3}{3!}\left(\frac{d^3U}{dx^3}\right)_0 + \cdots
+\tag{2.101}
+\end{equation}
+Near the equilibrium point $x = 0$, the value of $x$ is small, and each term in
+Equation~2.101 is considerably smaller than the previous one. Therefore, we
+keep only the first term in Equation~2.101:
+\begin{equation}
+U(x) = \frac{x^2}{2}\left(\frac{d^2U}{dx^2}\right)_0
+\tag{2.102}
+\end{equation}
+We can determine whether the equilibrium at $x = 0$ is stable or unstable by
+examining $(d^2U/dx^2)_0$. If $x = 0$ is a stable equilibrium, $U(x)$ must be
+greater (more positive) on either side of $x = 0$. Because $x^2$ is always
+positive, the conditions for the equilibrium are
+\begin{equation}
+\left.\begin{aligned}
+&\left(\frac{d^2U}{dx^2}\right)_0 > 0 \qquad \text{Stable equilibrium}\\
+&\left(\frac{d^2U}{dx^2}\right)_0 < 0 \qquad \text{Unstable equilibrium}
+\end{aligned}\right.
+\tag{2.103}
+\end{equation}
+If $(d^2U/dx^2)_0$ is zero, higher-order terms must be examined (see
+Problems 2-45 and 2-46).
+
+\begin{example}{2.12}
+Consider the system of pulleys, masses, and string shown in Figure~2-15. A
+light string of length $b$ is attached at point $A$, passes over a pulley at
+point $B$ located a distance $2d$ away, and finally attaches to mass $m_1$.
+Another pulley with mass $m_2$ attached passes over the string, pulling it down
+between $A$ and $B$. Calculate the distance $x_1$ when the system is in
+equilibrium, and determine whether the equilibrium is stable or unstable. The
+pulleys are massless.
+\solution
+We can solve this example by either using forces (i.e., when
+$\ddot{x}_1 = 0 = \dot{x}_1$) or energy. We choose the energy method, because
+in equilibrium the kinetic energy is zero and we need to deal only with the
+potential energy when Equation~2.100 applies.
+
+We let $U = 0$ along the line $AB$.
+\begin{equation}
+U = -m_1gx_1 - m_2g(x_2 + c)
+\tag{2.104}
+\end{equation}
+% Source PDF 102
+\origpage{86}%
+We assume that the pulley holding mass $m_2$ is small, so we can neglect the
+pulley radius. The distance $c$ in Figure~2-15 is constant.\ednote{The first line of the next display is printed ``$x^2 = \ldots$''; from Figure 2-15 and the next line, $x_2$ is meant.}
+\begin{align*}
+x^2 &= \sqrt{[(b - x_1)^2/4] - d^2}\\
+U &= -m_1gx_1 - m_2g\sqrt{[(b - x_1)^2/4] - d^2} - m_2gc
+\end{align*}
+By setting $dU/dx_1 = 0$, we can determine the equilibrium position
+$(x_1)_0 \equiv x_0$:
+\begin{gather*}
+\left(\frac{dU}{dx_1}\right)_0 = -m_1g
+ + \frac{m_2g(b - x_0)}{4\sqrt{[(b - x_0)^2/4] - d^2}} = 0\\
+\begin{aligned}
+4m_1\sqrt{[(b - x_0)^2/4] - d^2} &= m_2(b - x_0)\\
+(b - x_0)^2(4m_1^2 - m_2^2) &= 16m_1^2d^2
+\end{aligned}
+\end{gather*}
+\begin{equation}
+x_0 = b - \frac{4m_1d}{\sqrt{4m_1^2 - m_2^2}}
+\tag{2.105}
+\end{equation}
+Notice that a real solution exists only when $4m_1^2 > m_2^2$.
+
+Under what circumstances will the mass $m_2$ pull the mass $m_1$ up to the
+pulley $B$(i.e., $x_1 = 0$)? We can use Equation~2.103 to determine whether the
+equilibrium is stable or unstable:
+\[
+\frac{d^2U}{dx_1^2} = \frac{-m_2g}{4\{[(b - x_1)^2/4] - d^2\}^{1/2}}
++ \frac{m_2g(b - x_1)^2}{16\{[(b - x_1)^2/4] - d^2\}^{3/2}}
+\]
+Now insert $x_1 = x_0$.
+\[
+\left(\frac{d^2U}{dx_1^2}\right)_0 = \frac{g(4m_1^2 - m_2^2)^{3/2}}{4m_2^2d}
+\]
+The condition for the equilibrium (real motion) previously was for
+$4m_1^2 > m_2^2$, so the equilibrium, when it exists, will be stable, because
+$(d^2U/dx^2)_0 > 0$.
+\end{example}
+% Figure 2-15 (figures/fig2-15.tex, drawn by ch2_c) is floated at the start of ch2_d,
+% i.e. immediately after this \end{example}.
+
+% ---- ch2_d: PDF 102--114 (book pp. 86--98) ----
+% PDF 102 (book p. 86) is the continuation of Example 2.12 (begun on PDF 101);
+% its \origpage marker and text belong to the previous fragment.  Figure 2-15,
+% printed at the top of PDF 102, is placed here (after the end of Example 2.12).
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-15}
+  \figcaption{2-15}{Example 2.12.}
+\end{figure}
+
+% Source PDF 103
+\origpage{87}%
+\begin{example}{2.13}
+Consider the one-dimensional potential
+\begin{equation}
+U(x) = \frac{-Wd^2(x^2+d^2)}{x^4+8d^4}
+\tag{2.106}
+\end{equation}
+Sketch the potential and discuss the motion at various values of $x$. Is the motion bounded or unbounded? Where are the equilibrium values? Are they stable or unstable? Find the turning points for $E = -W/8$. The value of $W$ is a positive constant.
+
+\solution Rewrite the potential as
+\begin{equation}
+Z(y) = \frac{U(x)}{W} = \frac{-(y^2+1)}{y^4+8} \qquad \text{where } y = \frac{x}{d}
+\tag{2.107}
+\end{equation}
+First, find the equilibrium points, which will help guide us in sketching the potential.
+\[
+\frac{dZ}{dy} = \frac{-2y}{y^4+8} + \frac{4y^3(y^2+1)}{(y^4+8)^2} = 0
+\]
+This is reduced to
+\begin{align*}
+y(y^4+2y^2-8) &= 0\\
+y(y^2+4)(y^2-2) &= 0\\
+y_0^2 &= 2,\, 0
+\end{align*}
+so
+\begin{equation}
+\left.\begin{aligned}
+x_{01} &= 0\\
+x_{02} &= \sqrt{2}\,d\\
+x_{03} &= -\sqrt{2}\,d
+\end{aligned}\right\}
+\tag{2.108}
+\end{equation}
+There are three equilibrium points. We sketch $U(x)/W$ versus $x/d$ in Figure~2-16. The equilibrium is stable at $x_{02}$ and $x_{03}$ but unstable at $x_{01}$. The motion is bounded for all energies $E<0$. We can determine turning points for any energy $E$ by setting $E = U(x)$.
+\begin{equation}
+E = -\frac{W}{8} = U(y) = \frac{-W(y^2+1)}{y^4+8}
+\tag{2.109}
+\end{equation}
+\begin{align}
+y^4 + 8 &= 8y^2 + 8 \notag\\
+y^4 &= 8y^2 \notag\\
+y &= \pm 2\sqrt{2},\, 0 \tag{2.110}
+\end{align}
+The turning points for $E = -W/8$ are $x = -2\sqrt{2}\,d$ and $+2\sqrt{2}\,d$, as well as $x = 0$---which is the unstable equilibrium point.
+\end{example}
+
+% Source PDF 104
+\origpage{88}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-16}
+  \figcaption{2-16}{Example 2.13. Sketch of $U(x)/W$.}
+\end{figure}
+
+\section{Limitations of Newtonian Mechanics}
+
+In this chapter, we have introduced such concepts as position, time, momentum, and energy. We have implied that these are all measurable quantities and that they can be specified with any desired accuracy, depending only on the degree of sophistication of our measuring instruments. Indeed, this implication appears to be verified by our experience with all macroscopic objects. At any given instant of time, for example, we can measure with great precision the position of, say, a planet in its orbit about the sun. A series of such measurements allows us to determine (also with great precision) the planet's velocity at any given position.
+
+When we attempt to make precise measurements on microscopic objects, however, we find a fundamental limitation in the accuracy of the results. For example, we can conceivably measure the position of an electron by scattering a light photon from the electron. The wave character of the photon precludes an \emph{exact} measurement, and we can determine the position of the electron only within some uncertainty $\Delta x$ related to the \emph{extent} (i.e., the wavelength) of the photon. By the very act of measurement, however, we have induced a change in the state of the electron, because the scattering of the photon imparts momentum to the electron. This momentum is uncertain by an amount $\Delta p$. The product $\Delta x\,\Delta p$ is a measure of the precision with which we can simultaneously determine the electron's position and momentum; $\Delta x \to 0$, $\Delta p \to 0$ implies a measurement with all imaginable precision. It was shown by the German physicist Werner Heisenberg (1901--1976) in 1927 that this product must always be larger than a certain minimum value.\fn{This result also applies to the measurement of energy at a particular time, in which case the product of the uncertainties is $\Delta E\,\Delta t$ (which has the same dimensions as $\Delta x\,\Delta p$).} We cannot, then, simultaneously specify both the position
+% Source PDF 105
+\origpage{89}%
+\emph{and} momentum of the electron with infinite precision, for if $\Delta x \to 0$, then we must have $\Delta p \to \infty$ for \textbf{Heisenberg's uncertainty principle} to be satisfied.
+
+The minimum value of $\Delta x\,\Delta p$ is of the order of $10^{-34}\ \mathrm{J\cdot s}$. This is extremely small by macroscopic standards, so for laboratory-scale objects there is no practical difficulty in performing simultaneous measurements of position and momentum. Newton's laws can therefore be applied as if position and momentum were precisely definable. But because of the uncertainty principle, Newtonian mechanics cannot be applied to microscopic systems. To overcome these fundamental difficulties in the Newtonian system, a new method of dealing with microscopic phenomena was developed, beginning in 1926. The work of Erwin Schr\"odinger (1887--1961), Heisenberg, Max Born (1872--1970), Paul Dirac (1902--1984), and others subsequently placed this new discipline on a firm foundation. Newtonian mechanics, then, is perfectly adequate for describing large-scale phenomena. But we need the new mechanics (quantum mechanics) to analyze processes in the atomic domain. As the size of the system increases, quantum mechanics goes over into the limiting form of Newtonian mechanics.
+
+In addition to the fundamental limitations of Newtonian mechanics as applied to microscopic objects, there is another inherent difficulty in the Newtonian scheme---one that rests on the concept of time. In the Newtonian view, time is \emph{absolute,} that is, it is supposed that it is always possible to determine unambiguously whether two events have occurred simultaneously or whether one has preceded the other. To decide on the time sequence of events, the two observers of the events must be in instantaneous communication, either through some system of signals or by establishing two exactly synchronous clocks at the points of observation. But the setting of two clocks into exact synchronism requires the knowledge of the time of transit of a signal \emph{in one direction} from one observer to the other. (We could accomplish this if we already had two synchronous clocks, but this is a circular argument.) When we actually measure signal velocities, however, we always obtain an \emph{average} velocity for propagation in opposite directions. And to devise an experiment to measure the velocity in only \emph{one} direction inevitably leads to the introduction of some new assumption that we cannot verify before the experiment.
+
+We know that instantaneous communication by signaling is impossible: Interactions between material bodies propagate with finite velocity, and an interaction of some sort must occur for a signal to be transmitted. The \emph{maximum} velocity with which any signal can be propagated is that of light in free space: $c \cong 3\times 10^{8}\ \mathrm{m/s}$.\fn{The speed of light has now been defined to be 299,792,458.0~m/s to make comparisons of other measurements more standard. The meter is now defined as the distance traveled by light in a vacuum during a time interval of 1/299,792,458 of a second.}
+
+The difficulties in establishing a time scale between separate points lead us to believe that time is, after all, not absolute and that space and time are somehow intimately related. The solution to the dilemma was found during the period 1904--1905 by Hendrik Lorenz (1853--1928), Henri Poincar\'e (1854--1912), and Albert Einstein (1879--1955) and is embodied in the \textbf{special theory of relativity} (see Chapter~14).
+
+% Source PDF 106
+\origpage{90}%
+Newtonian mechanics is therefore subject to fundamental limitations when small distances or high velocities are encountered. Difficulties with Newtonian mechanics may also occur when massive objects or enormous distances are involved. A practical limitation also occurs when the number of bodies constituting the system is large. In Chapter~8, we see that we cannot obtain a general solution in closed form for the motion of a system of more than two interacting bodies even for the relatively simple case of gravitational interaction. To calculate the motion in a three-body system, we must resort to a numerical approximation procedure. Although such a method is in principle capable of any desired accuracy, the labor involved is considerable. The motion in even more complex systems (for example, the system composed of all the major objects in the solar system) can likewise be computed, but the procedure rapidly becomes too unwieldy to be of much use for any larger system. To calculate the motion of the individual molecules in, say, a cubic centimeter of gas containing ${\approx}\,10^{19}$ molecules is clearly out of the question. A successful method of calculating the \emph{average} properties of such systems was developed in the latter part of the nineteenth century by Boltzmann, Maxwell, Gibbs, Liouville, and others. These procedures allowed the dynamics of systems to be calculated from probability theory, and a \emph{statistical mechanics} was evolved. Some comments regarding the formulation of statistical concepts in mechanics are found in Section~7.13.
+
+\problems
+
+\problem{2-1} Suppose that the force acting on a particle is factorable into one of the following forms:\\
+\textbf{(a)} $F(x_i,t) = f(x_i)g(t)$\qquad \textbf{(b)} $F(\dot{x}_i,t) = f(\dot{x}_i)g(t)$\qquad \textbf{(c)} $F(x_i,\dot{x}_i) = f(x_i)g(\dot{x}_i)$\\
+For which cases are the equations of motion integrable?
+
+\problem{2-2} A particle of mass $m$ is constrained to move on the surface of a sphere of radius $R$ by an applied force $\vect{F}(\theta,\phi)$. Write the equation of motion.
+
+\problem{2-3} If a projectile is fired from the origin of the coordinate system with an initial velocity $v_0$ and in a direction making an angle $\alpha$ with the horizontal, calculate the time required for the projectile to cross a line passing through the origin and making an angle $\beta < \alpha$ with the horizontal.
+
+\problem{2-4} A clown is juggling four balls simultaneously. Students use a video tape to determine that it takes the clown 0.9~s to cycle each ball through his hands (including catching, transferring, and throwing) and to be ready to catch the next ball. What is the minimum vertical speed the clown must throw up each ball?
+
+\problem{2-5} A jet fighter pilot knows he is able to withstand an acceleration of $9g$ before blacking out. The pilot points his plane vertically down while traveling at Mach 3 speed and intends to pull up in a circular maneuver before crashing into the ground. \textbf{(a)} Where does the maximum acceleration occur in the maneuver? \textbf{(b)} What is the minimum radius the pilot can take?
+
+% Source PDF 107
+\origpage{91}%
+\problem{2-6} In the blizzard of '88, a rancher was forced to drop hay bales from an airplane to feed her cattle. The plane flew horizontally at 160~km/hr and dropped the bales from a height of 80~m above the flat range. \textbf{(a)} She wanted the bales of hay to land 30~m behind the cattle so as to not hit them. Where should she push the bales out of the airplane? \textbf{(b)} To not hit the cattle, what is the largest time error she could make while pushing the bales out of the airplane? Ignore air resistance.
+
+\problem{2-7} Include air resistance for the bales of hay in the previous problem. A bale of hay has a mass of about 30~kg and an average area of about 0.2~m$^2$. Let the resistance be proportional to the square of the speed and let $c_W = 0.8$. Plot the trajectories with a computer if the hay bales land 30~m behind the cattle for both including air resistance and not. If the bales of hay were released at the same time in the two cases, what is the distance between landing positions of the bales?
+
+\problem{2-8} A projectile is fired with a velocity $v_0$ such that it passes through two points both a distance $h$ above the horizontal. Show that if the gun is adjusted for maximum range, the separation of the points is
+\[
+d = \frac{v_0}{g}\sqrt{v_0^2 - 4gh}
+\]
+
+\problem{2-9} Consider a projectile fired vertically in a constant gravitational field. For the same initial velocities, compare the times required for the projectile to reach its maximum height \textbf{(a)} for zero resisting force, \textbf{(b)} for a resisting force proportional to the instantaneous velocity of the projectile.
+
+\problem{2-10} Repeat Example~2.4 by performing a calculation using a computer to solve Equation~2.22. Use the following values: $m = 1$~kg, $v_0 = 10$~m/s, $x_0 = 0$, and $k = 0.1$~s$^{-1}$. Make plots of $v$ versus $t$, $x$ versus $t$, and $v$ versus $x$. Compare with the results of Example~2.4 to see if your results are reasonable.
+
+\problem{2-11} Consider a particle of mass $m$ whose motion starts from rest in a constant gravitational field. If a resisting force proportional to the square of the velocity (i.e., $kmv^2$) is encountered, show that the distance $s$ the particle falls in accelerating from $v_0$ to $v_1$ is given by
+\[
+s(v_0 \to v_1) = \frac{1}{2k}\ln\left[\frac{g - kv_0^2}{g - kv_1^2}\right]
+\]
+
+\problem{2-12} A particle is projected vertically upward in a constant gravitational field with an initial speed $v_0$. Show that if there is a retarding force proportional to the square of the instantaneous speed, the speed of the particle when it returns to the initial position is
+\[
+\frac{v_0 v_t}{\sqrt{v_0^2 + v_t^2}}
+\]
+where $v_t$ is the terminal speed.
+
+\problem{2-13} A particle moves in a medium under the influence of a retarding force equal to $mk(v^3 + a^2 v)$, where $k$ and $a$ are constants. Show that for any value of the initial
+% Source PDF 108
+\origpage{92}%
+speed the particle will never move a distance greater than $\pi/2ka$ and that the particle comes to rest only for $t \to \infty$.
+
+\problem{2-14} A projectile is fired with initial speed $v_0$ at an elevation angle of $\alpha$ up a hill of slope $\beta (\alpha > \beta)$.
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=4.6em,labelsep=0.4em,labelwidth=1.6em,align=left,nosep]
+\item How far up the hill will the projectile land?
+\item At what angle $\alpha$ will the range be a maximum?
+\item What is the maximum range?
+\end{enumerate}
+
+\problem{2-15} A particle of mass $m$ slides down an inclined plane under the influence of gravity. If the motion is resisted by a force $f = kmv^2$, show that the time required to move a distance $d$ after starting from rest is
+\[
+t = \frac{\cosh^{-1}(e^{kd})}{\sqrt{kg\sin\theta}}
+\]
+where $\theta$ is the angle of inclination of the plane.
+
+\problem{2-16} A particle is projected with an initial velocity $v_0$ up a slope that makes an angle $\alpha$ with the horizontal. Assume frictionless motion and find the time required for the particle to return to its starting position. Find the time for $v_0 = 2.4$~m/s and $\alpha = 26^\circ$.
+
+\problem{2-17} A strong softball player smacks the ball at a height of 0.7~m above home plate. The ball leaves the player's bat at an elevation angle of $35^\circ$ and travels toward a fence 2~m high and 60~m away in center field. What must the initial speed of the softball be to clear the center field fence? Ignore air resistance.
+
+\problem{2-18} Include air resistance proportional to the square of the ball's speed in the previous problem. Let the drag coefficient be $c_W = 0.5$, the softball radius be 5~cm and the mass be 200~g. \textbf{(a)} Find the initial speed of the softball needed now to clear the fence. \textbf{(b)} For this speed, find the initial elevation angle that allows the ball to most easily clear the fence. By how much does the ball now vertically clear the fence?
+
+\problem{2-19} If a projectile moves such that its distance from the point of projection is always increasing, find the maximum angle above the horizontal with which the particle could have been projected. (Assume no air resistance.)
+
+\problem{2-20} A gun fires a projectile of mass 10~kg of the type to which the curves of Figure~2-3 apply. The muzzle velocity is 140~m/s. Through what angle must the barrel be elevated to hit a target on the same horizontal plane as the gun and 1000~m away? Compare the results with those for the case of no retardation.
+
+\problem{2-21} Show directly that the time rate of change of the angular momentum about the origin for a projectile fired from the origin (constant $g$) is equal to the moment of force (or torque) about the origin.
+
+\problem{2-22} The motion of a charged particle in an electromagnetic field can be obtained from the \textbf{Lorentz equation}\fn{See, for example, Heald and Marion, \emph{Classical Electromagnetic Radiation} (95, Section 1.7).} for the force on a particle in such a field. If the electric field vector is $\vect{E}$ and the magnetic field vector is $\vect{B}$, the force on a particle of mass $m$ that
+% Source PDF 109
+\origpage{93}%
+carries a charge $q$ and has a velocity $\vect{v}$ is given by
+\[
+\vect{F} = q\vect{E} + q\vect{v}\times\vect{B}
+\]
+where we assume that $v \ll c$ (speed of light).
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=4.6em,labelsep=0.4em,labelwidth=1.6em,align=left,nosep]
+\item If there is no electric field and if the particle enters the magnetic field in a direction perpendicular to the lines of magnetic flux, show that the trajectory is a circle with radius
+\[
+r = \frac{mv}{qB} = \frac{v}{\omega_c}
+\]
+where $\omega_c \equiv qB/m$ is the \emph{cyclotron frequency.}
+\item Choose the $z$-axis to lie in the direction of $\vect{B}$ and let the plane containing $\vect{E}$ and $\vect{B}$ be the $yz$--plane. Thus
+\[
+\vect{B} = B\vect{k}, \quad \vect{E} = E_y\vect{j} + E_z\vect{k}
+\]
+Show that the $z$ component of the motion is given by
+\[
+z(t) = z_0 + \dot{z}_0 t + \frac{qE_z}{2m}t^2
+\]
+where
+\[
+z(0) \equiv z_0 \quad\text{and}\quad \dot{z}(0) \equiv \dot{z}_0
+\]
+\item Continue the calculation and obtain expressions for $\dot{x}(t)$ and $\dot{y}(t)$. Show that the time averages of these velocity components are
+\[
+\langle\dot{x}\rangle = \frac{E_y}{B}, \quad \langle\dot{y}\rangle = 0
+\]
+(Show that the motion is periodic and then average over one complete period.)
+\item Integrate the velocity equations found in (c) and show (with the initial conditions $x(0) = -A/\omega_c$, $\dot{x}(0) = E_y/B$, $y(0) = 0$, $\dot{y}(0) = A$) \emph{that}
+\[
+x(t) = \frac{-A}{\omega_c}\cos\omega_c t + \frac{E_y}{B}t, \quad y(t) = \frac{A}{\omega_c}\sin\omega_c t
+\]
+These are the parametric equations of a trochoid. Sketch the projection of the trajectory on the $xy$--plane for the cases (i) $A > \lvert E_y/B\rvert$, (ii) $A < \lvert E_y/B\rvert$, and (iii) $A = \lvert E_y/B\rvert$. (The last case yields a cycloid.)
+\end{enumerate}
+
+\problem{2-23} A particle of mass $m = 1$~kg is subjected to a one-dimensional force $F(t) = kte^{-\alpha t}$, where $k = 1$~N/s and $\alpha = 0.5$~s$^{-1}$. If the particle is initially at rest, calculate and plot with the aid of a computer the position, speed, and acceleration of the particle as a function of time.
+
+\problem{2-24} A skier weighing 90~kg starts from rest down a hill inclined at $17^\circ$. He skis 100~m down the hill and then coasts for 70~m along level snow until he stops. Find the coefficient of kinetic friction between the skis and the snow. What velocity does the skier have at the bottom of the hill?
+
+% Source PDF 110
+\origpage{94}%
+\problem{2-25} A block of mass $m = 1.62$~kg slides down a frictionless incline (Figure~2-A). The block is released a height $h = 3.91$~m above the bottom of the loop.
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=4.6em,labelsep=0.4em,labelwidth=1.6em,align=left,nosep]
+\item What is the force of the inclined track on the block at the bottom (point $A$)?
+\item What is the force of the track on the block at point $B$?
+\item At what speed does the block leave the track?
+\item How far away from point $A$ does the block land on level ground?
+\item Sketch the potential energy $U(x)$ of the block. Indicate the total energy on the sketch.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-A}
+  \figcaption{2-A}{Problem 2-25.}
+\end{figure}
+
+\problem{2-26} A child slides a block of mass 2~kg along a slick kitchen floor. If the initial speed is 4~m/s and the block hits a spring with spring constant 6~N/m, what is the maximum compression of the spring? What is the result if the block slides across 2~m of a rough floor that has $\mu_k = 0.2$?
+
+\problem{2-27} A rope having a total mass of 0.4~kg and total length 4~m has 0.6~m of the rope hanging vertically down off a work bench. How much work must be done to place all the rope on the bench?
+
+\problem{2-28} A superball of mass $M$ and a marble of mass $m$ are dropped from a height $h$ with the marble just on top of the superball. A superball has a coefficient of restitution of nearly 1 (i.e., its collision is essentially elastic). Ignore the sizes of the superball and marble. The superball collides with the floor, rebounds, and smacks the marble, which moves back up. How high does the marble go if all the motion is vertical? How high does the superball go?
+
+\problem{2-29} An automobile driver traveling down an 8\% grade slams on his brakes and skids 30~m before hitting a parked car. A lawyer hires an expert who measures the coefficient of kinetic friction between the tires and road to be $\mu_k = 0.45$. Is the lawyer correct to accuse the driver of exceeding the 25-MPH speed limit? Explain.
+
+\problem{2-30} A student drops a water-filled balloon from the roof of the tallest building in town trying to hit her roommate on the ground (who is too quick). The first student ducks back but hears the water splash 4.021~s after dropping the balloon. If the speed of sound is 331~m/s, find the height of the building, neglecting air resistance.
+
+% Source PDF 111
+\origpage{95}%
+\problem{2-31} In Example~2.10, the initial velocity of the incoming charged particle had no component along the $x$-axis. Show that, even if it had an $x$ component, the subsequent motion of the particle would be the same---that only the radius of the helix would be altered.
+
+\problem{2-32} Two blocks of unequal mass are connected by a string over a smooth pulley (Figure~2-B). If the coefficient of kinetic friction is $\mu_k$, what angle $\theta$ of the incline allows the masses to move at a constant speed?
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-B}
+  \figcaption{2-B}{Problem 2-32.}
+\end{figure}
+
+\problem{2-33} Perform a computer calculation for an object moving vertically in air under gravity and experiencing a retarding force proportional to the square of the object's speed (see Equation~2.21). Use variables $m$ for mass and $r$ for the object's radius: All the objects are dropped from rest from the top of a 100-m-tall building. Use a value of $c_W = 0.5$ and make computer plots of height $y$, speed $v$, and acceleration $a$ versus $t$ for the following conditions and answer the questions:
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=4.6em,labelsep=0.4em,labelwidth=1.6em,align=left,nosep]
+\item A baseball of $m = 0.145$~kg and $r = 0.0366$~m.
+\item A ping-pong ball of $m = 0.0024$~kg and $r = 0.019$~m.
+\item A raindrop of $r = 0.003$~m.
+\item Do all the objects reach their terminal speeds? Discuss the values of the terminal velocities and explain their differences.
+\item Why can a baseball be thrown farther than a ping-pong ball even though the baseball is so much more massive?
+\item Discuss the terminal speeds of big and small raindrops. What are the terminal speeds of raindrops having radii 0.002~m and 0.004~m?
+\end{enumerate}
+
+\problem{2-34} A particle is released from rest ($y = 0$) and falls under the influence of gravity and air resistance. Find the relationship between $v$ and the distance of falling $y$ when the air resistance is equal to \textbf{(a)} $\alpha v$ and \textbf{(b)} $\beta v^2$.
+
+\problem{2-35} Perform the numerical calculations of Example~2.7 for the values given in Figure~2-8. Plot both Figures~2-8 and 2-9. Do not duplicate the solution in Appendix~H; compose your own solution.
+
+\problem{2-36} A gun is located on a bluff of height $h$ overlooking a river valley. If the muzzle velocity is $v_0$, find the expression for the range as a function of the elevation angle of the gun. Solve numerically for the maximum range out into the valley for a given $h$ and $v_0$.
+
+% Source PDF 112
+\origpage{96}%
+\problem{2-37} A particle of mass $m$ has speed $v = \alpha/x$, where $x$ is its displacement. Find the force $F(x)$ responsible.
+
+\problem{2-38} The speed of a particle of mass $m$ varies with the distance $x$ as $v(x) = \alpha x^{-n}$. Assume $v(x=0) = 0$ at $t = 0$. \textbf{(a)} Find the force $F(x)$ responsible. \textbf{(b)} Determine $x(t)$ and \textbf{(c)} $F(t)$.
+
+\problem{2-39} A boat with initial speed $v_0$ is launched on a lake. The boat is slowed by the water by a force $F = -\alpha e^{\beta v}$. \textbf{(a)} Find an expression for the speed $v(t)$. \textbf{(b)} Find the time and \textbf{(c)} distance for the boat to stop.
+
+\problem{2-40} A particle moves in a two-dimensional orbit defined by
+\begin{align*}
+x(t) &= A(2\alpha t - \sin\alpha t)\\
+y(t) &= A(1 - \cos\alpha t)
+\end{align*}
+\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=4.6em,labelsep=0.4em,labelwidth=1.6em,align=left,nosep]
+\item Find the tangential acceleration $a_t$ and normal acceleration $a_n$ as a function of time where the tangential and normal components are taken with respect to the velocity.
+\item Determine at what times in the orbit $a_n$ has a maximum.
+\end{enumerate}
+
+\problem{2-41} A train moves along the tracks at a constant speed $u$. A woman on the train throws a ball of mass $m$ straight ahead with a speed $v$ with respect to herself. \textbf{(a)} What is the kinetic energy gain of the ball as measured by a person on the train? \textbf{(b)} by a person standing by the railroad track? \textbf{(c)} How much work is done by the woman throwing he ball and \textbf{(d)} by the train?\ednote{``throwing he ball'' (for ``the ball'') is as printed.}
+
+\problem{2-42} A solid cube of uniform density and sides of $b$ is in equilibrium on top of a cylinder of radius $R$ (Figure~2-C). The planes of four sides of the cube are parallel to the axis of the cylinder. The contact between cube and sphere is perfectly rough. Under what conditions is the equilibrium stable or not stable?
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig2-C}
+  \figcaption{2-C}{Problem 2-42.}
+\end{figure}
+
+\problem{2-43} A particle is under the influence of a force $F = -kx + kx^3/\alpha^2$, where $k$ and $\alpha$ are constants and $k$ is positive. Determine $U(x)$ and discuss the motion. What happens when $E = (1/4)k\alpha^2$?
+
+\problem{2-44} Solve Example~2.12 by using forces rather than energy. How can you determine whether the system equilibrium is stable or unstable?
+
+% Source PDF 113
+\origpage{97}%
+\problem{2-45} Describe how to determine whether an equilibrium is stable or unstable when $(d^2U/dx^2)_0 = 0$.
+
+\problem{2-46} Write the criteria for determining whether an equilibrium is stable or unstable when all derivatives up through order $n$, $(d^nU/dx^n)_0 = 0$.
+
+\problem{2-47} Consider a particle moving in the region $x > 0$ under the influence of the potential
+\[
+U(x) = U_0\left(\frac{a}{x} + \frac{x}{a}\right)
+\]
+where $U_0 = 1$~J and $a = 2$~m. Plot the potential, find the equilibrium points, and determine whether they are maxima or minima.
+
+\problem{2-48} Two gravitationally bound stars with equal masses $m$, separated by a distance $d$, revolve about their center of mass in circular orbits. Show that the period $\tau$ is proportional to $d^{3/2}$ (Kepler's Third Law) and find the proportionality constant.
+
+\problem{2-49} Two gravitationally bound stars with unequal masses $m_1$ and $m_2$, separated by a distance $d$, revolve about their center of mass in circular orbits. Show that the period $\tau$ is proportional to $d^{3/2}$ (Kepler's Third Law) and find the proportionality constant.
+
+\problem{2-50} According to special relativity, a particle of rest mass $m_0$ accelerated in one dimension by a force $F$ obeys the equation of motion $dp/dt = F$. Here $p = m_0 v/(1 - v^2/c^2)^{1/2}$ is the relativistic momentum, which reduces to $m_0 v$ for $v^2/c^2 \ll 1$. \textbf{(a)} For the case of constant $F$ and initial conditions $x(0) = 0 = v(0)$, find $x(t)$ and $v(t)$. \textbf{(b)} Sketch your result for $v(t)$. \textbf{(c)} Suppose that $F/m_0 = 10$~m/s$^2$ (${\approx}\,g$ on Earth). How much time is required for the particle to reach half the speed of light and of 99\% the speed of light?
+
+\problem{2-51} Let us make the (unrealistic) assumption that a boat of mass $m$ gliding with initial velocity $v_0$ in water is slowed by a viscous retarding force of magnitude $bv^2$, where $b$ is a constant. \textbf{(a)} Find and sketch $v(t)$. How long does it take the boat to reach a speed of $v_0/1000$? \textbf{(b)} Find $x(t)$. How far does the boat travel in this time? Let $m = 200$~kg, $v_0 = 2$~m/s, and $b = 0.2$~Nm$^{-2}$s$^2$.
+
+\problem{2-52} A particle of mass $m$ moving in one dimension has potential energy $U(x) = U_0[2(x/a)^2 - (x/a)^4]$, where $U_0$ and $a$ are positive constants. \textbf{(a)} Find the force $F(x)$, which acts on the particle. \textbf{(b)} Sketch $U(x)$. Find the positions of stable and unstable equilibrium. \textbf{(c)} What is the angular frequency $\omega$ of oscillations about the point of stable equilibrium? \textbf{(d)} What is the minimum speed the particle must have at the origin to escape to infinity? \textbf{(e)} At $t = 0$ the particle is at the origin and its velocity is positive and equal in magnitude to the escape speed of part \textbf{(d)}. Find $x(t)$ and sketch the result.
+
+\problem{2-53} Which of the following forces are conservative? If conservative, find the potential energy $U(\vect{r})$. \textbf{(a)} $F_x = ayz + bx + c$, $F_y = axz + bz$, $F_z = axy + by$. \textbf{(b)} $F_x = -ze^{-x}$, $F_y = \ln z$, $F_z = e^{-x} + y/z$. \textbf{(c)} $\vect{F} = \vect{e}_r a/r$ ($a$, $b$, $c$ are constants).
+
+\problem{2-54} A potato of mass 0.5~kg moves under Earth's gravity with an air resistive force of $-kmv$. \textbf{(a)} Find the terminal velocity if the potato is released from rest and $k = 0.01$~s$^{-1}$. \textbf{(b)} Find the maximum height of the potato if it has the same value of $k$,
+% Source PDF 114
+\origpage{98}%
+but it is initially shot directly upward with a student-made potato gun with an initial velocity of 120~m/s.
+
+\problem{2-55} A pumpkin of mass 5~kg shot out of a student-made cannon under air pressure at an elevation angle of $45^\circ$ fell at a distance of 142~m from the cannon. The students used light beams and photocells to measure the initial velocity of 54~m/s. If the air resistive force was $F = -kmv$, what was the value of $k$?
+

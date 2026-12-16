@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=Latex,x=0.0125cm,y=0.0125cm]
+  \tikzset{ball/.style={draw=black,thin,ball color=gray!25}}
+  % Initial
+  \draw[thin] (0,0) -- (525,0) node[below left=-1pt] {$x$};
+  \node[right] at (545,0) {Initial};
+  \draw[vector] (32,0) -- (120,0) node[pos=0.4,above] {$\vect{u}_1$};
+  \shade[ball] (15,0) circle (17);
+  \node[below] at (15,-17) {$m_1$};
+  \draw[vector] (190,0) -- (245,0) node[pos=0.4,above] {$\vect{u}_2$};
+  \shade[ball] (173,0) circle (17);
+  \node[below] at (173,-17) {$m_2$};
+  % Collision
+  \begin{scope}[yshift=-1.5cm]
+    \draw[thin] (0,0) -- (525,0);
+    \node[right] at (545,0) {Collision};
+    \shade[ball] (263,0) circle (17);
+    \shade[ball] (297,0) circle (17);
+    \draw[vector] (314,0) -- (360,0) node[pos=0.3,above] {$\vect{V}$};
+    \node[below] at (280,-17) {$m_1\;m_2$};
+  \end{scope}
+  % Final
+  \begin{scope}[yshift=-3cm]
+    \draw[thin] (0,0) -- (525,0) node[below left=-1pt] {$x$};
+    \node[right] at (545,0) {Final};
+    \shade[ball] (327,0) circle (17);
+    \draw[vector] (344,0) -- (387,0) node[pos=0.4,above] {$\vect{v}_1$};
+    \node[below] at (327,-17) {$m_1$};
+    \shade[ball] (417,0) circle (17);
+    \draw[vector] (434,0) -- (500,0) node[pos=0.5,above] {$\vect{v}_2$};
+    \node[below] at (417,-17) {$m_2$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Latex,scale=1.2]
+  % axes
+  \draw (-0.75,0) -- (3.2,0) node[below left=2pt and 0pt] {$x$};
+  \draw (0,-1.6) -- (0,1.6) node[left] {$y$};
+  % radii (dashed) at +-45 degrees, radius 1.8
+  \draw[dashed] (0,0) -- (45:1.8);
+  \draw[dashed] (0,0) -- (-45:1.8);
+  % wire: circular arc
+  \draw[thick] (45:1.8) arc[start angle=45,end angle=-45,radius=1.8];
+  \node at ($(45:1.05)+(0.08,0.4)$) {$a$};
+  % angle arcs theta/2
+  \draw[->] (0.65,0) arc[start angle=0,end angle=45,radius=0.65];
+  \draw[->] (0.55,0) arc[start angle=0,end angle=-45,radius=0.55];
+  \node at (0.75,0.33) {$\frac{\theta}{2}$};
+  \node at (0.72,-0.33) {$\frac{\theta}{2}$};
+\end{tikzpicture}

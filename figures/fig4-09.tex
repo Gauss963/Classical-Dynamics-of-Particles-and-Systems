@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Latex]
+  % circular path (open at the top)
+  \draw[thin] (125:2.4) arc[start angle=125,end angle=415,radius=2.4];
+  % vertical through the support
+  \draw[thin,dash pattern=on 8pt off 4pt] (0,1.4) -- (0,-3.3);
+  \draw[thin] (-0.3,0) -- (0.3,0);
+  % U = 0 level
+  \draw[thin] (-3.6,-2.4) -- (0,-2.4);
+  \node[above] at (-2.75,-2.4) {$U = 0$};
+  % rod and bob
+  \draw[thin] (0,0) -- (-53.5:2.4);
+  \fill (-53.5:2.4) circle (0.14);
+  \node at ($(-53.5:2.4)+(0.45,-0.25)$) {$m$};
+  \node at (0.95,-0.65) {$l$};
+  % initial (highest) position
+  \draw[thin,dashed] (0,0) -- (-147:2.25);
+  \draw[thin,dashed] (-147:2.4) circle (0.14);
+  % angles
+  \draw[angle arc,->] (-90:1.75) arc[start angle=-90,end angle=-53.5,radius=1.75];
+  \node at (0.22,-1.55) {$\theta$};
+  \draw[angle arc,->] (-90:1.05) arc[start angle=-90,end angle=-147,radius=1.05];
+  \node at (-0.32,-1.12) {$\theta_0$};
+\end{tikzpicture}

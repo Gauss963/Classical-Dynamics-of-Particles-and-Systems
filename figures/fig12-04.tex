@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+  % epsilon = 0.08: x1 = cos(eps w t) cos(w t), plotted over half a beat period and beyond
+  \def\eps{0.08}
+  % ---- x1(t) ----
+  \begin{scope}[yshift=4.0cm]
+    \draw (0,-1.35) -- (0,1.35);
+    \draw (0,0) -- (8.4,0);
+    \node[left] at (0,0.75) {$x_1(t)$};
+    \node[below right] at (8.0,0) {$t\!\to$};
+    \draw[construction,black,domain=0:8.4,samples=120] plot (\x,{1.2*cos(deg(\eps*4.0*\x))});
+    \draw[construction,black,domain=0:8.4,samples=120] plot (\x,{-1.2*cos(deg(\eps*4.0*\x))});
+    \draw[profile,black,thick,domain=0:8.4,samples=600] plot (\x,{1.2*cos(deg(\eps*4.0*\x))*cos(deg(4.0*\x))});
+  \end{scope}
+  % ---- x2(t) ----
+  \begin{scope}
+    \draw (0,-1.35) -- (0,1.35);
+    \draw (0,0) -- (8.4,0);
+    \node[left] at (0,0.75) {$x_2(t)$};
+    \node[below right] at (8.0,-0.6) {$t\!\to$};
+    \draw[construction,black,domain=0:8.4,samples=120] plot (\x,{1.2*sin(deg(\eps*4.0*\x))});
+    \draw[construction,black,domain=0:8.4,samples=120] plot (\x,{-1.2*sin(deg(\eps*4.0*\x))});
+    \draw[profile,black,thick,domain=0:8.4,samples=600] plot (\x,{1.2*sin(deg(\eps*4.0*\x))*sin(deg(4.0*\x))});
+  \end{scope}
+\end{tikzpicture}

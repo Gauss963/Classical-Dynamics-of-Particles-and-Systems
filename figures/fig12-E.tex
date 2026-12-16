@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1.8cm,y=1.8cm]
+  % ceiling
+  \fill[pattern=north east lines,pattern color=Guide] (-0.45,0) rectangle (0.75,0.15);
+  \draw[thin] (-0.45,0) -- (0.75,0);
+  % upper pendulum
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (0.4,-1.25);
+  \draw[construction,black] (0,0) -- (0,-1.0);
+  \draw[thick] (O) -- ($(O)!0.95!(A)$);
+  \draw[thin,{Latex[length=1.4mm]}-{Latex[length=1.4mm]}] (0,-0.82) arc (-90:-72.3:0.82);
+  \node at (0.13,-1.0) {$\theta_1$};
+  \node at (0.38,-0.5) {$L_1$};
+  \draw[thin,fill=white] (A) circle (0.08);
+  \node[right] at (0.5,-1.15) {$m_1$};
+  % lower pendulum
+  \coordinate (B) at ($(A)+(0.85,-0.8)$);
+  \draw[construction,black] ($(A)+(0,-0.08)$) -- ($(A)+(0,-1.0)$);
+  \draw[thick] ($(A)!0.07!(B)$) -- ($(A)!0.93!(B)$);
+  \draw[thin,{Latex[length=1.4mm]}-{Latex[length=1.4mm]}] ($(A)+(0,-0.62)$) arc (-90:-43.3:0.62);
+  \node at ($(A)+(0.18,-0.85)$) {$\theta_2$};
+  \node at ($(A)+(0.62,-0.22)$) {$L_2$};
+  \draw[thin,fill=white] (B) circle (0.08);
+  \node[right] at ($(B)+(0.1,0)$) {$m_2$};
+\end{tikzpicture}

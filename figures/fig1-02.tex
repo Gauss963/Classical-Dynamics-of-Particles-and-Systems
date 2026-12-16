@@ -1,0 +1,48 @@
+\begin{tikzpicture}[x=1.25cm,y=1.25cm,font=\small]
+  \def\th{30}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (2,2.3);
+  \coordinate (X1) at (2,0);
+  \coordinate (X2) at (0,2.3);
+  % unit vectors of the primed axes
+  \coordinate (u1) at ({cos(\th)},{sin(\th)});
+  \coordinate (u2) at ({-sin(\th)},{cos(\th)});
+  % projections
+  \coordinate (a) at ($(O)!(X1)!(u1)$);
+  \coordinate (b) at (2,{2*tan(\th)});
+  \coordinate (c) at ($(O)!(P)!(u1)$);
+  \coordinate (d) at ($(O)!(X2)!(u2)$);
+  \coordinate (e) at ($(O)!(P)!(u2)$);
+  \coordinate (f) at ($(O)!(X1)!(u2)$);
+  % unprimed axes
+  \draw (O) -- (0,2.9) node[above]{$x_2$-axis};
+  \draw (O) -- (4.5,0) node[right]{$x_1$-axis};
+  % primed axes (heavy)
+  \draw[line width=1.1pt] ($(O)!-2.0!(u2)$) -- ($(O)!3.1!(u2)$) node[above,xshift=-4pt]{$x'_2$-axis};
+  \draw[line width=1.1pt] (O) -- ($(O)!3.7!(u1)$) node[right]{$x'_1$-axis};
+  % construction lines
+  \draw[dashed] (X2) -- (P) -- (X1);
+  \draw[dashed] (X1) -- (a);
+  \draw[dashed] (P) -- (c);
+  \draw[dashed] (X2) -- (d);
+  \draw[dashed] (P) -- (e);
+  \draw[dashed] (X1) -- (f);
+  \fill (P) circle (1.6pt) node[above right,inner sep=1pt]{$P$};
+  % labels
+  \node[below left] at (O) {$O$};
+  \node[below right,inner sep=1.5pt] at (X2) {$x_2$};
+  \node[below,inner sep=2pt] at (X1) {$x_1$};
+  \node[above,inner sep=2pt] at (a) {$a$};
+  \node[below right,inner sep=1.5pt] at (b) {$b$};
+  \node[below right,inner sep=1.5pt] at (c) {$c$};
+  \node[left,inner sep=2pt] at (d) {$d$};
+  \node[left,inner sep=2pt] at (e) {$e$};
+  \node[below left,inner sep=2pt] at (f) {$f$};
+  \node[right,inner sep=1pt] at ($(P)!0.42!(c)$) {$x'_1$};
+  \node at (-0.2,1.2) {$x'_2$};
+  % angles
+  \draw[-{Latex[length=1.6mm]}] (0.65,0) arc[start angle=0,end angle=\th,radius=0.65];
+  \node at ({0.95*cos(\th/2)},{0.95*sin(\th/2)}) {$\theta$};
+  \draw[-{Latex[length=1.6mm]}] (0,0.62) arc[start angle=90,end angle={90+\th},radius=0.62];
+  \node at ({90+\th/2}:0.84) {$\theta$};
+\end{tikzpicture}

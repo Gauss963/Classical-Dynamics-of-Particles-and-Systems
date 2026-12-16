@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1.0cm,y=1.0cm,font=\small,
+  arr/.style={-{Latex[length=1.5mm]}}]
+  \def\th{25}
+% ---------- (a) ----------
+\begin{scope}
+  \draw (0,3.65) node[above]{$x_2$} -- (0,0) -- (3.6,0) node[right]{$x_1$};
+  \draw[dashed] (0,0) -- (\th:3.65) node[right,inner sep=1pt]{$x'_1$};
+  \draw[dashed] (0,0) -- ({90+\th}:3.5) node[above,inner sep=2pt]{$x'_2$};
+  \fill (2.2,2.77) circle (1.6pt) node[right]{$P$};
+  \draw[arr] (1.4,0) arc[start angle=0,end angle=\th,radius=1.4];
+  \node at ({\th/2-2}:1.75) {$\theta$};
+  \draw[arr] (0,1.4) arc[start angle=90,end angle={90+\th},radius=1.4];
+  \node at ({90+\th/2}:1.7) {$\theta$};
+  \node at (1.3,-0.45) {(a)};
+\end{scope}
+% ---------- (b) ----------
+\begin{scope}[xshift=5.2cm]
+  \draw (0,3.65) node[above]{$x_2$} -- (0,0) -- (3.6,0) node[right]{$x_1$};
+  \draw[dashed] (0,0) -- (51:3.53) coordinate (P);
+  \draw[dashed] (0,0) -- ({51-\th}:3.55) coordinate (Pp);
+  \fill (P) circle (1.6pt) node[above right,inner sep=2pt]{$P$};
+  \fill (Pp) circle (1.6pt) node[right,inner sep=3pt]{$P'$};
+  \draw[arr,shorten >=2pt] ($(P)+(51-90:0.08)$) arc[start angle=51,end angle={51-\th+1.5},radius=3.6];
+  \draw[arr] (51:1.55) arc[start angle=51,end angle={51-\th},radius=1.55];
+  \node at ({51-\th/2}:1.85) {$\theta$};
+  \node at (1.3,-0.45) {(b)};
+\end{scope}
+\end{tikzpicture}

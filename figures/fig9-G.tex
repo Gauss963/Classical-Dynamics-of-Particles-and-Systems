@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  % impact point and racket
+  \coordinate (O) at (0,0);
+  % racket face: ellipse oriented along 65 deg
+  \begin{scope}[shift={(0.35,0.35)},rotate=65]
+    \filldraw[fill=gray!35,draw=black,thick] (0,0) ellipse (0.9 and 0.3);
+    \clip (0,0) ellipse (0.9 and 0.3);
+    \foreach \t in {-0.9,-0.75,...,0.9} {\draw[very thin] (\t,-0.4) -- (\t,0.4);}
+    \foreach \t in {-0.3,-0.18,...,0.3} {\draw[very thin] (-1,\t) -- (1,\t);}
+  \end{scope}
+  % handle
+  \begin{scope}[shift={(0.35,0.35)},rotate=65]
+    \draw (-0.9,0.04) -- (-3.0,0.04);
+    \draw (-0.9,-0.04) -- (-3.0,-0.04);
+    \filldraw[fill=gray!50,draw=black] (-3.0,-0.09) rectangle (-3.65,0.09);
+  \end{scope}
+  % normal (dashed), at 155 deg from +x
+  \draw[dashed] (O) -- (155:2.9);
+  % incoming: line from lower-left at angle 45 deg below normal -> direction 200 deg
+  \draw (O) -- (200:2.0);
+  \draw[line width=1.8pt,-{Latex[length=2.6mm]}] (200:2.85) -- (200:1.85);
+  \node at ($(200:2.6)+(0.1,-0.3)$) {$\vect{v}_{\text{i}}$};
+  % outgoing: 15 deg above normal -> direction 140 deg
+  \draw (O) -- (140:1.55);
+  \draw[line width=1.8pt,-{Latex[length=2.6mm]}] (140:1.55) -- (140:2.95);
+  \node at ($(140:1.85)+(0.32,0.25)$) {$\vect{v}_{\text{f}}$};
+  % angle arcs
+  \draw[->] (200:1.05) arc[start angle=200,end angle=155,radius=1.05];
+  \node at (177:1.4) {$45^\circ$};
+  \draw[->] (155:1.75) arc[start angle=155,end angle=140,radius=1.75];
+  \node at (149:2.2) {$15^\circ$};
+\end{tikzpicture}

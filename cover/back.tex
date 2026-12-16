@@ -1,0 +1,126 @@
+% Thornton & Marion, "Classical Dynamics of Particles and Systems" (5th ed.)
+% -- back cover, pure TikZ, A4.
+% Coordinates are given in pixels of a 1113 x 1400 reference scan (origin top
+% left, y downwards) and mapped onto the A4 page (210 x 297 mm).
+% Compile with:  tectonic back.tex
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\defaultfontfeatures{Extension=.otf}
+\setmainfont{texgyreheros}[UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic]
+\newfontfamily\pgfont{texgyrepagella}[UprightFont=*-regular, FakeBold=1.0]
+\newfontfamily\hrfont{texgyreheros}[FakeBold=1.2, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic]
+\newfontfamily\hbfont{texgyreheros}[UprightFont=*-bold]
+
+\definecolor{cBandTop}{RGB}{125,133,120}
+\definecolor{cBandBot}{RGB}{120,128,114}
+\definecolor{cBg}{RGB}{75,88,88}
+\definecolor{cBgLight}{RGB}{79,92,92}
+\definecolor{cPanel}{RGB}{34,47,51}
+\definecolor{cInk}{RGB}{33,44,45}
+\definecolor{cLogo}{RGB}{204,212,211}
+
+% one reference pixel in y (297mm/1400) and in x (210mm/1113)
+\def\pxy{0.212143mm}
+\def\pxx{0.188679mm}
+
+% \spread{width}{initial}{text}: <initial> (typeset as given) followed by the
+% letters of <text>, all spread evenly over <width>.
+\ExplSyntaxOn
+\bool_new:N \l__cd_first_bool
+\NewDocumentCommand\spread{mmm}{
+  \hbox_to_wd:nn {#1} {
+    \tl_if_empty:nTF {#2}
+      { \bool_set_true:N \l__cd_first_bool }
+      { #2 \bool_set_false:N \l__cd_first_bool }
+    \str_map_inline:nn {#3} {
+      \str_if_eq:nnTF {##1} {~}
+        { \skip_horizontal:n { 0pt plus 1.4fil } }
+        { \bool_if:NF \l__cd_first_bool { \skip_horizontal:n { 0pt plus 1fil } }
+          \bool_set_false:N \l__cd_first_bool ##1 }
+    }
+  }
+}
+\ExplSyntaxOff
+
+% \capslot{left x}{right x}{baseline y}{initial size}{size}{colour}{initial}{rest}
+% (sizes are font sizes in vertical reference pixels)
+\newcommand\capslot[8]{%
+  \pgfmathsetlengthmacro\slotwd{(#2-#1)*\pxx}%
+  \pgfmathsetlengthmacro\fs{#5*\pxy}%
+  \pgfmathsetlengthmacro\fsi{#4*\pxy}%
+  \node[anchor=base west,inner sep=0pt,text=#6] at (#1,#3)
+    {\fontsize{\fs}{\fs}\pgfont
+     \spread{\slotwd}{{\fontsize{\fsi}{\fsi}\selectfont#7}}{#8}};}
+
+% \fitline{left x}{right x}{baseline y}{size}{colour}{font}{text}:
+% one line of text, squeezed or stretched horizontally to fill the measure.
+\newcommand\fitline[7]{%
+  \pgfmathsetlengthmacro\slotwd{(#2-#1)*\pxx}%
+  \pgfmathsetlengthmacro\fs{#4*\pxy}%
+  \node[anchor=base west,inner sep=0pt,text=#5] at (#1,#3)
+    {\resizebox{\slotwd}{\height}{\fontsize{\fs}{\fs}#6#7}};}
+
+\begin{document}
+\begin{tikzpicture}[x=210mm/1113, y=-297mm/1400]
+  \useasboundingbox (0,0) rectangle (1113,1400);
+
+  % ---- background ----
+  \shade[top color=cBandTop, bottom color=cBandBot] (0,0) rectangle (798,308);
+  \shade[top color=cBg, bottom color=cBgLight] (0,308) rectangle (798,1400);
+  \fill[black, opacity=0.10] (0,308) rectangle (798,311);
+  \fill[cPanel] (798,0) rectangle (1113,1400);
+  \fill[black, opacity=0.12] (798,0) rectangle (801,1400);
+
+  % ---- advertisement for the solutions manual ----
+  \fitline{113}{444}{372}{15.5}{cInk}{\hrfont}
+    {Also available\,.\,.\,.\ an essential study tool}
+  \capslot{114}{301}{429}{27}{23.5}{cInk}{S}{TUDENT}
+  \capslot{113}{354}{469}{27}{23.5}{cInk}{S}{OLUTIONS}
+  \capslot{114}{280}{509}{27}{23.5}{cInk}{M}{ANUAL}
+  \fitline{113}{259}{542}{15.5}{cInk}{\hrfont}{ISBN 0-534-40897-4}
+  \fitline{113}{420}{568}{15.5}{cInk}{\hrfont}
+    {Stephen T. Thornton, \textit{University of Virginia}}
+
+  \fitline{113}{440}{606}{15.5}{cInk}{\hrfont}
+    {This manual contains solutions to 25 percent}
+  \fitline{113}{440}{631}{15.5}{cInk}{\hrfont}
+    {of the end-of-chapter problems in the text, as}
+  \fitline{113}{371}{656}{15.5}{cInk}{\hrfont}
+    {well as problem-solving techniques.}
+
+  \fitline{113}{424}{697}{15.5}{cInk}{\hrfont}
+    {(\textit{Instructors:} For your students' convenience,}
+  \fitline{113}{465}{722}{15.5}{cInk}{\hrfont}
+    {this manual can be packaged with every student}
+  \fitline{113}{452}{747}{15.5}{cInk}{\hrfont}
+    {text. Ask your Brooks/Cole\textendash Thomson Learning}
+  \fitline{113}{450}{772}{15.5}{cInk}{\hrfont}
+    {representative for the package order number.)}
+
+  \fitline{113}{438}{824}{15.5}{cInk}{\hrfont}
+    {Visit us at http://physics.brookscole.com}
+
+  % ---- publisher's logo ----
+  \fitline{117}{311}{1268}{21}{cLogo}{\hbfont}{THOMSON}
+  \begin{scope}[cLogo]
+    \fill (114,1287.2) -- (212,1286.3) -- (326,1287.6) -- (212,1288.9)
+      -- (114,1288.3) -- cycle;
+    \fill[opacity=0.7] (326,1286.6) rectangle (331,1288.6);
+    % the four-pointed spark
+    \fill (212,1278) -- (213.6,1285.5) -- (222,1287.6) -- (213.6,1289.7)
+      -- (212,1297) -- (210.4,1289.7) -- (202,1287.6) -- (210.4,1285.5)
+      -- cycle;
+    \fill (212,1287.6) circle[radius=2.6*\pxy];
+  \end{scope}
+  \fitline{124}{298}{1320}{15.5}{cLogo}{\hbfont}{BROOKS/COLE}
+
+  \fitline{369}{745}{1263}{13.5}{cInk}{\hrfont}
+    {Visit Brooks/Cole online at \textbf{www.brookscole.com}}
+  \fitline{343}{773}{1317}{13.5}{cInk}{\hrfont}
+    {For your learning solutions: \textbf{www.thomsonlearning.com}}
+
+\end{tikzpicture}
+\end{document}

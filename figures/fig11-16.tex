@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Latex,xscale=6/pi,yscale=7.5/33.4]
+  % effective potential V(theta) = (1-1.9cos)^2/sin^2 + 1.6 cos (+ offset), schematic
+  \draw[thin] (0,0) rectangle (pi,33.4);
+  \foreach \y in {6.7,13.4,20,26.7} \draw[thin] (0,\y) -- (0.06,\y);
+  \draw[thin] (0.4*pi,0) -- (0.4*pi,0.5);
+  \begin{scope}
+    \clip (0,0) rectangle (pi,33.4);
+    \draw[line width=1.1pt,domain=0.162:2.66,samples=200,smooth]
+      plot (\x,{(1-1.9*cos(\x r))^2/(sin(\x r))^2+1.6*cos(\x r)+3.66});
+  \end{scope}
+  % energy levels
+  \draw[thin] (0.08*pi,16.50) -- (0.775*pi,16.50) node[right=1pt] {$E_1'$};
+  \draw[thin] (0.40*pi,4.34) -- (0.775*pi,4.34) node[right=1pt] {$E_2'$};
+  \draw[construction,black] (0.08*pi,16.50) -- (0.08*pi,0);
+  \draw[construction,black] (0.40*pi,4.34) -- (0.40*pi,0);
+  \draw[construction,black] (0.775*pi,16.50) -- (0.775*pi,0);
+  % labels
+  \node[below] at (0,0) {$0$};
+  \node[below] at (0.08*pi,0) {$\theta_1$};
+  \node[below] at (0.40*pi,0) {$\theta_0$};
+  \node[below] at (0.775*pi,0) {$\theta_2$};
+  \node[below] at (pi,0) {$\pi$};
+  \draw[->] (0.66*pi,-3.6) -- (0.76*pi,-3.6);
+  \node[left=-1pt] at (0.66*pi,-3.6) {$\theta$};
+  \draw[->] (-0.22,15) -- (-0.22,19);
+  \node[below] at (-0.22,15) {$V(\theta)$};
+\end{tikzpicture}

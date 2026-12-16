@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=0.55cm,y=0.55cm]
+  \begin{scope}[shift={(0,0)}]
+    \draw[thin] (-3.5,0) -- (3.5,0);
+    \draw[thin] (0,-3.6) -- (0,3.6);
+    \draw[thin,dashed] (-pi,-3.6) -- (-pi,3.6);
+    \draw[thin,dashed] (pi,-3.6) -- (pi,3.6);
+    \draw[thin,dashed] (-pi,-pi) -- (pi,pi);
+    \node[right] at (-pi,1.9) {2 terms};
+    \draw[line width=1pt,smooth,samples=300,domain=-pi:pi] plot (\x,{2*(+sin(1*\x r)/1-sin(2*\x r)/2)});
+  \end{scope}
+  \begin{scope}[shift={(8.5,0)}]
+    \draw[thin] (-3.5,0) -- (3.5,0);
+    \draw[thin] (0,-3.6) -- (0,3.6);
+    \draw[thin,dashed] (-pi,-3.6) -- (-pi,3.6);
+    \draw[thin,dashed] (pi,-3.6) -- (pi,3.6);
+    \draw[thin,dashed] (-pi,-pi) -- (pi,pi);
+    \node[right] at (-pi,1.9) {5 terms};
+    \draw[line width=1pt,smooth,samples=300,domain=-pi:pi] plot (\x,{2*(+sin(1*\x r)/1-sin(2*\x r)/2+sin(3*\x r)/3-sin(4*\x r)/4+sin(5*\x r)/5)});
+  \end{scope}
+  \begin{scope}[shift={(4.25,-8.2)}]
+    \draw[thin] (-3.5,0) -- (3.5,0);
+    \draw[thin] (0,-3.6) -- (0,3.6);
+    \draw[thin,dashed] (-pi,-3.6) -- (-pi,3.6);
+    \draw[thin,dashed] (pi,-3.6) -- (pi,3.6);
+    \draw[thin,dashed] (-pi,-pi) -- (pi,pi);
+    \node[right] at (-pi,1.9) {8 terms};
+    \draw[line width=1pt,smooth,samples=300,domain=-pi:pi] plot (\x,{2*(+sin(1*\x r)/1-sin(2*\x r)/2+sin(3*\x r)/3-sin(4*\x r)/4+sin(5*\x r)/5-sin(6*\x r)/6+sin(7*\x r)/7-sin(8*\x r)/8)});
+  \end{scope}
+\end{tikzpicture}

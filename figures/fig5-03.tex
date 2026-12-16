@@ -1,0 +1,37 @@
+\begin{tikzpicture}[>=Latex,scale=0.85]
+  \def\a{2.6}\def\b{1.6}
+  \fill[Shade,draw=black,even odd rule] (0,0) circle (\a) (0,0) circle (\b);
+  \draw (0,0) circle (\b);
+  % wedge at angle theta
+  \def\th{55}\def\dth{6}\def\rp{2.15}
+  \fill[white,draw=black] (0,0) -- (\th:\rp) -- (\th+\dth:\rp) -- cycle;
+  \fill[black] (\th:\rp) -- (\th:\rp+0.25) -- (\th+\dth:\rp+0.25) -- (\th+\dth:\rp) -- cycle;
+  \node at ($(\th-5:1.9)$) {$r'$};
+  % dr' markers (offset perpendicular to the radius)
+  \begin{scope}[shift={(\th+\dth:0)}]
+    \coordinate (u) at (\th+3:1);      % radial unit
+    \coordinate (q) at (\th+93:0.42);  % perpendicular offset
+    \draw[->] ($(q)+(\th+3:\rp+0.75)$) -- ($(q)+(\th+3:\rp+0.27)$);
+    \draw[->] ($(q)+(\th+3:\rp-0.5)$) -- ($(q)+(\th+3:\rp-0.02)$);
+    \draw[thin] ($(q)+(\th+3:\rp+0.25)$) -- ($(\th+\dth:\rp+0.25)$);
+    \draw[thin] ($(q)+(\th+3:\rp)$) -- ($(\th+\dth:\rp)$);
+  \end{scope}
+  \node at ($(\th+25:\rp+0.45)$) {$dr'$};
+  % P and lines
+  \coordinate (P) at (8.4,0);
+  \draw (0,0) -- (P);
+  \fill (P) circle (2pt) node[right] {$P$};
+  \draw ($(\th+\dth/2:\rp+0.12)$) -- (P);
+  \node[above] at (4.9,0.9) {$r$};
+  \node[above] at (4.9,0) {$R$};
+  % angles
+  \draw[angle arc,->] (0:0.9) arc (0:\th:0.9);
+  \node at (27:1.15) {$\theta$};
+  \draw[angle arc,->] (\th+\dth+30:0.75) arc (\th+\dth+30:\th+\dth:0.75);
+  \node at (\th+\dth+42:1.05) {$d\theta$};
+  % radii
+  \draw[->] (0,0) -- (-115:\b);
+  \node[left] at (-115:0.95) {$b$};
+  \draw[->,line width=0.8pt] (0,0) -- (-65:\a);
+  \node[right] at (-65:0.95) {$a$};
+\end{tikzpicture}

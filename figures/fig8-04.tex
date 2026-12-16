@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  % open (precessing) orbit between r_min and r_max
+  \pgfmathsetmacro{\rmin}{0.32}
+  \pgfmathsetmacro{\rmax}{2.0}
+  \draw[construction] (0,0) circle (\rmax);
+  \draw[thin] (0,0) circle (\rmin);
+  \draw[thick,->,variable=\t,samples=900,smooth,domain=0:10.6*360]
+    plot ({(\rmin+\rmax)/2 + (\rmin-\rmax)/2*cos(0.82*\t)) * cos(\t + 250)},
+          {((\rmin+\rmax)/2 + (\rmin-\rmax)/2*cos(0.82*\t)) * sin(\t + 250)});
+\end{tikzpicture}

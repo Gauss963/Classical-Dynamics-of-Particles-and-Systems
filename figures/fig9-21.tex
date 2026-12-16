@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=Latex,scale=1.05,font=\small]
+  % axis through the scattering center
+  \draw (-4.1,0) -- (2.0,0);
+  % ring of area dA = 2 pi b db
+  \draw[thick] (-3.15,0) ellipse (0.36 and 0.85);
+  \draw[thick] (-3.15,0) ellipse (0.27 and 0.76);
+  % incident trajectories at b and b + db
+  \draw[profile,line width=1.4pt] (-3.05,0.63) -- (-0.5,0.63)
+     .. controls (0.4,0.64) and (0.95,1.0) .. (1.6,2.1);
+  \draw[profile,line width=1.4pt] (-3.05,0.75) -- (-0.4,0.75)
+     .. controls (0.6,0.76) and (1.15,1.02) .. (1.85,1.86);
+  % scattering center and angle
+  \fill (0,0) circle (1.6pt);
+  \node[below,align=center] at (0,-0.05) {Scattering\\center};
+  \draw[construction,color=black] (0,0) -- (1.45,1.95);
+  \draw[angle arc,->] (0.45,0) arc (0:53:0.45);
+  \node at (0.68,0.28) {$\theta$};
+  % d theta
+  \draw[->] (1.05,2.4) -- (1.45,2.1);
+  \draw[->] (2.15,1.4) -- (1.9,1.72);
+  \node at (2.1,1.05) {$d\theta$};
+  % db
+  \draw[->] (-2.0,1.1) -- (-2.0,0.77);
+  \draw[->] (-2.0,0.3) -- (-2.0,0.61);
+  \node[right] at (-2.0,1.0) {$db$};
+  % b
+  \draw[<->] (-1.55,0.02) -- (-1.55,0.6);
+  \node[right] at (-1.55,0.3) {$b$};
+  % dA label
+  \draw[->] (-2.35,-0.95) -- (-2.82,-0.68);
+  \node[right] at (-2.4,-0.98) {$dA = 2\pi\,b\,db$};
+\end{tikzpicture}

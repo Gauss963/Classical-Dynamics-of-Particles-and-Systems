@@ -1,0 +1,42 @@
+\begin{tikzpicture}[x=0.016cm,y=-0.016cm,>=Latex]
+  % (a) Forced pivot
+  \node[draw,thin,rounded rectangle,minimum width=1.47cm,minimum height=0.53cm,inner sep=0pt] at (314,75.5) {};
+  \draw[dashed,thin] (312,80) -- (312,235);
+  \draw[line width=1pt] (312,75) -- (385,214);
+  \fill (312,75) circle[radius=4];
+  \fill (385,214) circle[radius=9];
+  \draw[<->,thin] (395,52) -- (395,93);
+  \node[right,font=\small] at (400,72) {$A\cos\omega t$};
+  \node[font=\small] at (318,282) {(a) Forced pivot};
+  % (b) Double pendulum
+  \fill[Shade] (695,22) rectangle (830,40);
+  \draw[thin] (695,40) -- (830,40);
+  \draw[dashed,thin] (760,40) -- (760,142);
+  \draw[line width=1pt] (760,40) -- (805,142) -- (712,255);
+  \fill (805,142) circle[radius=9];
+  \fill (712,255) circle[radius=9];
+  \node[font=\small] at (750,282) {(b) Double pendulum};
+  % (c) Coupled pendulums
+  \draw[thin] (157,372) -- (157,437);
+  \fill[Shade] (497,372) rectangle (512,437);
+  \draw[thin] (497,372) -- (497,437);
+  \draw[line width=1pt] (157,405) -- (270,433) -- (382,433) -- (497,405);
+  \draw[line width=1pt] (270,433) -- (292,552);
+  \draw[line width=1pt] (382,433) -- (362,552);
+  \fill (292,552) circle[radius=9];
+  \fill (362,552) circle[radius=9];
+  \node[font=\small] at (285,628) {(c) Coupled pendulums};
+  % (d) Magnetic pendulum
+  \fill[Shade] (672,403) rectangle (810,420);
+  \draw[thin] (672,420) -- (810,420);
+  \foreach \x/\y in {660/546, 750/531, 822/566, 668/591, 762/601}{
+    \fill[gray!55] (\x-20,\y) rectangle (\x+20,\y+7);
+    \fill[gray!55] (\x,\y+7) ellipse[x radius=20,y radius=4];
+    \fill[gray!25] (\x,\y) ellipse[x radius=20,y radius=4];
+  }
+  \draw[line width=1pt] (752,420) -- (720,557);
+  \fill[gray!70] (700,562) rectangle (740,570);
+  \fill[gray!70] (720,570) ellipse[x radius=20,y radius=4];
+  \fill[gray!40] (720,562) ellipse[x radius=20,y radius=4];
+  \node[font=\small] at (757,628) {(d) Magnetic pendulum};
+\end{tikzpicture}

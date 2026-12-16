@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  \coordinate (O) at (0,0);
+  \coordinate (C) at (0,3.75);   % foot of the rotation axis at the plane of rotation
+  \coordinate (A) at (1.2,2.4);  % tip of r
+  \coordinate (B) at (2.0,2.75); % tip of r + delta r
+  % rotation axis delta theta
+  \draw[->] (0,0) -- (0,4.8) node[pos=0.97,right] {$\delta\bvec{\theta}$};
+  % radial lines from the axis to the tips
+  \draw (C) -- (A);
+  \draw (C) -- (B);
+  % small angle delta theta
+  \draw ($(C)!0.55cm!(A)$) arc[start angle={atan2(2.4-3.75,1.2)},end angle={atan2(2.75-3.75,2.0)},radius=0.55cm];
+  \node[font=\small] at (0.78,3.27) {$\delta\theta$};
+  % vectors
+  \draw[->,very thick] (O) -- (A) node[pos=0.55,left] {$\vect{r}$};
+  \draw[->,very thick] (O) -- (B) node[pos=0.55,right] {$\vect{r} + \delta\vect{r}$};
+  \draw[->,very thick] (A) -- (B) node[midway,above left,xshift=2pt] {$\delta\vect{r}$};
+\end{tikzpicture}

@@ -1,0 +1,57 @@
+\begin{tikzpicture}[>=Latex,x=0.0125cm,y=-0.0125cm,font=\small,
+    traj/.style={line width=1.1pt},
+    arr/.style={postaction={decorate},decoration={markings,
+       mark=at position #1 with {\arrow{Latex[length=2.4mm]}}}},
+    craft/.pic={
+      \foreach \a in {0,45,...,315} \draw (\a+15:14) -- (\a+15:46);
+      \draw[fill=black!20] (-14,-17) rectangle (14,17);
+      \foreach \y in {-11,-4,3,10} \draw[black!70] (-14,\y) -- (14,\y);
+      \draw[fill=black!45] (-14,-17) -- (-8,-21) -- (20,-21) -- (14,-17) -- cycle;
+    }]
+  % ---- the Moon's orbit, the Earth and the Moon
+  \draw[dashed] (752,410) circle (133);
+  \shade[ball color=black!45] (750,425) circle (36);
+  \shade[ball color=white] (845,318) circle (11);
+  % ---- orbits about the Earth (inside the Moon's orbit)
+  \begin{scope}[traj,dash pattern=on 34pt off 4pt]
+    \draw[arr=0.3,rotate around={-12:(752,428)}] (752,428) ellipse (68 and 48);
+    \draw[arr=0.55,rotate around={-12:(752,425)}] (752,425) ellipse (92 and 66);
+    \draw[arr=0.15,rotate around={-12:(760,420)}] (760,420) ellipse (115 and 86);
+  \end{scope}
+  % ---- previous (ICE) orbit and transfer toward the Earth
+  \draw[traj,arr=0.6,rotate around={-6:(318,450)}] (318,450) ellipse (105 and 165);
+  \draw[traj,rotate around={-8:(340,452)}] (340,452) ellipse (93 and 150);
+  \draw[traj,-{Latex[length=2.4mm]}] (433,452) -- (431,472);
+  \draw[traj,-{Latex[length=2.4mm]}] (375,590) -- (360,598);
+  \draw[traj,arr=0.6] plot[smooth,tension=0.6] coordinates
+    {(318,285) (365,318) (415,410) (470,490) (560,528) (650,540) (740,535) (820,505) (865,455)};
+  % ---- two large loops toward the top
+  \draw[traj,arr=0.25] plot[smooth,tension=0.6] coordinates
+    {(800,465) (865,415) (925,350) (970,270) (995,170) (998,75) (968,22) (920,18) (880,55) (840,135) (790,225) (735,325) (705,395)};
+  \draw[traj,arr=0.22] plot[smooth,tension=0.6] coordinates
+    {(830,425) (895,360) (935,280) (948,180) (935,105) (898,90) (858,135) (790,262) (725,365)};
+  % ---- heart-shaped loop and path to the comet
+  \draw[traj,postaction={decorate},decoration={markings,
+      mark=at position 0.19 with {\arrow{Latex[length=2.4mm]}},
+      mark=at position 0.41 with {\arrow{Latex[length=2.4mm]}},
+      mark=at position 0.55 with {\arrow{Latex[length=2.4mm]}},
+      mark=at position 0.79 with {\arrow{Latex[length=2.4mm]}}}]
+    plot[smooth,tension=0.55] coordinates
+    {(820,488) (940,440) (1030,378) (1100,318) (1165,292) (1220,318) (1226,358) (1203,390) (1228,425) (1210,466) (1160,474) (1095,445) (1030,378) (960,336) (880,318) (760,306) (655,284) (565,250) (430,195) (292,142)};
+  % ---- comet and spacecraft
+  \shade[left color=black!45,right color=white] (300,40) -- (420,18) -- (420,42) -- (300,60) -- cycle;
+  \shade[ball color=black!30] (302,50) circle (11);
+  \pic at (258,122) {craft};
+  \pic at (466,512) {craft};
+  % ---- labels
+  \node[anchor=west] at (322,78) {Comet Giacobini-Zinner};
+  \node at (272,178) {Spacecraft};
+  \node at (488,596) {Spacecraft};
+  \node[align=left,font=\footnotesize] at (318,440) {\emph{ICE} Spacecraft\\previous orbit};
+  \node[anchor=east] at (628,355) {Moon orbit};
+  \node at (843,286) {Moon};
+  \node[anchor=east,fill=white,inner sep=1pt] at (712,478) {Earth};
+  \draw (712,474) -- (728,458);
+  \node at (668,600) {To Sun};
+  \draw[line width=1.1pt,-{Latex[length=2.4mm]}] (735,622) -- (595,622);
+\end{tikzpicture}

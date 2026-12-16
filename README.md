@@ -1,0 +1,94 @@
+# Classical Dynamics of Particles and Systems
+
+A LaTeX transcription of Thornton & Marion, *Classical Dynamics of Particles and Systems*, 5th edition. The structure follows [Theory-of-Elasticity](https://github.com/Gauss963/Theory-of-Elasticity).
+
+Compile with:
+
+```
+tectonic main.tex
+```
+
+## Structure
+
+| File | Contents |
+|---|---|
+| `main.tex` | Preamble and macros, front cover, title page, table of contents; inputs each chapter |
+| `chapter1.tex` | Chapter 1: Matrices, Vectors, and Vector Calculus (book pp. 1–47, original PDF pp. 17–63) |
+| `chapter2.tex` | Chapter 2: Newtonian Mechanics—Single Particle (book pp. 48–98, original PDF pp. 64–114) |
+| `chapter3.tex` | Chapter 3: Oscillations (book pp. 99–143, original PDF pp. 115–159) |
+| `chapter4.tex` | Chapter 4: Nonlinear Oscillations and Chaos (book pp. 144–181, original PDF pp. 160–197) |
+| `chapter5.tex` | Chapter 5: Gravitation (book pp. 182–206, original PDF pp. 198–222) |
+| `chapter6.tex` | Chapter 6: Some Methods in the Calculus of Variations (book pp. 207–227, original PDF pp. 223–243) |
+| `chapter7.tex` | Chapter 7: Hamilton's Principle—Lagrangian and Hamiltonian Dynamics (book pp. 228–286, original PDF pp. 244–302) |
+| `chapter8.tex` | Chapter 8: Central-Force Motion (book pp. 287–327, original PDF pp. 303–343) |
+| `chapter9.tex` | Chapter 9: Dynamics of a System of Particles (book pp. 328–386, original PDF pp. 344–402) |
+| `chapter10.tex` | Chapter 10: Motion in a Noninertial Reference Frame (book pp. 387–410, original PDF pp. 403–426) |
+| `chapter11.tex` | Chapter 11: Dynamics of Rigid Bodies (book pp. 411–467, original PDF pp. 427–483) |
+| `chapter12.tex` | Chapter 12: Coupled Oscillations (book pp. 468–511, original PDF pp. 484–527) |
+| `chapter13.tex`, `chapter14.tex`, `preface.tex`, `index.tex`, `biography.tex` | Not transcribed yet; the matching lines in `main.tex` are commented out |
+| `figures/figC-NN.tex` | Every figure redrawn in TikZ. Each file holds only one `tikzpicture`. Figures with letters (2-A, 3-B, …) belong to the end-of-chapter problems. |
+| `cover/` | Front and back covers (`front.pdf` / `back.pdf`, included as full pages) |
+
+## Conventions
+
+- **Page anchors:** `\origpage{n}` marks where page *n* of the original edition begins. The comment `% Source PDF NNN` beside it gives the page number in the scanned PDF.
+- **Equation numbers:** given explicitly with `\tag{1.2a}`, so they match the book exactly, including the letter suffixes. Boxed equations use `\boxed`.
+- **Vectors:** `\vect{A}` (bold).
+- **Bold Greek:** `\bvec{\lambda}`.
+- **Matrices:** `\mat{A}` (bold sans-serif, as in the book).
+- **Figures:** `\figcaption{1-2}{…}` gives the book's own number, e.g. "Figure 1-2".
+- **Examples:** `\begin{example}{1.4} … \solution … \end{example}`.
+- **Problems:** `\problems` opens the list, then `\problem{1-1}` for each problem.
+- **Transcription notes:** footnotes marked † (`\ednote`).
+
+## Transcription notes
+
+The text keeps the book's printed readings. The following apparent misprints are kept as printed, each with a † note on its page:
+
+| Location | As printed | Note |
+|---|---|---|
+| Eq. 1.39 | (μλ^t) = (μλ)^{-1} | The derivation implies (μλ)^t |
+| Example 1.8 | ė_r = −φ̇ e_φ | The components give +φ̇ e_φ |
+| Figure 1-18 caption | ω = v × r | Eq. 1.105 has v = ω × r |
+| Eq. 2.35 | g²t²/4 | Should be g²t⁴/4 |
+| Example 2.6 numerical line | g in m/s | Should be m/s² |
+| Eq. 2.67 | m₂ẍ | Missing the subscript 2 on ẍ |
+| Eq. 2.95 | p = ∂U/∂t | The "p" is a stray character |
+| Example 2.12 | x² = … | x₂ is meant |
+| Problem 2-41 | "throwing he ball" | For "the ball" |
+| Example 3.5 | V_R = LI = L dq/dt | The voltage across the resistor is RI |
+| Example 4.2 | "a few values of α_n" | δ_n is presumably meant |
+| Example 5.2 | GMm/r² = mv²/R | R² is evidently meant |
+| Section 5.4 | "using Equation 4.2" | The law used is Equation 5.1 |
+| Section 7.10 | "Equations 7.173 and 1.174" | 1.174 should be 7.174 |
+| Eq. 7.212 | r·∇U = dU/dr | The middle term should be r dU/dr |
+| Problem 7-30 | ∂g/dt; q̇_j = [q_i, H] | ∂g/∂t; subscripts do not match |
+| Example 8.3 | θ̇ = 1/μr² | The numerator should be l (Eq. 8.10) |
+| Figure 8-16 caption | "Example 8.7" | The figure illustrates Example 8.6 |
+| Eq. 8.99 | l² sin α/m²ρ³ | The preceding line gives sin²α |
+| Section 9.11 | "total mass of the space ship in m" | "in" should be "is" |
+| Example 10.4 | (1/2)r² dθ/dt = 1/2m | The numerator should be l |
+| p. 440 (before Eq. 11.89) | I_m − I*_m | I_m = I*_m is meant |
+| Section 12.2 (p. 470) | −κx₁—κ₁₂(x₁ − x₂) | The dash is a minus sign |
+| Section 12.2 (p. 471) | w = ω₁, w = ω₂ | w is printed for ω |
+| Example 12.7 | "the v_r vanish" | ν_r is meant |
+| Problem 12-27 | "osillations" | Sic |
+
+## Verification
+
+- Original page anchors run continuously from book page 1 to 511.
+- **Chapter 1:** equations 1.1–1.131 (156 numbered displays, with no gaps or duplicates); Examples 1.1–1.8; Figures 1-1 to 1-24; Problems 1-1 to 1-41.
+- **Chapter 2:** equations 2.1–2.110 (114 numbered displays); Examples 2.1–2.13; Figures 2-1 to 2-16 and 2-A to 2-C; Problems 2-1 to 2-55.
+- **Chapter 3:** equations 3.1–3.122 (the book prints 3.43 a second time in Example 3.3; kept as printed); Examples 3.1–3.7; Figures 3-1 to 3-26 and 3-A to 3-C; Table 3-1; Problems 3-1 to 3-45.
+- **Chapter 4:** equations 4.1–4.52 (with 4.40a–e); Examples 4.1–4.3; Figures 4-1 to 4-26; Problems 4-1 to 4-26.
+- **Chapter 5:** equations 5.1–5.55 (with 5.54a, b); Examples 5.1–5.5; Figures 5-1 to 5-13; Problems 5-1 to 5-21. Figures 5-11 and 5-13 are photographs in the book and are drawn here as shaded globes.
+- **Chapter 6:** equations 6.1–6.93 (6.69 and 6.70 share one frame, as printed); Examples 6.1–6.6; Figures 6-1 to 6-9 and 6-A; Problems 6-1 to 6-18.
+- **Chapter 7:** equations 7.1–7.213; Examples 7.1–7.14; Figures 7-1 to 7-12 and 7-A to 7-D; Table 7-1; Problems 7-1 to 7-41.
+- **Chapter 8:** equations 8.1–8.101; Examples 8.1–8.7; Figures 8-1 to 8-16; Tables 8-1 and 8-2; Problems 8-1 to 8-47. The orbit figures (8-8 to 8-10, 8-12) are drawn from the conic equations; the ICE trajectory in Figure 8-15 is a simplified sketch.
+- **Chapter 9:** equations 9.1–9.168 (the book prints 9.1 a second time on p. 332; kept as printed); Examples 9.1–9.13; Figures 9-1 to 9-25 and 9-A to 9-H; Problems 9-1 to 9-67.
+- **Chapter 10:** equations 10.1–10.50; Examples 10.1–10.5; Figures 10-1 to 10-11; Problems 10-1 to 10-22. The hockey-puck paths in Figure 10-4 are computed from Example 10.2's own setup.
+- **Chapter 11:** equations 11.1–11.185 (11.6a and 11.6b share one frame, as printed); Examples 11.1–11.12; Figures 11-1 to 11-17; Problems 11-1 to 11-34. The inertia tensor is set in bold sans-serif as `\{\mat{I}\}`, matching the book.
+- **Chapter 12:** equations 12.1–12.167 (12.122, 12.123 and 12.125–12.127 carry the book's asterisk); Examples 12.1–12.7; Figures 12-1 to 12-11 and 12-A to 12-E; Tables 12-1 and 12-2; Problems 12-1 to 12-28.
+- Some curves are computed from the book's own equations rather than traced, e.g. the van der Pol limit cycles (Figs. 4-7, 4-8), the driven-pendulum runs and Poincaré sections (Fig. 4-19), and the logistic-map figures (Figs. 4-21 to 4-25). These match the printed figures in shape but not point for point. Figures 4-26 and 3-25 are hand-fitted sketches.
+- The book compiles to 430 pages (about 2.5 minutes with tectonic) with no errors or overfull boxes; the only warning is one slightly loose line in Problem 2-46 (underfull, badness 1184).
+- The text has been checked page by page against the scan, but it has not been fully proofread line by line. Small subscripts and primes may still contain misreadings.

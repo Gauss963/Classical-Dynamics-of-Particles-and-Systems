@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  % (a) arbitrary origin
+  \begin{scope}
+    \coordinate (O) at (0,0);
+    \coordinate (m1) at (2.2,1.7);
+    \coordinate (m2) at (2.9,-0.95);
+    \coordinate (cm) at ($(m1)!0.35!(m2)$);
+    \draw[vector] (O) -- (m1) node[pos=0.45,above left=-1pt] {$\vect{r}_1$};
+    \draw[vector] (O) -- (m2) node[pos=0.45,below left=-1pt] {$\vect{r}_2$};
+    \draw[vector] (O) -- (cm) node[pos=0.5,below=1pt] {$\vect{R}$};
+    \draw[vector] (m2) -- (m1) node[pos=0.5,right=1pt] {$\vect{r}$};
+    \fill (m1) circle (2.6pt) node[right=2pt] {$m_1$};
+    \fill (m2) circle (2.6pt) node[right=2pt] {$m_2$};
+    \node at (cm) {$\times$};
+    \node[right=2pt] at (cm) {CM};
+    \node at (1.8,-1.85) {(a)};
+  \end{scope}
+  % (b) center of mass at origin
+  \begin{scope}[xshift=5.6cm]
+    \coordinate (m1) at (0,1.85);
+    \coordinate (m2) at (0.55,-1.0);
+    \coordinate (cm) at ($(m1)!0.35!(m2)$);
+    \draw[vector] (cm) -- (m1) node[pos=0.5,left=1pt] {$\vect{r}_1$};
+    \draw[vector] (cm) -- (m2) node[pos=0.6,right=1pt] {$\vect{r}_2$};
+    \fill (m1) circle (2.6pt) node[right=2pt] {$m_1$};
+    \fill (m2) circle (2.6pt) node[right=2pt] {$m_2$};
+    \node at (cm) {$\times$};
+    \node[right=2pt] at (cm) {CM};
+    \node[left=6pt] at ($(cm)+(0,-0.35)$) {$\vect{R}\equiv 0$};
+    \node at (0.3,-1.85) {(b)};
+  \end{scope}
+\end{tikzpicture}

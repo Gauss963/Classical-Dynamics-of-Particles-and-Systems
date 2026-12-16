@@ -1,0 +1,51 @@
+\begin{tikzpicture}[scale=1.0,
+    thickvec/.style={line width=1.3pt,-{Latex[length=2.2mm]}},
+    thinvec/.style={thin,-{Latex[length=1.8mm]}}]
+  \coordinate (O) at (0,0);
+  \coordinate (P1) at (3.37,5.0);
+  \coordinate (P2) at (1.89,6.98);
+  % axes
+  \draw[thin] (-0.93,0) -- (4.12,0);
+  \draw[thin] (0,-0.6) -- (0,4.25);
+  % curve s(t)
+  \draw[profile,
+    postaction={decorate},
+    decoration={markings,
+      mark=at position 0.06 with {\arrowreversed{Latex[length=1.8mm]}},
+      mark=at position 0.95 with {\arrowreversed{Latex[length=1.8mm]}}}]
+    plot[smooth,tension=0.7] coordinates {(0.77,7.9) (1.5,7.45) (1.89,6.98) (2.3,6.35) (2.75,5.7) (3.37,5.0) (4.12,4.4)};
+  % position vectors
+  \draw[thinvec] (O) -- (P1);
+  \draw[thinvec] (O) -- (P2);
+  \draw[construction,color=black] (1.59,5.8) -- (P1);
+  % unit vectors e_r
+  \draw[thickvec] (O) -- (1.20,1.77);
+  \draw[thickvec] (O) -- (0.54,2.02);
+  \draw[thickvec] (1.20,1.77) -- (0.57,2.02);
+  % unit vectors e_theta
+  \draw[thickvec] (O) -- (-1.83,1.13);
+  \draw[thickvec] (O) -- (-2.08,0.50);
+  \draw[thickvec] (-1.83,1.13) -- (-2.08,0.53);
+  % angles
+  \draw[angle arc,-{Latex[length=1.3mm]}] (1.08,0) arc[start angle=0,end angle={atan2(5.0,3.37)},radius=1.08];
+  \draw[angle arc] ({0.9*cos(atan2(1.77,1.20))},{0.9*sin(atan2(1.77,1.20))}) arc[start angle={atan2(1.77,1.20)},end angle={atan2(2.02,0.54)},radius=0.9];
+  \draw[angle arc] ({1.05*cos(atan2(1.13,-1.83))},{1.05*sin(atan2(1.13,-1.83))}) arc[start angle={atan2(1.13,-1.83)},end angle={atan2(0.50,-2.08)},radius=1.05];
+  % labels
+  \node at (1.02,8.2) {$s(t)$};
+  \node at (2.2,7.3) {$P^{(2)}$};
+  \node at (1.42,6.35) {$dr$};
+  \node at (2.87,6.02) {$ds$};
+  \node at (2.17,5.22) {$r\,d\theta$};
+  \node at (3.75,5.25) {$P^{(1)}$};
+  \node at (0.82,4.82) {$\vect{r}_2(t)$};
+  \node at (2.4,2.72) {$\vect{r}_1(t)$};
+  \node at (0.30,2.30) {$\vect{e}_r^{(2)}$};
+  \node at (1.15,2.32) {$d\vect{e}_r$};
+  \node at (1.55,1.6) {$\vect{e}_r^{(1)}$};
+  \node at (0.57,1.30) {$d\theta$};
+  \node at (1.25,0.45) {$\theta$};
+  \node at (-1.38,1.48) {$\vect{e}_\theta^{(1)}$};
+  \node at (-2.45,0.92) {$d\vect{e}_\theta$};
+  \node at (-1.28,0.55) {$d\theta$};
+  \node at (-1.53,-0.08) {$\vect{e}_\theta^{(2)}$};
+\end{tikzpicture}

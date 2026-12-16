@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=1.1]
+  \coordinate (O) at (0,0);
+  % fixed (primed) axes
+  \draw[thin] (O) -- (0,2.05) node[above] {$x_3'$};
+  \draw[thin] (O) -- (1.9,0) node[right=-1pt,yshift=-3pt] {$x_2'$};
+  \draw[thin] (O) -- (-1.0,-0.85) node[below left=-2pt] {$x_1'$};
+  % body axes (dashed)
+  \draw[thin,dashed] (O) -- (1.1,1.95) node[above right=-2pt] {$x_1$};
+  \draw[thin,dashed] (O) -- (1.7,1.3) node[above right=-2pt] {$x_2$};
+  \draw[thin,dashed] (O) -- (-1.15,1.75) node[above left=-2pt] {$x_3$};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=1.2]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (2.85,-0.90);
+  \coordinate (B) at (2.85,0.89);
+  \coordinate (C) at (0,2.72);
+  \coordinate (D) at (5.70,-0.01);
+  % parallelogram
+  \draw[construction,color=black] (B) -- (D) -- (A);
+  % right-angle marks
+  \draw[thin] (0,0.57) -- (0.63,0.77) -- (0.63,0.20);
+  \draw[thin] (0,0.37) -- (0.75,0.14) -- (0.75,-0.23);
+  % vectors
+  \draw[vector] (O) -- (C) node[left] {$\vect{C}$};
+  \draw[vector] (O) -- (B) node[above] {$\vect{B}$};
+  \draw[vector] (O) -- (A) node[below] {$\vect{A}$};
+  % angle theta
+  \draw[angle arc,-{Latex[length=1.3mm]}] ($(O)!1.28cm!(A)$) arc[start angle={atan2(-0.90,2.85)}, end angle={atan2(0.89,2.85)}, radius=1.28cm];
+  \node[AngleInk] at (1.45,0) {$\theta$};
+\end{tikzpicture}

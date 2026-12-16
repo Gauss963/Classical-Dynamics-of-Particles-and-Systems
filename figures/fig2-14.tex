@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1.5cm,y=1.5cm]
+  % axes
+  \draw[thin] (0,4.18) node[above] {$U(x)$} -- (0,0) -- (6.53,0) node[right] {$x$};
+  % energy levels
+  \draw[thin] (-0.31,3.68) node[left] {$E_4$} -- (6.38,3.68);
+  \draw[construction,black] (0,2.72) -- (0.74,2.72);
+  \draw[thin] (0.74,2.72) -- (6.38,2.72);
+  \node[left] at (0,2.62) {$E_3$};
+  \draw[construction,black] (0,2.01) node[left] {$E_2$} -- (1.06,2.01);
+  \draw[thin] (1.06,2.01) -- (4.58,2.01);
+  \draw[construction,black] (0,1.69) node[left] {$E_1$} -- (1.16,1.69);
+  \draw[thin] (1.16,1.69) -- (2.84,1.69);
+  \draw[construction,black] (0,1.14) node[left] {$E_0$} -- (2.0,1.14);
+  % turning points
+  \foreach \x/\y/\lx/\lab/\pos in {0.74/2.72/0.74/x_g/0, 1.06/2.01/1.06/x_c/-0.25,
+      1.16/1.69/1.22/x_a/0, 2.0/1.14/2.0/x_0/0, 2.84/1.69/2.80/x_b/0,
+      3.08/2.01/3.13/x_d/0, 3.62/2.01/3.62/x_e/0, 4.58/2.01/4.58/x_f/0}
+    {\draw[construction,black] (\x,\y) -- (\x,0);
+     \node[below] at (\lx,\pos) {$\lab$};}
+  % potential curve
+  \draw[line width=1.4pt] plot[smooth,tension=0.75] coordinates {
+    (-0.56,2.64) (0,2.89) (0.33,2.93) (0.74,2.72) (1.06,2.01) (1.16,1.69)
+    (1.46,1.30) (2.0,1.15) (2.48,1.30) (2.84,1.69) (3.08,2.01) (3.32,2.16)
+    (3.62,2.01) (4.13,1.79) (4.58,2.01) (4.94,2.41) (5.33,2.53) (6.41,2.26)};
+\end{tikzpicture}

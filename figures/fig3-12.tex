@@ -1,0 +1,51 @@
+\begin{tikzpicture}[x=0.42cm,>=Latex]
+  % overdamped motion x = C1 e^{-a t} + C2 e^{-b t} (a = 0.13, b = 0.75),
+  % initial values of the phase paths I, II, III of Figure 3-11
+  \def\la{0.13}
+  \def\lb{0.75}
+  \tikzset{
+    posplot/.style args={#1/#2}{},
+  }
+  % #1 x0, #2 v0, #3 yshift, #4 y-scale position, #5 y-scale velocity
+  \foreach \xo/\vo/\ys/\sp/\sv/\pmin/\pmax/\vmin/\vmax/\lab/\sg [count=\k] in
+    {1.58/0.62/0/0.9/1.55/0/2.3/-0.6/0.75/I/>,
+     2.83/-0.40/-3.6/0.75/1.55/0/3.3/-1.3/0.35/II/<,
+     0.55/-1.96/-7.2/0.9/0.8/-1.8/1.0/-2.05/0.35/III/<}{
+    \pgfmathsetmacro{\cb}{-(\vo+\la*\xo)/(\lb-\la)}
+    \pgfmathsetmacro{\ca}{\xo-\cb}
+    % ----- position -----
+    \begin{scope}[yshift=\ys cm,y=\sp cm]
+      \draw[thin] (0,\pmin) -- (0,\pmax);
+      \draw[thin] (0,0) -- (10,0);
+      \draw[thin] (10,0) -- (10,{0.25/\sp});
+      \draw[thin] (5,0) -- (5,{0.2/\sp});
+      \foreach \j in {-3,...,4} {
+        \pgfmathsetmacro{\yy}{\j*0.5/\sp}
+        \ifdim \yy pt>\pmin pt \ifdim \yy pt<\pmax pt \draw[thin] (0,\yy) -- (0.35,\yy); \fi\fi
+      }
+      \node[right] at (10,0) {$t$};
+      \draw[thick] plot[domain=0:10,samples=120] (\x,{\ca*exp(-\la*\x)+\cb*exp(-\lb*\x)});
+    \end{scope}
+    % ----- velocity -----
+    \begin{scope}[xshift=6.0cm,yshift=\ys cm,y=\sv cm]
+      \draw[thin] (0,\vmin) -- (0,\vmax);
+      \draw[thin] (0,0) -- (10,0);
+      \draw[thin] (10,0) -- (10,{0.2/\sv});
+      \draw[thin] (5,0) -- (5,{0.2/\sv});
+      \foreach \j in {-4,...,3} {
+        \pgfmathsetmacro{\yy}{\j*0.5/\sv}
+        \ifdim \yy pt>\vmin pt \ifdim \yy pt<\vmax pt \ifnum\j=0\else \draw[thin] (0,\yy) -- (0.35,\yy);\fi \fi\fi
+      }
+      \node[left] at (-0.3,0) {$0$};
+      \draw[thick] plot[domain=0:10,samples=160] (\x,{-\la*\ca*exp(-\la*\x)-\lb*\cb*exp(-\lb*\x)});
+      \node[align=center,font=\small] at (5,{\vmax+0.55/\sv}) {Case \lab\\$\dot{x}_0 \sg 0$};
+    \end{scope}
+  }
+  % headings
+  \node[above] at (0,3.3) {$x$};
+  \node[above] at (3.2,3.3) {Position};
+  \node[above] at (6.0cm,2.15) {$\dot{x}$};
+  \node[above] at (6.0cm+4.2cm,2.6) {Velocity};
+  \node at (6.6,-7.5) {Time};
+  \node at (6.0cm+6.6*0.42cm,-7.5) {Time};
+\end{tikzpicture}

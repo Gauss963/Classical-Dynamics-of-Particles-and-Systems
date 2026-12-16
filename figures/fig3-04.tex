@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=Latex]
+  % x = sin u, y = sin(2u - delta)
+  \def\a{1.33}
+  \foreach \d/\c/\lab in {0/0/0,60/1/{\pi/3},90/2/{\pi/2}}{
+    \begin{scope}[shift={(\c*4.25,0)}]
+      \draw[thin] (-\a,-\a) rectangle (\a,\a);
+      \draw[thin] (-\a,0) -- (\a,0) (0,-\a) -- (0,\a);
+      \draw[black,line width=1.1pt] plot[domain=0:360,samples=200,smooth cycle] ({\a*sin(\x)},{\a*sin(2*\x-\d)});
+      \node at (0,-\a-0.25) {\small $\omega_y = 2\omega_x\,;\ \delta = \lab$};
+    \end{scope}
+  }
+  % axes labels on the first panel
+  \draw[thin] (0,\a) -- (0,\a+0.6) node[above] {$y$};
+  \draw[thin] (\a+0.1,0) -- (\a+0.75,0) node[right] {$x$};
+  % direction arrows
+  \draw[black,line width=1.1pt,-{Latex[length=2mm]}] plot[domain=0.12:0.30,samples=5,smooth,variable=\t] ({\a*sin(\t r)},{\a*sin(2*\t r)});
+  \draw[black,line width=1.1pt,-{Latex[length=2mm]}] plot[domain=38:47,samples=5,smooth] ({4.25+\a*sin(\x)},{\a*sin(2*\x-60)});
+  \begin{scope}[shift={(2*4.25,0)}]
+    \draw[thin,->] (0.86,0.10) -- (0.99,0.57);
+    \draw[thin,->] (1.07,-0.19) -- (0.92,-0.55);
+  \end{scope}
+\end{tikzpicture}

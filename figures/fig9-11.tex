@@ -1,0 +1,63 @@
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  % ===================== (a) V < v1' =====================
+  \begin{scope}
+    \def\V{0.85}\def\r{1.7}\def\th{70}
+    \coordinate (O) at (0,0);
+    \coordinate (C) at (\V,0);
+    \coordinate (T) at ($(C)+(\th:\r)$);
+    \draw (C) circle (\r);
+    \draw[construction,color=black] (C) -- (\V+\r+0.7,0);
+    \draw[vector] (O) -- (C) node[midway,below] {$\vect{V}$};
+    \draw[vector] (C) -- (T);
+    \draw[vector] (O) -- (T);
+    \node[above left] at ($(O)!0.5!(T)$) {$\vect{v}_1$};
+    \node[right] at ($(C)!0.6!(T)+(0.02,0.1)$) {$\vect{v}'_1$};
+    \pgfmathsetmacro{\psiang}{atan2(\r*sin(\th),\V+\r*cos(\th))}
+    \draw[->,angle arc,color=black] (0.45,0) arc (0:\psiang:0.45);
+    \node at ($(O)+(0.5*\psiang:0.65)$) {$\psi$};
+    \draw[->,angle arc,color=black] ($(C)+(0.4,0)$) arc (0:\th:0.4);
+    \node at ($(C)+(0.5*\th:0.62)$) {$\theta$};
+    % angle theta - psi at the tip
+    \draw[angle arc,color=black] ($(T)!0.3!(O)$) to[bend left=25] ($(T)!0.18!(C)$);
+    \draw (T) ++(0.05,-0.15) -- ++(0.75,0.25) node[right] {$\theta - \psi$};
+    \node at (C|-0,-2.35) {$V < v'_1$};
+    \node at (C|-0,-2.9) {(a)};
+  \end{scope}
+  % ===================== (b) V > v1' =====================
+  \begin{scope}[xshift=4.6cm]
+    \def\V{3.4}\def\r{1.45}
+    \coordinate (O) at (0,0);
+    \coordinate (C) at (\V,0);
+    \pgfmathsetmacro{\psiang}{16}
+    % intersections of line at angle psi with circle
+    \pgfmathsetmacro{\b}{\V*cos(\psiang)}
+    \pgfmathsetmacro{\disc}{sqrt(\r*\r-\V*\V*sin(\psiang)*sin(\psiang))}
+    \pgfmathsetmacro{\lb}{\b-\disc}\coordinate (Tb) at (\psiang:\lb);
+    \pgfmathsetmacro{\lf}{\b+\disc}\coordinate (Tf) at (\psiang:\lf);
+    \draw (C) circle (\r);
+    \draw[construction,color=black] (C) -- (\V+\r+0.9,0);
+    \draw[vector] (O) -- (C);
+    \node[below] at (2.4,0) {$\vect{V}$};
+    \draw[vector] (O) -- (Tb);
+    \draw[vector] (Tb) -- (Tf);
+    \draw[vector] (C) -- (Tb);
+    \draw[vector] (C) -- (Tf);
+    \node[above] at ($(O)!0.6!(Tb)+(0,0.05)$) {$\vect{v}_{1,b}$};
+    \node[above] at ($(Tb)!0.45!(Tf)+(0,0.05)$) {$\vect{v}_{1,f}$};
+    \node[below] at ($(C)!0.45!(Tb)+(0.05,-0.02)$) {$\vect{v}'_1$};
+    \node[right] at ($(C)!0.6!(Tf)+(0.05,-0.05)$) {$\vect{v}'_1$};
+    \draw[->,angle arc,color=black] (1.6,0) arc (0:\psiang:1.6);
+    \node[below] at (1.65,-0.02) {$\psi$};
+    % angles theta_b, theta_f
+    \pgfmathsetmacro{\lb}{\b-\disc}
+    \pgfmathsetmacro{\lf}{\b+\disc}
+    \pgfmathsetmacro{\thb}{atan2(\lb*sin(\psiang),\lb*cos(\psiang)-\V)}
+    \pgfmathsetmacro{\thf}{atan2(\lf*sin(\psiang),\lf*cos(\psiang)-\V)}
+    \draw[->,angle arc,color=black] ($(C)+(0.45,0)$) arc (0:\thb:0.45);
+    \node at ($(C)+(0.15,0.75)$) {$\theta_b$};
+    \draw[->,angle arc,color=black] ($(C)+(0.3,0)$) arc (0:\thf:0.3);
+    \node[below] at ($(C)+(0.4,-0.02)$) {$\theta_f$};
+    \node at (C|-0,-2.35) {$V > v'_1$};
+    \node at (C|-0,-2.9) {(b)};
+  \end{scope}
+\end{tikzpicture}

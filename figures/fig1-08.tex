@@ -1,0 +1,46 @@
+\begin{tikzpicture}[x=0.012cm,y=0.012cm,thin,font=\small,
+  rot arrow/.style={line width=2pt,-{Triangle[length=2.6mm,width=2mm]}}]
+  % ---- left: original axes ----
+  \fill[Shade] (0,0) -- ({120*cos(-110)},{35*sin(-110)})
+     arc[start angle=-110,end angle=0,x radius=120,y radius=35] -- cycle;
+  \draw (0,0) ellipse[x radius=120,y radius=35];
+  \draw (0,0) -- (0,272) node[above]{$x_3$};
+  \draw (0,0) -- (120,0) node[right]{$x_2$};
+  \draw (0,0) -- ({120*cos(-110)},{35*sin(-110)}) node[below left=-1pt]{$x_1$};
+  \draw[-{Latex[length=1.5mm]}] (0,188) ++({26*cos(100)},{8*sin(100)})
+     arc[start angle=100,end angle=440,x radius=26,y radius=8];
+  % ---- first arrow ----
+  \draw[rot arrow] (192,-2) -- (277,-2);
+  \node at (234,20) {$\lambda_1$};
+  \node[align=center] at (234,-50) {$90^\circ$ rotation\\ about $x_3$-axis};
+  % ---- middle: intermediate axes ----
+  \begin{scope}[shift={(440,0)}]
+    \fill[Shade] (0,0) -- (0,120)
+       arc[start angle=90,end angle=16.1,x radius=40,y radius=120] -- cycle;
+    \fill[Shade] (0,0) -- (38.4,33.2)
+       arc[start angle=71.3,end angle=0,x radius=120,y radius=35] -- cycle;
+    % horizontal ellipse: hidden back arc dashed
+    \draw (120,0) arc[start angle=0,end angle=71.3,x radius=120,y radius=35];
+    \draw[dashed] (38.4,33.2) arc[start angle=71.3,end angle=108.7,x radius=120,y radius=35];
+    \draw (-38.4,33.2) arc[start angle=108.7,end angle=360,x radius=120,y radius=35];
+    % vertical ellipse: hidden part dashed
+    \draw (38.4,33.2) arc[start angle=16.1,end angle=343.9,x radius=40,y radius=120];
+    \draw[dashed] (38.4,-33.2) arc[start angle=-16.1,end angle=16.1,x radius=40,y radius=120];
+    \draw (0,0) -- (0,120) node[above]{$x'_3$};
+    \draw (0,0) -- (38.4,33.2) node[above right=-2pt]{$x'_2$};
+    \draw (0,0) -- (192,0) node[right]{$x'_1$};
+    \draw[-{Latex[length=1.5mm]}] (154,0) ++({7*cos(-80)},{18*sin(-80)})
+       arc[start angle=-80,end angle=260,x radius=7,y radius=18];
+  \end{scope}
+  % ---- second arrow ----
+  \draw[rot arrow] (697,-2) -- (782,-2);
+  \node at (739,20) {$\lambda_2$};
+  \node[align=center] at (739,-50) {$90^\circ$ rotation\\ about $x'_1$-axis};
+  % ---- right: final axes ----
+  \begin{scope}[shift={(919,0)}]
+    \draw (0,0) ellipse[x radius=40,y radius=120];
+    \draw (0,0) -- (0,120) node[above]{$x''_2$};
+    \draw (0,0) -- (143,0) node[right]{$x''_1$};
+    \draw (0,0) -- ({40*cos(-158)},{120*sin(-158)}) node[left]{$x''_3$};
+  \end{scope}
+\end{tikzpicture}

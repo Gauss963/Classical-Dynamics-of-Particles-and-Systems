@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+  \node[above] at (0.95,1.95) {$L$};
+  \draw (0,1.6) -- (0.35,1.6);
+  \draw[decorate,decoration={coil,aspect=0.6,segment length=2mm,amplitude=1.6mm,pre length=0pt,post length=0pt}] (0.35,1.6) -- (1.6,1.6);
+  \node[above] at (2.6,1.95) {$R$};
+  \draw[decorate,decoration={zigzag,segment length=2mm,amplitude=1.4mm,pre length=1.5mm,post length=1.5mm}] (1.6,1.6) -- (3.6,1.6);
+  \draw (3.6,1.6) -- (3.9,1.6) -- (3.9,0.95);
+  \draw (3.9,0.65) circle (0.3);
+  \draw (3.75,0.65) .. controls (3.82,0.8) and (3.86,0.8) .. (3.9,0.65) .. controls (3.94,0.5) and (3.98,0.5) .. (4.05,0.65);
+  \node[right] at (4.2,1.05) {$E_0\sin\omega t$};
+  \draw (3.9,0.35) -- (3.9,0) -- (2.05,0);
+  \draw[thick] (2.05,-0.22) -- (2.05,0.22);
+  \draw[thick] (1.85,-0.22) -- (1.85,0.22);
+  \node[below] at (1.95,-0.25) {$C$};
+  \draw (1.85,0) -- (0,0) -- (0,1.6);
+\end{tikzpicture}

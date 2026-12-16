@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Latex,scale=0.9]
+  % V = 5, v_1' = 2.1, psi_max = asin(0.42)
+  \coordinate (O) at (0,0);
+  \coordinate (C) at (5,0);
+  \coordinate (T) at (4.118,1.906);
+  \draw[thin] (C) circle (2.1);
+  \draw[construction,black] (C) -- (9,0);
+  \draw[vector] (O) -- (C) node[pos=0.35,below] {$\vect{V}$};
+  \draw[vector] (O) -- (T) node[pos=0.45,above left] {$\vect{v}_1$};
+  \draw[vector] (C) -- (T) node[pos=0.55,right] {$\vect{v}_1'$};
+  % right angle at T
+  \draw[thin] ($(T)!0.3cm!(O)$) -- ($($(T)!0.3cm!(O)$)!0.3cm!90:(O)$) -- ($(T)!0.3cm!(C)$);
+  \draw[angle arc,->] (1.3,0) arc (0:24.83:1.3);
+  \node[right] at (1.25,0.3) {$\psi_{\max}$};
+  \draw[angle arc,->] (5.5,0) arc (0:114.83:0.5);
+  \node at (5.75,0.6) {$\theta$};
+\end{tikzpicture}

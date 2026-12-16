@@ -1,0 +1,744 @@
+% Thornton & Marion, Classical Dynamics of Particles and Systems, 5th ed.
+% Chapter 10 (book pages 387--410, source PDF 403--426)
+% Source PDF 403
+\chapter{Motion in a Noninertial Reference Frame}
+\origpage{387}%
+
+\section{Introduction}
+
+The advantage of choosing an inertial reference frame to describe dynamic processes was made evident in the discussions in Chapters 2 and 7. It is always possible to express the equations of motion for a system in an inertial frame. But there are types of problems for which these equations would be extremely complex, and it becomes easier to treat the motion of the system in a noninertial frame of reference.
+
+To describe, for example, the motion of a particle on or near the surface of Earth, it is tempting to do so by choosing a coordinate system fixed with respect to Earth. We know, however, that Earth undergoes a complicated motion, compounded of many different rotations (and hence accelerations) with respect to an inertial reference frame identified with the ``fixed'' stars. Earth's coordinate system is, therefore, a \emph{noninertial} frame of reference; and, although the solutions to many problems can be obtained to the desired degree of accuracy by ignoring this distinction, many important effects result from the noninertial nature of the Earth coordinate system.
+
+In fact, we have already studied noninertial systems when we studied ocean tides (Section~5.5). Tidal forces due to Earth--Moon and Sun--Earth orbits are observed on Earth's surface, which is a noninertial system. Space does not allow us further study in this chapter of this interesting subject, but quite reasonable accounts can be found elsewhere.\fn{See, for example, Knudsen and Hjorth (Kn00, Chapter 6) and M. S. Tiersten and H. Soodak, \emph{Am.\ J. Phys.} \textbf{68,} 129 (2000).}
+
+% Source PDF 404
+\origpage{388}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-01}
+  \figcaption{10-1}{The $x_i'$ are coordinates in the fixed system, and $x_i$ are coordinates in the rotating system. The vector $\vect{R}$ locates the origin of the rotating system in the fixed system.}
+\end{figure}
+
+In analyzing the motion of rigid bodies in the following chapter, we also find it convenient to use noninertial reference frames and therefore make use of much of the development presented here.
+
+\section{Rotating Coordinate Systems}
+
+Let us consider two sets of coordinate axes. Let one set be the ``fixed'' or inertial axes, and let the other be an arbitrary set that may be in motion with respect to the inertial system. We designate these axes as the ``fixed'' and ``rotating'' axes, respectively. We use $x_i'$ as coordinates in the fixed system and $x_i$ as coordinates in the rotating system. If we choose some point $P$, as in Figure~10-1, we have
+\begin{equation}
+\vect{r}' = \vect{R} + \vect{r}
+\tag{10.1}
+\end{equation}
+where $\vect{r}'$ is the radius vector of $P$ in the fixed system and $\vect{r}$ is the radius vector of $P$ in the rotating system. The vector $\vect{R}$ locates the origin of the rotating system in the fixed system.
+
+We may always represent an arbitrary infinitesimal displacement by a pure rotation about some axis called the \textbf{instantaneous axis of rotation.} For example, the instantaneous motion of a disk rolling down an inclined plane can be described as a rotation about the point of contact between the disk and the plane. Therefore, if the $x_i$ system undergoes an infinitesimal rotation $\delta\bvec{\theta}$, corresponding to some arbitrary infinitesimal displacement, the motion of $P$ (which, for the moment, we consider to be at rest in the $x_i$ system) can be described in terms of Equation 1.106 as
+\begin{equation}
+(d\vect{r})_{\text{fixed}} = d\bvec{\theta}\times\vect{r}
+\tag{10.2}
+\end{equation}
+where the designation ``fixed'' is explicitly included to indicate that the quantity $d\vect{r}$ is measured in the $x_i'$, or \emph{fixed,} coordinate system. Dividing this equation by $dt$, the time interval during which the infinitesimal rotation takes place, we obtain the time of rate change of $\vect{r}$ as measured in the fixed coordinate system:
+\begin{equation}
+\left(\frac{d\vect{r}}{dt}\right)_{\text{fixed}} = \frac{d\bvec{\theta}}{dt}\times\vect{r}
+\tag{10.3}
+\end{equation}
+% Source PDF 405
+\origpage{389}%
+or, because the angular velocity of the rotation is
+\begin{equation}
+\bvec{\omega} \equiv \frac{d\bvec{\theta}}{dt}
+\tag{10.4}
+\end{equation}
+We have
+\begin{equation}
+\left(\frac{d\vect{r}}{dt}\right)_{\text{fixed}} = \bvec{\omega}\times\vect{r} \qquad (\text{for $P$ fixed in $x_i$ system})
+\tag{10.5}
+\end{equation}
+This same result was determined in Section~1.15.
+
+If we allow the point $P$ to have a velocity $(d\vect{r}/dt)_{\text{rotating}}$ with respect to the $x_i$ system, this velocity must be added to $\bvec{\omega}\times\vect{r}$ to obtain the time rate of change of $\vect{r}$ in the fixed system:
+\begin{equation}
+\left(\frac{d\vect{r}}{dt}\right)_{\text{fixed}} = \left(\frac{d\vect{r}}{dt}\right)_{\text{rotating}} + \bvec{\omega}\times\vect{r}
+\tag{10.6}
+\end{equation}
+
+\begin{example}{10.1}
+Consider a vector $\vect{r} = x_1\vect{e}_1 + x_2\vect{e}_2 + x_3\vect{e}_3$ in the rotating system. Let the fixed and rotating systems have the same origin. Find $\dot{\vect{r}}'$ in the fixed system by direct differentiation if the angular velocity of the rotating system is $\bvec{\omega}$ in the fixed system.
+\solution
+We begin by taking the time derivative directly
+\begin{align}
+\left(\frac{d\vect{r}}{dt}\right)_{\text{fixed}} &= \frac{d}{dt}\left(\sum_i x_i\,\vect{e}_i\right) \notag\\
+&= \sum_i(\dot{x}_i\vect{e}_i + x_i\dot{\vect{e}}_i)
+\tag{10.7}
+\end{align}
+The first term is simply $\dot{\vect{r}}_r$ in the rotating system, but what are the $\dot{\vect{e}}_i$?
+\begin{align}
+\dot{\vect{r}}_r &= \left(\frac{d\vect{r}}{dt}\right)_{\text{rotating}} \notag\\
+\left(\frac{d\vect{r}}{dt}\right)_{\text{fixed}} &= \dot{\vect{r}}_r + \sum_i x_i\dot{\vect{e}}_i
+\tag{10.8}
+\end{align}
+
+Look at Figure~10-2 and examine which components of $\omega_i$ tend to rotate $\vect{e}_1$. We see that $\omega_2$ tends to rotate $\vect{e}_1$ toward the $-\vect{e}_3$ direction and that $\omega_3$ tends to rotate $\vect{e}_1$ toward the $+\vect{e}_2$ direction. We therefore have
+\begin{equation}
+\frac{d\vect{e}_1}{dt} = \omega_3\vect{e}_2 - \omega_2\vect{e}_3
+\tag{10.9a}
+\end{equation}
+% Source PDF 406
+\origpage{390}%
+Similarly, we have
+\begin{align}
+\frac{d\vect{e}_2}{dt} &= -\omega_3\vect{e}_1 + \omega_1\vect{e}_3 \tag{10.9b}\\
+\frac{d\vect{e}_3}{dt} &= \omega_2\vect{e}_1 - \omega_1\vect{e}_2 \tag{10.9c}
+\end{align}
+In each case, the direction of the time derivative of the unit vector must be perpendicular to the unit vector in order not to change its magnitude.
+
+Equations 10.9a--c can be written
+\begin{equation}
+\dot{\vect{e}}_i = \bvec{\omega}\times\vect{e}_i
+\tag{10.10}
+\end{equation}
+and Equation 10.8 becomes
+\begin{align}
+\left(\frac{d\vect{r}}{dt}\right)_{\text{fixed}} &= \dot{\vect{r}}_r + \sum_i \bvec{\omega}\times x_i\vect{e}_i \notag\\
+&= \dot{\vect{r}}_r + \bvec{\omega}\times\vect{r}
+\tag{10.11}
+\end{align}
+which is the same result as Equation 10.6.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-02}
+  \figcaption{10-2}{The angular velocity components $\omega_i$ rotate the system around the $\vect{e}_i$ axis, so that, for example, $\omega_3$ tends to rotate $\vect{e}_1$ toward the $+\vect{e}_2$ direction.}
+\end{figure}
+
+Although we choose the displacement vector $\vect{r}$ for the derivation of Equation 10.6, the validity of this expression is not limited to the vector $\vect{r}$. In fact, for an arbitrary vector $\vect{Q}$, we have
+\begin{equation}
+\boxed{\left(\frac{d\vect{Q}}{dt}\right)_{\text{fixed}} = \left(\frac{d\vect{Q}}{dt}\right)_{\text{rotating}} + \bvec{\omega}\times\vect{Q}}
+\tag{10.12}
+\end{equation}
+Equation 10.12 is an important result.
+
+We note, for example, that the angular acceleration $\dot{\bvec{\omega}}$ is the same in both the fixed and rotating systems:
+\begin{equation}
+\left(\frac{d\bvec{\omega}}{dt}\right)_{\text{fixed}} = \left(\frac{d\bvec{\omega}}{dt}\right)_{\text{rotating}} + \bvec{\omega}\times\bvec{\omega} \equiv \dot{\bvec{\omega}}
+\tag{10.13}
+\end{equation}
+because $\bvec{\omega}\times\bvec{\omega}$ vanishes and $\dot{\bvec{\omega}}$ designates the common value in the two systems.
+% Source PDF 407
+\origpage{391}%
+
+Equation 10.12 may now be used to obtain the expressions for the velocity of the point $P$ as measured in the fixed coordinate system. From Equation 10.1, we have
+\begin{equation}
+\left(\frac{d\vect{r}'}{dt}\right)_{\text{fixed}} = \left(\frac{d\vect{R}}{dt}\right)_{\text{fixed}} + \left(\frac{d\vect{r}}{dt}\right)_{\text{fixed}}
+\tag{10.14}
+\end{equation}
+so that
+\begin{equation}
+\left(\frac{d\vect{r}'}{dt}\right)_{\text{fixed}} = \left(\frac{d\vect{R}}{dt}\right)_{\text{fixed}} + \left(\frac{d\vect{r}}{dt}\right)_{\text{rotating}} + \bvec{\omega}\times\vect{r}
+\tag{10.15}
+\end{equation}
+If we define
+\begin{align}
+\vect{v}_f &\equiv \dot{\vect{r}}_f \equiv \left(\frac{d\vect{r}'}{dt}\right)_{\text{fixed}} \tag{10.16a}\\
+\vect{V} &\equiv \dot{\vect{R}}_f \equiv \left(\frac{d\vect{R}}{dt}\right)_{\text{fixed}} \tag{10.16b}\\
+\vect{v}_r &\equiv \dot{\vect{r}}_r \equiv \left(\frac{d\vect{r}}{dt}\right)_{\text{rotating}} \tag{10.16c}
+\end{align}
+we may write
+\begin{equation}
+\boxed{\vect{v}_f = \vect{V} + \vect{v}_r + \bvec{\omega}\times\vect{r}}
+\tag{10.17}
+\end{equation}
+where
+\[
+\begin{aligned}
+\vect{v}_f &= \text{Velocity relative to the fixed axes}\\
+\vect{V} &= \text{Linear velocity of the moving origin}\\
+\vect{v}_r &= \text{Velocity relative to the rotating axes}\\
+\bvec{\omega} &= \text{Angular velocity of the rotating axes}\\
+\bvec{\omega}\times\vect{r} &= \text{Velocity due to the rotation of the moving axes}
+\end{aligned}
+\]
+
+\section{Centrifugal and Coriolis Forces}
+
+We have seen that Newton's equation $\vect{F} = m\vect{a}$ is valid only in an inertial frame of reference. The expression for the force on a particle can therefore be obtained from
+\begin{equation}
+\vect{F} = m\vect{a}_f = m\left(\frac{d\vect{v}_f}{dt}\right)_{\text{fixed}}
+\tag{10.18}
+\end{equation}
+where the differentiation must be carried out with respect to the fixed system. Differentiating Equation 10.17, we have
+\begin{equation}
+\left(\frac{d\vect{v}_f}{dt}\right)_{\text{fixed}} = \left(\frac{d\vect{V}}{dt}\right)_{\text{fixed}} + \left(\frac{d\vect{v}_r}{dt}\right)_{\text{fixed}} + \dot{\bvec{\omega}}\times\vect{r} + \bvec{\omega}\times\left(\frac{d\vect{r}}{dt}\right)_{\text{fixed}}
+\tag{10.19}
+\end{equation}
+% Source PDF 408
+\origpage{392}%
+We denote the first term by $\ddot{\vect{R}}_f$:
+\begin{equation}
+\ddot{\vect{R}}_f \equiv \left(\frac{d\vect{V}}{dt}\right)_{\text{fixed}}
+\tag{10.20}
+\end{equation}
+The second term can be evaluated by substituting $\vect{v}_r$ for $\vect{Q}$ in Equation 10.12:
+\begin{align}
+\left(\frac{d\vect{v}_r}{dt}\right)_{\text{fixed}} &= \left(\frac{d\vect{v}_r}{dt}\right)_{\text{rotating}} + \bvec{\omega}\times\vect{v}_r \notag\\
+&= \vect{a}_r + \bvec{\omega}\times\vect{v}_r
+\tag{10.21}
+\end{align}
+where $\vect{a}_r$ is the acceleration in the rotating coordinate system. The last term in Equation 10.19 can be obtained directly from Equation 10.6:
+\begin{align}
+\bvec{\omega}\times\left(\frac{d\vect{r}}{dt}\right)_{\text{fixed}} &= \bvec{\omega}\times\left(\frac{d\vect{r}}{dt}\right)_{\text{rotating}} + \bvec{\omega}\times(\bvec{\omega}\times\vect{r}) \notag\\
+&= \bvec{\omega}\times\vect{v}_r + \bvec{\omega}\times(\bvec{\omega}\times\vect{r})
+\tag{10.22}
+\end{align}
+
+Combining Equations 10.18--10.22, we obtain
+\begin{equation}
+\vect{F} = m\vect{a}_f = m\ddot{\vect{R}}_f + m\vect{a}_r + m\dot{\bvec{\omega}}\times\vect{r} + m\bvec{\omega}\times(\bvec{\omega}\times\vect{r}) + 2m\bvec{\omega}\times\vect{v}_r
+\tag{10.23}
+\end{equation}
+
+To an observer in the rotating coordinate system, however, the effective force on a particle is given by\fn{This result was published by G. G. Coriolis in 1835. The theory of the composition of accelerations was an outgrowth of Coriolis's study of water wheels.}
+\begin{align}
+\vect{F}_{\text{eff}} &\equiv m\vect{a}_r \tag{10.24}\\
+&= \vect{F} - m\ddot{\vect{R}}_f - m\dot{\bvec{\omega}}\times\vect{r} - m\bvec{\omega}\times(\bvec{\omega}\times\vect{r}) - 2m\bvec{\omega}\times\vect{v}_r \tag{10.25}
+\end{align}
+The first term, $\vect{F}$, is the sum of the forces acting on the particle as measured in the fixed inertial system. The second $(-m\ddot{\vect{R}}_f)$ and third $(-m\dot{\bvec{\omega}}\times\vect{r})$ terms result because of the translational and angular acceleration, respectively, of the moving coordinate system relative to the fixed system.
+
+The quantity $-m\bvec{\omega}\times(\bvec{\omega}\times\vect{r})$ is the usual \emph{centrifugal force} term and reduces to $m\omega^2r$ for the case in which $\bvec{\omega}$ is normal to the radius vector. Note that the minus sign implies that the centrifugal force is directed \emph{outward} from the center of rotation (Figure~10-3).
+
+The last term in Equation 10.25 is a totally new quantity that arises from the motion of the particle in the rotating coordinate system. This term is called the \textbf{Coriolis force.} Note that the Coriolis force does indeed arise from the \emph{motion} of the particle, because the force is proportional to $v_r$ and hence vanishes if there is no motion.
+
+Because we have used (on several occasions) the term \emph{centrifugal force} and have now introduced the Coriolis force, we must now inquire about the physical meaning of these quantities. It is important to realize that the centrifugal and Coriolis forces are not forces in the usual sense of the word; they have been
+% Source PDF 409
+\origpage{393}%
+introduced in an artificial manner as a result of our arbitrary requirement that we be able to write an equation resembling Newton's equation that is at the same time valid in a noninertial reference frame; that is, the equation
+\[
+\vect{F} = m\vect{a}_f
+\]
+is valid only in an inertial frame. If, in a rotating reference frame, we wish to write (let $\ddot{\vect{R}}_f$ and $\dot{\bvec{\omega}}$ be zero for simplicity)
+\[
+\vect{F}_{\text{eff}} = m\vect{a}_r
+\]
+then we can express such an equation in terms of the real force $m\vect{a}_f$ as
+\[
+\vect{F}_{\text{eff}} = m\vect{a}_f + (\text{noninertial terms})
+\]
+where the ``noninertial terms'' are identified as the centrifugal and Coriolis ``forces.'' Thus, for example, if a body rotates about a fixed force center, the only real force on the body is the force of attraction toward the force center (and gives rise to the \emph{centripetal} acceleration). An observer moving with the rotating body, however, measures this central force and also notes that the body does not fall toward the force center. To reconcile this result with the requirement that the net force on the body vanish, the observer must postulate an additional force---the centrifugal force. But the ``requirement'' is artificial; it arises solely from an attempt to extend the form of Newton's equation to a noninertial system, and this can be done only by introducing a fictitious ``correction force.'' The same comments apply for the Coriolis force; this ``force'' arises when an attempt is made to describe motion relative to the rotating body.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-03}
+  \figcaption{10-3}{Diagram indicating that the vector $-\bvec{\omega}\times(\bvec{\omega}\times\vect{r})$ points outward, away from the axis of rotation along $\bvec{\omega}$. The term $-m\bvec{\omega}\times(\bvec{\omega}\times\vect{r})$ is the usual centrifugal force.}
+\end{figure}
+
+Despite their artificiality, the concepts of centrifugal and Coriolis forces are useful. To describe the motion of a particle relative to a body rotating with respect to an inertial reference frame is a complicated matter. But the problem can be made relatively easy by the simple expedient of introducing the ``noninertial forces,'' which then allows the use of an equation of motion resembling Newton's equation.
+% Source PDF 410
+\origpage{394}%
+
+\begin{example}{10.2}
+A student is performing measurements with a hockey puck on a large merry-go-round with a smooth (frictionless) horizontal, flat surface. The merry-go-round has a constant angular velocity $\bvec{\omega}$ and rotates counterclockwise as seen from above. (a) Find the effective force on the hockey puck after it is given a push. (b) Plot the path for various initial directions and velocities of the puck as observed by the person on the merry-go-round that pushes the puck.
+\solution
+The first three terms for $\vect{F}_{\text{eff}}$ in Equation 10.25 are zero, so the effective force as observed by the person on the merry-go-round is
+\begin{equation}
+\vect{F}_{\text{eff}} = -m\bvec{\omega}\times(\bvec{\omega}\times\vect{r}) - 2m\bvec{\omega}\times\vect{v}_r
+\tag{10.26}
+\end{equation}
+We have taken the frictional force to be zero. Remember that $\vect{v}_r$ is the velocity as measured by the observer on the rotating surface. The effective acceleration is
+\begin{equation}
+\vect{a}_{\text{eff}} = \frac{\vect{F}_{\text{eff}}}{m} = -\bvec{\omega}\times(\bvec{\omega}\times\vect{r}) - 2\bvec{\omega}\times\vect{v}_r
+\tag{10.27}
+\end{equation}
+The velocity and position are given by integration, in turn, of the acceleration.
+\begin{align}
+\vect{v}_{\text{eff}} &= \int\vect{a}_{\text{eff}}\,dt \tag{10.28a}\\[1ex]
+\vect{r}_{\text{eff}} &= \int\vect{v}_{\text{eff}}\,dt \tag{10.28b}
+\end{align}
+
+We put the origin of our rotating coordinate system at the center of the merry-go-round. We will need the initial positions and velocities of the puck to plot the motion. For this example, we let the radius of the merry-go-round be $R$ and the velocities be in units of $\omega R$. The initial position of the puck will always be at an $(x, y)$ position of $(-0.5R, 0)$.
+
+We perform a numerical calculation to determine the motion and show the results for several directions and values of the initial velocity in Figure~10-4. For purposes of calculation, we let $\omega = 1$ rad/s and $R = 1$ m, so the units of $v_0$ (initial speed) and $T$ (time for puck to slide off the surface) shown in Figure~10-4 are in m/s and s, respectively. For parts (a)--(d), the initial velocity is in the $+y$-direction, and the initial speed decreases in each succeeding view. In (a), the puck slides off quickly. For (b) and (d), the puck slides off at similar positions, but note the differences in initial speeds as well as the time it takes the puck to reach the edge. For a speed intermediate between these two speeds, as seen in (c), the puck may make several paths around the merry-go-round; at some speed, the puck must stay on. The last two views show the initial velocity at an angle of $45^\circ$ to the $x$-axis. In (e), the puck loops around its path along the way to exiting the merry-go-round, and in (f), it changes direction rather abruptly.
+
+The real challenge is to perform such experiments to compare the actual paths in the fixed and rotating coordinate systems with the computer calculations.
+% Source PDF 411
+\origpage{395}%
+In each of the cases above, the puck will move in a straight line in the fixed system, because there is no friction or external force in the plane.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-04}
+  \figcaption{10-4}{The motion of the hockey puck of Example 10.2 as observed in the rotating system for various initial directions and velocities $v_0$ at the times $T$ noted. The angular velocity $\omega$(1 rad/s) is out of the page.}
+\end{figure}
+
+\section{Motion Relative to the Earth}
+
+The motion of Earth with respect to an inertial reference frame is dominated by Earth's rotation about its own axis. The effects of the other motions (e.g., the revolution about the Sun and the motion of the solar system with respect to the local galaxy) are small by comparison. If we place the fixed inertial frame $x'y'z'$ at the center of Earth and the moving reference frame $xyz$ on the surface of Earth, we can describe the motion of a moving object close to the surface of Earth as shown in Figure~10-5. We then apply Equation 10.25 to the dynamical motion. We denote the forces as measured in the fixed inertial system as $\vect{F} = \vect{S} + m\vect{g}_0$, where $\vect{S}$ represents the sum of the external forces (e.g., impulse, electromagnetic, friction) other than gravitation, and $m\vect{g}_0$ represents the gravitational attraction to Earth. In this case, $\vect{g}_0$ represents Earth's gravitational field vector (Equation 5.3),
+\begin{equation}
+\vect{g}_0 = -G\frac{M_E}{R^2}\,\vect{e}_R
+\tag{10.29}
+\end{equation}
+where $M_E$ is the mass of Earth, $R$ is the radius of Earth, and the unit vector $\vect{e}_R$ is a unit vector along the direction of $\vect{R}$ in Figure~10-5. We are assuming Earth is
+% Source PDF 412
+\origpage{396}%
+spherical and isotropic and that $\vect{R}$ originates from the center of Earth. The acceleration of gravity varies over the surface of Earth due to Earth's oblateness, density nonuniformities, and altitude. We choose, at the present time, not to add this complexity to motion relative to Earth, but we have previously pointed out that effects such as these can be considered in due course by performing computer calculations.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-05}
+  \figcaption{10-5}{In order to study the motion of an object near Earth's surface, we place a fixed inertial frame $x'y'z'$ at the center of Earth and the moving frame $xyz$ on Earth's surface.}
+\end{figure}
+
+The effective force $\vect{F}_{\text{eff}}$ as measured in the moving system placed on the surface of Earth becomes, from Equation 10.25,
+\begin{equation}
+\vect{F}_{\text{eff}} = \vect{S} + m\vect{g}_0 - m\ddot{\vect{R}}_f - m\dot{\bvec{\omega}}\times\vect{r} - m\bvec{\omega}\times(\bvec{\omega}\times\vect{r}) - 2m\bvec{\omega}\times\vect{v}_r
+\tag{10.30}
+\end{equation}
+We let Earth's angular velocity $\bvec{\omega}$ be along the inertial system's $z'$-direction $(\vect{e}_z')$. The value of $\omega$ is $7.3\times10^{-5}$ rad/s, which is a relatively slow rotation, but it is 365 times greater than the rotation frequency of Earth about the Sun. The value of $\bvec{\omega}$ is practically constant in time, and the term $\dot{\bvec{\omega}}\times\vect{r}$ will be neglected.
+
+According to Equation 10.12, we have for the third term above,
+\begin{align}
+\ddot{\vect{R}}_f &= \bvec{\omega}\times\dot{\vect{R}}_f \notag\\
+\ddot{\vect{R}}_f &= \bvec{\omega}\times(\bvec{\omega}\times\vect{R})
+\tag{10.31}
+\end{align}
+Equation 10.30 now becomes
+\begin{equation}
+\vect{F}_{\text{eff}} = \vect{S} + m\vect{g}_0 - m\bvec{\omega}\times[\bvec{\omega}\times(\vect{r} + \vect{R})] - 2m\bvec{\omega}\times\vect{v}_r
+\tag{10.32}
+\end{equation}
+The second and third terms (divided by $m$) are what we experience (and measure) on the surface of Earth as the effective $\vect{g}$, and we will henceforth denote it as $\vect{g}$. Its value is
+\begin{equation}
+\vect{g} = \vect{g}_0 - \bvec{\omega}\times[\bvec{\omega}\times(\vect{r} + \vect{R})]
+\tag{10.33}
+\end{equation}
+% Source PDF 413
+\origpage{397}%
+The second term of Equation 10.33 is the centrifugal force. Because we are limiting our present consideration to motion near the surface of Earth, we have $r \ll R$, and the $\bvec{\omega}\times(\bvec{\omega}\times\vect{R})$ term totally dominates the centrifugal force. For situations far away from the surface of Earth, we would have to consider both the variation of $g$ with altitude as well as the $\bvec{\omega}\times(\bvec{\omega}\times\vect{r})$ term. The centrifugal force is responsible for the oblateness of Earth. Earth is not really a solid spheroid; it is more like a strongly viscous liquid with a solid crust. Because of Earth's rotation, Earth has deformed so that its equatorial radius is 21.4 km greater than its polar radius, and the acceleration of gravity is 0.052 m/s$^2$ greater at the poles than at the equator. The surface of calm ocean water is perpendicular to $\vect{g}$, not $\vect{g}_0$ and on the average, the plane of Earth's surface is also perpendicular to $\vect{g}$.
+
+We rewrite Equation 10.32 in simpler terms as
+\begin{equation}
+\boxed{\vect{F}_{\text{eff}} = \vect{S} + m\vect{g} - 2m\bvec{\omega}\times\vect{v}_r}
+\tag{10.34}
+\end{equation}
+It is this equation that we will use to discuss the motion of objects close to the surface of Earth.
+
+But first, let's return to the effective $\vect{g}$ of Equation 10.33. The period of a pendulum determines the magnitude of $\vect{g}$, and the direction of a plumb bob in equilibrium determines the direction of $\vect{g}$. The value of $\omega^2R$ is 0.034 m/s$^2$, and this is a significant enough amount (0.35\%) of the magnitude of $\vect{g}$ to be considered. We determined the direction of the centrifugal term $\bvec{\omega}\times[\bvec{\omega}\times(\vect{r} + \vect{R})]$ in Figure~10-3 (where the $\vect{r}$ is our $\vect{r}'$ of Figure~10-5). The direction of the centrifugal term $(-\bvec{\omega}\times[\bvec{\omega}\times(\vect{r} + \vect{R})]$ is outward from the axis of the rotating Earth. The direction of a plumb bob will include the centrifugal term. Because of this fact, the direction of $\vect{g}$ at a given point is in general slightly different from the true vertical (defined as the direction of the line connecting the point with the center of Earth; see Problem 10-12). The situation is represented schematically (with considerable exaggeration) in Figure~10-6.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-06}
+  \figcaption{10-6}{Near Earth's surface the terms $\vect{g}_0$ (Earth's gravitational field vector) and $-\bvec{\omega}\times(\bvec{\omega}\times\vect{R})$ (main centrifugal term) make up the effective $\vect{g}$ (other smaller terms have been neglected). The effect of the centrifugal term on $\vect{g}$ is exaggerated here.}
+\end{figure}
+
+% Source PDF 414
+\origpage{398}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-07}
+  \figcaption{10-7}{In the Northern Hemisphere, a particle projected in a horizontal plane will be directed toward the right of the particle's motion. In the Southern Hemisphere, the direction will be to the left.}
+\end{figure}
+
+\par\bigskip\noindent{\large\bfseries Coriolis Force Effects}\par\nobreak\smallskip\noindent
+The angular velocity vector $\bvec{\omega}$, which represents Earth's rotation about its axis, is directed in a northerly direction. Therefore, in the Northern Hemisphere, $\bvec{\omega}$ has a component $\omega_z$ directed \emph{outward} along the local vertical. If a particle is projected in a horizontal plane (in the local coordinate system at the surface of Earth) with a velocity $\vect{v}_r$, then the Coriolis force $-2m\bvec{\omega}\times\vect{v}_r$ has a component in the plane of magnitude $2m\omega_zv_r$ directed toward the \emph{right} of the particle's motion (see Figure~10-7), and a deflection from the original direction of motion results.\fn{Poisson discussed the deviation of projectile motion in 1837.}
+
+Because the magnitude of the horizontal component of the Coriolis force is proportional to the vertical component of $\bvec{\omega}$, the portion of the Coriolis force producing deflections depends on the latitude, being a maximum at the North Pole and zero at the equator. In the Southern Hemisphere, the component $\omega_z$ is directed \emph{inward} along the local vertical, and hence all deflections are in the opposite sense from those in the Northern Hemisphere.\fn{During the naval engagement near the Falkland Islands early in World War I, the British gunners were surprised to see their accurately aimed salvos falling 100 yards to the left of the German ships. The designers of the sighting mechanisms were well aware of the Coriolis deflection and had carefully taken this into account, but they apparently were under the impression that all sea battles took place near $50^\circ$N latitude and never near $50^\circ$S latitude. The British shots, therefore, fell at a distance from the targets equal to \emph{twice} the Coriolis deflection.}
+
+Perhaps the most noticeable effect of the Coriolis force is that on the air masses. As air flows from high-pressure regions to low pressure, the Coriolis force deflects the air toward the right in the Northern Hemisphere, producing cyclonic motion (Figure~10-8). The air rotates with high pressure on the right and low pressure on the left. The high pressure prevents the Coriolis force from deflecting the air masses farther to the right, resulting in a counterclockwise flow of air. In the temperate regions, the airflow does not tend to be along the pressure gradients, but rather along the pressure isobars due to the Coriolis force and the associated centrifugal force of the rotation.
+
+% Source PDF 415
+\origpage{399}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-08}
+  \figcaption{10-8}{The Coriolis force deflects air in the Northern Hemisphere to the right producing cyclonic motion.}
+\end{figure}
+
+Near the equatorial regions, the sun heating Earth's surface causes hot surface air to rise. In the Northern Hemisphere, this results in cooler air moving in a southerly direction toward the equator. The Coriolis force deflects this moving air to the right, resulting in the \emph{trade winds}, which provide a breeze toward the southwest in the Northern Hemisphere and toward the northwest in the Southern Hemisphere. Note that this particular effect does not occur \emph{at the equator} because of the directions of $\bvec{\omega}$ and the air's surface $\vect{v}$.
+
+The actual motion of air masses is much more complicated than the simple picture described here, but the qualitative features of cyclonic motion and the trade winds are correctly given by considering the effects of the Coriolis force. The motion of water in whirlpools is (at least in principle) a similar situation, but in actuality, other factors (various perturbations and residual angular momentum) dominate the Coriolis force, and whirlpools are found with both directions of flow. Even under laboratory conditions, it is extremely difficult to isolate the Coriolis effect. (Reports of water in flush toilets and bathtubs circulating in opposite directions as cruise ships cross the equator are most likely highly exaggerated.)
+
+\begin{example}{10.3}
+Find the horizontal deflection from the plumb line caused by the Coriolis force acting on a particle falling freely in Earth's gravitational field from a height $h$ above Earth's surface.
+\solution
+We use Equation 10.34 with the applied forces $\vect{S} = 0$. If we set $\vect{F}_{\text{eff}} = m\vect{a}_r$, we can solve for the acceleration of the particle in the rotating coordinate system fixed on Earth.
+\[
+\vect{a}_r = \vect{g} - 2\bvec{\omega}\times\vect{v}_r
+\]
+The acceleration due to gravity $\vect{g}$ is the effective one and is along the plumb line. We choose a $z$-axis directed vertically outward (along $-\vect{g}$) from the surface of
+% Source PDF 416
+\origpage{400}%
+Earth. With this definition of $\vect{e}_z$, we complete the construction of a right-hand coordinate system by specifying that $\vect{e}_x$ be in a southerly and $\vect{e}_y$ in an easterly direction, as in Figure~10-9. We make the approximation that the distance of fall is sufficiently small that $g$ remains constant during the process.
+
+Because we have chosen the origin $O$ of the rotating coordinate system to lie in the Northern Hemisphere, we have
+\begin{align*}
+\omega_x &= -\omega\cos\lambda\\
+\omega_y &= 0\\
+\omega_z &= \omega\sin\lambda
+\end{align*}
+Although the Coriolis force produces small velocity components in the $\vect{e}_y$ and $\vect{e}_x$ directions, we can certainly neglect $\dot{x}$ and $\dot{y}$ compared with $\dot{z}$, the vertical velocity. Then, approximately,
+\begin{align*}
+\dot{x} &\cong 0\\
+\dot{y} &\cong 0\\
+\dot{z} &\cong -gt
+\end{align*}
+where we obtain $\dot{z}$ by considering a fall from rest. Therefore, we have
+\begin{align*}
+\bvec{\omega}\times\vect{v}_r &\cong
+\begin{vmatrix}
+\vect{e}_x & \vect{e}_y & \vect{e}_z\\
+-\omega\cos\lambda & 0 & \omega\sin\lambda\\
+0 & 0 & -gt
+\end{vmatrix}\\
+&\cong -(\omega gt\cos\lambda)\vect{e}_y
+\end{align*}
+% Source PDF 417
+\origpage{401}%
+The components of $\vect{g}$ are
+\begin{align*}
+g_x &= 0\\
+g_y &= 0\\
+g_z &= -g
+\end{align*}
+so the equations for the components of $\vect{a}_r$ (neglecting terms\fn{According to M. S. Tiersten and H. Soodak, \emph{Am.\ J. Phys.} \textbf{68}, 129 (2000), the southerly deflection is on the order of a million times smaller than the easterly deflection for a drop of about 100~m, and there is no credible evidence that the southerly deflection has been correctly measured, despite many attempts.} in $\omega^2$; see Problem~10-13) become
+\begin{align*}
+(\vect{a}_r)_x &= \ddot{x} \cong 0\\
+(\vect{a}_r)_y &= \ddot{y} \cong 2\omega gt\cos\lambda\\
+(\vect{a}_r)_z &= \ddot{z} \cong -g
+\end{align*}
+
+Thus, the effect of the Coriolis force is to produce an acceleration in the $\vect{e}_y$, or easterly, direction. Integrating $\ddot{y}$ twice, we have
+\[
+y(t) \cong \frac{1}{3}\omega gt^3\cos\lambda
+\]
+where $y = 0$ and $\dot{y} = 0$ at $t = 0$. The integration of $\ddot{z}$ yields the familiar result for the distance of fall,
+\[
+z(t) \cong z(0) - \frac{1}{2}gt^2
+\]
+and the time of fall from a height $h = z(0)$ is given by
+\[
+t \cong \sqrt{2h/g}
+\]
+Hence the result for the eastward deflection $d$ of a particle dropped from rest at a height $h$ and at a northern latitude $\lambda$ is\fn{The eastward deflection was predicted by Newton (1679), and several experiments (notably those of Robert Hooke) appeared to confirm the results. The most careful measurements were probably those of F. Reich (1831; published 1833), who dropped pellets down a mine shaft 188~m deep and observed a mean deflection of 28~mm. This is smaller than the value calculated from Equation 10.35, the decrease being due to air resistance effects. In all the experiments, a small southerly component of the deflection was observed---and remained unaccounted for until Coriolis's theorem was appreciated (see Problems 10-13 and 10-14).}
+\begin{equation}
+d \cong \frac{1}{3}\omega\cos\lambda\sqrt{\frac{8h^3}{g}}
+\tag{10.35}
+\end{equation}
+An object dropped from a height of 100~m at latitude $45^\circ$ is deflected approximately 1.55~cm (neglecting the effects of air resistance).
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-09}
+  \figcaption{10-9}{The coordinate system on Earth's surface for finding the horizontal deflection of a falling particle from the plumb line caused by the Coriolis force. The vector $\vect{e}_x$ is in the southerly direction, and $\vect{e}_y$ is in the easterly direction.}
+\end{figure}
+
+% Source PDF 418
+\origpage{402}%
+\begin{example}{10.4}
+To demonstrate the power of the Coriolis method for obtaining the equations of motion in a noninertial reference frame, rework the last example but use only the formalism previously developed---the theory of central-force motion.
+\solution
+If we release a particle of small mass from a tower of height $h$ above Earth's surface, the path the particle describes is a conic section---an ellipse with $\varepsilon \cong 1$ and with one focus very close to Earth's center. If $R$ is Earth's radius and $\lambda$ the (northern) latitude, then at the moment of release, the particle has a horizontal velocity in the eastward direction:
+\[
+v_{\text{hor}} = r\omega\cos\lambda = (R+h)\omega\cos\lambda
+\]
+and the angular momentum about the polar axis is
+\begin{equation}
+l = mrv_{\text{hor}} = m(R+h)^2\omega\cos\lambda
+\tag{10.36}
+\end{equation}
+The equation of the path is\fn{Notice that there is a change of sign between Equation 10.37 and Equation 8.41 due to the different origins for $\theta$ in the two cases.}
+\begin{equation}
+\frac{\alpha}{r} = 1 - \varepsilon\cos\theta
+\tag{10.37}
+\end{equation}
+if we measure $\theta$ from the initial position of the particle (see Figure~10-10). At $t = 0$, we have
+\[
+\frac{\alpha}{R+h} = 1 - \varepsilon
+\]
+so Equation 10.37 can be written as
+\begin{equation}
+r = \frac{(1-\varepsilon)(R+h)}{1-\varepsilon\cos\theta}
+\tag{10.38}
+\end{equation}
+From Equation 8.12 for the areal velocity, we can write
+\[
+\frac{1}{2}r^2\frac{d\theta}{dt} = \frac{1}{2m}
+\]\ednote{The numerator on the right is printed as ``1''; it should be the angular momentum $l$, i.e., $l/2m$ (cf.\ Equation 8.12).}
+Thus, the time $t$ required to describe an angle $\theta$ is
+\[
+t = \frac{m}{l}\int_0^\theta r^2\,d\theta
+\]
+Substituting into this expression the value of $l$ from Equation 10.36 and $r$ from Equation 10.38, we find
+\begin{equation}
+t = \frac{1}{\omega\cos\lambda}\int_0^\theta\left(\frac{1-\varepsilon}{1-\varepsilon\cos\theta}\right)^2 d\theta
+\tag{10.39}
+\end{equation}
+% Source PDF 419
+\origpage{403}%
+If we let $\theta = \theta_0$ when the particle has reached Earth's surface ($r = R$), then Equation 10.38 becomes
+\[
+\frac{R}{R+h} = \frac{1-\varepsilon}{1-\varepsilon\cos\theta_0}
+\]
+or, inverting,
+\begin{align}
+1 + \frac{h}{R} &= \frac{1-\varepsilon\cos\theta_0}{1-\varepsilon} \notag\\
+&= \frac{1-\varepsilon[1-2\sin^2(\theta_0/2)]}{1-\varepsilon} \notag\\
+&= 1 + \frac{2\varepsilon}{1-\varepsilon}\sin^2\frac{\theta_0}{2}
+\tag{10.40}
+\end{align}
+from which we have
+\[
+\frac{h}{R} = \frac{2\varepsilon}{1-\varepsilon}\sin^2\frac{\theta_0}{2}
+\]
+Because the path described by the particle is almost vertical, little change occurs in the angle $\theta$ between the position of release and the point at which the particle reaches the surface of Earth; $\theta_0$ is therefore small and $\sin(\theta_0/2)$ can be approximated by its argument:
+\begin{equation}
+\frac{h}{R} \cong \frac{\varepsilon\theta_0^2}{2(1-\varepsilon)}
+\tag{10.41}
+\end{equation}
+% Source PDF 420
+\origpage{404}%
+If we expand the integrand in Equation 10.39 by the same method used to obtain Equation 10.40, we find
+\[
+t = \frac{1}{\omega\cos\lambda}\int_0^\theta\frac{d\theta}{\bigl\{1+[2\varepsilon/(1-\varepsilon)]\sin^2(\theta/2)\bigr\}^2}
+\]
+and because $\theta$ is small, we have
+\[
+t \cong \frac{1}{\omega\cos\lambda}\int_0^\theta\frac{d\theta}{[1+\varepsilon\theta^2/2(1-\varepsilon)]^2}
+\]
+Substituting for $\varepsilon/2(1-\varepsilon)$ from Equation 10.41 and writing $t(\theta = \theta_0) = T$ for the total time of fall, we obtain
+\begin{align*}
+T &\cong \frac{1}{\omega\cos\lambda}\int_0^{\theta_0}\frac{d\theta}{\bigl[1+\bigl(h\theta^2/R\theta_0^2\bigr)\bigr]^2}\\
+&\cong \frac{1}{\omega\cos\lambda}\int_0^{\theta_0}\left(1-\frac{2h}{R\theta_0^2}\theta^2\right)d\theta\\
+&= \frac{1}{\omega\cos\lambda}\left(1-\frac{2h}{3R}\right)\theta_0
+\end{align*}
+Solving for $\theta_0$, we find
+\[
+\theta_0 \cong \frac{\omega T\cos\lambda}{1-2h/3R} \cong \omega T\cos\lambda\left(1+\frac{2h}{3R}\right)
+\]
+
+During the time of fall $T$, Earth turns through an angle $\omega T$, so the point on Earth directly beneath the initial position of the particle moves toward the east by an amount $R\omega T\cos\lambda$. During the same time, the particle is deflected toward the east by an amount $R\theta_0$. Thus, the net easterly deviation $d$ is
+\begin{align*}
+d &= R\theta_0 - R\omega T\cos\lambda\\
+&= \frac{2}{3}h\omega T\cos\lambda
+\end{align*}
+and using $T \cong \sqrt{2h/g}$ as in the preceding example, we have, finally,
+\[
+d \cong \frac{1}{3}\omega\cos\lambda\sqrt{\frac{8h^3}{g}}
+\]
+which is identical with the result obtained previously (Equation 10.35).
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-10}
+  \figcaption{10-10}{The rather complicated geometry for describing the motion of a falling particle in a noninertial system using central-force motion.}
+\end{figure}
+
+\begin{example}{10.5}
+The effect of the Coriolis force on the motion of a pendulum produces a \emph{precession}, or rotation with time of the plane of oscillation. Describe the motion of this system, called a \emph{Foucault pendulum}.\fn{Devised in 1851 by the French physicist Jean-Bernard-L\'eon Foucault, pronounced Foo-c\=o (1819--1868).}
+% Source PDF 421
+\origpage{405}%
+\solution
+To describe this effect, let us select a set of coordinate axes with origin at the equilibrium point of the pendulum and $z$-axis along the local vertical. We are interested only in the rotation of the plane of oscillation---that is, we wish to consider the motion of the pendulum bob in the $x$--$y$ plane (the horizontal plane). We therefore limit the motion to oscillations of small amplitude, with the horizontal excursions small compared with the length of the pendulum. Under this condition, $\dot{z}$ is small compared with $\dot{x}$ and $\dot{y}$ and can be neglected.
+
+The equation of motion is
+\begin{equation}
+\vect{a}_r = \vect{g} + \frac{\vect{T}}{m} - 2\bvec{\omega}\times\vect{v}_r
+\tag{10.42}
+\end{equation}
+where $\vect{T}/m$ is the acceleration produced by the force of tension $\vect{T}$ in the pendulum suspension (Figure~10-11). We therefore have, approximately,
+\begin{equation}
+\left.\begin{aligned}
+T_x &= -T\cdot\frac{x}{l}\\
+T_y &= -T\cdot\frac{y}{l}\\
+T_z &\cong T
+\end{aligned}\right\}
+\tag{10.43}
+\end{equation}
+As before,
+\begin{align*}
+g_x &= 0\\
+g_y &= 0\\
+g_z &= -g
+\end{align*}
+and
+\begin{align*}
+\omega_x &= -\omega\cos\lambda\\
+\omega_y &= 0\\
+\omega_z &= \omega\sin\lambda
+\end{align*}
+% Source PDF 422
+\origpage{406}%
+with
+\begin{align*}
+(\vect{v}_r)_x &= \dot{x}\\
+(\vect{v}_r)_y &= \dot{y}\\
+(\vect{v}_r)_z &= \dot{z} \cong 0
+\end{align*}
+Therefore,
+\[
+\bvec{\omega}\times\vect{v} \cong
+\begin{vmatrix}
+\vect{e}_x & \vect{e}_y & \vect{e}_z\\
+-\omega\cos\lambda & 0 & \omega\sin\lambda\\
+\dot{x} & \dot{y} & 0
+\end{vmatrix}
+\]
+so that
+\begin{equation}
+\left.\begin{aligned}
+(\bvec{\omega}\times\vect{v}_r)_x &\cong -\dot{y}\,\omega\sin\lambda\\
+(\bvec{\omega}\times\vect{v}_r)_y &\cong \dot{x}\,\omega\sin\lambda\\
+(\bvec{\omega}\times\vect{v}_r)_z &\cong -\dot{y}\,\omega\cos\lambda
+\end{aligned}\right\}
+\tag{10.44}
+\end{equation}
+Thus, the equations of interest are
+\begin{equation}
+\left.\begin{aligned}
+(\vect{a}_r)_x &= \ddot{x} \cong -\frac{T}{m}\cdot\frac{x}{l} + 2\dot{y}\omega\sin\lambda\\
+(\vect{a}_r)_y &\cong \ddot{y} \cong -\frac{T}{m}\cdot\frac{y}{l} - 2\dot{x}\omega\sin\lambda
+\end{aligned}\right\}
+\tag{10.45}
+\end{equation}
+For small displacements, $T \cong mg$. Defining $\alpha^2 \equiv T/ml \cong g/l$, and writing $\omega_z = \omega\sin\lambda$, we have
+\begin{equation}
+\left.\begin{aligned}
+\ddot{x} + \alpha^2 x &\cong 2\omega_z\dot{y}\\
+\ddot{y} + \alpha^2 y &\cong -2\omega_z\dot{x}
+\end{aligned}\right\}
+\tag{10.46}
+\end{equation}
+
+We note that the equation for $\ddot{x}$ contains a term in $\dot{y}$ and that the equation for $\ddot{y}$ contains a term in $\dot{x}$. Such equations are called \textbf{coupled equations.} A solution for this pair of coupled equations can be effected by adding the first of the above equations to $i$ times the second:
+\[
+(\ddot{x} + i\ddot{y}) + \alpha^2(x+iy) \cong -2\omega_z(i\dot{x} - \dot{y}) = -2i\omega_z(\dot{x} + i\dot{y})
+\]
+If we write
+\[
+q \cong x + iy
+\]
+we then have
+\[
+\ddot{q} + 2i\omega_z\dot{q} + \alpha^2 q \cong 0
+\]
+This equation is identical with the equation that describes damped oscillations (Equation 3.35), except that here the term corresponding to the damping factor
+% Source PDF 423
+\origpage{407}%
+is purely imaginary. The solution (see Equation 3.37) is
+\begin{equation}
+q(t) \cong \exp[-i\omega_z t]\Bigl[A\exp\Bigl(\sqrt{-\omega_z^2-\alpha^2}\,t\Bigr) + B\exp\Bigl(-\sqrt{-\omega_z^2-\alpha^2}\,t\Bigr)\Bigr]
+\tag{10.47}
+\end{equation}
+
+If Earth were not rotating, so that $\omega_z = 0$, then the equation for $q$ would become
+\[
+\ddot{q}' + \alpha^2 q' \cong 0, \qquad \omega_z = 0
+\]
+from which it is seen that $\alpha$ corresponds to the oscillation frequency of the pendulum. This frequency is clearly much greater than the angular frequency of Earth's rotation. Therefore, $\alpha \gg \omega_z$, and the equation for $q(t)$ becomes
+\begin{equation}
+q(t) \cong e^{-i\omega_z t}(Ae^{i\alpha t} + Be^{-i\alpha t})
+\tag{10.48}
+\end{equation}
+
+We can interpret this equation more easily if we note that the equation for $q'$ has the solution
+\[
+q'(t) = x'(t) + iy'(t) = Ae^{i\alpha t} + Be^{-i\alpha t}
+\]
+Thus,
+\[
+q(t) = q'(t)\cdot e^{-i\omega_z t}
+\]
+or
+\begin{align*}
+x(t) + iy(t) &= [(x'(t) + iy'(t)]\cdot e^{-i\omega_z t}\\
+&= (x' + iy')(\cos\omega_z t - i\sin\omega_z t)\\
+&= (x'\cos\omega_z t + y'\sin\omega_z t) + i(-x'\sin\omega_z t + y'\cos\omega_z t)
+\end{align*}
+Equating real and imaginary parts,
+\[
+\left.\begin{aligned}
+x(t) &= x'\cos\omega_z t + y'\sin\omega_z t\\
+y(t) &= -x'\sin\omega_z t + y'\cos\omega_z t
+\end{aligned}\right\}
+\]
+We can write these equations in matrix form as
+\begin{equation}
+\begin{pmatrix} x(t)\\ y(t)\end{pmatrix} =
+\begin{pmatrix} \cos\omega_z t & \sin\omega_z t\\ -\sin\omega_z t & \cos\omega_z t\end{pmatrix}
+\begin{pmatrix} x'(t)\\ y'(t)\end{pmatrix}
+\tag{10.49}
+\end{equation}
+from which $(x, y)$ may be obtained from $(x', y')$ by the application of a rotation matrix of the familiar form
+\begin{equation}
+\bvec{\lambda} = \begin{pmatrix} \cos\theta & \sin\theta\\ -\sin\theta & \cos\theta\end{pmatrix}
+\tag{10.50}
+\end{equation}
+Thus, the angle of rotation is $\theta = \omega_z t$, and the plane of oscillation of the pendulum therefore rotates with a frequency $\omega_z = \omega\sin\lambda$. The observation of this rotation gives a clear demonstration of the rotation of Earth.\fn{Vincenzo Viviani (1622--1703), a pupil of Galileo, had noticed as early as about 1650 that a pendulum undergoes a slow rotation, but there is no evidence that he correctly interpreted the phenomenon. Foucault's invention of the gyroscope in the year following the demonstration of his pendulum provided even more striking visual proof of Earth's rotation.}
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig10-11}
+  \figcaption{10-11}{Geometry for the Foucault pendulum. The acceleration $\vect{g}$ vector is along the $-z$-direction, and the tension $\vect{T}$ is separated into $x$-, $y$-, and $z$-components.}
+\end{figure}
+
+% Source PDF 424
+\origpage{408}%
+\problems
+
+\problem{10-1} Calculate the centrifugal acceleration, due to Earth's rotation, on a particle on the surface of Earth at the equator. Compare this result with the gravitational acceleration. Compute also the centrifugal acceleration due to the motion of Earth about the Sun and justify the remark made in the text that this acceleration may be neglected compared with the acceleration caused by axial rotation.
+
+\problem{10-2} An automobile drag racer drives a car with acceleration $a$ and instantaneous velocity $v$. The tires (of radius $r_0$) are not slipping. Find which point on the tire has the greatest acceleration relative to the ground. What is this acceleration?
+
+\problem{10-3} In Example 10.2, assume that the coefficient of static friction between the hockey puck and a horizontal rough surface (on the merry-go-round) is $\mu_s$. How far away from the center of the merry-go-round can the hockey puck be placed without sliding?
+
+\problem{10-4} In Example 10.2, for what initial velocity and direction in the rotating system will the hockey puck appear to be subsequently motionless in the fixed system? What will be the motion in the rotating system? Let the initial position be the same as in Example 10.2. You may choose to do a numerical calculation.
+
+\problem{10-5} Perform a numerical calculation using the parameters in Example 10.2 and Figure~10-4e, but find the initial velocity for which the path of motion passes back over the initial position in the rotating system. At what time does the puck exit the merry-go-round?
+
+\problem{10-6} A bucket of water is set spinning about its symmetry axis. Determine the shape of the water in the bucket.
+
+\problem{10-7} Determine how much greater the gravitational field strength $g$ is at the pole than at the equator. Assume a spherical Earth. If the actual measured difference is $\Delta g = 52\ \text{mm/s}^2$, explain the difference. How might you calculate this difference between the measured result and your calculation?
+
+\problem{10-8} If a particle is projected vertically upward to a height $h$ above a point on Earth's surface at a northern latitude $\lambda$, show that it strikes the ground at a point $\frac{4}{3}\,\omega\cos\lambda\cdot\sqrt{8h^3/g}$ to the west. (Neglect air resistance, and consider only small vertical heights.)
+
+\problem{10-9} If a projectile is fired due east from a point on the surface of Earth at a northern latitude $\lambda$ with a velocity of magnitude $V_0$ and at an angle of inclination to the horizontal of $\alpha$, show that the lateral deflection when the projectile strikes Earth is
+\[
+d = \frac{4V_0^3}{g^2}\cdot\omega\sin\lambda\cdot\sin^2\alpha\cos\alpha
+\]
+where $\omega$ is the rotation frequency of Earth.
+
+% Source PDF 425
+\origpage{409}%
+\problem{10-10} In the preceding problem, if the range of the projectile is $R_0'$ for the case $\omega = 0$, show that the change of range due to the rotation of Earth is
+\[
+\Delta R' = \sqrt{\frac{2R_0'^3}{g}}\cdot\omega\cos\lambda\left(\cot^{1/2}\alpha - \frac{1}{3}\tan^{3/2}\alpha\right)
+\]
+
+\problem{10-11} Obtain an expression for the angular deviation of a particle projected from the North Pole in a path that lies close to Earth. Is the deviation significant for a missile that makes a 4,800-km flight in 10 minutes? What is the ``miss distance'' if the missile is aimed directly at the target? Is the miss distance greater for a 19,300-km flight at the same velocity?
+
+\problem{10-12} Show that the small angular deviation $\varepsilon$ of a plumb line from the true vertical (i.e., toward the center of Earth) at a point on Earth's surface at a latitude $\lambda$ is
+\[
+\varepsilon = \frac{R\omega^2\sin\lambda\cos\lambda}{g_0 - R\omega^2\cos^2\lambda}
+\]
+where $R$ is the radius of Earth. What is the value (in seconds of arc) of the maximum deviation? Note that the entire denominator in the answer is actually the effective $g$, and $g_0$ denotes the pure gravitational component.
+
+\problem{10-13} Refer to Example 10.3 concerning the deflection from the plumb line of a particle falling in Earth's gravitational field. Take $g$ to be defined at ground level and use the zeroth order result for the time-of-fall, $T = \sqrt{2h/g}$. Perform a calculation in second approximation (i.e., retain terms in $\omega^2$) and calculate the \emph{southerly} deflection. There are three components to consider: \textbf{(a)} Coriolis force to second order ($C_1$), \textbf{(b)} variation of centrifugal force with height ($C_2$), and \textbf{(c)} variation of gravitational force with height ($C_3$). Show that each of these components gives a result equal to
+\[
+C_i\frac{h^2}{g}\,\omega^2\sin\lambda\cos\lambda
+\]
+with $C_1 = 2/3$, $C_2 = 5/6$, and $C_3 = 5/2$. The total southerly deflection is therefore $(4h^2\omega^2\sin\lambda\cos\lambda)/g$.
+
+\problem{10-14} Refer to Example 10.3 and the previous problem, but drop the particle at Earth's surface down a mineshaft to a depth $h$. Show that in this case there is no southerly deflection due to the variation of gravity and that the total southerly deflection is only
+\[
+\frac{3}{2}\,\frac{h^2\omega^2}{g}\sin\lambda\cos\lambda
+\]
+
+\problem{10-15} Consider a particle moving in a potential $U(r)$. Rewrite the Lagrangian in terms of a coordinate system in uniform rotation with respect to an inertial frame. Calculate the Hamiltonian and determine whether $H = E$. Is $H$ a constant of the motion? If $E$ is not a constant of motion, why isn't it? The expression for the Hamiltonian thus obtained is the standard formula $1/2\ mv^2 + U$ plus an additional term. Show that the extra term is the \emph{centrifugal potential energy}. Use the Lagrangian you obtained to reproduce the equations of motion given in Equation 10.25 (without the second and third terms).
+
+% Source PDF 426
+\origpage{410}%
+\problem{10-16} Consider Problem 9-63 but include the effects of the Coriolis force on the probe. The probe is launched at a latitude of $45^\circ$ straight up. Determine the horizontal deflection in the probe at its maximum height for each part of Problem 9-63.
+
+\problem{10-17} Approximate Lake Superior by a circle of radius 162~km at a latitude of $47^\circ$. Assume the water is at rest with respect to Earth and find the depth that the center is depressed with respect to the shore due to the centrifugal force.
+
+\problem{10-18} A British warship fires a projectile due south near the Falkland Islands during World War I at latitude $50^\circ$S. If the shells are fired at $37^\circ$ elevation with a speed of 800~m/s, by how much do the shells miss their target and in what direction? Ignore air resistance.
+
+\problem{10-19} Find the Coriolis force on an automobile of mass 1300~kg driving north near Fairbanks, Alaska (latitude $65^\circ$N) at a speed of 100~km/h.
+
+\problem{10-20} Calculate the effective gravitational field vector $\vect{g}$ at Earth's surface at the poles and the equator. Take account of the difference in the equatorial (6378~km) and polar (6357~km) radius as well as the centrifugal force. How well does the result agree with the difference calculated with the result $g = 9.780356[1 + 0.0052885\sin^2\lambda - 0.0000059\sin^2(2\lambda)]\ \text{m/s}^2$ where $\lambda$ is the latitude?
+
+\problem{10-21} Water being diverted during a flood in Helsinki, Finland (latitude $60^\circ$N) flows along a diversion channel of width 47~m in the south direction at a speed of 3.4~m/s. On which side is the water the highest (from the standpoint of noninertial systems) and by how much?
+
+\problem{10-22} Shot towers were popular in the eighteenth and nineteenth centuries for dropping melted lead down tall towers to form spheres for bullets. The lead solidified while falling and often landed in water to cool the lead bullets. Many such shot towers were built in New York State. Assume a shot tower was constructed at latitude $42^\circ$N, and the lead fell a distance of 27~m. In what direction and how far did the lead bullets land from the direct vertical?
+

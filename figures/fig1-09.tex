@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=0.012cm,y=-0.012cm,thin,font=\small,
+  rot arrow/.style={line width=2pt,-{Triangle[length=2.6mm,width=2mm]}}]
+  % boxes: lower-left corner of front face (x,y), width, height, depth vector (dx,dy) up-right
+  \foreach \x/\y/\w/\h/\dx/\dy in {275/267/190/117/18/17, 812/262/22/114/135/88,
+      1293/267/22/192/77/50, 275/645/190/117/18/17, 725/638/193/26/57/37,
+      1213/641/117/25/140/95}{
+    \draw[fill=white] (\x,\y) rectangle ++(\w,-\h);
+    \draw[fill=white] (\x,\y-\h) -- ++(\dx,-\dy) -- ++(\w,0) -- (\x+\w,\y-\h) -- cycle;
+    \draw[fill=white] (\x+\w,\y) -- ++(\dx,-\dy) -- ++(0,-\h) -- (\x+\w,\y-\h) -- cycle;
+  }
+  % axes
+  \draw (372,398) -- (372,315) node[above]{$x_3$};
+  \draw (372,398) -- (465,398) node[right]{$x_2$};
+  \draw (372,398) -- (318,452) node[below left=-2pt]{$x_1$};
+  % arrows and labels
+  \foreach \cx/\cy/\lab/\ax in {650/198/A/3, 1130/198/B/2, 608/570/B/2, 1095/570/A/3}{
+    \draw[rot arrow] (\cx-40,\cy) -- (\cx+40,\cy);
+    \node at (\cx,\cy-22) {$\lambda_\lab$};
+    \node[align=center] at (\cx,\cy+55) {$90^\circ$ rotation\\ about $x_\ax$-axis};
+  }
+\end{tikzpicture}

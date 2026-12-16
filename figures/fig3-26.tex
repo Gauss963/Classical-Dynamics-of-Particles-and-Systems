@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Latex,x=0.25cm,y=1.35cm]
+  % x(t) in units of (F_0/m)/[(gamma-beta)^2 + omega_1^2], omega_0 = 1
+  \foreach \b/\g/\lb/\lg/\yo in {0.1/0.3/0.1/0.3/0, 0.2/0.2/0.2/0.2/-1.85, 0.3/0.1/0.3/0.1/-3.7}{
+    \begin{scope}[yshift=\yo*1.35cm]
+      \pgfmathsetmacro{\w}{sqrt(1-\b*\b)}
+      \draw[thin] (0,0) -- (0,1.22) node[above] {$x(t)$};
+      \draw[thin] (0,0) -- (21,0) node[right] {$t$};
+      \foreach \k in {1,...,8} \draw[thin] (2.5*\k,0) -- (2.5*\k,0.07);
+      \foreach \k in {0.25,0.5,0.75,1} \draw[thin] (0,\k) -- (0.4,\k);
+      \draw[thick,domain=0:20.5,samples=220,variable=\t]
+        plot ({\t},{exp(-\g*\t)-exp(-\b*\t)*(cos(\w*\t r)-(\g-\b)/\w*sin(\w*\t r))});
+      \node[anchor=west,align=left] at (9.5,0.85) {$\beta = \lb\omega_0$\\ $\gamma = \lg\omega_0$};
+      \draw[->,thin] (-2.6,1) -- (-0.1,1);
+      \node[anchor=east] at (-2.7,1) {$\dfrac{F_0/m}{(\gamma-\beta)^2+\omega_1^2}$};
+    \end{scope}
+  }
+\end{tikzpicture}

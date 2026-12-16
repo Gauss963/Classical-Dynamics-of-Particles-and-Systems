@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+  % schematic: A = 2.2, omega_1 = 2.0, beta = 0.38 (underdamped);
+  % critical beta = omega_0 = 2.04; overdamped slow root r_1 = -0.24
+  \draw[thin] (-0.27,0) -- (7.6,0) node[right] {$t$};
+  \draw[thin] (0,-1.65) -- (0,3.2) node[above] {$x$};
+  \draw[black,line width=1.1pt] plot[domain=0:7.5,samples=300,smooth,variable=\t]
+    ({\t},{2.2*exp(-0.38*\t)*(cos(2.0*\t r)+0.19*sin(2.0*\t r))});
+  \draw[black,line width=1.1pt,dash pattern=on 5pt off 3pt] plot[domain=0:7.5,samples=150,smooth,variable=\t]
+    ({\t},{2.2*(1+2.04*\t)*exp(-2.04*\t)});
+  \draw[black,line width=1.1pt,dash pattern=on 2pt off 2.5pt] plot[domain=0:7.5,samples=150,smooth,variable=\t]
+    ({\t},{2.2*exp(-0.24*\t)});
+  % labels
+  \node[right,inner sep=1pt] at (1.85,2.42) {Underdamping, $\beta^2 < \omega_0^2$};
+  \draw[thin,->] (1.92,2.29) -- (0.52,1.08);
+  \node[right,inner sep=1pt] at (2.98,1.86) {Critical damping, $\beta^2 = \omega_0^2$};
+  \draw[thin,->] (3.04,1.74) -- (1.52,0.50);
+  \node[right,inner sep=1pt] at (4.55,1.31) {Overdamping, $\beta^2 > \omega_0^2$};
+  \draw[thin,->] (4.6,1.20) -- (4.12,0.83);
+\end{tikzpicture}

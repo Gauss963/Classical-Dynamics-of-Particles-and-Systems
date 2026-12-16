@@ -1,0 +1,36 @@
+\begin{tikzpicture}[>=Latex,
+    spring/.style={decorate,decoration={coil,aspect=0.45,segment length=1.1mm,amplitude=1.1mm,pre length=3mm,post length=3mm}},
+    plate/.style={fill=Shade,draw=none}]
+  % horizontal reference line through both masses
+  \draw[thin,dash pattern=on 22pt off 4pt on 3pt off 4pt] (-2.0,0) -- (8.7,0);
+  % ---------- (a) equilibrium ----------
+  \fill[plate] (-1.42,2.4) rectangle (1.42,2.8);
+  \draw[thick] (-1.42,2.4) -- (1.42,2.4);
+  \fill[plate] (-1.42,-2.4) rectangle (1.42,-2.8);
+  \draw[thick] (-1.42,-2.4) -- (1.42,-2.4);
+  \draw[thin,spring] (0,2.4) -- (0,0.12);
+  \draw[thin,spring] (0,-0.12) -- (0,-2.4);
+  \fill (0,0) circle (0.13);
+  \node at (0.42,1.3) {$l$};
+  \node at (0.42,-1.3) {$l$};
+  \node at (-0.32,0.24) {$m$};
+  \node at (0,-3.1) {\small (a) Equilibrium position};
+  % ---------- (b) extended ----------
+  \begin{scope}[xshift=6.3cm]
+    \fill[plate] (-0.97,2.4) rectangle (1.88,2.8);
+    \draw[thick] (-0.97,2.4) -- (1.88,2.4);
+    \fill[plate] (-0.97,-2.4) rectangle (1.88,-2.8);
+    \draw[thick] (-0.97,-2.4) -- (1.88,-2.4);
+    \draw[dashed,thin] (0,2.4) -- (0,-2.4);
+    \draw[thin,spring] (0,2.4) -- (1.46,0);
+    \draw[thin,spring] (0,-2.4) -- (1.46,0);
+    \fill (1.46,0) circle (0.13);
+    \node at (1.80,0.24) {$m$};
+    \node at (1.05,1.35) {$s$};
+    \node at (1.05,-1.35) {$s$};
+    \node at (0.75,0.2) {$x$};
+    \draw[angle arc] (0,-1.7) arc[start angle=90,end angle=58.7,radius=0.7];
+    \node at (0.25,-1.45) {$\theta$};
+    \node at (0.70,-3.1) {\small (b) Extended position};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>=Latex,x=0.025cm,y=0.025cm,font=\small,
+    v/.style={line width=1.1pt,-{Latex[length=2.6mm]}}]
+  % (a)
+  \begin{scope}
+    \coordinate (O) at (0,0);
+    \draw[v] (O) -- (195,0);
+    \draw[v] (O) -- (143,81);
+    \draw[v] (195,0) -- (143,81);
+    \node[below=2pt] at (97,0) {$\vect{v}_B$};
+    \node at (55,58) {$\vect{v}_i$};
+    \node[anchor=west] at (176,44) {$\vect{v}_i'$};
+    \node at (97,-38) {(a)};
+  \end{scope}
+  % (b)
+  \begin{scope}[yshift=-140]
+    \draw[v] (0,0) -- (195,0);
+    \draw[v] (0,0) -- (143,81);
+    \draw[v] (195,0) -- (143,81);
+    \draw[v] (0,0) -- (243,85);
+    \draw[v] (195,0) -- (243,85);
+    \node[below=2pt] at (97,0) {$\vect{v}_B$};
+    \node at (60,62) {$\vect{v}_i$};
+    \node at (188,92) {$\vect{v}_f$};
+    \node at (183,42) {$\vect{v}_i'$};
+    \node[anchor=west] at (226,36) {$\vect{v}_f'$};
+    \node at (97,-38) {(b)};
+  \end{scope}
+\end{tikzpicture}

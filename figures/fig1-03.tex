@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,font=\small]
+  \coordinate (O) at (0,0);
+  % unprimed axes
+  \draw (O) -- (0,2.9) node[above]{$x_3$};
+  \draw (O) -- (3.5,0) node[right]{$x_2$};
+  % x1 = x1' (heavy), primed axes (heavy)
+  \draw[line width=1.1pt] (O) -- (225:2.65) node[below right,align=left,inner sep=2pt]{$x_1$\\[-2pt]$x'_1$};
+  \draw[line width=1.1pt] (O) -- (29:3.85) node[above,xshift=2pt]{$x'_2$};
+  \draw[line width=1.1pt] (O) -- (120:3.36) node[above left,inner sep=1pt]{$x'_3$};
+  % point P and its construction lines
+  \coordinate (P) at (-0.28,0);
+  \coordinate (Q) at (-0.28,-0.94);
+  \draw[dashed] (P) -- (Q) -- (-0.96,-0.94);
+  \draw[dashed] (Q) -- (0.66,0);
+  \fill (P) circle (1.6pt) node[left,inner sep=2pt]{$P$};
+  % 30 degree arc
+  \draw[-{Latex[length=1.6mm]}] (0.9,0) arc[start angle=0,end angle=29,radius=0.9];
+  \node[right] at (0.92,0.2) {$30^\circ$};
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=1.2]
+  % inclined plane
+  \draw (0,0) -- (3.35,0) -- (3.35,2.15) -- cycle;
+  \draw[angle arc] (0.45,0) arc[start angle=0,end angle=32.7,radius=0.45];
+  \node at (16:0.72) {$\theta$};
+  % pulley at the top of the incline
+  \coordinate (P) at (3.5,2.40);
+  \draw (3.35,2.15) -- (P);
+  \draw (P) circle (0.17);
+  % block 2m on the incline
+  \begin{scope}[shift={(32.7:2.2)},rotate=32.7]
+    \draw (-0.42,0) rectangle (0.42,0.84);
+    \node at (0,0.42) {$2m$};
+    \coordinate (q) at (0.42,0.3);
+  \end{scope}
+  \draw (q) -- (3.408,2.543);
+  % hanging block m
+  \draw (3.67,2.40) -- (3.67,1.55);
+  \draw (3.46,0.70) rectangle (3.88,1.55);
+  \node at (3.67,1.12) {$m$};
+\end{tikzpicture}

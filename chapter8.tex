@@ -1,0 +1,1278 @@
+% Thornton & Marion, Classical Dynamics of Particles and Systems, 5th ed.
+% Chapter 8 (book pages 287--327, source PDF 303--343)
+% Source PDF 303
+\chapter{Central-Force Motion}
+\origpage{287}%
+
+\section{Introduction}
+
+The motion of a system consisting of two bodies affected by a force directed along the line connecting the centers of the two bodies (i.e., a \emph{central force}) is an extremely important physical problem---one we can solve completely. The importance of such a problem lies in large measure in two quite different realms of physics: the motion of celestial bodies---planets, moons, comets, double stars, and the like---and certain two-body nuclear interactions, such as the scattering of $\alpha$ particles by nuclei. In the prequantum-mechanics days, physicists also described the hydrogen atom in terms of a classical two-body central force. Although such a description is still useful in a qualitative sense, the quantum-theoretical approach must be used for a detailed description. In addition to some general considerations regarding motion in central-force fields, we discuss in this and the following chapter several of the problems of two bodies encountered in celestial mechanics and in nuclear and particle physics.
+
+\section{Reduced Mass}
+
+Describing a system consisting of two particles requires the specification of six quantities; for example, the three components of each of the two vectors $\vect{r}_1$ and $\vect{r}_2$ for the particles.\fn{The orientation of the particles is assumed to be unimportant; that is, they are spherically symmetric (or are point particles).} Alternatively, we may choose the three components of the center-of-mass vector $\vect{R}$ and the three components of $\vect{r} \equiv \vect{r}_1 - \vect{r}_2$ (see Figure~8-1a). Here, we restrict our attention to systems without frictional losses and for which
+% Source PDF 304
+\origpage{288}%
+the potential energy is a function only of $r = \lvert\vect{r}_1 - \vect{r}_2\rvert$. The Lagrangian for such a system may be written as
+\begin{equation}
+L = \frac{1}{2}m_1\lvert\dot{\vect{r}}_1\rvert^2 + \frac{1}{2}m_2\lvert\dot{\vect{r}}_2\rvert^2 - U(r)
+\tag{8.1}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-01}
+  \figcaption{8-1}{Two methods to describe the position of two particles. (a) From an arbitrary coordinate system origin, and (b) from the center of mass. The position vectors are $\vect{r}_1$ and $\vect{r}_2$, the center-of-mass vector is $\vect{R}$, and the relative vector $\vect{r} = \vect{r}_1 - \vect{r}_2$.}
+\end{figure}
+
+Because translational motion of the system as a whole is uninteresting from the standpoint of the particle orbits with respect to one another, we may choose the origin for the coordinate system to be the particles' center of mass---that is, $\vect{R} \equiv 0$ (see Figure~8-1b). Then (see Section~9.2)
+\begin{equation}
+m_1\vect{r}_1 + m_2\vect{r}_2 = 0
+\tag{8.2}
+\end{equation}
+This equation, combined with $\vect{r} = \vect{r}_1 - \vect{r}_2$, yields
+\begin{equation}
+\left.\begin{aligned}
+\vect{r}_1 &= \frac{m_2}{m_1 + m_2}\,\vect{r}\\
+\vect{r}_2 &= -\frac{m_1}{m_1 + m_2}\,\vect{r}
+\end{aligned}\right\}
+\tag{8.3}
+\end{equation}
+Substituting Equation 8.3 into the expression for the Lagrangian gives
+\begin{equation}
+\boxed{L = \frac{1}{2}\mu\lvert\dot{\vect{r}}\rvert^2 - U(r)}
+\tag{8.4}
+\end{equation}
+where $\mu$ is the \textbf{reduced mass,}
+\begin{equation}
+\boxed{\mu \equiv \frac{m_1 m_2}{m_1 + m_2}}
+\tag{8.5}
+\end{equation}
+
+We have therefore formally reduced the problem of the motion of two bodies to an \emph{equivalent one-body problem} in which we must determine only the motion of a ``particle'' of mass $\mu$ in the central field described by the potential function
+% Source PDF 305
+\origpage{289}%
+$U(r)$. Once we obtain the solution for $\vect{r}(t)$ by applying the Lagrange equations to Equation 8.4, we can find the individual motions of the particles, $\vect{r}_1(t)$ and $\vect{r}_2(t)$, by using Equation 8.3. This latter step is not necessary if only the orbits relative to one another are required.
+
+\section{Conservation Theorems---First Integrals of the Motion}
+
+The system we wish to discuss consists of a particle of mass $\mu$ moving in a central-force field described by the potential function $U(r)$. Because the potential energy depends only on the distance of the particle from the force center and not on the orientation, the system possesses \textbf{spherical symmetry;} that is, the system's rotation about any fixed axis through the center of force cannot affect the equations of motion. We have already shown (see Section~7.9) that under such conditions the angular momentum of the system is conserved:
+\begin{equation}
+\vect{L} = \vect{r}\times\vect{p} = \text{constant}
+\tag{8.6}
+\end{equation}
+From this relation, it should be clear that both the radius vector and the linear momentum vector of the particle lie always in a plane normal to the angular momentum vector $\vect{L}$, which is fixed in space (see Figure~8-2). Therefore, we have only a two-dimensional problem, and the Lagrangian may then be conveniently expressed in plane polar coordinates:
+\begin{equation}
+\boxed{L = \frac{1}{2}\mu(\dot{r}^2 + r^2\dot{\theta}^2) - U(r)}
+\tag{8.7}
+\end{equation}
+
+Because the Lagrangian is cyclic in $\theta$, the angular momentum conjugate to the coordinate $\theta$ is conserved:
+\begin{equation}
+\dot{p}_\theta = \frac{\partial L}{\partial\theta} = 0 = \frac{d}{dt}\frac{\partial L}{\partial\dot{\theta}}
+\tag{8.8}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-02}
+  \figcaption{8-2}{The motion of a particle of mass $\mu$ moving in a central-force field is described by the position vector $\vect{r}$, linear momentum $\vect{p}$, and constant angular momentum $\vect{L}$.}
+\end{figure}
+
+% Source PDF 306
+\origpage{290}%
+\noindent or
+\begin{equation}
+p_\theta \equiv \frac{\partial L}{\partial\dot{\theta}} = \mu r^2\dot{\theta} = \text{constant}
+\tag{8.9}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-03}
+  \figcaption{8-3}{The path of a particle is described by $\vect{r}(t)$. The radius vector sweeps out an area $dA = \frac{1}{2}r^2\,d\theta$ in a time interval $dt$.}
+\end{figure}
+
+The system's symmetry has therefore permitted us to integrate immediately one of the equations of motion. The quantity $p_\theta$ is a \emph{first integral} of the motion, and we denote its constant value by the symbol $l$:
+\begin{equation}
+\boxed{l \equiv \mu r^2\dot{\theta} = \text{constant}}
+\tag{8.10}
+\end{equation}
+
+Note that $l$ can be negative as well as positive. That $l$ is constant has a simple geometric interpretation. Referring to Figure~8-3, we see that in describing the path $\vect{r}(t)$, the radius vector sweeps out an area $\frac{1}{2}r^2\,d\theta$ in a time interval $dt$:
+\begin{equation}
+dA = \frac{1}{2}\,r^2\,d\theta
+\tag{8.11}
+\end{equation}
+On dividing by the time interval, the \textbf{areal velocity} is shown to be
+\begin{align}
+\frac{dA}{dt} &= \frac{1}{2}r^2\frac{d\theta}{dt} = \frac{1}{2}r^2\dot{\theta} \notag\\
+&= \frac{l}{2\mu} = \text{constant}
+\tag{8.12}
+\end{align}
+Thus, the areal velocity is constant in time. This result was obtained empirically by Kepler for planetary motion, and it is known as \textbf{Kepler's Second Law.}\fn{Published by Johannes Kepler (1571--1630) in 1609 after an exhaustive study of the compilations made by Tycho Brahe (1546--1601) of the positions of the planet Mars. Kepler's First Law deals with the shape of planetary orbits (see Section~8.7).} It is important to note that the conservation of the areal velocity is not limited to an inverse-square-law force (the case for planetary motion) but is a general result for central-force motion.
+
+Because we have eliminated from consideration the uninteresting uniform motion of the system's center of mass, the conservation of linear momentum adds nothing new to the description of the motion. The conservation of energy is thus the only remaining first integral of the problem. The conservation of the
+% Source PDF 307
+\origpage{291}%
+total energy $E$ is automatically ensured because we have limited the discussion to nondissipative systems. Thus,
+\begin{equation}
+T + U = E = \text{constant}
+\tag{8.13}
+\end{equation}
+and
+\[
+E = \frac{1}{2}\mu(\dot{r}^2 + r^2\dot{\theta}^2) + U(r)
+\]
+or
+\begin{equation}
+\boxed{E = \frac{1}{2}\mu\dot{r}^2 + \frac{1}{2}\frac{l^2}{\mu r^2} + U(r)}
+\tag{8.14}
+\end{equation}
+
+\section{Equations of Motion}
+
+When $U(r)$ is specified, Equation 8.14 completely describes the system, and the integration of this equation gives the general solution of the problem in terms of the parameters $E$ and $l$. Solving Equation 8.14 for $\dot{r}$, we have
+\begin{equation}
+\dot{r} = \frac{dr}{dt} = \pm\sqrt{\frac{2}{\mu}(E - U) - \frac{l^2}{\mu^2 r^2}}
+\tag{8.15}
+\end{equation}
+This equation can be solved for $dt$ and integrated to yield the solution $t = t(r)$. An inversion of this result then gives the equation of motion in the standard form $r = r(t)$. At present, however, we are interested in the equation of the path in terms of $r$ and $\theta$. We can write
+\begin{equation}
+d\theta = \frac{d\theta}{dt}\frac{dt}{dr}\,dr = \frac{\dot{\theta}}{\dot{r}}\,dr
+\tag{8.16}
+\end{equation}
+Into this relation, we can substitute $\dot{\theta} = l/\mu r^2$ (Equation 8.10) and the expression for $\dot{r}$ from Equation 8.15. Integrating, we have
+\begin{equation}
+\theta(r) = \int\frac{\pm(l/r^2)\,dr}{\sqrt{2\mu\left(E - U - \dfrac{l^2}{2\mu r^2}\right)}}
+\tag{8.17}
+\end{equation}
+
+Furthermore, because $l$ is constant in time, $\dot{\theta}$ cannot change sign and therefore $\theta(t)$ must increase or decrease monotonically with time.
+
+Although we have reduced the problem to the formal evaluation of an integral, the actual solution can be obtained only for certain specific forms of the force law. If the force is proportional to some power of the radial distance, $F(r) \propto r^n$, then the solution can be expressed in terms of elliptic integrals for certain integer and fractional values of $n$. Only for $n = 1$, $-2$, and $-3$ are the solutions expressible in terms of circular functions (sines and cosines).\fn{See, for example, Goldstein (Go80, pp.~88--90).} The case
+% Source PDF 308
+\origpage{292}%
+$n = 1$ is just that of the harmonic oscillator (see Chapter~3), and the case $n = -2$ is the important inverse-square-law force treated in Sections 8.6 and 8.7. These two cases, $n = 1$, $-2$, are of prime importance in physical situations. Details of some other cases of interest will be found in the problems at the end of this chapter.
+
+We have therefore solved the problem in a formal way by combining the equations that express the conservation of energy and angular momentum into a single result, which gives the equation of the orbit $\theta = \theta(r)$. We can also attack the problem using Lagrange's equation for the coordinate $r$:
+\[
+\frac{\partial L}{\partial r} - \frac{d}{dt}\frac{\partial L}{\partial\dot{r}} = 0
+\]
+Using Equation 8.7 for $L$, we find
+\begin{equation}
+\mu(\ddot{r} - r\dot{\theta}^2) = -\frac{\partial U}{\partial r} = F(r)
+\tag{8.18}
+\end{equation}
+
+Equation 8.18 can be cast in a form more suitable for certain types of calculations by making a simple change of variable:
+\[
+u \equiv \frac{1}{r}
+\]
+First, we compute
+\[
+\frac{du}{d\theta} = -\frac{1}{r^2}\frac{dr}{d\theta} = -\frac{1}{r^2}\frac{dr}{dt}\frac{dt}{d\theta} = -\frac{1}{r^2}\frac{\dot{r}}{\dot{\theta}}
+\]
+But from Equation 8.10, $\dot{\theta} = l/\mu r^2$, so
+\[
+\frac{du}{d\theta} = -\frac{\mu}{l}\,\dot{r}
+\]
+Next, we write
+\[
+\frac{d^2u}{d\theta^2} = \frac{d}{d\theta}\left(-\frac{\mu}{l}\dot{r}\right) = \frac{dt}{d\theta}\frac{d}{dt}\left(-\frac{\mu}{l}\dot{r}\right) = -\frac{\mu}{l\dot{\theta}}\,\ddot{r}
+\]
+and with the same substitution for $\dot{\theta}$, we have
+\[
+\frac{d^2u}{d\theta^2} = -\frac{\mu^2}{l^2}\,r^2\ddot{r}
+\]
+Therefore, solving for $\ddot{r}$ and $r\dot{\theta}^2$ in terms of $u$, we find
+\begin{equation}
+\left.\begin{aligned}
+\ddot{r} &= -\frac{l^2}{\mu^2}\,u^2\frac{d^2u}{d\theta^2}\\
+r\dot{\theta}^2 &= \frac{l^2}{\mu^2}\,u^3
+\end{aligned}\right\}
+\tag{8.19}
+\end{equation}
+% Source PDF 309
+\origpage{293}%
+Substituting Equation 8.19 into Equation 8.18, we obtain the transformed equation of motion:
+\begin{equation}
+\frac{d^2u}{d\theta^2} + u = -\frac{\mu}{l^2}\frac{1}{u^2}\,F(1/u)
+\tag{8.20}
+\end{equation}
+which we may also write as
+\begin{equation}
+\boxed{\frac{d^2}{d\theta^2}\left(\frac{1}{r}\right) + \frac{1}{r} = -\frac{\mu r^2}{l^2}\,F(r)}
+\tag{8.21}
+\end{equation}
+This form of the equation of motion is particularly useful if we wish to find the force law that gives a particular known orbit $r = r(\theta)$.
+
+\begin{example}{8.1}
+Find the force law for a central-force field that allows a particle to move in a logarithmic spiral orbit given by $r = ke^{\alpha\theta}$, where $k$ and $\alpha$ are constants.
+\solution
+We use Equation 8.21 to determine the force law $F(r)$. First, we determine
+\begin{gather*}
+\frac{d}{d\theta}\left(\frac{1}{r}\right) = \frac{d}{d\theta}\left(\frac{e^{-\alpha\theta}}{k}\right) = \frac{-\alpha e^{-\alpha\theta}}{k}\\
+\frac{d^2}{d\theta^2}\left(\frac{1}{r}\right) = \frac{\alpha^2 e^{-\alpha\theta}}{k} = \frac{\alpha^2}{r}
+\end{gather*}
+From Equation 8.21, we now determine $F(r)$.
+\begin{align}
+F(r) &= \frac{-l^2}{\mu r^2}\left(\frac{\alpha^2}{r} + \frac{1}{r}\right) \notag\\
+F(r) &= \frac{-l^2}{\mu r^3}(\alpha^2 + 1)
+\tag{8.22}
+\end{align}
+Thus, the force law is an attractive inverse cube.
+\end{example}
+
+\begin{example}{8.2}
+Determine $r(t)$ and $\theta(t)$ for the problem in Example~8.1.
+\solution
+From Equation 8.10, we find
+\begin{equation}
+\dot{\theta} = \frac{l}{\mu r^2} = \frac{l}{\mu k^2 e^{2\alpha\theta}}
+\tag{8.23}
+\end{equation}
+Rearranging Equation 8.23 gives
+\[
+e^{2\alpha\theta}\,d\theta = \frac{l}{\mu k^2}\,dt
+\]
+% Source PDF 310
+\origpage{294}%
+and integrating gives
+\[
+\frac{e^{2\alpha\theta}}{2\alpha} = \frac{lt}{\mu k^2} + C'
+\]
+where $C'$ is an integration constant. Multiplying by $2\alpha$ and letting $C = 2\alpha C'$ gives
+\begin{equation}
+e^{2\alpha\theta} = \frac{2\alpha lt}{\mu k^2} + C
+\tag{8.24}
+\end{equation}
+We solve for $\theta(t)$ by taking the natural logarithm of Equation 8.24:
+\begin{equation}
+\theta(t) = \frac{1}{2\alpha}\ln\left(\frac{2\alpha lt}{\mu k^2} + C\right)
+\tag{8.25}
+\end{equation}
+We can similarly solve for $r(t)$ by examining Equations 8.23 and 8.24:
+\begin{align}
+\frac{r^2}{k^2} &= e^{2\alpha\theta} = \frac{2\alpha lt}{\mu k^2} + C \notag\\
+r(t) &= \left[\frac{2\alpha l}{\mu}\,t + k^2 C\right]^{1/2}
+\tag{8.26}
+\end{align}
+The integration constant $C$ and angular momentum $l$ needed for Equations 8.25 and 8.26 are determined from the initial conditions.
+\end{example}
+
+\begin{example}{8.3}
+What is the total energy of the orbit of the previous two examples?
+\solution
+The energy is found from Equation 8.14. In particular, we need $\dot{r}$ and $U(r)$.
+\begin{align}
+U(r) &= -\int F\,dr = \frac{+l^2}{\mu}(\alpha^2 + 1)\int r^{-3}\,dr \notag\\
+U(r) &= -\frac{l^2(\alpha^2 + 1)}{2\mu}\,\frac{1}{r^2}
+\tag{8.27}
+\end{align}
+where we have let $U(\infty) = 0$.
+
+We rewrite Equation 8.10 to determine $\dot{r}$:
+\begin{align}
+\dot{\theta} &= \frac{d\theta}{dt} = \frac{d\theta}{dr}\frac{dr}{dt} = \frac{1}{\mu r^2}\ednote{The numerator printed as $1$ should be $l$ (Equation 8.10).} \notag\\
+\dot{r} &= \frac{dr}{d\theta}\,\frac{l}{\mu r^2} = \alpha k e^{\alpha\theta}\frac{l}{\mu r^2} = \frac{\alpha l}{\mu r}
+\tag{8.28}
+\end{align}
+% Source PDF 311
+\origpage{295}%
+Substituting Equations 8.27 and 8.28 into Equation 8.14 gives
+\begin{align}
+E &= \frac{1}{2}\mu\left(\frac{\alpha l}{\mu r}\right)^2 + \frac{l^2}{2\mu r^2} - \frac{l^2(\alpha^2 + 1)}{2\mu r^2} \notag\\
+E &= 0
+\tag{8.29}
+\end{align}
+The total energy of the orbit is zero if $U(r = \infty) = 0$.
+\end{example}
+
+\section{Orbits in a Central Field}
+
+The radial velocity of a particle moving in a central field is given by Equation 8.15. This equation indicates that $\dot{r}$ vanishes at the roots of the radical, that is, at points for which
+\begin{equation}
+E - U(r) - \frac{l^2}{2\mu r^2} = 0
+\tag{8.30}
+\end{equation}
+The vanishing of $\dot{r}$ implies that a \emph{turning point} in the motion has been reached (see Section~2.6). In general, Equation 8.30 possesses two roots: $r_{\text{max}}$ and $r_{\text{min}}$. The motion of the particle is therefore confined to the annular region specified by $r_{\text{max}} \geq r \geq r_{\text{min}}$. Certain combinations of the potential function $U(r)$ and the parameters $E$ and $l$ produce only a single root for Equation 8.30. In such a case, $\dot{r} = 0$ for all values of the time; hence, $r = \text{constant}$, and the orbit is circular.
+
+If the motion of a particle in the potential $U(r)$ is periodic, then the orbit is \emph{closed}; that is, after a finite number of excursions between the radial limits $r_{\text{min}}$ and $r_{\text{max}}$, the motion exactly repeats itself. But if the orbit does not close on itself after a finite number of oscillations, the orbit is said to be \emph{open} (Figure~8-4). From Equation 8.17, we can compute the change in the angle $\theta$ that results from one complete transit of $r$ from $r_{\text{min}}$ to $r_{\text{max}}$ and back to $r_{\text{min}}$. Because the motion is
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-04}
+  \figcaption{8-4}{An orbit that does not close on itself after a finite number of oscillations is said to be \emph{open}.}
+\end{figure}
+
+% Source PDF 312
+\origpage{296}%
+symmetric in time, this angular change is twice that which would result from the passage from $r_{\text{min}}$ to $r_{\text{max}}$; thus
+\begin{equation}
+\Delta\theta = 2\int_{r_{\text{min}}}^{r_{\text{max}}}\frac{(l/r^2)\,dr}{\sqrt{2\mu\left(E - U - \dfrac{l^2}{2\mu r^2}\right)}}
+\tag{8.31}
+\end{equation}
+
+The path is closed only if $\Delta\theta$ is a rational fraction of $2\pi$---that is, if $\Delta\theta = 2\pi\cdot(a/b)$, where $a$ and $b$ are integers. Under these conditions, after $b$ periods the radius vector of the particle will have made $a$ complete revolutions and will have returned to its original position. We can show (see Problem 8-35) that if the potential varies with some integer power of the radial distance, $U(r) \propto r^{n+1}$, then a closed noncircular path can result \emph{only}\fn{Certain fractional values of $n$ also lead to closed orbits, but in general these cases are uninteresting from a physical standpoint.} if $n = -2$ or $+1$. The case $n = -2$ corresponds to an inverse-square-law force---for example, the gravitational or electrostatic force. The $n = +1$ case corresponds to the harmonic oscillator potential. For the two-dimensional case discussed in Section~3.4, we found that a closed path for the motion resulted if the ratio of the angular frequencies for the $x$ and $y$ motions were rational.
+
+\section{Centrifugal Energy and the Effective Potential}
+
+In the preceding expressions for $\dot{r}$, $\Delta\theta$, and so forth, a common term is the radical
+\[
+\sqrt{E - U - \frac{l^2}{2\mu r^2}}
+\]
+The last term in the radical has the dimensions of energy and, according to Equation 8.10, can also be written as
+\[
+\frac{l^2}{2\mu r^2} = \frac{1}{2}\mu r^2\dot{\theta}^2
+\]
+If we interpret this quantity as a ``potential energy,''
+\begin{equation}
+U_c \equiv \frac{l^2}{2\mu r^2}
+\tag{8.32}
+\end{equation}
+then the ``force'' that must be associated with $U_c$ is
+\begin{equation}
+F_c = -\frac{\partial U_c}{\partial r} = \frac{l^2}{\mu r^3} = \mu r\dot{\theta}^2
+\tag{8.33}
+\end{equation}
+% Source PDF 313
+\origpage{297}%
+This quantity is traditionally called the \textbf{centrifugal force,}\fn{The expression is more readily recognized in the form $F_c = mr\omega^2$. The first real appreciation of centrifugal force was by Huygens, who made a detailed examination in his study of the conical pendulum in 1659.} although it is not a force in the ordinary sense of the word.\fn{See Section~10.3 for a more critical discussion of centrifugal force.} We shall, however, continue to use this unfortunate terminology, because it is customary and convenient.
+
+We see that the term $l^2/2\mu r^2$ can be interpreted as the \emph{centrifugal potential energy} of the particle and, as such, can be included with $U(r)$ in an \emph{effective potential energy} defined by
+\begin{equation}
+\boxed{V(r) \equiv U(r) + \frac{l^2}{2\mu r^2}}
+\tag{8.34}
+\end{equation}
+$V(r)$ is therefore a \emph{fictitious} potential that combines the real potential function $U(r)$ with the energy term associated with the angular motion about the center of force. For the case of inverse-square-law central-force motion, the force is given by
+\begin{equation}
+F(r) = -\frac{k}{r^2}
+\tag{8.35}
+\end{equation}
+from which
+\begin{equation}
+U(r) = -\int F(r)\,dr = -\frac{k}{r}
+\tag{8.36}
+\end{equation}
+The effective potential function for gravitational attraction is therefore
+\begin{equation}
+V(r) = -\frac{k}{r} + \frac{l^2}{2\mu r^2}
+\tag{8.37}
+\end{equation}
+This effective potential and its components are shown in Figure~8-5. The value of the potential is arbitrarily taken to be zero at $r = \infty$. (This is implicit in Equation 8.36, where we omitted the constant of integration.)
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-05}
+  \figcaption{8-5}{The effective potential for gravitational attraction $V(r)$ is composed of the real potential $-k/r$ term and the centrifugal potential energy $l^2/2\mu r^2$.}
+\end{figure}
+
+We may now draw conclusions similar to those in Section~2.6 on the motion of a particle in an arbitrary potential well. If we plot the total energy $E$ of the particle on a diagram similar to Figure~8-5, we may identify three regions of interest (see Figure~8-6). If the total energy is positive or zero (e.g., $E_1 \geq 0$), then the motion is unbounded; the particle moves toward the force center (located at $r = 0$) from infinitely far away until it ``strikes'' the potential barrier at the \emph{turning point} $r = r_1$ and is reflected back toward infinitely large $r$. Note that the height of the constant total energy line above $V(r)$ at any $r$, such as $r_5$ in Figure~8-6, is equal to $\frac{1}{2}\mu\dot{r}^2$. Thus the radial velocity $\dot{r}$ vanishes and changes sign at the turning point (or points).
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-06}
+  \figcaption{8-6}{We can tell much about motion by looking at the total energy $E$ on a potential energy plot. For example, for energy $E_1$ the particle's motion is unbounded. For energy $E_2$ the particle is bounded with $r_2 \leq r \leq r_4$. For energy $E_3$ the motion has $r = r_3$ and is circular.}
+\end{figure}
+
+% Source PDF 314 (figures 8-5 and 8-6 only)
+\origpage{298}%
+% Source PDF 315
+\origpage{299}%
+If the total energy is negative\fn{Note that negative values of the total energy arise only because of the arbitrary choice of $V(r) = 0$ at $r = \infty$.} and lies between zero and the minimum value of $V(r)$, as does $E_2$, then the motion is bounded, with $r_2 \leq r \leq r_4$. The values $r_2$ and $r_4$ are the turning points, or the \textbf{apsidal distances,} of the orbit. If $E$ equals the minimum value of the effective potential energy (see $E_3$ in Figure~8-6), then the radius of the particle's path is limited to the single value $r_3$, and then $\dot{r} = 0$ for all values of the time; hence the motion is circular.
+
+Values of $E$ less than $V_{\text{min}} = -(\mu k^2/2l^2)$ do not result in physically real motion; for such cases $\dot{r}^2 < 0$ and the velocity is imaginary.
+
+The methods discussed in this section are often used in present-day research in general fields, especially atomic, molecular, and nuclear physics. For example, Figure~8-7 shows effective total nucleus-nucleus potentials for the scattering of $^{28}$Si and $^{12}$C. The total potential includes the coulomb, nuclear, and the centrifugal contributions. The potential for $l = 0\hbar$ indicates the potential with no centrifugal term. For a relative angular momentum value of $l = 20\hbar$, a ``pocket'' exists where the two scattering nuclei may be bound together (even if only for a short time). For $l = 25\hbar$, the centrifugal ``barrier'' dominates, and the nuclei cannot form a bound state at all.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-07}
+  \figcaption{8-7}{The total potential (coulomb, nuclear, and centrifugal) for scattering $^{28}$Si nuclei from $^{12}$C for various angular momentum $l$ values as a function of distance between nuclei. For $l = 20\hbar$ a shallow pocket exists where the two nuclei may be bound together for a short time. For $l = 25\hbar$ the nuclei are not bound together.}
+\end{figure}
+
+% Source PDF 316
+\origpage{300}%
+\section{Planetary Motion---Kepler's Problem}
+
+The equation for the path of a particle moving under the influence of a central force whose magnitude is inversely proportional to the square of the distance between the particle and the force center can be obtained (see Equation 8.17) from
+\begin{equation}
+\theta(r) = \int\frac{(l/r^2)\,dr}{\sqrt{2\mu\left(E + \dfrac{k}{r} - \dfrac{l^2}{2\mu r^2}\right)}} + \text{constant}
+\tag{8.38}
+\end{equation}
+The integral can be evaluated if the variable is changed to $u \equiv l/r$ (see Problem 8-2). If we define the origin of $\theta$ so that the minimum value of $r$ is at $\theta = 0$, we find
+\begin{equation}
+\cos\theta = \frac{\dfrac{l^2}{\mu k}\cdot\dfrac{1}{r} - 1}{\sqrt{1 + \dfrac{2El^2}{\mu k^2}}}
+\tag{8.39}
+\end{equation}
+Let us now define the following constants:
+\begin{equation}
+\left.\begin{aligned}
+\alpha &\equiv \frac{l^2}{\mu k}\\
+\varepsilon &\equiv \sqrt{1 + \frac{2El^2}{\mu k^2}}
+\end{aligned}\right\}
+\tag{8.40}
+\end{equation}
+Equation 8.39 can thus be written as
+\begin{equation}
+\boxed{\frac{\alpha}{r} = 1 + \varepsilon\cos\theta}
+\tag{8.41}
+\end{equation}
+
+This is the equation of a conic section with one focus at the origin.\fn{Johann Bernoulli (1667--1748) appears to have been the first to prove that \emph{all} possible orbits of a body moving in a potential proportional to $1/r$ are conic sections (1710).} The quantity $\varepsilon$ is called the \textbf{eccentricity,} and $2\alpha$ is termed the \textbf{latus rectum} of the orbit. Conic sections are formed by the intersection of a plane and a cone. A conic section is formed by the loci of points (formed in a plane), where the ratio of the distance from a fixed point (the focus) to a fixed line (called the directrix) is a constant. The directrix for the parabola is shown in Figure~8-8 by the vertical dashed line, drawn so that $r/r' = 1$.
+
+The minimum value for $r$ in Equation 8.41 occurs when $\theta = 0$, or when $\cos\theta$ is a maximum. Thus the choice of the integration constant in Equation 8.38 corresponds to measuring $\theta$ from $r_{\text{min}}$, which position is called the \textbf{pericenter;} $r_{\text{max}}$ corresponds to the \textbf{apocenter.} The general term for turning points is \textbf{apsides.} The corresponding terms for motion about the Sun are \emph{perihelion} and \emph{aphelion,} and for motion about Earth, \emph{perigee} and \emph{apogee.}
+
+% Source PDF 317
+\origpage{301}%
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-08}
+  \figcaption{8-8}{The orbits of the various conic sections are shown together with their eccentricities $\varepsilon$.}
+\end{figure}
+
+Various values of the eccentricity (and hence of the energy $E$) classify the orbits according to different conic sections (see Figure~8-8):
+\[
+\begin{array}{l@{\qquad}l@{\qquad}l}
+\varepsilon > 1, & E > 0 & \text{Hyperbola}\\
+\varepsilon = 1, & E = 0 & \text{Parabola}\\
+0 < \varepsilon < 1, & V_{\text{min}} < E < 0 & \text{Ellipse}\\
+\varepsilon = 0, & E = V_{\text{min}} & \text{Circle}
+\end{array}
+\]
+For planetary motion, the orbits are ellipses with major and minor axes (equal to $2a$ and $2b$, respectively) given by
+\begin{align}
+a &= \frac{\alpha}{1 - \varepsilon^2} = \frac{k}{2\lvert E\rvert} \tag{8.42}\\[1ex]
+b &= \frac{\alpha}{\sqrt{1 - \varepsilon^2}} = \frac{l}{\sqrt{2\mu\lvert E\rvert}} \tag{8.43}
+\end{align}
+Thus, the major axis depends only on the energy of the particle, whereas the minor axis is a function of both first integrals of the motion, $E$ and $l$. The geometry of elliptic orbits in terms of the parameters $\alpha$, $\varepsilon$, $a$, and $b$ is shown in Figure~8-9; $P$
+% Source PDF 318
+\origpage{302}%
+and $P'$ are the foci. From this diagram, we see that the apsidal distances ($r_{\text{min}}$ and $r_{\text{max}}$ as measured from the foci to the orbit) are given by
+\begin{equation}
+\left.\begin{aligned}
+r_{\text{min}} &= a(1 - \varepsilon) = \frac{\alpha}{1 + \varepsilon}\\[1ex]
+r_{\text{max}} &= a(1 + \varepsilon) = \frac{\alpha}{1 - \varepsilon}
+\end{aligned}\right\}
+\tag{8.44}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-09}
+  \figcaption{8-9}{The geometry of elliptic orbits is shown in terms of parameters $\alpha$, $\varepsilon$, $a$, and $b$. $P$ and $P'$ are the foci.}
+\end{figure}
+
+To find the period for elliptic motion, we rewrite Equation 8.12 for the areal velocity as
+\[
+dt = \frac{2\mu}{l}\,dA
+\]
+Because the entire area $A$ of the ellipse is swept out in one complete period $\tau$,
+\begin{gather}
+\int_0^\tau dt = \frac{2\mu}{l}\int_0^A dA \notag\\
+\tau = \frac{2\mu}{l}A \tag{8.45}
+\end{gather}
+The area of an ellipse is given by $A = \pi ab$, and using $a$ and $b$ from Equations 8.42 and 8.43, we find
+\begin{align}
+\tau &= \frac{2\mu}{l}\cdot\pi ab = \frac{2\mu}{l}\cdot\pi\cdot\frac{k}{2\lvert E\rvert}\cdot\frac{l}{\sqrt{2\mu\lvert E\rvert}} \notag\\
+&= \pi k\sqrt{\frac{\mu}{2}}\cdot\lvert E\rvert^{-3/2} \tag{8.46}
+\end{align}
+We also note from Equations 8.42 and 8.43 that the semiminor axis\fn{The quantities $a$ and $b$ are called \emph{semimajor} and \emph{semiminor axes,} respectively.} can be written as
+\begin{equation}
+b = \sqrt{\alpha a}
+\tag{8.47}
+\end{equation}
+% Source PDF 319
+\origpage{303}%
+Therefore, because $\alpha = l^2/\mu k$, the period $\tau$ can also be expressed as
+\begin{equation}
+\boxed{\tau^2 = \frac{4\pi^2\mu}{k}a^3}
+\tag{8.48}
+\end{equation}
+
+This result, that the square of the period is proportional to the cube of the semimajor axis of the elliptic orbit, is known as \textbf{Kepler's Third Law.}\fn{Published by Kepler in 1619. Kepler's Second Law is stated in Section 8.3. The First Law (1609) dictates that the planets move in elliptical orbits with the Sun at one focus. Kepler's work preceded by almost 80 years Newton's enunciation of his general laws of motion. Indeed, Newton's conclusions were based to a great extent on Kepler's pioneering studies (and on those of Galileo and Huygens).} Note that this result is concerned with the equivalent one-body problem, so account must be taken of the fact that it is the \emph{reduced} mass $\mu$ that occurs in Equation 8.48. Kepler actually concluded that the squares of the periods of the planets were proportional to the cubes of the major axes of their orbits---with the same proportionality constant for all planets. In this sense, the statement is only approximately correct, because the reduced mass is different for each planet. In particular, because the gravitational force is given by
+\[
+F(r) = -\frac{Gm_1m_2}{r^2} = -\frac{k}{r^2}
+\]
+we identify $k = Gm_1m_2$. The expression for the square of the period therefore becomes
+\begin{equation}
+\tau^2 = \frac{4\pi^2a^3}{G(m_1 + m_2)} \cong \frac{4\pi^2a^3}{Gm_2},\qquad m_1 \ll m_2
+\tag{8.49}
+\end{equation}
+and Kepler's statement is correct only if the mass $m_1$ of a planet can be neglected with respect to the mass $m_2$ of the Sun. (But note, for example, that the mass of Jupiter is about $1/1000$ of the mass of the Sun, so the departure from the approximate law is not difficult to observe in this case.)
+
+Kepler's laws can now be summarized:
+\begin{enumerate}[label=\textbf{\Roman*.},leftmargin=2.2em]
+\item \emph{Planets move in elliptical orbits about the Sun with the Sun at one focus.}
+\item \emph{The area per unit time swept out by a radius vector from the Sun to a planet is constant.}
+\item \emph{The square of a planet's period is proportional to the cube of the major axis of the planet's orbit.}
+\end{enumerate}
+
+See Table 8-1 for some properties of the principal objects in the solar system.
+
+% Source PDF 320
+\origpage{304}%
+\begin{table}[htbp]
+  \renewcommand{\tablename}{Table}\renewcommand{\thetable}{8-1}%
+  \caption{Some Properties of the Principal Objects in the Solar System}\label{tab:8-1}
+  \centering\small
+  \begin{tabular}{@{}l@{\hspace{1.2em}}l@{\hspace{1.2em}}l@{\hspace{1.2em}}l@{\hspace{1.2em}}r@{}}
+    \toprule
+    & \multicolumn{1}{c}{\textbf{Semimajor axis of orbit}} & & & \multicolumn{1}{c}{\textbf{Mass (in units of}}\\
+    \textbf{Name} & \multicolumn{1}{c}{\textbf{(in astronomical units$^{a}$)}} & \multicolumn{1}{c}{\textbf{Period (yr)}} & \multicolumn{1}{c}{\textbf{Eccentricity}} & \multicolumn{1}{c}{\textbf{Earth's mass$^{b}$)}}\\
+    \midrule
+    Sun & \hspace{1.6em}--- & \hspace{0.5em}--- & \hspace{0.5em}--- & 332{,}830\hspace{1.6em}\\
+    Mercury & \hspace{1.6em}0.3871 & 0.2408 & 0.2056 & 0.0552\\
+    Venus & \hspace{1.6em}0.7233 & 0.6152 & 0.0068 & 0.814\phantom{0}\\
+    Earth & \hspace{1.6em}1.0000 & 1.0000 & 0.0167 & 1.000\phantom{0}\\
+    Eros (asteroid) & \hspace{1.6em}1.4583 & 1.7610 & 0.2229 & $2\times 10^{-9}$\enspace(?)\\
+    Mars & \hspace{1.6em}1.5237 & 1.8809 & 0.0934 & 0.1074\\
+    Ceres (asteroid) & \hspace{1.6em}\hspace{0.9em}\textit{c} & 4.6035 & 0.0789 & 1/8000\enspace(?)\\
+    Jupiter & \hspace{1.6em}5.2028 & \hspace{0.9em}\textit{c} & 0.0483 & 317.89\hspace{0.9em}\\
+    Saturn & \hspace{1.6em}9.5388 & 29.456 & 0.0560 & \textit{c}\hspace{2em}\\
+    Uranus & \hspace{1.6em}19.191 & 84.07 & 0.0461 & 14.56\hspace{0.9em}\\
+    Neptune & \hspace{1.6em}30.061 & 164.81 & 0.0100 & 17.15\hspace{0.9em}\\
+    Pluto & \hspace{1.6em}39.529 & 248.53 & 0.2484 & 0.002\phantom{0}\\
+    Halley (comet) & \hspace{1.6em}18 & 76 & 0.967 & ${\sim}10^{-10}$\hspace{0.9em}\\
+    \bottomrule
+  \end{tabular}\par\smallskip
+  \begin{minipage}{\linewidth}\footnotesize
+  $^{a}$\,One astronomical unit (A.U.) is the length of the semimajor axis of Earth's orbit. One A.U. $\cong 1.495\times 10^{11}$ m $\cong$ $93\times 10^{6}$ miles.\\
+  $^{b}$\,Earth's mass is approximately $5.976\times 10^{24}$ kg.\\
+  $^{c}$\,See Problem 8-19.
+  \end{minipage}
+\end{table}
+
+\begin{example}{8.4}
+Halley's comet, which passed around the sun early in 1986, moves in a highly elliptical orbit with an eccentricity of 0.967 and a period of 76 years. Calculate its minimum and maximum distances from the Sun.
+\solution Equation 8.49 relates the period of motion with the semimajor axes. Because $m$ (Halley's comet) $\ll m_{\text{Sun}}$,
+\begin{align*}
+a &= \left(\frac{Gm_{\text{Sun}}\tau^2}{4\pi^2}\right)^{1/3}\\
+&= \left[\frac{\left(6.67\times 10^{-11}\,\dfrac{\mathrm{Nm}^2}{\mathrm{kg}^2}\right)(1.99\times 10^{30}\ \mathrm{kg})\left(76\ \mathrm{yr}\,\dfrac{365\ \mathrm{day}}{\mathrm{yr}}\,\dfrac{24\ \mathrm{hr}}{\mathrm{day}}\,\dfrac{3600\ \mathrm{s}}{\mathrm{hr}}\right)^2}{4\pi^2}\right]^{1/3}\\
+a &= 2.68\times 10^{12}\ \mathrm{m}
+\end{align*}
+Using Equation 8.44, we can determine $r_{\text{min}}$ and $r_{\text{max}}$.
+\begin{align*}
+r_{\text{min}} &= 2.68\times 10^{12}\ \mathrm{m}(1 - 0.967) = 8.8\times 10^{10}\ \mathrm{m}\\
+r_{\text{max}} &= 2.68\times 10^{12}\ \mathrm{m}(1 + 0.967) = 5.27\times 10^{12}\ \mathrm{m}
+\end{align*}
+This orbit takes the comet inside the path of Venus, almost to Mercury's orbit, and out past even the orbit of Neptune and sometimes even to the moderately eccentric orbit of Pluto. Edmond Halley is generally given the credit for bringing
+% Source PDF 321
+\origpage{305}%
+Newton's work on gravitational and central forces to the attention of the world. After observing the comet personally in 1682, Halley became interested. Partly as a result of a bet between Christopher Wren and Robert Hooke, Halley asked Newton in 1684 what paths the planets must follow if the Sun pulled them with a force inversely proportional to the square of their distances. To the astonishment of Halley, Newton replied, ``Why, in ellipses, of course.'' Newton had worked it out 20 years previously but had not published the result. With painstaking effort, Halley was able in 1705 to predict the next occurrence of the comet, now bearing his name, to be in 1758.
+\end{example}
+
+\section{Orbital Dynamics}
+
+The use of central-force motion is nowhere more useful, important, and interesting than in space dynamics. Although space dynamics is actually quite complex because of the gravitational attraction of a spacecraft to various bodies and the orbital motion involved, we examine two rather simple aspects: a proposed trip to Mars and flybys past comets and planets.
+
+Orbits are changed by single or multiple thrusts of the rocket engines. The simplest maneuver is a single thrust applied in the orbital plane that does not change the direction of the angular momentum but does change the eccentricity and energy simultaneously. The most economical method of interplanetary transfer consists of moving from one circular heliocentric (Sun-oriented motion) orbit to another in the same plane. Earth and Mars represent such a system reasonably well, and a Hohmann transfer (Figure~8-10) represents the path of minimum total energy expenditure.\fn{See Kaplan (Ka76, Chapter 3) for the proof. Walter Hohmann, a German pioneer in space travel research, proposed in 1925 the most energy-efficient method of transferring between elliptical (planetary) orbits in the same plane using only two velocity changes.} Two engine burns are required: (1) the first burn injects the spacecraft from the circular Earth orbit to an elliptical transfer orbit that intersects Mars' orbit; (2) the second burn transfers the spacecraft from the elliptical orbit into Mars' orbit.
+
+We can calculate the velocity changes needed for a Hohmann transfer by calculating the velocity of a spacecraft moving in the orbit of Earth around the Sun ($r_1$ in Figure~8-10) and the velocity needed to ``kick'' it into an elliptical transfer orbit that can reach Mars' orbit. We are considering only the gravitational attraction of the Sun and not that of Earth and Mars.
+
+For circles and ellipses we have, from Equation 8.42,
+\[
+E = -\frac{k}{2a}
+\]
+For a circular path around the Sun, this becomes
+\begin{equation}
+E = -\frac{k}{2r_1} = \frac{1}{2}mv_1^2 - \frac{k}{r_1}
+\tag{8.50}
+\end{equation}
+% Source PDF 322
+\origpage{306}%
+where we have $E = T + U$. We solve Equation 8.50 for $v_1$:
+\begin{equation}
+v_1 = \sqrt{\frac{k}{mr_1}}
+\tag{8.51}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-10}
+  \figcaption{8-10}{The Hohmann transfer for a round trip between Earth and Mars. It represents the minimum energy expenditure.}
+\end{figure}
+
+We denote the semimajor axis of the transfer ellipse by $a_t$:
+\[
+2a_t = r_1 + r_2
+\]
+If we calculate the energy at the perihelion for the transfer ellipse, we have
+\begin{equation}
+E_t = \frac{-k}{r_1 + r_2} = \frac{1}{2}mv_{t1}^2 - \frac{k}{r_1}
+\tag{8.52}
+\end{equation}
+where $v_{t1}$ is the perihelion transfer speed. The direction of $v_{t1}$ is along $\vect{v}_1$ in Figure~8-10. Solving Equation 8.52 for $v_{t1}$ gives
+\begin{equation}
+v_{t1} = \sqrt{\frac{2k}{mr_1}\left(\frac{r_2}{r_1 + r_2}\right)}
+\tag{8.53}
+\end{equation}
+The speed transfer $\Delta v_1$ needed is just
+\begin{equation}
+\Delta v_1 = v_{t1} - v_1
+\tag{8.54}
+\end{equation}
+
+Similarly, for the transfer from the ellipse to the circular orbit of radius $r_2$, we have
+\begin{equation}
+\Delta v_2 = v_2 - v_{t2}
+\tag{8.55}
+\end{equation}
+% Source PDF 323
+\origpage{307}%
+where
+\begin{equation}
+v_2 = \sqrt{\frac{k}{mr_2}}
+\tag{8.56}
+\end{equation}
+and
+\begin{equation}
+\left.\begin{aligned}
+v_{t2} &= \sqrt{\frac{2}{m}\left(E_t + \frac{k}{r_2}\right)}\\[1ex]
+v_{t2} &= \sqrt{\frac{2k}{mr_2}\left(\frac{r_1}{r_1 + r_2}\right)}
+\end{aligned}\right\}
+\tag{8.57}
+\end{equation}
+The direction of $v_{t2}$ is along $\vect{v}_2$ in Figure~8-10. The total speed increment can be determined by adding the speed changes, $\Delta v = \Delta v_1 + \Delta v_2$.
+
+The total time required to make the transfer $T_t$ is a half-period of the transfer orbit. From Equation 8.48, we have
+\begin{gather}
+T_t = \frac{\tau_t}{2} \notag\\
+T_t = \pi\sqrt{\frac{m}{k}}\,a_t^{3/2} \tag{8.58}
+\end{gather}
+
+\begin{example}{8.5}
+Calculate the time needed for a spacecraft to make a Hohmann transfer from Earth to Mars and the heliocentric transfer speed required assuming both planets are in coplanar orbits.
+\solution We need to insert the appropriate constants in Equation 8.58.
+\begin{align}
+\frac{m}{k} &= \frac{m}{GmM_{\text{Sun}}} = \frac{1}{GM_{\text{Sun}}} \notag\\
+&= \frac{1}{(6.67\times 10^{-11}\ \mathrm{m^3/s^2\cdot kg})(1.99\times 10^{30}\ \mathrm{kg})} \notag\\
+&= 7.53\times 10^{-21}\ \mathrm{s^2/m^3} \tag{8.59}
+\end{align}
+Because $k/m$ occurs so often in solar system calculations, we write it as well.
+\begin{align}
+\frac{k}{m} &= 1.33\times 10^{20}\ \mathrm{m^3/s^2} \notag\\
+a_t &= \frac{1}{2}(r_{\text{Earth}-\text{Sun}} + r_{\text{Mars}-\text{Sun}}) \notag\\
+&= \frac{1}{2}(1.50\times 10^{11}\ \mathrm{m} + 2.28\times 10^{11}\ \mathrm{m}) \notag\\
+&= 1.89\times 10^{11}\ \mathrm{m} \notag\\
+T_t &= \pi(7.53\times 10^{-21}\ \mathrm{s^2/m^3})^{1/2}(1.89\times 10^{11}\ \mathrm{m})^{3/2} \notag\\
+&= 2.24\times 10^{7}\ \mathrm{s} \notag\\
+&= 259\ \text{days} \tag{8.60}
+\end{align}
+% Source PDF 324
+\origpage{308}%
+The heliocentric speed needed for the transfer is given in Equation 8.53.
+\begin{align*}
+v_{t1} &= \left[\frac{2(1.33\times 10^{20}\ \mathrm{m^3/s^2})(2.28\times 10^{11}\ \mathrm{m})}{(1.50\times 10^{11}\ \mathrm{m})(3.78\times 10^{11}\ \mathrm{m})}\right]^{1/2}\\
+&= 3.27\times 10^{4}\ \mathrm{m/s} = 32.7\ \mathrm{km/s}
+\end{align*}
+We can compare $v_{t1}$ with the orbital speed of Earth (Equation 8.51).
+\[
+v_1 = \left[\frac{1.33\times 10^{20}\ \mathrm{m^3/s^2}}{1.50\times 10^{11}\ \mathrm{m}}\right]^{1/2} = 29.8\ \mathrm{km/s}
+\]
+\end{example}
+
+For transfers to the outer planets, the spacecraft should be launched in the direction of Earth's orbit in order to gain Earth's orbital velocity. To transfer to the inner planets (e.g., to Venus), the spacecraft should be launched opposite Earth's motion. In each case, it is the relative velocity $\Delta v_1$ that is important to the spacecraft (i.e., relative to Earth).
+
+Although the Hohmann transfer path represents the least energy expenditure, it does not represent the shortest time. For a round trip from Earth to Mars, the spacecraft would have to remain on Mars for 460 days until Earth and Mars were positioned correctly for the return trip (see Figure~8-11a). The total trip $(259 + 460 + 259 = 978\ \text{days} = 2.7\ \text{yr})$ would probably be too long. Other schemes either use more fuel to gain speed (Figure~8-11b) or use the slingshot effect of flybys. Such a flyby mission past Venus (see Figure~8-11c) could be done in less than 2 years with only a few weeks near (or on) Mars.
+
+Several spacecraft in recent years have escaped Earth's gravitational attraction to explore our solar system. Such \textbf{interplanetary transfer} can be divided into three segments: (1) the escape from Earth, (2) a heliocentric transfer to the area of interest, and (3) an encounter with another body---so far, either a planet or a comet. The spacecraft fuel required for such missions can be enormous, but a clever trick has been designed to ``steal'' energy from other solar system bodies. Because the mass of a spacecraft is so much smaller than the planets (or their moons), the energy loss of the heavenly body is negligible.
+
+We examine a simple version of this flyby or slingshot effect that utilizes gravity assist. A spacecraft coming from infinity approaches a body (labeled $B$), interacts with $B$, and recedes. The path is a hyperbola (Figure~8-12). The initial and final velocities, \emph{with respect to $B$}, are denoted by $v_i'$ and $v_f'$, respectively. The net effect on the spacecraft is a deflection angle of $\delta$ with respect to $B$.
+
+If we examine the system in some inertial frame in which the motion of $B$ occurs, the velocities of the spacecraft can be quite different \emph{because of the motion of $B$}. The initial velocity $v_i$ is shown in Figure~8-13a, and both $v_i$ and $v_f$ are shown in Figure~8-13b. Notice that the spacecraft has increased its speed as well as changed its direction. An increase in velocity occurs when the spacecraft passes \emph{behind} $B$'s direction of motion. Similarly, a decrease in velocity occurs when the spacecraft passes in \emph{front} of $B$'s motion.
+
+During the 1970s, scientists at the Jet Propulsion Laboratory of the National Aeronautics and Space Administration (NASA) realized that the four largest planets of our solar system would be in a fortuitous position to allow a spacecraft
+% Source PDF 325
+\origpage{309}%
+to fly past them and many of their 32 known moons in a single, relatively short ``Grand Tour'' mission using the gravity-assist method just discussed. This opportunity of the planets' alignment would not occur again for 175 years. Because of budget constraints, there was not time to develop the new technology needed, and a mission to last only 4 years to visit just Jupiter and Saturn was approved and planned. No special equipment was put on board the twin \emph{Voyager} spacecrafts for an encounter with Uranus and Neptune. \emph{Voyagers 1} and \emph{2} were launched in 1977 for visits to Jupiter in 1979 and Saturn in 1980 (\emph{Voyager 1}) and 1981 (\emph{Voyager 2}). Because of the success of these visits to Jupiter and Saturn, funding was later approved to extend \emph{Voyager 2}'s mission to include Uranus and Neptune. The \emph{Voyagers} are now on their way out of our solar system.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-11}
+  \figcaption{8-11}{Round trips from Earth to Mars. (a) The minimum energy mission (Hohmann transfer) requires a long stopover on Mars before returning to Earth. (b) A shorter mission to Mars requires more fuel and a closer orbit to the Sun. (c) The fuel required for the shorter mission of (b) can be further improved if Venus is positioned for a gravity assist during flyby.}
+\end{figure}
+
+The path of \emph{Voyager 2} is shown in Figure~8-14. The slingshot effect of gravity allowed the path of \emph{Voyager 2} to be redirected, for example, toward Uranus as it passed Saturn by the method shown in Figure~8-12. The gravitational attraction from Saturn was used to pull the spacecraft off its straight path and redirect it at a different angle. The effect of the orbital motion of Saturn allows an increase in the
+% Source PDF 326
+\origpage{310}%
+spacecraft's speed. It was only by using this gravity-assist technique that the spectacular mission of \emph{Voyager 2} was made possible in only a brief 12-year period. \emph{Voyager 2} passed Uranus in 1986 and Neptune in 1989 before proceeding into interstellar space in one of the most successful space missions ever undertaken. Most planetary missions now take advantage of gravitational assists; for example, the \emph{Galileo} satel%
+% Source PDF 327
+\origpage{311}%
+lite, which photographed the spectacular collisions of the Shoemaker-Levy comet with Jupiter in 1994 and reached Jupiter in 1995, was launched in 1989 but went by Earth twice (1990 and 1992) as well as Venus (1990) to gain speed and redirection.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-12}
+  \figcaption{8-12}{A spacecraft flies by a large body $B$ (like a planet) and gains speed when it flies behind $B$'s direction of motion. Similarly, the spacecraft loses speed when it passes in front of $B$'s direction of motion. The direction of the spacecraft also changes.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-13}
+  \figcaption{8-13}{The vectors $\vect{v}_i'$ and $\vect{v}_f'$ are the initial and final velocities of the spacecraft with respect to $B$. The vectors $\vect{v}_i$ and $\vect{v}_f$ are the velocities in an inertial frame. (a) $\vect{v}_i = \vect{v}_B + \vect{v}_i'$. (b) $\vect{v}_f = \vect{v}_B + \vect{v}_f'$.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-14}
+  \figcaption{8-14}{\emph{Voyager 2} was launched in 1977 and passed by Jupiter, Saturn, Uranus, and Neptune. Gravitational assists were used in the mission.}
+\end{figure}
+
+A spectacular display of flybys occurred in the years 1982--1985 by a spacecraft initially called the International Sun-Earth Explorer 3 (\emph{ISEE-3}). Launched in 1978, its mission was to monitor the solar wind between the Sun and Earth. For 4 years, the spacecraft circled in the ecliptical plane about 2 million miles from Earth. In 1982---because the United States had decided not to participate in a joint European, Japanese, and Soviet spacecraft investigation of Halley's comet in 1986---NASA decided to reprogram the \emph{ISEE-3}, renamed it the \emph{International Cometary Explorer} (\emph{ICE}), and sent it through the Giacobini-Zinner comet in September 1985, some 6 months before the flybys of other spacecraft
+% Source PDF 328
+\origpage{312}%
+with Halley's comet. The subsequent three-year journey of \emph{ICE} was spectacular (Figure~8-15). The path of \emph{ICE} included two close trips to Earth and five flybys of the moon along its billion-mile trip to the comet. During one flyby, the satellite came within 75 miles of the lunar surface. The entire path could be planned precisely because the force law is very well known. The eventual interaction with the comet, some 44 million miles from Earth, included a 20-minute trip through the comet---about 5,000 miles behind the comet's nucleus.
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-15}
+  \figcaption{8-15}{The NASA spacecraft initially called \emph{ISEE-3} was reprogrammed to be the International Cometary Explorer and was sent on a spectacular three-year journey utilizing gravity assists on its way by the Comet Giacobini-Zinner.}
+\end{figure}
+
+\section{Apsidal Angles and Precession (Optional)}
+
+If a particle executes bounded, noncircular motion in a central-force field, then the radial distance from the force center to the particle must always be in the range $r_{\text{max}} \geq r \geq r_{\text{min}}$; that is, $r$ must be bounded by the apsidal distances. Figure~8-6 indicates that only \emph{two} apsidal distances exist for bounded, noncircular motion. But in executing one complete revolution in $\theta$, the particle may not return to its original position (see Figure~8-4). The angular separation between two successive values of $r = r_{\text{max}}$ depends on the exact nature of the force. The angle between any two consecutive apsides is called the \textbf{apsidal angle,} and because a closed orbit must be symmetric about any apsis, it follows that all apsidal angles for such motion must be equal. The apsidal angle for elliptical motion, for example, is just $\pi$. If the orbit is not closed, the particle reaches the apsidal distances at different points in each revolution; the apsidal angle is not then a rational fraction of $2\pi$, as is required for a closed orbit. If the orbit is \emph{almost} closed, the apsides \emph{precess,} or rotate slowly in the plane of the motion. This effect is exactly analogous to the slow rotation of the elliptical motion of a two-dimensional harmonic oscillator whose natural frequencies for the $x$ and $y$ motions are almost equal (see Section 3.3).
+
+Because an inverse-square-law force requires that all elliptical orbits be exactly closed, the apsides must stay fixed in space for all time. If the apsides move with time, however slowly, this indicates that the force law under which the body moves does not vary exactly as the inverse square of the distance. This important fact was realized by Newton, who pointed out that any advance or regression of a planet's perihelion would require the radial dependence of the force law to be slightly different from $1/r^2$. Thus, Newton argued, the observation of the time dependence of the perihelia of the planets would be a sensitive test of the validity of the form of the universal gravitation law.
+
+In point of fact, for planetary motion within the solar system, one expects that, because of the perturbations introduced by the existence of all the other planets, the force experienced by any planet does not vary exactly as $1/r^2$, if $r$ is measured from the Sun. This effect is small, however, and only slight variations of planetary perihelia have been observed. The perihelion of Mercury, for example, which shows the largest effect, advances only about $574''$ of arc per century.\fn{This precession is in addition to the general precession of the equinox with respect to the ``fixed'' stars, which amounts to $5025.645'' \pm 0.050''$ per century.} Detailed calculations of the influence of the other planets on the motion of
+% Source PDF 329
+\origpage{313}%
+Mercury predict that the rate of advance of the perihelion should be approximately $531''$ per century. The uncertainties in this calculation are considerably less than the difference of $43''$ between observation and calculation,\fn{In 1845, the French astronomer Urbain Jean Joseph Le Verrier (1811--1877) first called attention to the irregularity in the motion of Mercury. Similar studies by Le Verrier and by the English astronomer John Couch Adams of irregularities in the motion of Uranus led to the discovery of the planet Neptune in 1846. An interesting account of this episode is given by Turner (Tu04, Chapter 2). We must note, in this regard, that perturbations may be either \emph{periodic} or \emph{secular} (i.e., ever increasing with time). Laplace showed in 1773 (published, 1776) that any perturbation of a planet's mean motion that is caused by the attraction of another planet must be periodic, although the period may be extremely long. This is the case for Mercury; the precession of $531''$ per century is periodic, but the period is so long that the change from century to century is small compared with the residual effect of $43''$.} and for a considerable time, this discrepancy was the outstanding unresolved difficulty in the Newtonian theory. We now know that the modification introduced into the equation of motion of a planet by the general theory of relativity almost exactly accounts for the difference of $43''$. This result is one of the major triumphs of relativity theory.
+
+We next indicate the way the advance of the perihelion can be calculated from the modified equation of motion. To perform this calculation, it is convenient to use the equation of motion in the form of Equation 8.20. If we use the universal gravitational law for $F(r)$, we can write
+\begin{align}
+\frac{d^2u}{d\theta^2} + u &= -\frac{m}{l^2}\frac{1}{u^2}F(1/u) \notag\\
+&= \frac{Gm^2M}{l^2} \tag{8.61}
+\end{align}
+where we consider the motion of a body of mass $m$ in the gravitational field of a body of mass $M$. The quantity $u$ is therefore the reciprocal of the distance between $m$ and $M$.
+
+The modification of the gravitational force law required by the general theory of relativity introduces into the force a small component that varies as $1/r^4\,({=}\,u^4)$. Thus, we have
+\begin{equation}
+\frac{d^2u}{d\theta^2} + u = \frac{Gm^2M}{l^2} + \frac{3GM}{c^2}u^2
+\tag{8.62}
+\end{equation}
+where $c$ is the velocity of propagation of the gravitational interaction and is identified with the velocity of light.\fn{One half of the relativistic term results from effects understandable in terms of special relativity, viz., time dilation (1/3) and the relativistic momentum effect (1/6); the velocity is greatest at perihelion and least at aphelion (see Chapter 14). The other half of the term arises from general relativistic effects and is associated with the finite propagation time of gravitational interactions. Thus, the agreement between theory and experiment confirms the prediction that the gravitational propagation velocity is the same as that for light.} To simplify the notation, we define
+\begin{equation}
+\left.\begin{aligned}
+\frac{1}{\alpha} &\equiv \frac{Gm^2M}{l^2}\\[1ex]
+\delta &\equiv \frac{3GM}{c^2}
+\end{aligned}\right\}
+\tag{8.63}
+\end{equation}
+% Source PDF 330
+\origpage{314}%
+and we can write Equation 8.62 as
+\begin{equation}
+\frac{d^2u}{d\theta^2} + u = \frac{1}{\alpha} + \delta u^2
+\tag{8.64}
+\end{equation}
+This is a nonlinear equation, and we use a successive approximation procedure to obtain a solution. We choose the first solution to be the solution of Equation 8.64 in the case that the term $\delta u^2$ is neglected\fn{We eliminate the necessity of introducing an arbitrary phase into the argument of the cosine term by choosing to measure $\theta$ from the position of perihelion; i.e., $u_1$ is a maximum (and hence $r_1$ is a minimum) at $\theta = 0$.}:
+\begin{equation}
+u_1 = \frac{1}{\alpha}(1 + \varepsilon\cos\theta)
+\tag{8.65}
+\end{equation}
+This is the familiar result for the pure inverse-square-law force (see Equation 8.41). Note that $\alpha$ is here the same as that defined in Equation 8.40 except that $\mu$ has been replaced by $m$. If we substitute this expression into the right-hand side of Equation 8.64, we find
+\begin{align}
+\frac{d^2u}{d\theta^2} + u &= \frac{1}{\alpha} + \frac{\delta}{\alpha^2}[1 + 2\varepsilon\cos\theta + \varepsilon^2\cos^2\theta] \notag\\
+&= \frac{1}{\alpha} + \frac{\delta}{\alpha^2}\left[1 + 2\varepsilon\cos\theta + \frac{\varepsilon^2}{2}(1 + \cos 2\theta)\right] \tag{8.66}
+\end{align}
+where $\cos^2\theta$ has been expanded in terms of $\cos 2\theta$. The first trial function $u_1$, when substituted into the left-hand side of Equation 8.64, reproduces only the first term on the right-hand side: $1/\alpha$. We can therefore construct a second trial function by adding to $u_1$ a term that reproduces the remainder of the right-hand side (in Equation 8.66). We can verify that such a particular integral is
+\begin{equation}
+u_p = \frac{\delta}{\alpha^2}\left[\left(1 + \frac{\varepsilon^2}{2}\right) + \varepsilon\theta\sin\theta - \frac{\varepsilon^2}{6}\cos 2\theta\right]
+\tag{8.67}
+\end{equation}
+The second trial function is therefore
+\[
+u_2 = u_1 + u_p
+\]
+If we stop the approximation procedure at this point, we have
+\begin{align}
+u \cong u_2 &= u_1 + u_p \notag\\
+&= \left[\frac{1}{\alpha}(1 + \varepsilon\cos\theta) + \frac{\delta\varepsilon}{\alpha^2}\theta\sin\theta\right] \notag\\
+&\quad + \left[\frac{\delta}{\alpha^2}\left(1 + \frac{\varepsilon^2}{2}\right) - \frac{\delta\varepsilon^2}{6\alpha^2}\cos 2\theta\right] \tag{8.68}
+\end{align}
+where we have regrouped the terms in $u_1$ and $u_p$.
+
+% Source PDF 331
+\origpage{315}%
+Consider the terms in the second set of brackets in Equation~8.68: the first of these is just a constant, and the second is only a small and periodic disturbance of the normal Keplerian motion. Therefore, on a long time scale neither of these terms contributes, on the average, to any change in the positions of the apsides. But in the first set of brackets, the term proportional to $\theta$ produces secular and therefore observable effects. Let us consider the first set of brackets:
+\begin{equation}
+u_{\text{secular}} = \frac{1}{\alpha}\left[1 + \varepsilon\cos\theta + \frac{\delta\varepsilon}{\alpha}\theta\sin\theta\right]
+\tag{8.69}
+\end{equation}
+Next, we can expand the quantity
+\begin{align}
+1 + \varepsilon\cos\left(\theta - \frac{\delta}{\alpha}\theta\right) &= 1 + \varepsilon\left(\cos\theta\cos\frac{\delta}{\alpha}\theta + \sin\theta\sin\frac{\delta}{\alpha}\theta\right) \notag\\
+&\cong 1 + \varepsilon\cos\theta + \frac{\delta\varepsilon}{\alpha}\theta\sin\theta
+\tag{8.70}
+\end{align}
+where we have used the fact that $\delta$ is small to approximate
+\[
+\cos\frac{\delta}{\alpha}\theta \cong 1, \qquad \sin\frac{\delta}{\alpha}\theta \cong \frac{\delta}{\alpha}\theta
+\]
+Hence, we can write $u_{\text{secular}}$ as
+\begin{equation}
+u_{\text{secular}} \cong \frac{1}{\alpha}\left[1 + \varepsilon\cos\left(\theta - \frac{\delta}{\alpha}\theta\right)\right]
+\tag{8.71}
+\end{equation}
+
+We have chosen to measure $\theta$ from the position of perihelion at $t = 0$. Successive appearances at perihelion result when the argument of the cosine term in $u_{\text{secular}}$ increases to $2\pi$, $4\pi$, \dots, and so forth. But an increase of the argument by $2\pi$ requires that
+\[
+\theta - \frac{\delta}{\alpha}\theta = 2\pi
+\]
+or
+\[
+\theta = \frac{2\pi}{1 - (\delta/\alpha)} \cong 2\pi\left(1 + \frac{\delta}{\alpha}\right)
+\]
+Therefore, the effect of the relativistic term in the force law is to displace the perihelion in each revolution by an amount
+\begin{equation}
+\Delta \cong \frac{2\pi\delta}{\alpha}
+\tag{8.72a}
+\end{equation}
+that is, the apsides rotate slowly in space. If we refer to the definitions of $\alpha$ and $\delta$ (Equations~8.63), we find
+\begin{equation}
+\Delta \cong 6\pi\left(\frac{GmM}{cl}\right)^2
+\tag{8.72b}
+\end{equation}
+
+% Source PDF 332
+\origpage{316}%
+\begin{table}[htbp]
+  \renewcommand{\tablename}{Table}\renewcommand{\thetable}{8-2}%
+  \caption{Precessional Rates for the Perihelia of Some Planets}\label{tab:8-2}
+  \centering\small
+  \begin{tabular}{@{}l@{\hspace{4em}}c@{\hspace{4em}}c@{}}
+    \toprule
+    & \multicolumn{2}{c}{\textbf{Precessional rate (seconds of arc/century)}}\\
+    \cmidrule(l){2-3}
+    \textbf{Planet} & \textbf{Calculated} & \textbf{Observed}\\
+    \midrule
+    Mercury & $43.03 \pm 0.03$ & $43.11 \pm 0.45$\\
+    Venus & $8.63$ & $8.4 \pm 4.8$\\
+    Earth & $3.84$ & $5.0 \pm 1.2$\\
+    Mars & $1.35$ & ---\\
+    Jupiter & $0.06$ & ---\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+From Equations~8.40 and 8.42, we can write $l^2 = \mu k a(1 - \varepsilon^2)$: then, because $k = GmM$ and $\mu \cong m$, we have
+\begin{equation}
+\boxed{\Delta \cong \frac{6\pi GM}{ac^2(1 - \varepsilon^2)}}
+\tag{8.72c}
+\end{equation}
+
+We see therefore that the effect is enhanced if the semimajor axis $a$ is small and if the eccentricity is large. Mercury, which is the planet nearest the sun and which has the most eccentric orbit of any planet (except Pluto), provides the most sensitive test of the theory.\fn{Alternatively, we can say that the relativistic advance of the perihelion is a maximum for Mercury because the orbital velocity is greatest for Mercury and the relativistic parameter $v/c$ largest.} The calculated value of the precessional rate for Mercury is $43.03'' \pm 0.03''$ of arc per century. The observed value (corrected for the influence of the other planets) is $43.11'' \pm 0.45''$,\fn{R. L. Duncombe, \emph{Astron.\ J.} \textbf{61}, 174(1956); see also G. M. Clemence, \emph{Rev.\ Mod.\ Phys.} \textbf{19}, 361 (1947).} so the prediction of relativity theory is confirmed in striking fashion. The precessional rates for some of the planets are given in Table~8-2.
+
+\section{Stability of Circular Orbits (Optional)}
+
+In Section~8.6, we pointed out that the orbit is circular if the total energy equals the minimum value of the effective potential energy, $E = V_{\text{min}}$. More generally, however, a circular orbit is allowed for \emph{any} attractive potential, because the attractive force can \emph{always} be made to just balance the centrifugal force by the proper choice of radial velocity. Although circular orbits are therefore always possible in a central, attractive force field, such orbits are not necessarily stable. A circular orbit at $r = \rho$ exists if $\dot{r}|_{r=\rho} = 0$ for all $t$; this is possible if $(\partial V/\partial r)\,|_{r=\rho} = 0$. But only if the effective potential has a \emph{true minimum} does stability result. All other equilibrium circular orbits are unstable.
+
+Let us consider an attractive central force with the form
+\begin{equation}
+F(r) = -\frac{k}{r^n}
+\tag{8.73}
+\end{equation}
+% Source PDF 333
+\origpage{317}%
+The potential for such a force is
+\begin{equation}
+U(r) = -\frac{k}{n - 1}\cdot\frac{1}{r^{(n-1)}}
+\tag{8.74}
+\end{equation}
+and the effective potential function is
+\begin{equation}
+V(r) = -\frac{k}{n - 1}\cdot\frac{1}{r^{(n-1)}} + \frac{l^2}{2\mu r^2}
+\tag{8.75}
+\end{equation}
+The conditions for a minimum of $V(r)$ and hence for a stable circular orbit with a radius $\rho$ are
+\begin{equation}
+\boxed{\left.\frac{\partial V}{\partial r}\right|_{r=\rho} = 0 \quad\text{and}\quad \left.\frac{\partial^2 V}{\partial r^2}\right|_{r=\rho} > 0}
+\tag{8.76}
+\end{equation}
+Applying these criteria to the effective potential of Equation~8.75, we have
+\[
+\left.\frac{\partial V}{\partial r}\right|_{r=\rho} = \frac{k}{\rho^n} - \frac{l^2}{\mu\rho^3} = 0
+\]
+or
+\begin{equation}
+\rho^{(n-3)} = \frac{\mu k}{l^2}
+\tag{8.77}
+\end{equation}
+and
+\[
+\left.\frac{\partial^2 V}{\partial r^2}\right|_{r=\rho} = -\frac{nk}{\rho^{(n+1)}} + \frac{3l^2}{\mu\rho^4} > 0
+\]
+so
+\begin{equation}
+-\frac{nk}{\rho^{(n-3)}} + \frac{3l^2}{\mu} > 0
+\tag{8.78}
+\end{equation}
+Substituting $\rho^{(n-3)}$ from Equation~8.77 into Equation~8.78, we have
+\begin{equation}
+(3 - n)\frac{l^2}{\mu} > 0
+\tag{8.79}
+\end{equation}
+The condition that a stable circular orbit exists is thus $n < 3$.
+
+Next, we apply a more general procedure and inquire about the frequency of oscillation about a circular orbit in a general force field. We write the force as
+\begin{equation}
+F(r) = -\mu g(r) = -\frac{\partial U}{\partial r}
+\tag{8.80}
+\end{equation}
+Equation~8.18 can now be written as
+\begin{equation}
+\ddot{r} - r\dot{\theta}^2 = -g(r)
+\tag{8.81}
+\end{equation}
+Substituting for $\dot{\theta}$ from Equation~8.10,
+\begin{equation}
+\ddot{r} - \frac{l^2}{\mu^2 r^3} = -g(r)
+\tag{8.82}
+\end{equation}
+
+% Source PDF 334
+\origpage{318}%
+We now consider the particle to be initially in a circular orbit with radius $\rho$ and apply a perturbation of the form $r \rightarrow \rho + x$, where $x$ is small. Because $\rho = \text{constant}$, we also have $\ddot{r} \rightarrow \ddot{x}$. Thus
+\begin{equation}
+\ddot{x} - \frac{l^2}{\mu^2\rho^3[1 + (x/\rho)]^3} = -g(\rho + x)
+\tag{8.83}
+\end{equation}
+But by hypothesis $(x/\rho) \ll 1$, so we can expand the quantity:
+\begin{equation}
+[1 + (x/\rho)]^{-3} = 1 - 3(x/\rho) + \cdots
+\tag{8.84}
+\end{equation}
+We also assume that $g(r) = g(\rho + x)$ can be expanded in a Taylor series about the point $r = \rho$:
+\begin{equation}
+g(\rho + x) = g(\rho) + xg'(\rho) + \cdots
+\tag{8.85}
+\end{equation}
+where
+\[
+g'(\rho) \equiv \left.\frac{dg}{dr}\right|_{r=\rho}
+\]
+If we neglect all terms in $x^2$ and higher powers, then the substitution of Equations~8.84 and 8.85 into Equation~8.83 yields
+\begin{equation}
+\ddot{x} - \frac{l^2}{\mu^2\rho^3}[1 - 3(x/\rho)] \cong -[g(\rho) + xg'(\rho)]
+\tag{8.86}
+\end{equation}
+Recall that we assumed the particle to be initially in a circular orbit with $r = \rho$. Under such a condition, no radial motion occurs---that is, $\dot{r}|_{r=\rho} = 0$. Then, also, $\ddot{r}|_{r=\rho} = 0$. Therefore, evaluating Equation~8.82 at $r = \rho$, we have
+\begin{equation}
+g(\rho) = \frac{l^2}{\mu^2\rho^3}
+\tag{8.87}
+\end{equation}
+Substituting this relation into Equation~8.86, we have, approximately,
+\[
+\ddot{x} - g(\rho)[1 - 3(x/\rho)] \cong -[g(\rho) + xg'(\rho)]
+\]
+or
+\begin{equation}
+\ddot{x} + \left[\frac{3g(\rho)}{\rho} + g'(\rho)\right]x \cong 0
+\tag{8.88}
+\end{equation}
+If we define
+\begin{equation}
+\omega_0^2 \equiv \frac{3g(\rho)}{\rho} + g'(\rho)
+\tag{8.89}
+\end{equation}
+then Equation~8.88 becomes the familiar equation for the undamped harmonic oscillator:
+\begin{equation}
+\ddot{x} + \omega_0^2 x = 0
+\tag{8.90}
+\end{equation}
+The solution to this equation is
+\begin{equation}
+x(t) = Ae^{+i\omega_0 t} + Be^{-i\omega_0 t}
+\tag{8.91}
+\end{equation}
+
+% Source PDF 335
+\origpage{319}%
+If $\omega_0^2 < 0$, so that $\omega_0$ is imaginary, then the second term becomes $B\exp(\lvert\omega_0\rvert t)$, which clearly increases without limit as time increases. The condition for oscillation is therefore $\omega_0^2 > 0$, or
+\begin{equation}
+\frac{3g(\rho)}{\rho} + g'(\rho) > 0
+\tag{8.92a}
+\end{equation}
+Because $g(\rho) > 0$ (see Equation~8.87), we can divide through by $g(\rho)$ and write this inequality as
+\begin{equation}
+\frac{g'(\rho)}{g(\rho)} + \frac{3}{\rho} > 0
+\tag{8.92b}
+\end{equation}
+or, because $g(r)$ and $F(r)$ are related by a constant multiplicative factor, stability results if
+\begin{equation}
+\boxed{\frac{F'(\rho)}{F(\rho)} + \frac{3}{\rho} > 0}
+\tag{8.93}
+\end{equation}
+
+We now compare the condition on the force law imposed by Equation~8.93 with that previously obtained for a power-law force:
+\begin{equation}
+F(r) = -\frac{k}{r^n}
+\tag{8.94}
+\end{equation}
+Equation~8.93 becomes
+\[
+\frac{nk\rho^{-(n+1)}}{-k\rho^{-n}} + \frac{3}{\rho} > 0
+\]
+or
+\begin{equation}
+(3 - n)\cdot\frac{1}{\rho} > 0
+\tag{8.95}
+\end{equation}
+and we are led to the same condition as before---that is, $n < 3$. (We must note, however, that the case $n = 3$ needs further examination; see Problem~8-22.)
+
+\begin{example}{8.6}
+Investigate the stability of circular orbits in a force field described by the potential function
+\begin{equation}
+U(r) = \frac{-k}{r}e^{-(r/a)}
+\tag{8.96}
+\end{equation}
+where $k > 0$ and $a > 0$.
+\solution
+This potential is called the \textbf{screened Coulomb potential} (when $k = Ze^2/4\pi\varepsilon_0$, where $Z$ is the atomic number and $e$ is the electron charge)
+% Source PDF 336
+\origpage{320}%
+because it falls off with distance more rapidly than $1/r$ and hence approximates the electrostatic potential of the atomic nucleus in the vicinity of the nucleus by taking into account the partial ``cancellation'' or ``screening'' of the nuclear charge by the atomic electrons. The force is found from
+\[
+F(r) = -\frac{\partial U}{\partial r} = -k\left(\frac{1}{ar} + \frac{1}{r^2}\right)e^{-(r/a)}
+\]
+and
+\[
+\frac{\partial F}{\partial r} = k\left(\frac{1}{a^2 r} + \frac{2}{ar^2} + \frac{2}{r^3}\right)e^{-(r/a)}
+\]
+The condition for stability (see Equation~8.93) is
+\[
+3 + \rho\frac{F'(\rho)}{F(\rho)} > 0
+\]
+Therefore
+\[
+3 + \frac{\rho k\left(\dfrac{1}{a^2\rho} + \dfrac{2}{a\rho^2} + \dfrac{2}{\rho^3}\right)}{-k\left(\dfrac{1}{a\rho} + \dfrac{1}{\rho^2}\right)} > 0
+\]
+which simplifies to
+\[
+a^2 + a\rho - \rho^2 > 0
+\]
+We may write this as
+\[
+\frac{a^2}{\rho^2} + \frac{a}{\rho} - 1 > 0
+\]
+Stability thus results for all $q \equiv a/\rho$ that exceed the value satisfying the equation
+\[
+q^2 + q - 1 = 0
+\]
+The positive (and therefore the only physically meaningful) solution is
+\[
+q = \frac{1}{2}(\sqrt{5} - 1) \cong 0.62
+\]
+If, then, the angular momentum and energy allow a circular orbit at $r = \rho$, the motion is stable if
+\[
+\frac{a}{\rho} \gtrsim 0.62
+\]
+or
+\begin{equation}
+\rho \lesssim 1.62a
+\tag{8.97}
+\end{equation}
+
+The stability condition for orbits in a screened potential is illustrated graphically in Figure~8-16,\ednote{The caption of Figure~8-16 is printed as ``Example 8.7''; the figure illustrates Example~8.6.} which shows the potential $V(r)$ for various values of $\rho/a$. The force constant $k$ is the same for all the curves, but $l^2/2\mu$ has been adjusted
+% Source PDF 337
+\origpage{321}%
+to maintain the minimum of the potential at the same value of the radius as $a$ is changed. For $\rho/a < 1.62$, a true minimum exists for the potential, indicating that the circular orbit is stable with respect to small oscillations. For $\rho/a > 1.62$, there is no minimum, so circular orbits cannot exist. For $\rho/a = 1.62$, the potential has zero slope at the position that a circular orbit would occupy. The orbit is unstable at this position, because $\omega_0^2$ is zero in Equation~8.90 and the displacement $x$ increases linearly with time.
+
+An interesting feature of this potential function is that under certain conditions there can exist bound orbits for which the total energy is positive (see, for example, curve 4 in Figure~8-16).
+\end{example}
+
+\begin{figure}[htbp]
+  \centering\input{figures/fig8-16}
+  \figcaption{8-16}{Example 8.7. Potentials 1--4 produce a stable, circular orbit for values of $\rho/a \lesssim 1.62$.}
+\end{figure}
+
+\begin{example}{8.7}
+Determine whether a particle moving on the inside surface of a cone under the influence of gravity (see Example~7.4) can have a stable circular orbit.
+% Source PDF 338
+\origpage{322}%
+\solution
+In Example~7.4, we found that the angular momentum about the $z$-axis was a constant of the motion:
+\[
+l = mr^2\dot{\theta} = \text{constant}
+\]
+We also found the equation of motion for the coordinate $r$:
+\begin{equation}
+\ddot{r} - r\dot{\theta}^2\sin^2\alpha + g\sin\alpha\cos\alpha = 0
+\tag{8.98}
+\end{equation}
+
+If the initial conditions are appropriately selected, the particle can move in a circular orbit about the vertical axis with the plane of the orbit at a constant height $z_0$ above the horizontal plane passing through the apex of the cone. Although this problem does not involve a central force, certain aspects of the motion are the same as for the central-force case. Thus we may discuss, for example, the stability of circular orbits for the particle. To do this, we perform a perturbation calculation.
+
+First, we assume that a circular orbit exists for $r = \rho$. Then, we apply the perturbation $r \rightarrow \rho + x$. The quantity $r\dot{\theta}^2$ in Equation~8.98 can be expressed as
+\begin{align*}
+r\dot{\theta}^2 &= r\cdot\frac{l^2}{m^2r^4} = \frac{l^2}{m^2r^3}\\
+&= \frac{l^2}{m^2}(\rho + x)^{-3} = \frac{l^2}{m^2\rho^3}\left(1 + \frac{x}{\rho}\right)^{-3}\\
+&\cong \frac{l^2}{m^2\rho^3}\left(1 - 3\frac{x}{\rho}\right)
+\end{align*}
+where we have retained only the first term in the expansion, because $x/\rho$ is by hypothesis a small quantity.
+
+Then, because $\ddot{\rho} = 0$, Equation~8.98 becomes, approximately,
+\[
+\ddot{x} - \frac{l^2\sin^2\alpha}{m^2\rho^3}\left(1 - 3\frac{x}{\rho}\right) + g\sin\alpha\cos\alpha = 0
+\]
+or
+\begin{equation}
+\ddot{x} + \left(\frac{3l^2\sin^2\alpha}{m^2\rho^4}\right)x - \frac{l^2\sin\alpha}{m^2\rho^3}\ednote{So printed; the preceding line gives $l^2\sin^2\alpha/m^2\rho^3$ for this term.} + g\sin\alpha\cos\alpha = 0
+\tag{8.99}
+\end{equation}
+If we evaluate Equation~8.98 at $r = \rho$, then $\ddot{r} = 0$, and we have
+\begin{align*}
+g\sin\alpha\cos\alpha &= \rho\dot{\theta}^2\sin^2\alpha\\
+&= \frac{l^2}{m^2\rho^3}\sin^2\alpha
+\end{align*}
+In view of this result, the last two terms in Equation~8.99 cancel, and there remains
+\begin{equation}
+\ddot{x} + \left(\frac{3l^2\sin^2\alpha}{m^2\rho^4}\right)x = 0
+\tag{8.100}
+\end{equation}
+% Source PDF 339
+\origpage{323}%
+The solution to this equation is just a harmonic oscillation with a frequency $\omega$, where
+\begin{equation}
+\omega = \frac{\sqrt{3}\,l}{m\rho^2}\sin\alpha
+\tag{8.101}
+\end{equation}
+Thus, the circular orbit is stable.
+\end{example}
+
+\problems
+
+\problem{8-1} In section~8.2, we showed that the motion of two bodies interacting only with each other by central forces could be reduced to an equivalent one-body problem. Show by explicit calculation that such a reduction is also possible for bodies moving in an external uniform gravitational field.
+
+\problem{8-2} Perform the integration of Equation~8.38 to obtain Equation~8.39.
+
+\problem{8-3} A particle moves in a circular orbit in a force field given by
+\[
+F(r) = -k/r^2
+\]
+Show that, if $k$ suddenly decreases to half its original value, the particle's orbit becomes parabolic.
+
+\problem{8-4} Perform an explicit calculation of the time average (i.e., the average over one complete period) of the potential energy for a particle moving in an elliptical orbit in a central inverse-square-law force field. Express the result in terms of the force constant of the field and the semimajor axis of the ellipse. Perform a similar calculation for the kinetic energy. Compare the results and thereby verify the virial theorem for this case.
+
+\problem{8-5} Two particles moving under the influence of their mutual gravitational force describe circular orbits about one another with a period $\tau$. If they are suddenly stopped in their orbits and allowed to gravitate toward each other, show that they will collide after a time $\tau/4\sqrt{2}$.
+
+\problem{8-6} Two gravitating masses $m_1$ and $m_2(m_1 + m_2 = M)$ are separated by a distance $r_0$ and released from rest. Show that when the separation is $r({<}\,r_0)$, the speeds are
+\[
+v_1 = m_2\sqrt{\frac{2G}{M}\left(\frac{1}{r} - \frac{1}{r_0}\right)}, \qquad v_2 = m_1\sqrt{\frac{2G}{M}\left(\frac{1}{r} - \frac{1}{r_0}\right)}
+\]
+
+\problem{8-7} Show that the areal velocity is constant for a particle moving under the influence of an attractive force given by $F(r) = -kr$. Calculate the time averages of the kinetic and potential energies and compare with the results of the virial theorem.
+
+\problem{8-8} Investigate the motion of a particle \emph{repelled} by a force center according to the law $F(r) = kr$. Show that the orbit can only be hyperbolic.
+
+% Source PDF 340
+\origpage{324}%
+\problem{8-9} A communications satellite is in a circular orbit around Earth at radius $R$ and velocity $v$. A rocket accidentally fires quite suddenly, giving the rocket an outward radial velocity $v$ in addition to its original velocity.\\
+\textbf{(a)} Calculate the ratio of the new energy and angular momentum to the old.\\
+\textbf{(b)} Describe the subsequent motion of the satellite and plot $T(r)$, $V(r)$, $U(r)$, and $E(r)$ after the rocket fires.
+
+\problem{8-10} Assume Earth's orbit to be circular and that the Sun's mass suddenly decreases by half. What orbit does Earth then have? Will Earth escape the solar system?
+
+\problem{8-11} A particle moves under the influence of a central force given by $F(r) = -k/r^n$. If the particle's orbit is circular and passes through the force center, show that $n = 5$.
+
+\problem{8-12} Consider a comet moving in a parabolic orbit in the plane of Earth's orbit. If the distance of closest approach of the comet to the Sun is $\beta r_E$, where $r_E$ is the radius of Earth's (assumed) circular orbit and where $\beta < 1$, show that the time the comet spends within the orbit of Earth is given by
+\[
+\sqrt{2(1 - \beta)}\cdot(1 + 2\beta)/3\pi \times 1\,\text{year}
+\]
+If the comet approaches the Sun to the distance of the perihelion of Mercury, how many days is it within Earth's orbit?
+
+\problem{8-13} Discuss the motion of a particle in a central inverse-square-law force field for a superimposed force whose magnitude is inversely proportional to the cube of the distance from the particle to the force center; that is,
+\[
+F(r) = -\frac{k}{r^2} - \frac{\lambda}{r^3} \qquad k, \lambda > 0
+\]
+Show that the motion is described by a precessing ellipse. Consider the cases $\lambda < l^2/\mu$, $\lambda = l^2/\mu$, and $\lambda > l^2/\mu$.
+
+\problem{8-14} Find the force law for a central-force field that allows a particle to move in a spiral orbit given by $r = k\theta^2$, where $k$ is a constant.
+
+\problem{8-15} A particle of unit mass moves from infinity along a straight line that, if continued, would allow it to pass a distance $b\sqrt{2}$ from a point $P$. If the particle is attracted toward $P$ with a force varying as $k/r^5$, and if the angular momentum about the point $P$ is $\sqrt{k}/b$, show that the trajectory is given by
+\[
+r = b\coth(\theta/\sqrt{2})
+\]
+
+\problem{8-16} A particle executes elliptical (but almost circular) motion about a force center. At some point in the orbit a \emph{tangential} impulse is applied to the particle, changing the velocity from $v$ to $v + \delta v$. Show that the resulting relative change in the major and minor axes of the orbit is twice the relative change in the velocity and that the axes are \emph{increased} if $\delta v > 0$.
+
+\problem{8-17} A particle moves in an elliptical orbit in an inverse-square-law central-force field. If the ratio of the maximum angular velocity to the minimum angular velocity of the
+% Source PDF 341
+\origpage{325}%
+particle in its orbit is $n$, then show that the eccentricity of the orbit is
+\[
+\varepsilon = \frac{\sqrt{n} - 1}{\sqrt{n} + 1}
+\]
+
+\problem{8-18} Use Kepler's results (i.e., his first and second laws) to show that the gravitational force must be central and that the radial dependence must be $1/r^2$. Thus, perform an inductive derivation of the gravitational force law.
+
+\problem{8-19} Calculate the missing entries denoted by $c$ in Table~8-1.
+
+\problem{8-20} For a particle moving in an elliptical orbit with semimajor axis $a$ and eccentricity $\varepsilon$, show that
+\[
+\langle(a/r)^4\cos\theta\rangle = \varepsilon/(1 - \varepsilon^2)^{5/2}
+\]
+where the angular brackets denote a time average over one complete period.
+
+\problem{8-21} Consider the family of orbits in a central potential for which the total energy is a constant. Show that if a stable circular orbit exists, the angular momentum associated with this orbit is larger than that for any other orbit of the family.
+
+\problem{8-22} Discuss the motion of a particle moving in an attractive central-force field described by $F(r) = -k/r^3$.\fn{This particular force law was extensively investigated by Roger Cotes (1682--1716), and the orbits are known as \textbf{Cotes' spirals}.} Sketch some of the orbits for different values of the total energy. Can a circular orbit be stable in such a force field?
+
+\problem{8-23} An Earth satellite moves in an elliptical orbit with a period $\tau$, eccentricity $\varepsilon$, and semimajor axis $a$. Show that the maximum radial velocity of the satellite is $2\pi a\varepsilon/(\tau\sqrt{1 - \varepsilon^2})$.
+
+\problem{8-24} An Earth satellite has a perigee of 300~km and an apogee of 3,500~km above Earth's surface. How far is the satellite above Earth when \textbf{(a)} it has rotated $90^\circ$ around Earth from perigee and \textbf{(b)} it has moved halfway from perigee to apogee?
+
+\problem{8-25} An Earth satellite has a speed of 28,070~km/hr when it is at its perigee of 220~km above Earth's surface. Find the apogee distance, its speed at apogee, and its period of revolution.
+
+\problem{8-26} Show that the most efficient way to change the energy of an elliptical orbit for a single short engine thrust is by firing the rocket along the direction of travel at perigee.
+
+\problem{8-27} A spacecraft in an orbit about Earth has the speed of 10,160~m/s at a perigee of 6,680~km from Earth's center. What speed does the spacecraft have at apogee of 42,200~km?
+
+\problem{8-28} What is the minimum escape velocity of a spacecraft from the moon?
+
+% Source PDF 342
+\origpage{326}%
+\problem{8-29} The minimum and maximum velocities of a moon rotating around Uranus are $v_{\text{min}} = v - v_0$ and $v_{\text{max}} = v + v_0$. Find the eccentricity in terms of $v$ and $v_0$.
+
+\problem{8-30} A spacecraft is placed in orbit 200~km above Earth in a circular orbit. Calculate the minimum escape speed from Earth. Sketch the escape trajectory, showing Earth and the circular orbit. What is the spacecraft's trajectory with respect to Earth?
+
+\problem{8-31} Consider a force law of the form
+\[
+F(r) = -\frac{k}{r^2} - \frac{k'}{r^4}
+\]
+Show that if $\rho^2 k > k'$, then a particle can move in a stable circular orbit at $r = \rho$.
+
+\problem{8-32} Consider a force law of the form $F(r) = -(k/r^2)\exp(-r/a)$. Investigate the stability of circular orbits in this force field.
+
+\problem{8-33} Consider a particle of mass $m$ constrained to move on the surface of a paraboloid whose equation (in cylindrical coordinates) is $r^2 = 4az$. If the particle is subject to a gravitational force, show that the frequency of small oscillations about a circular orbit with radius $\rho = \sqrt{4az_0}$ is
+\[
+\omega = \sqrt{\frac{2g}{a + z_0}}
+\]
+
+\problem{8-34} Consider the problem of the particle moving on the surface of a cone, as discussed in Examples~7.4 and 8.7. Show that the effective potential is
+\[
+V(r) = \frac{l^2}{2mr^2} + mgr\cot\alpha
+\]
+(Note that here $r$ is the radial distance in cylindrical coordinates, not spherical coordinates; see Figure~7-2.) Show that the turning points of the motion can be found from the solution of a cubic equation in $r$. Show further that only two of the roots are physically meaningful, so that the motion is confined to lie within two horizontal planes that cut the cone.
+
+\problem{8-35} An almost circular orbit (i.e., $\varepsilon \ll 1$) can be considered to be a circular orbit to which a small perturbation has been applied. Then, the frequency of the radial motion is given by Equation~8.89. Consider a case in which the force law is $F(r) = -k/r^n$ (where $n$ is an integer), and show that the apsidal angle is $\pi/\sqrt{3 - n}$. Thus, show that a closed orbit generally results only for the harmonic oscillator force and the inverse-square-law force (if values of $n$ equal to or smaller than $-6$ are excluded).
+
+\problem{8-36} A particle moves in an almost circular orbit in a force field described by $F(r) = -(k/r^2)\exp(-r/a)$. Show that the apsides advance by an amount approximately equal to $\pi\rho/a$ in each revolution, where $\rho$ is the radius of the circular orbit and where $\rho \ll a$.
+
+\problem{8-37} A communication satellite is in a circular orbit around Earth at a distance above Earth equal to Earth's radius. Find the minimum velocity $\Delta v$ required to double the height of the satellite and put it in another circular orbit.
+
+% Source PDF 343
+\origpage{327}%
+\problem{8-38} Calculate the minimum $\Delta v$ required to place a satellite already in Earth's heliocentric orbit (assumed circular) into the orbit of Venus (also assumed circular and coplanar with Earth). Consider only the gravitational attraction of the Sun. What time of flight would such a trip take?
+
+\problem{8-39} Assuming a rocket engine can be fired only once from a low Earth orbit, does a Mars flyby or a Venus flyby require a larger $\Delta v$? Explain.
+
+\problem{8-40} A spacecraft is being designed to dispose of nuclear waste either by carrying it out of the solar system or crashing into the Sun. Assume that no planetary flybys are permitted and that thrusts occur only in the orbital plane. Which mission requires the least energy? Explain.
+
+\problem{8-41} A spacecraft is parked in a circular orbit 200~km above Earth's surface. We want to use a Hohmann transfer to send the spacecraft to the Moon's orbit. What are the total $\Delta v$ and the transfer time required?
+
+\problem{8-42} A spacecraft of mass 10,000~kg is parked in a circular orbit 200~km above Earth's surface. What is the minimum energy required (neglect the fuel mass burned) to place the satellite in a synchronous orbit (i.e., $\tau = 24$~hr)?
+
+\problem{8-43} A satellite is moving in circular orbit of radius $R$ about Earth. By what fraction must its velocity $v$ be increased for the satellite to be in an elliptical orbit with $r_{\text{min}} = R$ and $r_{\text{max}} = 2R$?
+
+\problem{8-44} The Yukawa potential adds an exponential term to the long-range Coulomb potential, which greatly shortens the range of the Coulomb potential. It has great usefulness in atomic and nuclear calculations.
+\[
+V(r) = \frac{V_0r_0}{r}e^{-r/r_0} = -\frac{k}{r}e^{-r/a}
+\]
+Find a particle's trajectory in a bound orbit of the Yukawa potential to first order in $r/a$.
+
+\problem{8-45} A particle of mass $m$ moves in a central force field that has a constant magnitude $F_0$, but always points toward the origin. \textbf{(a)} Find the angular velocity $\omega_\phi$ required for the particle to move in a circular orbit of radius $r_0$. \textbf{(b)} Find the frequency $\omega_r$ of small radial oscillations about the circular orbit. Both answers should be in terms of $F_0$, $m$, and $r_0$.
+
+\problem{8-46} Two double stars of the same mass as the sun rotate about their common center of mass. Their separation is 4 light years. What is their period of revolution?
+
+\problem{8-47} Two double stars, one having mass 1.0~$M_{\text{sun}}$ and the other 3.0~$M_{\text{sun}}$, rotate about their common center of mass. Their separation is 6 light years. What is their period of revolution?
+

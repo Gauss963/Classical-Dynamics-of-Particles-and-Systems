@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1.4cm,y=1.4cm]
+  % walls
+  \fill[pattern=north east lines,pattern color=Guide] (-0.15,0) rectangle (0,1.25);
+  \draw[thin] (0,0) -- (0,1.25);
+  \fill[pattern=north east lines,pattern color=Guide] (3.45,0) rectangle (3.6,1.25);
+  \draw[thin] (3.45,0) -- (3.45,1.25);
+  % blocks sliding against one another
+  \draw[thin,fill=white] (1.5,0.58) rectangle (2.3,1.1);
+  \node at (1.9,0.84) {$m$};
+  \draw[thin,fill=white] (1.2,0.06) rectangle (2.0,0.58);
+  \node at (1.6,0.32) {$m$};
+  % springs
+  \draw[thin] (2.3,0.98) -- (2.45,0.98);
+  \draw[thin,decorate,decoration={coil,aspect=0.6,segment length=3pt,amplitude=3pt}] (2.45,0.98) -- (3.3,0.98);
+  \draw[thin] (3.3,0.98) -- (3.45,0.98);
+  \node at (2.88,1.2) {$\kappa$};
+  \draw[thin] (0,0.3) -- (0.15,0.3);
+  \draw[thin,decorate,decoration={coil,aspect=0.6,segment length=3pt,amplitude=3pt}] (0.15,0.3) -- (1.05,0.3);
+  \draw[thin] (1.05,0.3) -- (1.2,0.3);
+  \node at (0.3,0.52) {$\kappa$};
+\end{tikzpicture}
