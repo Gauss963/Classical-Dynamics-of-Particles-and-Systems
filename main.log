@@ -1052,11 +1052,11 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <6> on input line 2.
  [5
 
-] [6])
+] [6] [7])
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [7] (chapter1
+ [8] (chapter1
 Chapter 1.
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/14.4'.
@@ -1289,11 +1289,77 @@ Chapter 12.
 [407] [408] (figures/fig12-07) [409] [410] [411] (figures/fig12-08) [412]
 (figures/fig12-09) (figures/fig12-10) [413] [414] [415] (figures/fig12-11)
 [416] [417] [418] [419] (figures/fig12-A) [420] (figures/fig12-B)
-(figures/fig12-C) (figures/fig12-D) [421] [422] (figures/fig12-E)) [423]
+(figures/fig12-C) (figures/fig12-D) [421] [422] (figures/fig12-E)) (chapter13
+[423]
+Chapter 13.
+[424
+
+] [425] [426] (figures/fig13-01) [427] [428] [429] (figures/fig13-02)
+[430] [431] [432] [433] [434] (figures/fig13-03) (figures/fig13-04) [435]
+[436] [437] [438] [439] [440] [441] [442] [443] (figures/fig13-05) [444]
+[445] (figures/fig13-06) [446] [447] [448] [449] [450]) (chapter14 [451]
+Chapter 14.
+[452
+
+] (figures/fig14-01) [453] [454] [455] [456]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
+27.
+ (t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+ [457]
+(figures/fig14-02) (figures/fig14-03) [458] [459] [460] [461] (figures/fig14-04
+) [462] [463] [464] [465] (figures/fig14-05) [466] [467] [468] [469] [470]
+(figures/fig14-06) [471] [472] [473] [474] (figures/fig14-07) [475] [476]
+(figures/fig14-08) [477] [478] (figures/fig14-09) [479] [480] [481]
+(figures/fig14-10) [482] [483] [484] [485] [486]) (appendixA [487]
+Appendix A.
+[488
+
+] [489] [490]) (appendixB [491] [492]
+Appendix B.
+[493
+
+] [494] [495]) (appendixC [496]
+Appendix C.
+LaTeX Font Info:    Calculating math sizes for size <30> on input line 2.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <30> on input line 2.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <20.99991> on input line 2.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <15> on input line 2.
+[497
+
+] [498] [499] (figures/figC-01) [500] [501] [502]) (appendixD [503]
+Appendix D.
+[504
+
+] [505] [506]) (appendixE [507]
+Appendix E.
+[508
+
+] [509]) (appendixF [510]
+Appendix F.
+(figures/figF-01) (figures/figF-02) [511
+
+] [512] (figures/figF-03)
+(figures/figF-04)) (appendixG [513] [514]
+Appendix G.
+[515
+
+]) (appendixH [516]
+Appendix H.
+(figures/figH-01) [517
+
+] [518] (figures/figH-02)) [519]
 File: cover/back.pdf Graphic file (type pdf)
 <use cover/back.pdf>
-
-[424
+ [520
 
 
 ] (main.aux)
@@ -1301,6 +1367,6 @@ File: cover/back.pdf Graphic file (type pdf)
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 9B0E5F19942080D172D522D95490C334;25747.
+(rerunfilecheck)             Checksum: F7DB9F3558A314D2E1C247A05AFDD123;35100.
  )
-Output written on main.xdv (430 pages, 8658632 bytes).
+Output written on main.xdv (527 pages, 9552368 bytes).
