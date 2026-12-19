@@ -1,29 +1,37 @@
 \begin{tikzpicture}[>=Latex,scale=0.9]
+  % Coordinates measured from the scan (1 unit = 0.9 cm), origin at the axes' corner.
   \coordinate (O) at (0,0);
   % axes
-  \draw (O) -- (0,4.6);
-  \draw (O) -- (5.3,0);
-  \draw (O) -- (-1.0,-1.9);
-  % peanut-shaped body
-  \shade[ball color=gray!35,opacity=0.95]
-    plot[smooth cycle,tension=0.8] coordinates {
-      (0.9,0.9) (1.0,1.75) (1.6,2.25) (2.35,2.05) (2.75,1.65) (3.3,1.55)
-      (3.75,1.1) (3.75,0.15) (3.35,-0.4) (2.7,-0.45) (2.15,0.05) (1.7,0.15) (1.15,0.35)};
-  \draw[dashed] (2.1,0) -- (3.75,0);
-  \node at (3.6,0.35) {$V$};
+  \draw (O) -- (0,4.4);
+  \draw (O) -- (6.35,0);
+  \draw (O) -- (-1.1,-1.65);
+  % dumbbell-shaped body: union of two discs, lobe A at (2.06,1.39) r=0.89 and
+  % lobe B at (3.43,0.40) r=0.99 (outline points sampled on the two circles)
+  \shade[ball color=gray!40]
+    plot[smooth cycle,tension=0.55] coordinates {
+      (1.29,0.95) (1.43,0.76) (1.61,0.62) (1.83,0.53) (2.06,0.50) (2.27,0.50)
+      (2.42,0.36) (2.49,0.12) (2.57,-0.09) (2.73,-0.30) (2.93,-0.46) (3.17,-0.56)
+      (3.43,-0.59) (3.69,-0.56) (3.93,-0.46) (4.13,-0.30) (4.29,-0.10) (4.39,0.14)
+      (4.42,0.40) (4.39,0.66) (4.29,0.90) (4.13,1.10) (3.93,1.26) (3.69,1.36)
+      (3.43,1.39) (3.17,1.38) (2.98,1.42) (2.91,1.64) (2.83,1.83) (2.69,2.02)
+      (2.51,2.16) (2.29,2.25) (2.06,2.28) (1.83,2.25) (1.62,2.16) (1.43,2.02)
+      (1.29,1.83) (1.20,1.62) (1.17,1.39) (1.20,1.16)};
+  % hidden part of the horizontal axis
+  \draw[dashed] (2.35,0) -- (4.36,0);
+  \node at (4.22,0.27) {$V$};
   % vectors
-  \coordinate (dv) at (1.45,1.4);
-  \coordinate (m) at (4.8,2.8);
+  \coordinate (dv) at (1.76,1.41);
+  \coordinate (m) at (5.76,2.96);
   \draw[line width=1.3pt] (O) -- (dv);
-  \node[below right] at (0.6,0.6) {$\vect{r}'$};
+  \node at (0.98,0.42) {$\vect{r}'$};
   \draw[thin] (dv) -- (m);
   \fill (m) circle (1.6pt) node[right] {$m$};
-  \node[above] at ($(dv)!0.6!(m)$) {$r$};
-  \draw[vector] (dv) -- ($(dv)!0.28!(m)$);
-  \node[below] at ($(dv)!0.3!(m)+(0.05,-0.02)$) {$\vect{e}_r$};
+  \node at (3.99,2.47) {$r$};
+  \draw[vector] (dv) -- ($(dv)!0.22!(m)$);
+  \node at (2.74,1.42) {$\vect{e}_r$};
   % volume element
   \draw[fill=white] ($(dv)+(-0.13,-0.13)$) rectangle ($(dv)+(0.11,0.11)$);
-  \draw ($(dv)+(-0.13,0.11)$) -- ++(0.06,0.06) -- ++(0.24,0) -- ($(dv)+(0.11,0.11)$);
-  \draw ($(dv)+(0.17,0.17)$) -- ++(0,-0.24) -- ($(dv)+(0.11,-0.13)$);
-  \node at ($(dv)+(0,0.42)$) {$dv'$};
+  \draw[fill=white] ($(dv)+(-0.13,0.11)$) -- ++(0.06,0.06) -- ++(0.24,0) -- ++(0,-0.24)
+    -- ($(dv)+(0.11,-0.13)$) -- ($(dv)+(0.11,0.11)$) -- cycle;
+  \node at (1.82,1.84) {$dv'$};
 \end{tikzpicture}

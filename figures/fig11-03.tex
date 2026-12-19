@@ -1,8 +1,8 @@
 \begin{tikzpicture}[>={Latex[length=1.6mm]},x={(1cm,0cm)}]
   % oblique projection: x1 toward front-left, x2 to the right, x3 up
-  \def\b{2.4}
+  \def\b{2.6}% cube side; receding offset and axis lengths measured on the scan
   \coordinate (O) at (0,0);
-  \coordinate (A) at (-1.05,-0.85);  % b along x1
+  \coordinate (A) at (-0.95,-0.75);  % b along x1
   % front face (x1 = b), shaded
   \filldraw[fill=Shade,draw=black,thick] (A) -- ++(\b,0) -- ++(0,\b) -- ++(-\b,0) -- cycle;
   % top and right faces
@@ -13,9 +13,9 @@
   \draw[construction,black] (O) -- (\b,0);
   \draw[construction,black] (O) -- (A);
   % axes outside
-  \draw[axis] (0,\b) -- (0,\b+1.1) node[above] {$x_3$};
-  \draw[axis] (\b,0) -- (\b+1.2,0) node[right] {$x_2$};
-  \draw[axis] (A) -- ($(A)+(-0.6,-0.48)$) node[below left] {$x_1$};
+  \draw[axis] (0,\b) -- (0,\b+0.9) node[above] {$x_3$};
+  \draw[axis] (\b,0) -- (\b+0.7,0) node[right] {$x_2$};
+  \draw[axis] (A) -- ($(A)+(-0.55,-0.42)$) node[below left] {$x_1$};
   \node[above right] at (O) {$O$};
   % edge labels
   \node[left] at ($(A)+(0,0.6*\b)$) {$b$};

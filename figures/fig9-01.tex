@@ -1,15 +1,16 @@
 \begin{tikzpicture}[x=0.012cm,y=-0.012cm]
-  % body outline
-  \draw[profile] plot[smooth cycle,tension=0.6] coordinates {(365,115) (440,110) (520,168) (600,210) (636,255) (628,302) (598,345) (578,392) (520,406) (440,390) (370,350) (330,292) (340,240) (366,200) (370,160)};
+  % coordinates are scan pixels (150 dpi) of the printed figure
+  % body outline (traced from the scan)
+  \draw[profile] plot[smooth cycle,tension=0.55] coordinates {(372,121) (390,112) (420,110) (447,117) (472,129) (500,150) (522,169) (546,185) (572,198) (600,213) (621,231) (634,252) (635,276) (626,302) (611,320) (596,342) (586,366) (574,390) (556,404) (520,408) (488,404) (450,390) (410,370) (378,344) (350,316) (334,290) (328,262) (336,236) (352,214) (365,195) (369,175) (367,150) (366,132)};
   % particles
-  \fill (368,248) circle (2.2pt);
-  \fill (600,248) circle (2.2pt);
-  \node[left] at (362,246) {$\alpha$};
-  \node[below right] at (600,250) {$\beta$};
+  \fill (368,250) circle (2.2pt);
+  \fill (600,251) circle (2.2pt);
+  \node[left=1pt] at (368,250) {$\alpha$};
+  \node[right=-1pt] at (601,255) {$\beta$};
   % forces
-  \draw[load arrow] (368,248) -- (445,248);
-  \draw[construction] (445,248) -- (515,248);
-  \draw[load arrow] (600,248) -- (515,248);
-  \node[below] at (402,252) {$\vect{f}_{\alpha\beta}$};
-  \node[below] at (566,252) {$\vect{f}_{\beta\alpha}$};
+  \draw[load arrow] (368,250) -- (445,250);
+  \draw[construction] (445,250) -- (522,250);
+  \draw[load arrow] (600,251) -- (522,251);
+  \node[below=1pt] at (403,254) {$\vect{f}_{\alpha\beta}$};
+  \node[below=1pt] at (565,254) {$\vect{f}_{\beta\alpha}$};
 \end{tikzpicture}

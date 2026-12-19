@@ -17,26 +17,22 @@
   \node at (2,-1.25) {(a)};
 \end{scope}
 % ---------- (b) ----------
+% The axes are rotated by tan^{-1}(1/2); the masses keep their places, which in the
+% primed system fall exactly at x' = 2, 3, 4, ... and y' = 1, 1.5, 2, ... (the 4-g
+% mass at x' = 4, y' = 3.5, as stated in the text). Grid lines run behind the masses.
 \begin{scope}[xshift=7.6cm]
-  \begin{scope}[rotate=27]
+  \begin{scope}[rotate=26.565]
     \draw (0,5.6) node[above]{$y'$} -- (0,0) -- (6.4,0) node[right]{$x'$};
-    % lines x' = const and y' = const
-    \foreach \k/\L in {1/4.1,2/4.1,3/3.95,4/3.45,5/2.95}{
+    \foreach \k/\L in {1/4,2/4.75,3/4,4/3.5,5/3}{
       \draw (\k,0) -- (\k,\L);
       \node[below right,inner sep=1.5pt] at (\k,0) {\small $\k$};
     }
-    \foreach \k/\M in {1/4.0,2/4.45,3/4.95,4/3.95}{
+    \foreach \k/\M in {1/4,2/4.5,3/5,4/4}{
       \draw (0,\k) -- (\M,\k);
       \node[left] at (0,\k) {\small $\k$};
     }
-  \end{scope}
-  % the particles stay where they were (upright array)
-  \begin{scope}[shift={(2.01,3.77)}]
-    \foreach \m [count=\n from 0] in {2,8,1,3,6,5,7,4,9}{
-      \pgfmathsetmacro{\cx}{1.08*(mod(\n,3)-1)}
-      \pgfmathsetmacro{\cy}{1.08*(div(\n,3)-1)}
-      \node[mass] at (\cx,\cy) {$\m$};
-    }
+    \foreach \m/\px/\py in {2/2/2, 8/3/1.5, 1/4/1, 3/2.5/3, 6/3.5/2.5, 5/4.5/2, 7/3/4, 4/4/3.5, 9/5/3}
+      \node[mass] at (\px,\py) {$\m$};
   \end{scope}
   \node at (2.0,-1.25) {(b)};
 \end{scope}

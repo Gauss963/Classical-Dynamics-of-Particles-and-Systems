@@ -1,24 +1,25 @@
 \begin{tikzpicture}[x=1cm,y=1cm,>=Latex,
   spring/.style={decorate,decoration={coil,aspect=0.55,segment length=1.6mm,amplitude=1.3mm,pre length=1.5mm,post length=1.5mm}}]
-  % walls
-  \draw[thick] (0,-1.6) -- (0,1.0);
-  \draw[thick] (6.4,-1.6) -- (6.4,1.0);
+  % walls (positions measured from the scan, scaled so the wall separation is 6.4 cm;
+  % masses at 0.29 and 0.71 of the wall separation, as in the book)
+  \draw[thick] (0,-2.2) -- (0,1.0);
+  \draw[thick] (6.4,-2.2) -- (6.4,1.0);
   % springs and masses
-  \draw[spring] (0,0) -- (2.15,0);
-  \draw[spring] (2.25,0) -- (4.15,0);
-  \draw[spring] (4.25,0) -- (6.4,0);
-  \fill (2.2,0) circle (0.09);
-  \fill (4.2,0) circle (0.09);
-  \node at (2.0,0.5) {$m_1=M$};
-  \node at (4.4,0.5) {$m_2=M$};
-  \node at (0.9,-0.45) {$\kappa_1=\kappa$};
-  \node at (3.2,-0.45) {$\kappa_{12}$};
-  \node at (5.5,-0.45) {$\kappa_2=\kappa$};
+  \draw[spring] (0,0) -- (1.8,0);
+  \draw[spring] (1.9,0) -- (4.5,0);
+  \draw[spring] (4.6,0) -- (6.4,0);
+  \fill (1.85,0) circle (0.09);
+  \fill (4.55,0) circle (0.09);
+  \node at (1.65,0.45) {$m_1=M$};
+  \node at (4.75,0.45) {$m_2=M$};
+  \node at (0.85,-0.45) {$\kappa_1=\kappa$};
+  \node at (3.15,-0.45) {$\kappa_{12}$};
+  \node at (5.45,-0.45) {$\kappa_2=\kappa$};
   % equilibrium lines and coordinates
-  \draw (2.2,-0.25) -- (2.2,-1.6);
-  \draw (4.2,-0.25) -- (4.2,-1.6);
-  \draw[->] (2.2,-1.05) -- (2.85,-1.05);
-  \draw[->] (4.2,-1.05) -- (4.85,-1.05);
-  \node at (2.6,-1.4) {$x_1$};
-  \node at (4.6,-1.4) {$x_2$};
+  \draw (1.85,-0.3) -- (1.85,-2.0);
+  \draw (4.55,-0.3) -- (4.55,-2.0);
+  \draw[->] (1.85,-1.25) -- (2.75,-1.25);
+  \draw[->] (4.55,-1.25) -- (5.45,-1.25);
+  \node at (2.6,-1.6) {$x_1$};
+  \node at (5.3,-1.6) {$x_2$};
 \end{tikzpicture}

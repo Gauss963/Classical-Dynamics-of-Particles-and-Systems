@@ -1,24 +1,29 @@
 \begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
-  % epsilon = 0.08: x1 = cos(eps w t) cos(w t), plotted over half a beat period and beyond
+  % epsilon = 0.08: x1 = A cos(eps w t) cos(w t), x2 = A sin(eps w t) sin(w t).
+  % As in the book the plotted range is 0 <= eps*w*t <= pi (one full beat: the x1
+  % envelope vanishes at mid-width, 6.25 fast cycles in all).  With width L = 8.4 cm,
+  % w = pi/(eps L) = 4.675 rad/cm.  Amplitude 1.53 cm, panel spacing 3.77 cm (scan x 1.058).
   \def\eps{0.08}
+  \def\om{4.675}
+  \def\A{1.53}
   % ---- x1(t) ----
-  \begin{scope}[yshift=4.0cm]
-    \draw (0,-1.35) -- (0,1.35);
+  \begin{scope}[yshift=3.77cm]
+    \draw (0,-1.9) -- (0,1.98);
     \draw (0,0) -- (8.4,0);
-    \node[left] at (0,0.75) {$x_1(t)$};
-    \node[below right] at (8.0,0) {$t\!\to$};
-    \draw[construction,black,domain=0:8.4,samples=120] plot (\x,{1.2*cos(deg(\eps*4.0*\x))});
-    \draw[construction,black,domain=0:8.4,samples=120] plot (\x,{-1.2*cos(deg(\eps*4.0*\x))});
-    \draw[profile,black,thick,domain=0:8.4,samples=600] plot (\x,{1.2*cos(deg(\eps*4.0*\x))*cos(deg(4.0*\x))});
+    \node[left] at (0,0.97) {$x_1(t)$};
+    \node[anchor=west] at (8.45,-0.45) {$t\!\to$};
+    \draw[construction,black,domain=0:8.4,samples=120] plot (\x,{\A*cos(deg(\eps*\om*\x))});
+    \draw[construction,black,domain=0:8.4,samples=120] plot (\x,{-\A*cos(deg(\eps*\om*\x))});
+    \draw[profile,black,thick,domain=0:8.4,samples=600] plot (\x,{\A*cos(deg(\eps*\om*\x))*cos(deg(\om*\x))});
   \end{scope}
   % ---- x2(t) ----
   \begin{scope}
-    \draw (0,-1.35) -- (0,1.35);
+    \draw (0,-1.68) -- (0,1.53);
     \draw (0,0) -- (8.4,0);
-    \node[left] at (0,0.75) {$x_2(t)$};
-    \node[below right] at (8.0,-0.6) {$t\!\to$};
-    \draw[construction,black,domain=0:8.4,samples=120] plot (\x,{1.2*sin(deg(\eps*4.0*\x))});
-    \draw[construction,black,domain=0:8.4,samples=120] plot (\x,{-1.2*sin(deg(\eps*4.0*\x))});
-    \draw[profile,black,thick,domain=0:8.4,samples=600] plot (\x,{1.2*sin(deg(\eps*4.0*\x))*sin(deg(4.0*\x))});
+    \node[left] at (0,0.78) {$x_2(t)$};
+    \node[anchor=west] at (8.45,-0.7) {$t\!\to$};
+    \draw[construction,black,domain=0:8.4,samples=120] plot (\x,{\A*sin(deg(\eps*\om*\x))});
+    \draw[construction,black,domain=0:8.4,samples=120] plot (\x,{-\A*sin(deg(\eps*\om*\x))});
+    \draw[profile,black,thick,domain=0:8.4,samples=600] plot (\x,{\A*sin(deg(\eps*\om*\x))*sin(deg(\om*\x))});
   \end{scope}
 \end{tikzpicture}

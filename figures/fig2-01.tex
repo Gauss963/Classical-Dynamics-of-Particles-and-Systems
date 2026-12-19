@@ -1,4 +1,4 @@
-\begin{tikzpicture}[scale=1.15,>={Latex[length=2mm]}]
+\begin{tikzpicture}[scale=1.4,>={Latex[length=2mm]}]
   % path of the free particle
   \draw[thin] (0,0.35) -- (6.4,5.35);
   \coordinate (A) at (2.73,2.45);
@@ -23,12 +23,12 @@
   \draw[thin] ($(O)+(-0.1,-0.07)$) -- ++(0.2,0.14) ($(O)+(-0.1,0.07)$) -- ++(0.2,-0.14);
   % coordinate frames (orientation fixed in space)
   \foreach \P in {B,D,E}{
-    \draw[thin] (\P) -- ++(0,0.78) node[above]{$3$};
-    \draw[thin] (\P) -- ++(0.63,0) node[right]{$2$};
+    \draw[thin] (\P) -- ++(0,0.9) node[above]{$3$};
+    \draw[thin] (\P) -- ++(0.72,0) node[right]{$2$};
     \draw[thin] (\P) -- ++(-0.49,-0.40) node[below left=-2pt]{$1$};
   }
   \draw[vector] (B) -- ++(0.62,0.484) node[above right=-1pt]{$\vect{v}_c$};
-  \node[left] at ($(B)+(0,0.05)$) {$B$};
+  \node[left=3pt] at ($(B)+(0,-0.02)$) {$B$};
   \node[below right=-1pt] at ($(D)+(0,-0.05)$) {$D$};
   % dashed connections A--B and C--D
   \draw[construction,color=black] (A) -- (B);

@@ -1,30 +1,35 @@
 \begin{tikzpicture}[>={Latex[length=2mm]}]
+  % circles traced by the masses: ellipses with semi-axes a = 1.5, c = 0.52 centred
+  % on the axis at heights +-2.1 (proportions measured on the scan).
+  % m1 = (a cos45, 2.1 + c sin45) lies on the upper ellipse (back side),
+  % m2 = -m1 on the lower one (front side), so the shaft passes through O.
+  \def\ea{1.5}\def\ec{0.52}\def\eh{2.1}
   % rotation axis
-  \draw[thin] (0,-3.4) -- (0,3.6);
-  \draw[vector] (0,3.3) -- (0,3.9) node[left=2pt,pos=0.4] {$\omega$};
-  \node[right] at (0.1,-3.3) {\small Rotation axis};
-  % circles traced by the masses
-  \draw[thick] (0,2.4) ellipse (1.55 and 0.55);
-  \draw[thick] (0,-2.4) ellipse (1.55 and 0.55);
-  \draw[-{Latex[length=2mm]},thick] (-0.3,2.947) -- (-0.6,2.93);
-  \draw[-{Latex[length=2mm]},thick] (0.9,1.95) -- (1.15,2.03);
-  \draw[-{Latex[length=2mm]},thick] (-0.9,-1.95) -- (-1.15,-2.03);
-  \draw[-{Latex[length=2mm]},thick] (0.3,-2.947) -- (0.6,-2.93);
+  \draw[thin] (0,-3.3) -- (0,3.0);
+  \draw[vector] (0,2.85) -- (0,3.45) node[left=2pt,pos=0.4] {$\omega$};
+  \node[right] at (0.1,-3.25) {\small Rotation axis};
+  \draw[thick] (0,\eh) ellipse ({\ea} and {\ec});
+  \draw[thick] (0,-\eh) ellipse ({\ea} and {\ec});
+  % sense of rotation (counterclockwise seen from above): short arcs ending in arrowheads
+  \draw[->,thick] ($(0,\eh)+(110:{\ea} and {\ec})$) arc[start angle=110,end angle=122,x radius=\ea,y radius=\ec];
+  \draw[->,thick] ($(0,\eh)+(295:{\ea} and {\ec})$) arc[start angle=295,end angle=308,x radius=\ea,y radius=\ec];
+  \draw[->,thick] ($(0,-\eh)+(118:{\ea} and {\ec})$) arc[start angle=118,end angle=130,x radius=\ea,y radius=\ec];
+  \draw[->,thick] ($(0,-\eh)+(285:{\ea} and {\ec})$) arc[start angle=285,end angle=298,x radius=\ea,y radius=\ec];
   % masses
-  \coordinate (m1) at (1.1,2.79);
-  \coordinate (m2) at (-1.1,-2.79);
-  \draw[construction,black] (0,2.4) -- (m1);
-  \draw[construction,black] (0,-2.4) -- (m2);
+  \coordinate (m1) at ($(0,\eh)+(45:{\ea} and {\ec})$);
+  \coordinate (m2) at ($(0,-\eh)+(225:{\ea} and {\ec})$);
+  \draw[construction,black] (0,\eh) -- (m1);
+  \draw[construction,black] (0,-\eh) -- (m2);
   \draw[vector] (0,0) -- (m1);
   \draw[vector] (0,0) -- (m2);
-  \fill (m1) circle (2.2pt) node[right=2pt,yshift=2pt] {$m_1$};
-  \fill (m2) circle (2.2pt) node[left=2pt,yshift=-3pt] {$m_2$};
-  \node[right] at (0.7,1.4) {$\vect{r}_1$};
-  \node[left] at (-0.7,-1.4) {$\vect{r}_2$};
-  % velocities
-  \draw[vector] (m1) -- ++(-0.65,0.2) node[above=2pt,pos=0.5] {$\vect{v}_1$};
-  \draw[vector] (m2) -- ++(0.65,-0.2) node[below left=-1pt] {$\vect{v}_2$};
-  % angular momentum, perpendicular to the shaft
-  \draw[vector] (0,0) -- (-0.72,0.28) node[above left=-1pt] {$\vect{L}$};
-  \node[right] at (0.05,-0.15) {$O$};
+  \fill (m1) circle (2.2pt) node[above right=0pt and 1pt] {$m_1$};
+  \fill (m2) circle (2.2pt) node[below left=0pt and 1pt] {$m_2$};
+  \node[right] at (0.62,1.3) {$\vect{r}_1$};
+  \node[left] at (-0.62,-1.3) {$\vect{r}_2$};
+  % velocities: tangent to the circles, (-a sin45, c cos45) scaled to 0.85
+  \draw[vector] (m1) -- ++(-0.803,0.278) node[above=1pt,pos=0.45] {$\vect{v}_1$};
+  \draw[vector] (m2) -- ++(0.803,-0.278) node[below=1pt,pos=0.45] {$\vect{v}_2$};
+  % angular momentum, perpendicular to the shaft (direction (-2.468, 1.061))
+  \draw[vector] (0,0) -- (-0.643,0.276) node[above left=-1pt] {$\vect{L}$};
+  \node[right] at (0.05,-0.18) {$O$};
 \end{tikzpicture}

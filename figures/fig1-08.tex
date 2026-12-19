@@ -1,46 +1,52 @@
-\begin{tikzpicture}[x=0.012cm,y=0.012cm,thin,font=\small,
+\begin{tikzpicture}[x=1pt,y=1pt,thin,font=\small,
   rot arrow/.style={line width=2pt,-{Triangle[length=2.6mm,width=2mm]}}]
+  % Lengths in pt, measured on the printed figure.
+  % Horizontal "planes": ellipses 42.5(43) x 14.8 pt; vertical: 15.3 x 41.7 pt.
   % ---- left: original axes ----
-  \fill[Shade] (0,0) -- ({120*cos(-110)},{35*sin(-110)})
-     arc[start angle=-110,end angle=0,x radius=120,y radius=35] -- cycle;
-  \draw (0,0) ellipse[x radius=120,y radius=35];
-  \draw (0,0) -- (0,272) node[above]{$x_3$};
-  \draw (0,0) -- (120,0) node[right]{$x_2$};
-  \draw (0,0) -- ({120*cos(-110)},{35*sin(-110)}) node[below left=-1pt]{$x_1$};
-  \draw[-{Latex[length=1.5mm]}] (0,188) ++({26*cos(100)},{8*sin(100)})
-     arc[start angle=100,end angle=440,x radius=26,y radius=8];
+  \fill[Shade] (0,0) -- ({42.5*cos(-110)},{14.8*sin(-110)})
+     arc[start angle=-110,end angle=0,x radius=42.5,y radius=14.8] -- cycle;
+  \draw (0,0) ellipse[x radius=42.5,y radius=14.8];
+  \draw (0,0) -- (0,98.6) node[above]{$x_3$};
+  \draw (0,0) -- (42.5,0) node[right]{$x_2$};
+  \draw (0,0) -- ({42.5*cos(-110)},{14.8*sin(-110)}) node[below left=-1pt]{$x_1$};
+  \draw[-{Latex[length=1.5mm]}] (0,67.5) ++({9.6*cos(100)},{3.6*sin(100)})
+     arc[start angle=100,end angle=440,x radius=9.6,y radius=3.6];
   % ---- first arrow ----
-  \draw[rot arrow] (192,-2) -- (277,-2);
-  \node at (234,20) {$\lambda_1$};
-  \node[align=center] at (234,-50) {$90^\circ$ rotation\\ about $x_3$-axis};
+  \draw[rot arrow] (69.7,0) -- (99.8,0);
+  \node at (84.9,8.5) {$\lambda_1$};
+  \node[align=center] at (84.9,-19) {$90^\circ$ rotation\\ about $x_3$-axis};
   % ---- middle: intermediate axes ----
-  \begin{scope}[shift={(440,0)}]
-    \fill[Shade] (0,0) -- (0,120)
-       arc[start angle=90,end angle=16.1,x radius=40,y radius=120] -- cycle;
-    \fill[Shade] (0,0) -- (38.4,33.2)
-       arc[start angle=71.3,end angle=0,x radius=120,y radius=35] -- cycle;
-    % horizontal ellipse: hidden back arc dashed
-    \draw (120,0) arc[start angle=0,end angle=71.3,x radius=120,y radius=35];
-    \draw[dashed] (38.4,33.2) arc[start angle=71.3,end angle=108.7,x radius=120,y radius=35];
-    \draw (-38.4,33.2) arc[start angle=108.7,end angle=360,x radius=120,y radius=35];
-    % vertical ellipse: hidden part dashed
-    \draw (38.4,33.2) arc[start angle=16.1,end angle=343.9,x radius=40,y radius=120];
-    \draw[dashed] (38.4,-33.2) arc[start angle=-16.1,end angle=16.1,x radius=40,y radius=120];
-    \draw (0,0) -- (0,120) node[above]{$x'_3$};
-    \draw (0,0) -- (38.4,33.2) node[above right=-2pt]{$x'_2$};
-    \draw (0,0) -- (192,0) node[right]{$x'_1$};
-    \draw[-{Latex[length=1.5mm]}] (154,0) ++({7*cos(-80)},{18*sin(-80)})
-       arc[start angle=-80,end angle=260,x radius=7,y radius=18];
+  % The two ellipses (43 x 14.7 and 15.3 x 41.7) meet at (14.43,13.85):
+  % parameter 70.4 deg on the horizontal one, 19.4 deg on the vertical one.
+  % x'2 ends at that intersection.
+  \begin{scope}[shift={(159.1,0)}]
+    \fill[Shade] (0,0) -- (0,41.7)
+       arc[start angle=90,end angle=19.4,x radius=15.3,y radius=41.7] -- cycle;
+    \fill[Shade] (0,0) -- (14.43,13.85)
+       arc[start angle=70.4,end angle=0,x radius=43,y radius=14.7] -- cycle;
+    % horizontal ellipse: back arc between the intersections dashed
+    \draw (43,0) arc[start angle=0,end angle=70.4,x radius=43,y radius=14.7];
+    \draw[dashed] (14.43,13.85) arc[start angle=70.4,end angle=109.6,x radius=43,y radius=14.7];
+    \draw (-14.43,13.85) arc[start angle=109.6,end angle=360,x radius=43,y radius=14.7];
+    % vertical ellipse: part behind the horizontal plane dashed
+    \draw (14.43,13.85) arc[start angle=19.4,end angle=340.6,x radius=15.3,y radius=41.7];
+    \draw[dashed] (14.43,-13.85) arc[start angle=-19.4,end angle=19.4,x radius=15.3,y radius=41.7];
+    \draw (0,0) -- (0,41.7) node[above]{$x'_3$};
+    \draw (0,0) -- (14.43,13.85) node[above right=-1pt]{$x'_2$};
+    \draw (0,0) -- (65.6,0) node[right]{$x'_1$};
+    % rotation symbol around x'1 (arrowhead on the lower right, pointing up)
+    \draw[-{Latex[length=1.5mm]}] (55.3,0) ++({3.4*cos(20)},{9.6*sin(20)})
+       arc[start angle=20,end angle=340,x radius=3.4,y radius=9.6];
   \end{scope}
   % ---- second arrow ----
-  \draw[rot arrow] (697,-2) -- (782,-2);
-  \node at (739,20) {$\lambda_2$};
-  \node[align=center] at (739,-50) {$90^\circ$ rotation\\ about $x'_1$-axis};
+  \draw[rot arrow] (251.9,0) -- (281.7,0);
+  \node at (266.8,8.5) {$\lambda_2$};
+  \node[align=center] at (266.8,-19) {$90^\circ$ rotation\\ about $x'_1$-axis};
   % ---- right: final axes ----
-  \begin{scope}[shift={(919,0)}]
-    \draw (0,0) ellipse[x radius=40,y radius=120];
-    \draw (0,0) -- (0,120) node[above]{$x''_2$};
-    \draw (0,0) -- (143,0) node[right]{$x''_1$};
-    \draw (0,0) -- ({40*cos(-158)},{120*sin(-158)}) node[left]{$x''_3$};
+  \begin{scope}[shift={(331,0)}]
+    \draw (0,0) ellipse[x radius=15,y radius=41.8];
+    \draw (0,0) -- (0,41.8) node[above]{$x''_2$};
+    \draw (0,0) -- (49.5,0) node[right]{$x''_1$};
+    \draw (0,0) -- ({15*cos(-155.5)},{41.8*sin(-155.5)}) node[below left=-1pt]{$x''_3$};
   \end{scope}
 \end{tikzpicture}

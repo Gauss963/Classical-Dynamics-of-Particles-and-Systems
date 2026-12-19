@@ -76,6 +76,10 @@
   {\normalfont\normalsize\itshape}{}{0pt}{}
 \titlespacing*{\subsection}{0pt}{1.5ex plus .5ex}{.5em}
 \setcounter{secnumdepth}{1}
+% Wider number column in the contents so "14.10" does not run into its title.
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{1.5em}{2.9em}}
+\makeatother
 
 % Equation numbers are given explicitly with \tag{1.2a}, \tag{1.18c}, ...
 % exactly as printed; unnumbered displays use \[ \] or starred environments.
@@ -104,6 +108,11 @@
 % The label column is wide enough for five-character numbers such as "10-10".
 \newcommand{\problem}[1]{\par\medskip\noindent\hangindent=3.4em\hangafter=0
   \llap{\makebox[3.4em][l]{\textbf{#1.}}}\ignorespaces}
+
+% ---------- Answers to even-numbered problems ----------
+% \answerchapter{1} opens a chapter's answers; \answer{10} starts answer 10.
+\newcommand{\answerchapter}[1]{\par\Needspace{4\baselineskip}\bigskip\noindent{\large\bfseries Chapter #1}\par\nobreak\smallskip}
+\newcommand{\answer}[1]{\problem{#1}}
 
 % ---------- Notation macros ----------
 \newcommand{\vect}[1]{\mathbf{#1}}                         % vectors: A, r, e_1
@@ -155,29 +164,47 @@
 \thispagestyle{empty}\null\clearpage
 \hypersetup{pageanchor=true}
 \begin{titlepage}
-  \centering
-  \vspace*{3cm}
-  {\Huge\bfseries CLASSICAL DYNAMICS\\[1ex] OF PARTICLES AND SYSTEMS\par}
-  \vspace{1.5cm}
+  \raggedleft
+  \vspace*{2cm}
+  {\fontsize{40}{44}\selectfont CLASSICAL\\ DYNAMICS\par}
+  \vspace{1ex}
+  {\fontsize{26}{30}\selectfont OF PARTICLES\\ AND SYSTEMS\par}
+  \vspace{3ex}
   {\Large FIFTH EDITION\par}
   \vspace{3cm}
-  {\LARGE Stephen T.~Thornton\par}
-  {\normalsize\itshape University of Virginia\par}
+  {\LARGE\bfseries Stephen T.~Thornton\par}
+  {\normalsize\itshape Professor of Physics, University of Virginia\par}
   \vspace{1cm}
-  {\LARGE Jerry B.~Marion\par}
+  {\LARGE\bfseries Jerry B.~Marion\par}
+  {\normalsize\itshape Late Professor of Physics, University of Maryland\par}
   \vfill
-  {\large Brooks/Cole---Thomson Learning\par}
+  {\large\bfseries THOMSON BROOKS/COLE\par}
+  {\small Australia $\bullet$ Canada $\bullet$ Mexico $\bullet$ Singapore $\bullet$ Spain\\ United Kingdom $\bullet$ United States\par}
   \vspace{1cm}
-  {\small This \LaTeX{} transcription was prepared for readability; the text follows the fifth edition (2004).\par}
+  {\footnotesize This \LaTeX{} transcription was prepared for readability; the text follows the fifth edition (2004).\par}
 \end{titlepage}
 
-\setcounter{page}{5}
-\tableofcontents
+% Dedication (page iv of the book)
+\thispagestyle{empty}
+\vspace*{4cm}
+\begin{center}\itshape\large
+To\\
+Dr.~Kathryn C.~Thornton\\
+Astronaut and Wife\\[3ex]
+As she soars and walks through space,\\
+May her life be safe and fulfilling,\\
+And let our children's minds be open\\
+for all that life has to offer.
+\end{center}
+\clearpage
 
-% \chapter*{Preface}
-% \markboth{Preface}{Preface}
-% \addcontentsline{toc}{chapter}{Preface}
-% \input{preface}
+\setcounter{page}{5}
+\chapter*{Preface}
+\markboth{Preface}{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\input{preface}
+
+\tableofcontents
 
 % ================= Main matter =================
 \mainmatter
@@ -206,7 +233,10 @@
 \input{appendixG}
 \input{appendixH}
 \backmatter
-% \input{index}
+\input{references}
+\input{bibliography}
+\input{answers}
+\input{index}
 
 % Back cover
 \clearpage

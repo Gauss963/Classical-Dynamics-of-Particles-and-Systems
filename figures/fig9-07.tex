@@ -14,8 +14,10 @@
   \draw[thin] (M1) circle (12);
   \node[left] at (374,74) {$m_2$};
   \node[right] at (734,204) {$m_1$};
-  % CM tick and label
-  \draw[thin] (563,182) -- (597,98);
+  % CM: short vertical tick through the CM, and the extension line of dimension b
+  % starting at the CM perpendicular to the string (string direction (0.932,0.363))
+  \draw[thin] (575,140) -- (575,166);
+  \draw[thin] (575,152) -- (597,98);
   \node[right] at (580,140) {CM};
   % dimension b
   \draw[thin] (391,64) -- (405,30);
@@ -26,10 +28,10 @@
   \draw[angle arc,->,>=Latex] (520,152) arc (180:201.8:55);
   \node[left] at (518,140) {$\theta$};
   % velocities
-  \draw[vector,line width=1.3pt] (376,98) -- (362,142);
-  \node[below] at (358,148) {$\vect{v}_2$};
-  \draw[vector,line width=1.3pt] (588,198) -- (574,160);
-  \node[below] at (592,198) {$\vect{v}_0$};
+  \draw[vector,line width=1.3pt] (378,97) -- (349,141);
+  \node at (372,172) {$\vect{v}_2$};
+  \draw[vector,line width=1.3pt] (596,204) -- (578,160);
+  \node[below] at (598,206) {$\vect{v}_0$};
   % person (simplified)
   \begin{scope}[line cap=round,line join=round]
     \fill[Shade!70!black] (755,266) -- (774,268) -- (774,272) -- (755,271) -- cycle; % cap brim

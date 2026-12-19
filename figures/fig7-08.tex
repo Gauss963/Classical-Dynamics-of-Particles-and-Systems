@@ -9,8 +9,9 @@
   \draw (C) -- (A);
   \draw (C) -- (B);
   % small angle delta theta
-  \draw ($(C)!0.55cm!(A)$) arc[start angle={atan2(2.4-3.75,1.2)},end angle={atan2(2.75-3.75,2.0)},radius=0.55cm];
-  \node[font=\small] at (0.78,3.27) {$\delta\theta$};
+  \draw ($(C)!0.45cm!(A)$) arc[start angle={atan2(2.4-3.75,1.2)},end angle={atan2(2.75-3.75,2.0)},radius=0.45cm];
+  % label on the bisector (-37.5 deg) of the wedge, 1.0 cm from C
+  \node[font=\scriptsize,inner sep=0pt] at ($(C)+(-37.5:1.0)$) {$\delta\theta$};
   % vectors
   \draw[->,very thick] (O) -- (A) node[pos=0.55,left] {$\vect{r}$};
   \draw[->,very thick] (O) -- (B) node[pos=0.55,right] {$\vect{r} + \delta\vect{r}$};

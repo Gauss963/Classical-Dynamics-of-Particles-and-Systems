@@ -1,23 +1,25 @@
 \begin{tikzpicture}[scale=1.0,every node/.style={font=\small}]
-\coordinate (A) at (1.0,0.75);
-\coordinate (B) at (3.0,1.6);
-\coordinate (C) at (5.0,1.05);
+% Heights and label positions measured from the scan (d = 2 units = 52 scan pt);
+% the arrows q run from the equilibrium line exactly to the masses.
+\coordinate (A) at (1.0,0.92);
+\coordinate (B) at (3.0,1.73);
+\coordinate (C) at (5.0,1.19);
 \draw (-0.9,0) -- (5.9,0);
 \node[below left] at (5.9,0) {Equilibrium line};
-\draw[thick] (-0.9,0.55) -- (A) -- (B) -- (C) -- (5.9,1.35);
+\draw[thick] (-0.9,0.81) -- (A) -- (B) -- (C) -- (5.9,1.5);
 \foreach \P in {A,B,C}{\fill (\P) circle (2.6pt);}
-\draw[-{Latex[length=1.6mm]}] (1.0,0) -- (1.0,0.68);
-\draw[-{Latex[length=1.6mm]}] (3.0,0) -- (3.0,1.53);
-\draw[-{Latex[length=1.6mm]}] (5.0,0) -- (5.0,0.98);
-\node at (0.5,0.25) {$q_{j-1}$};
-\node at (2.6,0.9) {$q_j$};
-\node at (5.45,0.25) {$q_{j+1}$};
-\node at (2.0,0.18) {$d$};
-\node at (4.0,0.18) {$d$};
-\node at (1.25,0.55) {$m$};
-\node at (5.25,0.85) {$m$};
-\node at (0.55,1.0) {$j-1$};
-\node at (3.0,1.95) {$j$};
-\node at (3.4,1.85) {$m$};
-\node at (5.1,1.5) {$j+1$};
+\draw[-{Latex[length=1.6mm]}] (1.0,0) -- ([yshift=-2.6pt]A);
+\draw[-{Latex[length=1.6mm]}] (3.0,0) -- ([yshift=-2.6pt]B);
+\draw[-{Latex[length=1.6mm]}] (5.0,0) -- ([yshift=-2.6pt]C);
+\node at (0.46,0.33) {$q_{j-1}$};
+\node at (2.75,1.0) {$q_j$};
+\node at (5.65,0.33) {$q_{j+1}$};
+\node at (2.0,0.19) {$d$};
+\node at (4.08,0.19) {$d$};
+\node at (1.25,0.7) {$m$};
+\node at (0.73,1.22) {$j-1$};
+\node at (2.81,2.02) {$j$};
+\node at (3.33,1.92) {$m$};
+\node at (4.92,1.6) {$j+1$};
+\node at (5.35,0.97) {$m$};
 \end{tikzpicture}

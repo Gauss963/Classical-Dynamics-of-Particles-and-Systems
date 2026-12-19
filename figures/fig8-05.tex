@@ -1,16 +1,21 @@
-\begin{tikzpicture}[>=Latex,xscale=0.9,yscale=2.2]
-  % V(r) = -k/r + l^2/(2 mu r^2) with k = 1, l^2/mu = 1
-  \draw (0,-1.75) -- (0,2.25);
-  \node[rotate=90,above] at (-0.05,1.85) {Energy};
-  \draw[axis] (0,0) -- (8.2,0) node[right] {$r$};
-  \node[above left] at (8,0) {$V(\infty)\equiv 0$};
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  % V(r) = -A/r + B/r^2 (in cm) with the proportions of the scan:
+  % V = 0 at r0 = B/A = 0.9 cm, minimum at 2 r0 = 1.8 cm of depth
+  % A/(4 r0) = 1.06 cm  =>  A = 3.8, B = 3.42.
+  % -k/r = -A/r and l^2/(2 mu r^2) = B/r^2 are the two dashed components.
+  \pgfmathsetmacro{\A}{3.8}
+  \pgfmathsetmacro{\B}{3.42}
+  \draw (0,-2.65) -- (0,3.4);
+  \node[rotate=90,above] at (-0.02,2.2) {Energy};
+  \draw[axis] (0,0) -- (7.65,0) node[right] {$r$};
+  \node[anchor=north east,inner sep=1pt] at (7.62,-0.05) {$V(\infty)\equiv 0$};
   % centrifugal term
-  \draw[construction,thick,domain=0.48:8,samples=120,smooth] plot (\x,{0.5/(\x*\x)});
-  \node[right] at (0.85,1.85) {$\dfrac{l^2}{2\mu r^2} = \frac{1}{2}\mu r^2\dot{\theta}^2$};
+  \draw[construction,thick,domain=1.0:6.5,samples=120,smooth] plot (\x,{\B/(\x*\x)});
+  \node[right] at (1.95,2.35) {$\dfrac{l^2}{2\mu r^2} = \frac{1}{2}\mu r^2\dot{\theta}^2$};
   % -k/r term
-  \draw[construction,thick,domain=0.6:8,samples=120,smooth] plot (\x,{-1/\x});
-  \node[right] at (1.05,-1.25) {$-\dfrac{k}{r}$};
+  \draw[construction,thick,domain=1.45:6.5,samples=120,smooth] plot (\x,{-\A/\x});
+  \node[right] at (1.85,-2.2) {$-\dfrac{k}{r}$};
   % effective potential
-  \draw[profile,domain=0.335:8,samples=200,smooth] plot (\x,{-1/\x+0.5/(\x*\x)});
-  \node[right] at (0.55,0.15) {$V(r)$};
+  \draw[profile,domain=0.595:6.5,samples=200,smooth] plot (\x,{-\A/\x+\B/(\x*\x)});
+  \node[right] at (0.92,0.38) {$V(r)$};
 \end{tikzpicture}

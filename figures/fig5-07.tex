@@ -1,18 +1,27 @@
-\begin{tikzpicture}[>=Latex,scale=1.2]
-  \shade[ball color=gray!70]
-    plot[smooth cycle,tension=0.75] coordinates {
-      (-1.7,1.6) (-0.9,2.3) (0.1,2.15) (0.6,1.6) (1.3,1.25) (1.75,0.5)
-      (1.7,-0.6) (1.1,-1.55) (0.3,-1.75) (-0.4,-1.1) (-0.8,-0.25) (-1.5,0.3) (-1.85,0.95)};
-  \coordinate (m) at (-0.85,1.55);
-  \coordinate (da) at (0.35,-0.2);
-  \draw (m) -- (1.05,-1.25);
-  \fill (m) circle (1.7pt) node[above] {\small $m$};
-  \draw[vector] (da) -- ($(da)!0.33!(m)$);
-  \node at ($(da)!0.3!(m)+(-0.28,0)$) {$\vect{g}$};
-  \draw[vector] (da) -- ++(40:0.75) node[above right=-2pt] {$\vect{n}$};
-  \draw[fill=white,rotate around={40:(da)}] ($(da)+(-0.11,-0.11)$) rectangle ($(da)+(0.11,0.11)$);
-  \node at ($(da)+(-0.35,-0.25)$) {$da$};
-  \draw[angle arc] ($(da)+(40:0.32)$) arc (40:-56:0.32);
-  \node at ($(da)+(-10:0.55)$) {$\theta$};
-  \draw (0.35,2.0) -- (0.75,2.35) node[right] {Surface $S$};
+\begin{tikzpicture}[>=Latex,x=0.04cm,y=0.04cm]
+  % Coordinates in pt measured on the scan (y up), drawn at 1.13 x the printed size.
+  % Outline of the two-lobed surface S traced from the scan.
+  \def\surf{plot[smooth cycle,tension=0.6] coordinates {(51.8,-8.9) (70,-11) (85,-18) (95,-30) (101,-42) (110,-50) (122,-57) (129.7,-73.6) (130,-90) (125,-108) (112,-124) (95,-131) (78,-130.7) (65,-124) (57,-110) (52,-95) (49.4,-85.4) (40,-75) (25,-70) (15,-58) (13.4,-44.8) (17,-30) (27,-17) (40,-10)}}
+  % two radial shadings on non-overlapping discs (31 + 39 < 70.7 = distance of the centres),
+  % so that no seam appears; outside the discs the fill equals the outer colour
+  \begin{scope}
+    \clip \surf;
+    \fill[gray!75!black] (0,0) rectangle (140,-140);
+    \shade[inner color=gray!8,outer color=gray!75!black] (42,-40) circle (31);
+    \shade[inner color=gray!15,outer color=gray!75!black] (92,-90) circle (39);
+  \end{scope}
+  % line from m through the area element da (direction -52.3 deg); n at 22 deg
+  \coordinate (m) at (49.4,-36);
+  \coordinate (da) at (91.8,-90.9);
+  \draw (m) -- (115.3,-122);
+  \fill (m) circle (1.7pt) node[above=1pt] {\small $m$};
+  \draw[vector] (da) -- ($(da)!14pt!(m)$);
+  \node at (73.9,-76) {$\vect{g}$};
+  \draw[vector] (da) -- ++(22:19);
+  \node at (112,-81.5) {$\vect{n}$};
+  \draw[fill=white,rotate around={-52.3:(da)}] ($(da)+(-3.6,-3.6)$) rectangle ($(da)+(3.6,3.6)$);
+  \node at (82,-96) {$da$};
+  \draw[angle arc] ($(da)+(22:9)$) arc (22:-52.3:9);
+  \node at (106,-96) {$\theta$};
+  \draw (87,-23.3) -- (96.6,-16.5) node[right] {Surface $S$};
 \end{tikzpicture}

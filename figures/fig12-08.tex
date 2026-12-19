@@ -1,29 +1,36 @@
-\begin{tikzpicture}[scale=0.85,every node/.style={font=\small}]
+\begin{tikzpicture}[every node/.style={font=\small}]
+% Coordinates computed from the scan (1 scan pt = 0.0409 cm, i.e. book x 1.16):
+% walls at x=22 and 200 pt, support (double line) at y=28/31 pt, pivots at x=62,107,152 pt.
+% Equal strings l = 70 pt = 2.863 cm; theta1 = theta3 = 16 deg, theta2 = 5 deg as drawn.
 % walls
-\fill[Shade] (-0.35,-0.6) rectangle (0,3.9);
-\fill[Shade] (8.6,-0.6) rectangle (8.95,3.9);
-\draw (0,-0.6) -- (0,3.9); \draw (8.6,-0.6) -- (8.6,3.9);
+\fill[Shade] (-0.491,-3.517) rectangle (0,1.063);
+\fill[Shade] (7.28,-3.517) rectangle (7.771,1.063);
+\draw (0,-3.517) -- (0,1.063); \draw (7.28,-3.517) -- (7.28,1.063);
 % yielding support (double line)
-\draw (0,3.05) -- (8.6,3.05);
-\draw (0,2.95) -- (8.6,2.95);
-% vertical dashed lines through suspension points
-\foreach \x in {2.2,4.3,6.4}{\draw[construction,dashed] (\x,3.9) -- (\x,-0.2);}
-% pendula: suspension at (\x,2.95), length 2.9
-\def\L{2.9}
-\foreach \x/\a/\i in {2.2/-14/1,4.3/-2.5/2,6.4/-14/3}{
-  \draw (\x,2.95) -- ++(270+\a:\L) coordinate (b\i);
-  \fill (b\i) circle (2.2pt);
-}
-\draw[-{Latex[length=1.4mm]}] (2.2,0.35) arc (270:256:2.6);
-\draw[-{Latex[length=1.2mm]}] (4.3,0.35) arc (270:267.5:2.6);
-\draw[-{Latex[length=1.4mm]}] (6.4,0.35) arc (270:256:2.6);
-\node at (2.05,0.0) {$\theta_1$};
-\node at (4.5,0.12) {$\theta_2$};
-\node at (6.25,0.0) {$\theta_3$};
-\node at (1.0,1.9) {$l_1 = l$};
-\node at (3.4,1.9) {$l_2 = l$};
-\node at (5.45,1.9) {$l_3 = l$};
-\node at (1.6,-0.4) {$m_1 = M$};
-\node at (3.8,-0.4) {$m_2 = M$};
-\node at (5.6,-0.4) {$m_3 = M$};
+\draw (0,0.123) -- (7.28,0.123);
+\draw (0,0) -- (7.28,0);
+% vertical dashed lines through the suspension points
+\draw[construction,dashed] (1.636,1.063) -- (1.636,-2.904);
+\draw[construction,dashed] (3.476,1.063) -- (3.476,-2.904);
+\draw[construction,dashed] (5.317,1.063) -- (5.317,-2.904);
+% pendula and angle arcs (arc from the vertical to the string)
+\draw (1.636,0) -- (0.847,-2.752);  % bob 1 at (0.847,-2.752)
+\fill (0.847,-2.752) circle (2.2pt);
+\draw[-{Latex[length=1.3mm]}] (1.636,-2.372) arc[start angle=270,end angle=254,radius=2.372];
+\draw (3.476,0) -- (3.227,-2.852);  % bob 2 at (3.227,-2.852)
+\fill (3.227,-2.852) circle (2.2pt);
+\draw[-{Latex[length=1.3mm]}] (3.476,-2.209) arc[start angle=270,end angle=265,radius=2.209];
+\draw (5.317,0) -- (4.528,-2.752);  % bob 3 at (4.528,-2.752)
+\fill (4.528,-2.752) circle (2.2pt);
+\draw[-{Latex[length=1.3mm]}] (5.317,-2.372) arc[start angle=270,end angle=254,radius=2.372];
+% theta2 is put right of its dashed line (in the scan it straddles the line)
+\node at (1.227,-2.618) {$\theta_1$};
+\node at (3.763,-2.536) {$\theta_2$};
+\node at (4.949,-2.659) {$\theta_3$};
+\node at (0.654,-1.104) {$l_1 = l$};
+\node at (2.536,-1.104) {$l_2 = l$};
+\node at (4.295,-1.104) {$l_3 = l$};
+\node at (0.941,-3.231) {$m_1 = M$};
+\node at (3.149,-3.231) {$m_2 = M$};
+\node at (4.867,-3.231) {$m_3 = M$};
 \end{tikzpicture}

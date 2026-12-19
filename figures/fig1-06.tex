@@ -1,25 +1,28 @@
-\begin{tikzpicture}[x=0.012cm,y=0.012cm,thin,font=\small,
+\begin{tikzpicture}[x=1pt,y=1pt,thin,font=\small,
   rot arrow/.style={line width=2.2pt,-{Triangle[length=3mm,width=2.2mm]}}]
+  % Lengths in pt, measured on the printed figure. Each "plane" is an ellipse
+  % of radii 57 x 20 pt; axis ends on the ellipse use the parameter angle t:
+  % (57 cos t, 20 sin t).  x1 at t=-117, x'2 at t=63.
   % ---- left: original axes ----
-  \fill[Shade] (0,0) -- ({160*cos(-116)},{55*sin(-116)})
-     arc[start angle=-116,end angle=0,x radius=160,y radius=55] -- cycle;
-  \draw (0,0) ellipse[x radius=160,y radius=55];
-  \draw (0,0) -- (0,292) node[above]{$x_3$};
-  \draw (0,0) -- (160,0) node[right]{$x_2$};
-  \draw (0,0) -- ({160*cos(-116)},{55*sin(-116)}) node[below left=-1pt]{$x_1$};
-  \draw[-{Latex[length=1.6mm]}] (0,212) ++({28*cos(100)},{10*sin(100)})
-     arc[start angle=100,end angle=440,x radius=28,y radius=10];
+  \fill[Shade] (0,0) -- ({57*cos(-117)},{20*sin(-117)})
+     arc[start angle=-117,end angle=0,x radius=57,y radius=20] -- cycle;
+  \draw (0,0) ellipse[x radius=57,y radius=20];
+  \draw (0,0) -- (0,104) node[above]{$x_3$};
+  \draw (0,0) -- (57,0) node[right]{$x_2$};
+  \draw (0,0) -- ({57*cos(-117)},{20*sin(-117)}) node[below left=-1pt]{$x_1$};
+  \draw[-{Latex[length=1.6mm]}] (0,76) ++({10*cos(100)},{3.8*sin(100)})
+     arc[start angle=100,end angle=440,x radius=10,y radius=3.8];
   % ---- arrow ----
-  \draw[rot arrow] (290,7) -- (460,7);
-  \node at (375,32) {$\lambda_1$};
-  \node[align=center] at (375,-38) {$90^\circ$ rotation\\ about $x_3$-axis};
+  \draw[rot arrow] (106,2.4) -- (166,2.4);
+  \node at (135.5,10.5) {$\lambda_1$};
+  \node[align=center] at (135.5,-13.5) {$90^\circ$ rotation\\ about $x_3$-axis};
   % ---- right: rotated axes ----
-  \begin{scope}[shift={(757,0)}]
-    \fill[Shade] (0,0) -- (158,0)
-       arc[start angle=0,end angle=63,x radius=158,y radius=55] -- cycle;
-    \draw (0,0) ellipse[x radius=158,y radius=55];
-    \draw (0,0) -- (0,292) node[above]{$x'_3$};
-    \draw (0,0) -- (158,0) node[right]{$x'_1$};
-    \draw (0,0) -- ({158*cos(63)},{55*sin(63)}) node[above]{$x'_2$};
+  \begin{scope}[shift={(273.6,0)}]
+    \fill[Shade] (0,0) -- (57,0)
+       arc[start angle=0,end angle=63,x radius=57,y radius=20] -- cycle;
+    \draw (0,0) ellipse[x radius=57,y radius=20];
+    \draw (0,0) -- (0,104) node[above]{$x'_3$};
+    \draw (0,0) -- (57,0) node[right]{$x'_1$};
+    \draw (0,0) -- ({57*cos(63)},{20*sin(63)}) node[above right=-1pt]{$x'_2$};
   \end{scope}
 \end{tikzpicture}

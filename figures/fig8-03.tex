@@ -1,20 +1,25 @@
-\begin{tikzpicture}[>=Latex,scale=1.0]
+\begin{tikzpicture}[>=Latex,x=1pt,y=1pt]
+  % Coordinates in pt measured on the scan, origin at the force centre O.
+  % Both radius vectors END ON the path: r(t2) is horizontal and meets the
+  % path at P2 = (242,0); r(t1) meets it at P1 = (194,36), at angle
+  % atan(36/194) = 10.51 deg.  The dashed segment r dtheta leaves P1
+  % perpendicular to r(t1), direction (sin 10.51, -cos 10.51), and stops on
+  % r(t2) at (200.7,0).
   \coordinate (O) at (0,0);
+  \coordinate (P1) at (194,36);
+  \coordinate (P2) at (242,0);
   % path r(t)
-  \draw[profile,postaction={decorate},decoration={markings,
+  \draw[profile,-{Latex[length=2.2mm]},postaction={decorate},decoration={markings,
       mark=at position 0.08 with {\arrow{Latex[length=2.2mm]}},
-      mark=at position 0.45 with {\arrow{Latex[length=2.2mm]}},
-      mark=at position 0.99 with {\arrow{Latex[length=2.2mm]}}}]
-    plot[smooth,tension=0.7] coordinates {(2.1,3.3) (3.4,3.05) (4.6,2.2) (5.6,1.2) (6.6,0.3) (7.9,-0.55) (8.4,-0.75)};
-  \node[below] at (8.2,-0.65) {$\vect{r}(t)$};
+      mark=at position 0.33 with {\arrow{Latex[length=2.2mm]}}}]
+    plot[smooth,tension=0.8] coordinates {(103,80) (122,78) (145,73) (162,65) (176,53) (P1) (218,17) (P2) (270,-13) (310,-26)};
+  \node[above=1pt] at (305,-22) {$\vect{r}(t)$};
   % radius vectors
-  \coordinate (P1) at (5.45,1.32);
-  \coordinate (P2) at (6.6,0);
-  \draw[vector] (O) -- (P1) node[pos=0.33,above=2pt] {$\vect{r}(t_1)$};
-  \draw[vector] (O) -- (P2) node[pos=0.33,below=1pt] {$\vect{r}(t_2)$};
-  % angle and arc length
-  \draw[angle arc] (2.1,0) arc (0:13.6:2.1);
-  \node[right] at (2.1,0.28) {$d\theta$};
-  \draw[construction] (P1) -- (5.45,0);
-  \node[left] at (5.45,0.75) {$r\,d\theta$};
+  \draw[vector] (O) -- (P1) node[pos=0.5,above=2pt] {$\vect{r}(t_1)$};
+  \draw[vector] (O) -- (P2) node[pos=0.48,below=2pt] {$\vect{r}(t_2)$};
+  % angle d theta (arrow pointing to r(t2)) and arc length r d theta
+  \draw[angle arc,-{Latex[length=1.4mm]}] (10.51:80) arc[start angle=10.51,end angle=0,radius=80];
+  \node[right=1pt] at (80,8) {$d\theta$};
+  \draw[construction] (P1) -- (200.7,0);
+  \node[left=1pt] at (198,18) {$r\,d\theta$};
 \end{tikzpicture}

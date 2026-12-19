@@ -1,18 +1,19 @@
 \begin{tikzpicture}[>=Latex]
+  % positions read off the scan (1 unit = 1 cm; axis height 5.6)
   % ground
-  \fill[Shade] (-0.6,0) rectangle (4.5,-0.25);
-  \draw[thick] (-0.6,0) -- (4.5,0);
+  \fill[Shade] (-0.6,0) rectangle (6.4,-0.25);
+  \draw[thick] (-0.6,0) -- (6.4,0);
   % vertical axis
   \draw[axis] (0,0) -- (0,5.6);
-  \node[left] at (-0.1,5.55) {$h$};
-  \node[left] at (-0.1,2.6) {$z$};
-  % falling body
-  \draw[profile,fill=Shade] (0.95,5.6) -- (0.95,5.0) .. controls (0.95,4.65) and (1.45,4.65) .. (1.45,5.0) -- (1.45,5.6) -- cycle;
-  \draw[vector] (0.55,5.35) -- (0.55,4.55);
-  \node[above] at (0.55,5.4) {$\vect{v}_0$};
+  \node[left] at (-0.1,5.5) {$h$};
+  \node[left] at (-0.1,2.84) {$z$};
+  % falling body (narrow, round-nosed, pointing down)
+  \draw[profile,fill=Shade] (0.73,5.67) -- (0.73,4.95) .. controls (0.73,4.45) and (1.19,4.45) .. (1.19,4.95) -- (1.19,5.67) -- cycle;
+  \draw[vector] (0.5,5.4) -- (0.5,4.55);
+  \node[above] at (0.5,5.42) {$\vect{v}_0$};
   % forces
-  \draw[load arrow] (1.2,4.45) -- (1.2,3.6);
-  \node[right] at (1.25,4.05) {Gravitational force $= mg$};
-  \draw[load arrow] (1.2,2.55) -- (1.2,3.2);
-  \node[right] at (1.25,2.85) {Resisting force $= kmv$};
+  \draw[load arrow] (0.98,4.45) -- (0.98,3.8);
+  \node[right] at (1.03,4.22) {Gravitational force $= mg$};
+  \draw[load arrow] (0.98,2.92) -- (0.98,3.62);
+  \node[right] at (1.03,3.12) {Resisting force $= kmv$};
 \end{tikzpicture}

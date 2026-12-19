@@ -2,20 +2,21 @@
   % axes X_i with origin Q
   \coordinate (Q) at (0,0);
   \draw[thin] (Q) -- (0,4.26) node[above=1pt] {$X_3$};
-  \draw[thin] (Q) -- (4.7,0) node[above=1pt] {$X_2$};
+  % X2 ends where the dashed a1 line (parallel to X1) meets it, as in the book
+  \draw[thin] (Q) -- (4.45,0) node[above=1pt] {$X_2$};
   \draw[thin] (Q) -- (-1.4,-2.04) node[below=1pt] {$X_1$};
   \node[above left=-1pt] at (Q) {$Q$};
   % body axes x_i with origin O
   \coordinate (O) at (3.26,2.26);
   \draw[thin] (O) -- (3.26,4.26) node[above=1pt] {$x_3$};
-  \draw[thin] (O) -- (4.7,2.26) node[right=1pt] {$x_2$};
+  \draw[thin] (O) -- (5.18,2.26) node[right=1pt] {$x_2$};
   \draw[thin] (O) -- (1.8,0.66) node[right=1pt] {$x_1$};
   \node[above right=-1pt] at (O) {$O$};
   % components of a
   \coordinate (D) at (3.26,-1.64);
   \draw[dashed,thin] (O) -- (D) node[pos=0.45,right=1pt] {$a_3$};
   \draw[dashed,thin] (-1.125,-1.64) -- (D) node[pos=0.5,above=1pt] {$a_2$};
-  \draw[dashed,thin] (D) -- (4.385,0) node[pos=0.45,right=2pt] {$a_1$};
+  \draw[dashed,thin] (D) -- (4.385,0) node[pos=0.35,right=2pt] {$a_1$};
   % vector a
   \draw[vector,line width=1.4pt] (Q) -- (O) node[pos=0.5,above left=0pt] {$\vect{a}$};
 \end{tikzpicture}

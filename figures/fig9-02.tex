@@ -1,25 +1,26 @@
 \begin{tikzpicture}[x=0.012cm,y=-0.012cm]
-  \coordinate (O) at (357,393);
+  % coordinates are scan pixels (150 dpi) of the printed figure
+  \coordinate (O) at (358,393);
   % axes
-  \draw[thin] (O) -- (357,110);
+  \draw[thin] (O) -- (358,110);
   \draw[thin] (O) -- (695,393);
-  \draw[thin] (O) -- (298,500);
-  \node[below right] at (357,393) {$0$};
-  % body outline
-  \draw[profile] plot[smooth cycle,tension=0.6] coordinates {(460,125) (530,118) (592,152) (670,166) (700,202) (690,242) (670,290) (650,330) (600,332) (540,320) (480,300) (455,265) (455,225) (475,195) (460,160)};
+  \draw[thin] (O) -- (298,497);
+  \node[below right=-1pt] at (358,393) {$0$};
+  % body outline (traced from the scan)
+  \draw[profile] plot[smooth cycle,tension=0.55] coordinates {(472,120) (500,113) (522,111) (545,117) (570,134) (598,148) (630,156) (662,167) (684,184) (693,210) (686,240) (675,268) (668,300) (652,321) (628,330) (598,331) (565,326) (530,315) (497,299) (474,281) (459,260) (455,238) (462,218) (471,196) (471,174) (463,152) (463,132)};
   % particles
-  \foreach \p in {(487,243),(570,222),(657,196),(625,307)} \fill \p circle (1.8pt);
-  \node[above] at (487,236) {$1$};
-  \node[above] at (570,216) {CM};
-  \node[above] at (657,190) {$2$};
-  \node[right] at (629,307) {$3$};
+  \foreach \p in {(486,250),(572,229),(657,202),(624,315)} \fill \p circle (1.8pt);
+  \node[above=1pt] at (486,250) {$1$};
+  \node[above=1pt] at (574,229) {CM};
+  \node[above=1pt] at (657,202) {$2$};
+  \node[right=1pt] at (627,313) {$3$};
   % vectors
-  \draw[vector] (O) -- (487,243);
-  \draw[vector] (O) -- (570,222);
-  \draw[vector] (O) -- (657,196);
-  \draw[vector] (O) -- (625,307);
-  \node at (378,300) {$\vect{r}_1$};
-  \node at (515,256) {$\vect{R}$};
-  \node at (622,236) {$\vect{r}_2$};
-  \node at (530,350) {$\vect{r}_3$};
+  \draw[vector] (O) -- (486,250);
+  \draw[vector] (O) -- (572,229);
+  \draw[vector] (O) -- (657,202);
+  \draw[vector] (O) -- (624,315);
+  \node at (389,312) {$\vect{r}_1$};
+  \node at (515,248) {$\vect{R}$};
+  \node at (628,241) {$\vect{r}_2$};
+  \node at (532,359) {$\vect{r}_3$};
 \end{tikzpicture}

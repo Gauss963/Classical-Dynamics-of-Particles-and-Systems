@@ -16,17 +16,20 @@
   \fill (P) circle (1.8pt);
   \node at (0.3,2.12) {$r$};
   \node at (-0.25,1.15) {$z$};
-  % projection on the horizontal plane
+  % projection on the horizontal plane: Q=(0.6,-0.32) is the foot of P.
+  % Parallelogram O-X-Q-Y with X on the x axis and Y on the oblique axis
+  % (unit direction (-0.774,-0.633)): Q = 0.991*(1,0) + 0.5055*(-0.774,-0.633)
   \draw[dashed] (P) -- (0.6,-0.32);
   \draw[very thick] (0,0) -- (0.6,-0.32);
-  \draw[dashed] (0.6,-0.32) -- (1.1,0);
-  \draw[dashed] (0.6,-0.32) -- (-0.15,-0.32) -- (0,-0.2);
+  \draw[dashed] (0.6,-0.32) -- (0.991,0);
+  \draw[dashed] (0.6,-0.32) -- (-0.391,-0.32);
   % radial line labelled r
   \draw (0.25,-0.15) -- (1.1,0.8) node[above right=-1pt] {$r$};
   % angle alpha
   \draw[->] (0,1.05) arc[start angle=90,end angle=62.7,radius=1.05];
   \node at (0.24,1.28) {$\alpha$};
   % angle theta
-  \draw[->] (-0.2,-0.16) arc[start angle=219,end angle=300,radius=0.26];
-  \draw (-0.05,-0.27) -- (-0.4,-0.85) node[below] {$\theta$};
+  % from the oblique axis (219.3 deg) to OQ (332 deg)
+  \draw[->] (219.3:0.3) arc[start angle=219.3,end angle=330,radius=0.3];
+  \draw (-0.06,-0.31) -- (-0.4,-0.85) node[below] {$\theta$};
 \end{tikzpicture}

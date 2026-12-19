@@ -1,20 +1,20 @@
 \begin{tikzpicture}[x=0.012cm,y=-0.012cm]
-  \coordinate (O) at (357,1098);
+  % coordinates are scan pixels (150 dpi) of the printed figure (y downward)
+  \coordinate (O) at (353,1100);
   % axes
-  \draw[thin] (O) -- (357,815);
-  \draw[thin] (O) -- (690,1098);
+  \draw[thin] (O) -- (353,815);
+  \draw[thin] (O) -- (692,1100);
   \draw[thin] (O) -- (298,1205);
-  % body outline
-  \draw[profile] plot[smooth cycle,tension=0.6] coordinates {(460,830) (520,818) (575,850) (640,868) (688,905) (684,962) (660,1028) (620,1040) (560,1030) (510,1010) (470,985) (447,945) (465,900) (452,860)};
-  \coordinate (CM) at (560,935);
-  \coordinate (A) at (598,1023);
-  \fill (CM) circle (1.6pt);
-  \node[above] at (563,925) {CM};
-  \node[right] at (606,1021) {$\alpha$};
+  % body outline (traced from the scan)
+  \draw[profile] plot[smooth cycle,tension=0.55] coordinates {(472,840) (490,825) (512,821) (532,824) (553,838) (576,853) (602,861) (630,866) (655,876) (672,894) (675,920) (667,950) (656,975) (649,1000) (640,1024) (620,1035) (590,1038) (560,1031) (530,1018) (502,1000) (481,980) (467,955) (466,930) (477,909) (487,888) (484,869) (474,853)};
+  \coordinate (CM) at (568,928);
+  \coordinate (A) at (600,1020);
+  \node[above=1pt] at (CM) {CM};
+  \node[right=1pt] at (A) {$\alpha$};
   \draw[vector] (O) -- (CM);
   \draw[vector] (O) -- (A);
   \draw[vector] (CM) -- (A);
-  \node at (452,1004) {$\vect{R}$};
-  \node at (512,1068) {$\vect{r}_\alpha$};
-  \node at (603,972) {$\vect{r}'_\alpha$};
+  \node at (446,996) {$\vect{R}$};
+  \node at (524,1069) {$\vect{r}_\alpha$};
+  \node at (612,970) {$\vect{r}'_\alpha$};
 \end{tikzpicture}

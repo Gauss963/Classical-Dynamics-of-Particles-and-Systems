@@ -1,21 +1,27 @@
 \begin{tikzpicture}
+  % Curve points digitised from the scan (axes calibrated on the tick
+  % marks: x 5..15, y -10..50 MeV).  The plot frame has the printed
+  % aspect ratio (width : height = 130 pt : 186 pt).
   \begin{axis}[
-      width=0.62\linewidth, height=0.62\linewidth,
-      xmin=5.05, xmax=15, ymin=-10, ymax=50,
+      scale only axis, width=5.2cm, height=7.45cm,
+      xmin=5, xmax=15, ymin=-10, ymax=50,
       xtick={6,8,10,12,14}, ytick={-10,0,10,20,30,40,50},
       tick align=inside, tick pos=both,
       xlabel={Distance between nuclei centers ($10^{-15}$\,m)},
       ylabel={$V_{\text{Total}}$ (MeV)},
       tick label style={font=\small}, label style={font=\small},
+      clip=true,
     ]
-    \addplot[black,domain=5.05:15] {0};
-    \addplot[profile,smooth,tension=0.6] coordinates {(5.05,49.2) (5.5,46.2) (5.9,44.7) (6.6,43.3) (7.2,42.2) (8.0,38.5) (8.7,35.7) (9.6,31.8) (10.5,28.2) (11.6,24.2) (12.8,20.7) (14,17.4) (15,15.2)};
-    \addplot[profile,smooth,tension=0.6] coordinates {(5.05,27.5) (5.5,27.0) (6.0,28.4) (6.6,30.0) (7.0,30.1) (7.8,28.0) (8.7,24.8) (9.6,21.8) (10.5,19.4) (11.6,17.2) (12.8,15.3) (14,13.6) (15,12.5)};
-    \addplot[profile,smooth,tension=0.6] coordinates {(5.05,-10) (5.6,-3.5) (6.1,1.5) (6.8,9.0) (7.4,12.4) (8.1,13.3) (9.0,13.0) (10.5,11.7) (11.6,10.6) (12.8,9.6) (14,8.3) (15,7.4)};
-    \node[right] at (axis cs:10.4,33.5) {$\ell = 25\hbar$};
-    \node at (axis cs:8.3,21.0) {$20\hbar$};
-    \node at (axis cs:9.6,15.6) {$0\hbar$};
-    \node[right] at (axis cs:6.9,8.2) {$^{12}\mathrm{C} + {}^{28}\mathrm{Si}$};
-    \node[right] at (axis cs:6.9,3.6) {\small Nucleus nucleus potential};
+    % zero line with its own inward ticks (as printed)
+    \addplot[black,domain=5:15] {0};
+    \foreach \t in {8,10,12,14} {\edef\tmp{\noexpand\draw[black] (axis cs:\t,-1.2) -- (axis cs:\t,1.2);}\tmp}
+    \addplot[profile,smooth,tension=0.55] coordinates {(5.0,49.3) (5.72,44.6) (6.46,43.0) (7.10,41.3) (8.11,36.8) (9.22,32.3) (10.32,26.6) (11.79,21.0) (13.26,17.3) (15,14.5)};
+    \addplot[profile,smooth,tension=0.55] coordinates {(5.0,28.0) (5.45,27.6) (6.27,29.4) (7.01,30.2) (7.74,29.1) (8.85,25.9) (10.32,21.0) (11.79,16.9) (13.26,13.9) (15,12.1)};
+    \addplot[profile,smooth,tension=0.55] coordinates {(5.13,-10.1) (5.91,0.0) (6.46,5.3) (7.10,10.5) (7.74,12.6) (8.30,13.5) (8.85,13.4) (10.32,11.9) (11.79,10.1) (13.26,8.6) (15,7.4)};
+    \node[anchor=west,font=\small] at (axis cs:9.35,33.3) {$\ell = 25\hbar$};
+    \node[font=\small] at (axis cs:8.57,23.0) {$20\hbar$};
+    \node[font=\small] at (axis cs:9.22,15.6) {$0\hbar$};
+    \node[anchor=west,font=\small] at (axis cs:7.0,8.1) {$^{12}\mathrm{C} + {}^{28}\mathrm{Si}$};
+    \node[anchor=west,font=\small] at (axis cs:6.8,4.0) {Nucleus nucleus potential};
   \end{axis}
 \end{tikzpicture}

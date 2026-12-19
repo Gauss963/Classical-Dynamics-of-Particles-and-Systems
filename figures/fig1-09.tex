@@ -1,21 +1,23 @@
-\begin{tikzpicture}[x=0.012cm,y=-0.012cm,thin,font=\small,
+\begin{tikzpicture}[x=1pt,y=-1pt,thin,font=\small,
   rot arrow/.style={line width=2pt,-{Triangle[length=2.6mm,width=2mm]}}]
+  % Coordinates in pt measured on the printed figure, y pointing DOWN.
   % boxes: lower-left corner of front face (x,y), width, height, depth vector (dx,dy) up-right
-  \foreach \x/\y/\w/\h/\dx/\dy in {275/267/190/117/18/17, 812/262/22/114/135/88,
-      1293/267/22/192/77/50, 275/645/190/117/18/17, 725/638/193/26/57/37,
-      1213/641/117/25/140/95}{
+  \foreach \x/\y/\w/\h/\dx/\dy in {7.2/95.7/68.5/41.6/7.5/6, 200.7/94.2/8.4/41.8/48.6/30.8,
+      373.8/95.7/8.4/68.5/27.7/17.5, 7.2/231.5/68.5/41.6/7.5/6, 169.5/220.7/69.7/9.9/21/13.7,
+      345/221.3/42.5/9.6/50.5/34.4}{
     \draw[fill=white] (\x,\y) rectangle ++(\w,-\h);
     \draw[fill=white] (\x,\y-\h) -- ++(\dx,-\dy) -- ++(\w,0) -- (\x+\w,\y-\h) -- cycle;
     \draw[fill=white] (\x+\w,\y) -- ++(\dx,-\dy) -- ++(0,-\h) -- (\x+\w,\y-\h) -- cycle;
   }
   % axes
-  \draw (372,398) -- (372,315) node[above]{$x_3$};
-  \draw (372,398) -- (465,398) node[right]{$x_2$};
-  \draw (372,398) -- (318,452) node[below left=-2pt]{$x_1$};
-  % arrows and labels
-  \foreach \cx/\cy/\lab/\ax in {650/198/A/3, 1130/198/B/2, 608/570/B/2, 1095/570/A/3}{
-    \draw[rot arrow] (\cx-40,\cy) -- (\cx+40,\cy);
-    \node at (\cx,\cy-22) {$\lambda_\lab$};
-    \node[align=center] at (\cx,\cy+55) {$90^\circ$ rotation\\ about $x_\ax$-axis};
+  \draw (41.6,143.5) -- (41.6,113) node[above]{$x_3$};
+  \draw (41.6,143.5) -- (75.7,143.5) node[right]{$x_2$};
+  \draw (41.6,143.5) -- (22.8,162.2) node[below left=-2pt]{$x_1$};
+  % arrows and labels: centre x, y, label, axis, half length
+  \foreach \cx/\cy/\lab/\ax/\hw in {141.8/71.4/A/3/14.4, 314.9/71.4/B/2/14.4,
+      126.9/205.3/B/2/13.7, 302.4/205.3/A/3/13.7}{
+    \draw[rot arrow] (\cx-\hw,\cy) -- (\cx+\hw,\cy);
+    \node at (\cx,\cy-8) {$\lambda_\lab$};
+    \node[align=center] at (\cx,\cy+21) {$90^\circ$ rotation\\ about $x_\ax$-axis};
   }
 \end{tikzpicture}

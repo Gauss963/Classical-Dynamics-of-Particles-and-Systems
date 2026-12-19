@@ -1,28 +1,33 @@
 \begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+  % Measured from the scan at 1:1.  Both strings have the same length b = 2.78 cm
+  % (equal pendula); theta1 = 14 deg, theta2 = 28 deg as drawn in the book, so the two
+  % bobs hang at different heights and the spring line is slightly tilted:
+  %   M1 = (2.78 sin14, -2.78 cos14) = (0.673,-2.697)
+  %   M2 = (3.21 + 2.78 sin28, -2.78 cos28) = (4.515,-2.455)
   % ceiling
-  \fill[Shade] (-0.3,0) rectangle (4.8,0.3);
-  \draw[thick] (-0.3,0) -- (4.8,0);
+  \fill[Shade] (-0.49,0) rectangle (4.8,0.3);
+  \draw[thick] (-0.49,0) -- (4.8,0);
   % pendulum 1
-  \coordinate (P1) at (0.4,0);
-  \coordinate (M1) at (1.05,-2.55);
-  \draw[dashed] (P1) -- (0.4,-2.4);
+  \coordinate (P1) at (0,0);
+  \coordinate (M1) at (0.673,-2.697);
+  \draw[dashed] (P1) -- (0,-2.33);
   \draw[thick] (P1) -- (M1) node[pos=0.55,right] {$b$};
-  \draw[->] (0.4,-0.95) arc[start angle=-90,end angle={-90+14.3},radius=0.95];
-  \node[left] at (0.45,-1.0) {$\theta_1$};
+  \draw[->] (0,-1.06) arc[start angle=-90,end angle=-76,radius=1.06];
+  \node[left] at (0.02,-1.25) {$\theta_1$};
   \fill (M1) circle (0.11);
   \node[below=3pt] at (M1) {$m$};
   % pendulum 2
-  \coordinate (P2) at (3.4,0);
-  \coordinate (M2) at (4.5,-2.55);
-  \draw[dashed] (P2) -- (3.4,-2.2);
+  \coordinate (P2) at (3.21,0);
+  \coordinate (M2) at (4.515,-2.455);
+  \draw[dashed] (P2) -- (3.21,-2.29);
   \draw[thick] (P2) -- (M2) node[pos=0.55,right] {$b$};
-  \draw[->] (3.4,-0.85) arc[start angle=-90,end angle={-90+23.3},radius=0.85];
-  \node[right] at (3.35,-1.15) {$\theta_2$};
+  \draw[->] (3.21,-0.88) arc[start angle=-90,end angle=-62,radius=0.88];
+  \node at (3.47,-1.17) {$\theta_2$};
   \fill (M2) circle (0.11);
   \node[below=3pt] at (M2) {$m$};
-  % spring
-  \draw (M1) -- (2.15,-2.5);
-  \draw[decorate,decoration={coil,aspect=0.6,segment length=2.2mm,amplitude=1.6mm,pre length=0pt,post length=0pt}] (2.15,-2.5) -- (3.25,-2.5);
-  \draw (3.25,-2.5) -- (M2);
-  \node at (2.7,-1.95) {$\kappa$};
+  % spring along the line M1--M2 (coil between x = 1.87 and x = 3.28 on that line)
+  \draw (M1) -- (1.87,-2.622);
+  \draw[decorate,decoration={coil,aspect=0.6,segment length=2.8mm,amplitude=2.6mm,pre length=0pt,post length=0pt}] (1.87,-2.622) -- (3.28,-2.533);
+  \draw (3.28,-2.533) -- (M2);
+  \node at (2.5,-2.0) {$\kappa$};
 \end{tikzpicture}

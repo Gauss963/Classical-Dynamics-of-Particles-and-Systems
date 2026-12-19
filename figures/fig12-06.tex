@@ -1,39 +1,38 @@
 \begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
-  \tikzset{spr/.style={decorate,decoration={coil,aspect=0.6,segment length=2.2mm,amplitude=1.6mm,pre length=0pt,post length=0pt}}}
+  % All positions measured from the scan at 1:1 (1 pt of the scan = 1/28.35 cm); the
+  % origin is the left pivot of mode 1, the ceiling is y = 0, bobs and spring at y = -2.79.
+  % Mode 1: both strings tilted the same way (bobs 0.95 cm right of the pivots).
+  % Mode 2: strings tilted outward.  The swing arrows are arcs about the pivots (r = 1.35).
   % ---------- Normal mode 1 ----------
-  \begin{scope}
-    \fill[Shade] (-0.4,0) rectangle (4.3,0.3);
-    \draw[thick] (-0.4,0) -- (4.3,0);
-    \draw[dashed] (0.3,0) -- (0.3,-2.3);
-    \draw[dashed] (2.6,0) -- (2.6,-2.3);
-    \draw[thick] (0.3,0) -- (1.05,-2.55);
-    \draw[thick] (2.6,0) -- (3.35,-2.55);
-    \fill (1.05,-2.55) circle (0.11);
-    \fill (3.35,-2.55) circle (0.11);
-    \draw (1.05,-2.55) -- (1.65,-2.5);
-    \draw[spr] (1.65,-2.5) -- (2.55,-2.5);
-    \draw (2.55,-2.5) -- (3.35,-2.55);
-    % swing arrows (both in the same sense)
-    \draw[<->] (0.05,-1.1) .. controls (0.55,-1.35) and (0.95,-1.1) .. (1.25,-0.6);
-    \draw[<->] (2.35,-1.1) .. controls (2.85,-1.35) and (3.25,-1.1) .. (3.55,-0.6);
-    \node[align=left,anchor=north west,font=\small] at (-0.1,-2.8) {Spring not\\compressed or\\extended\\(symmetric)};
-    \node[font=\small] at (1.4,-4.75) {Normal mode 1};
-  \end{scope}
+  \fill[Shade] (-1.16,0) rectangle (4.2,0.3);
+  \draw[thick] (-1.16,0) -- (4.2,0);
+  \draw[dashed] (0,0) -- (0,-2.43);
+  \draw[dashed] (3.0,0) -- (3.0,-2.43);
+  \draw[thick] (0,0) -- (0.95,-2.79);
+  \draw[thick] (3.0,0) -- (4.02,-2.79);
+  \draw (0.95,-2.79) -- (1.73,-2.79);
+  \draw[decorate,decoration={coil,aspect=0.6,segment length=2.96mm,amplitude=2.8mm,pre length=0pt,post length=0pt}] (1.73,-2.79) -- (3.21,-2.79);
+  \draw (3.21,-2.79) -- (4.02,-2.79);
+  \fill (0.95,-2.79) circle (0.11);
+  \fill (4.02,-2.79) circle (0.11);
+  % swing arrows (both in the same sense)
+  \draw[<->] (0,0) ++(-99:1.35) arc[start angle=-99,end angle=-37,radius=1.35];
+  \draw[<->] (3.0,0) ++(-99:1.35) arc[start angle=-99,end angle=-37,radius=1.35];
+  \node[align=left,anchor=north west,font=\small,inner sep=0pt] at (0.49,-3.15) {Spring not\\compressed or\\extended\\(symmetric)};
+  \node[font=\small] at (1.52,-5.0) {Normal mode 1};
   % ---------- Normal mode 2 ----------
-  \begin{scope}[xshift=5.2cm]
-    \fill[Shade] (-0.4,0) rectangle (4.6,0.3);
-    \draw[thick] (-0.4,0) -- (4.6,0);
-    \draw[dashed] (1.0,0) -- (1.0,-2.3);
-    \draw[dashed] (3.2,0) -- (3.2,-2.3);
-    \draw[thick] (1.0,0) -- (0.2,-2.55);
-    \draw[thick] (3.2,0) -- (4.0,-2.55);
-    \fill (0.2,-2.55) circle (0.11);
-    \fill (4.0,-2.55) circle (0.11);
-    \draw (0.2,-2.55) -- (0.8,-2.5);
-    \draw[decorate,decoration={coil,aspect=0.6,segment length=6mm,amplitude=1.6mm,pre length=0pt,post length=0pt}] (0.8,-2.5) -- (3.4,-2.5);
-    \draw (3.4,-2.5) -- (4.0,-2.55);
-    \draw[<->] (1.3,-2.95) -- (2.9,-2.95);
-    \node[align=left,anchor=north,font=\small] at (2.1,-3.1) {Spring is extended\\and then compressed\\(antisymmetric)};
-    \node[font=\small] at (2.1,-4.75) {Normal mode 2};
-  \end{scope}
+  \fill[Shade] (5.08,0) rectangle (10.48,0.3);
+  \draw[thick] (5.08,0) -- (10.48,0);
+  \draw[dashed] (6.14,0) -- (6.14,-2.43);
+  \draw[dashed] (9.21,0) -- (9.21,-2.43);
+  \draw[thick] (6.14,0) -- (5.15,-2.79);
+  \draw[thick] (9.21,0) -- (10.26,-2.79);
+  \draw (5.15,-2.79) -- (5.71,-2.79);
+  \draw[decorate,decoration={coil,aspect=0.8,segment length=9.875mm,amplitude=2.4mm,pre length=0pt,post length=0pt}] (5.71,-2.79) -- (9.66,-2.79);
+  \draw (9.66,-2.79) -- (10.26,-2.79);
+  \fill (5.15,-2.79) circle (0.11);
+  \fill (10.26,-2.79) circle (0.11);
+  \draw[<->] (7.02,-3.28) -- (8.54,-3.28);
+  \node[align=left,anchor=north west,font=\small,inner sep=0pt] at (6.46,-3.5) {Spring is extended\\and then compressed\\(antisymmetric)};
+  \node[font=\small] at (7.76,-5.0) {Normal mode 2};
 \end{tikzpicture}

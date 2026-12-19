@@ -12,7 +12,8 @@ tectonic main.tex
 
 | File | Contents |
 |---|---|
-| `main.tex` | Preamble and macros, front cover, title page, table of contents; inputs each chapter |
+| `main.tex` | Preamble and macros, front cover, title page, dedication, table of contents; inputs the preface, each chapter, the appendixes and the back matter |
+| `preface.tex` | Preface (book pp. v–ix; scanned out of order as PDF pp. 5, 12, 6, 13, 7) |
 | `chapter1.tex` | Chapter 1: Matrices, Vectors, and Vector Calculus (book pp. 1–47, original PDF pp. 17–63) |
 | `chapter2.tex` | Chapter 2: Newtonian Mechanics—Single Particle (book pp. 48–98, original PDF pp. 64–114) |
 | `chapter3.tex` | Chapter 3: Oscillations (book pp. 99–143, original PDF pp. 115–159) |
@@ -28,7 +29,11 @@ tectonic main.tex
 | `chapter13.tex` | Chapter 13: Continuous Systems; Waves (book pp. 512–545, original PDF pp. 528–561) |
 | `chapter14.tex` | Chapter 14: Special Theory of Relativity (book pp. 546–588, original PDF pp. 562–604) |
 | `appendixA.tex` to `appendixH.tex` | Appendixes A–H (book pp. 589–625, original PDF pp. 605–641): A Taylor's Theorem, B Elliptic Integrals, C Ordinary Differential Equations of Second Order, D Useful Formulas, E Useful Integrals, F Differential Relations in Different Coordinate Systems, G A "Proof" of the Relation Σx²_μ = Σx′²_μ, H Numerical Solution for Example 2.7 |
-| `preface.tex`, `index.tex`, `biography.tex` | Not transcribed yet (likewise the Selected References, Bibliography and Answers); the matching lines in `main.tex` are commented out |
+| `references.tex` | Selected References (book pp. 626–627, original PDF pp. 642–643) |
+| `bibliography.tex` | Bibliography, 93 entries from Ab65 to Wh53 (book pp. 628–632, original PDF pp. 644–648) |
+| `answers.tex` | Answers to Even-Numbered Problems, Chapters 1–14 (book pp. 633–642, original PDF pp. 649–658) |
+| `index.tex` | Index (book pp. 643–656, original PDF pp. 659–672). Every page number is a link to the start of that page of the text. |
+| `biography.tex` | Empty: the book has no author biography |
 | `figures/figC-NN.tex` | Every figure redrawn in TikZ. Each file holds only one `tikzpicture`. Figures with letters (2-A, 3-B, …) belong to the end-of-chapter problems. |
 | `cover/` | Front and back covers (`front.pdf` / `back.pdf`, included as full pages) |
 
@@ -87,9 +92,13 @@ The text keeps the book's printed readings. The following apparent misprints are
 | Eq. F.18 | bold r in ∂/∂r; "+" between factors | Plain r; the factors multiply |
 | Appendix H worksheet | side comments one line low | Kept where printed |
 
+## Not reproduced
+
+- The printed table of contents (LaTeX generates its own from the headings) and the copyright page.
+
 ## Verification
 
-- Original page anchors run continuously from book page 1 to 625. The scan binds two pages of Appendix A in reverse order (PDF p. 607 is book p. 592, PDF p. 608 is book p. 591); the transcription follows the book's order.
+- Original page anchors run continuously from book page 1 to 656, plus v–ix for the preface; all 1,891 index links resolve to one of them. The scan binds two pages of Appendix A in reverse order (PDF p. 607 is book p. 592, PDF p. 608 is book p. 591); the transcription follows the book's order.
 - **Chapter 1:** equations 1.1–1.131 (156 numbered displays, with no gaps or duplicates); Examples 1.1–1.8; Figures 1-1 to 1-24; Problems 1-1 to 1-41.
 - **Chapter 2:** equations 2.1–2.110 (114 numbered displays); Examples 2.1–2.13; Figures 2-1 to 2-16 and 2-A to 2-C; Problems 2-1 to 2-55.
 - **Chapter 3:** equations 3.1–3.122 (the book prints 3.43 a second time in Example 3.3; kept as printed); Examples 3.1–3.7; Figures 3-1 to 3-26 and 3-A to 3-C; Table 3-1; Problems 3-1 to 3-45.
@@ -106,5 +115,5 @@ The text keeps the book's printed readings. The following apparent misprints are
 - **Chapter 14:** equations 14.1–14.131; Examples 14.1–14.11; Figures 14-1 to 14-10; Problems 14-1 to 14-42. Four-vectors are set in openface capitals (`\mathbb{X}`), as in the book. Figure 14-3 (a computer-rendered photograph in the book) is a schematic.
 - **Appendixes:** A (A.1–A.18, Examples A.1–A.5, Problems A-1 to A-6), B (B.1–B.11, Examples B.1–B.3, Problems B-1 to B-3), C (C.1–C.58, Examples C.1–C.5, Figure C-1, Table C-1, Problems C-1 to C-3), D (D.1–D.62, Problems D-1 to D-7), E (E.1–E.27b), F (F.1–F.20, Figures F-1 to F-4), G (G.1a–G.5), H (MathCad worksheet with Figures 2-8 and 2-9 recomputed from its formulas; the k₄ and k₅ peaks come out somewhat higher than in the printed plot).
 - Some curves are computed from the book's own equations rather than traced, e.g. the van der Pol limit cycles (Figs. 4-7, 4-8), the driven-pendulum runs and Poincaré sections (Fig. 4-19), and the logistic-map figures (Figs. 4-21 to 4-25). These match the printed figures in shape but not point for point. Figures 4-26 and 3-25 are hand-fitted sketches.
-- The book compiles to 430 pages (about 2.5 minutes with tectonic) with no errors or overfull boxes; the only warning is one slightly loose line in Problem 2-46 (underfull, badness 1184).
+- The book compiles to 561 pages (about 3 minutes with tectonic) with no errors or overfull boxes; the only warning is one slightly loose line in Problem 2-46 (underfull, badness 1184).
 - The text has been checked page by page against the scan, but it has not been fully proofread line by line. Small subscripts and primes may still contain misreadings.

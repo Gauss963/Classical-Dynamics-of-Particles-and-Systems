@@ -1,26 +1,29 @@
-\begin{tikzpicture}[x=0.012cm,y=0.012cm,thin,font=\small,
+\begin{tikzpicture}[x=1pt,y=1pt,thin,font=\small,
   rot arrow/.style={line width=2.2pt,-{Triangle[length=3mm,width=2.2mm]}}]
+  % Lengths in pt, measured on the printed figure; circles of radius 51 pt,
+  % x1 axis drawn at 225 deg (length 125 pt).
   % ---- left: original axes ----
-  \fill[Shade] (0,0) -- (0,142) arc[start angle=90,end angle=0,radius=142] -- cycle;
-  \draw (0,0) circle[radius=142];
-  \draw (0,0) -- (0,142) node[above]{$x_3$};
-  \draw (0,0) -- (142,0) node[right]{$x_2$};
-  \draw (0,0) -- (-242,-240) node[below left=-1pt]{$x_1$};
-  \begin{scope}[shift={(-202,-198)},rotate=-45]
-    \draw[-{Latex[length=1.6mm]}] ({30*cos(110)},{10*sin(110)})
-       arc[start angle=110,end angle=430,x radius=30,y radius=10];
+  \fill[Shade] (0,0) -- (0,51) arc[start angle=90,end angle=0,radius=51] -- cycle;
+  \draw (0,0) circle[radius=51];
+  \draw (0,0) -- (0,51) node[above]{$x_3$};
+  \draw (0,0) -- (51,0) node[right]{$x_2$};
+  \draw (0,0) -- (225:125) node[below left=-1pt]{$x_1$};
+  % rotation symbol around the x1 axis (ellipse with its long axis across the line)
+  \begin{scope}[shift={(225:103)},rotate=-45]
+    \draw[-{Latex[length=1.6mm]}] ({10.8*cos(-95)},{4*sin(-95)})
+       arc[start angle=-95,end angle=235,x radius=10.8,y radius=4];
   \end{scope}
   % ---- arrow ----
-  \draw[rot arrow] (246,0) -- (413,0);
-  \node at (330,25) {$\lambda_2$};
-  \node[align=center] at (330,-45) {$90^\circ$ rotation\\ about $x_1$-axis};
+  \draw[rot arrow] (89,0) -- (149.5,0);
+  \node at (119.5,9.5) {$\lambda_2$};
+  \node[align=center] at (119.5,-15.5) {$90^\circ$ rotation\\ about $x_1$-axis};
   % ---- right: rotated axes ----
-  \begin{scope}[shift={(686,0)}]
-    \fill[Shade] (0,0) -- (0,142) arc[start angle=90,end angle=180,radius=142] -- cycle;
-    \draw (0,0) circle[radius=142];
-    \draw (0,0) -- (0,142) node[above]{$x'_2$};
-    \draw (0,0) -- (-142,0) node[left]{$x'_3$};
-    \draw (0,0) -- (-238,-237) node[below left=-1pt]{$x'_1$};
-    \fill (0,0) circle[radius=2.5];
+  \begin{scope}[shift={(247.6,0)}]
+    \fill[Shade] (0,0) -- (0,51) arc[start angle=90,end angle=180,radius=51] -- cycle;
+    \draw (0,0) circle[radius=51];
+    \draw (0,0) -- (0,51) node[above]{$x'_2$};
+    \draw (0,0) -- (-51,0) node[left]{$x'_3$};
+    \draw (0,0) -- (225:125) node[below left=-1pt]{$x'_1$};
+    \fill (0,0) circle[radius=0.9];
   \end{scope}
 \end{tikzpicture}

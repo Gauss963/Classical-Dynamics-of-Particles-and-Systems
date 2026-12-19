@@ -12,8 +12,9 @@
   \node at (1.2,0.95) {$r$};
   % radius a (dashed) to the left
   \draw[dashed] (0,0) -- ({-2.9*sin(62)},{2.2*cos(62)});
-  \node at (-1.45,0.36) {$a$};
+  \node at (-1.3,0.78) {$a$};
   % angle theta
-  \draw[->] (0,0.92) arc[start angle=90,end angle=55,radius=0.92];
+  % the dashed radius to P points at polar angle atan2(1.802,1.663) = 47.3 deg
+  \draw[->] (0,0.92) arc[start angle=90,end angle=47.3,radius=0.92];
   \node at (0.22,1.2) {$\theta$};
 \end{tikzpicture}

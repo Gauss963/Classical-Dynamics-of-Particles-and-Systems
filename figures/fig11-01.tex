@@ -1,20 +1,20 @@
 \begin{tikzpicture}[>={Latex[length=2mm]}]
+  % positions measured on the scan in units of the cylinder radius R = 1
   % ceiling
-  \draw[thick] (-1.9,4.2) -- (3.3,4.2);
+  \draw[thick] (-2.9,3.5) -- (3.05,3.5);
   % string, tangent to the left side of the cylinder
-  \draw[thick] (-1,4.2) -- (-1,0);
+  \draw[thick] (-1,3.5) -- (-1,0);
   % cylinder
   \filldraw[fill=Shade!40,draw=BodyBlue,line width=.95pt] (0,0) circle (1);
-  % tension
-  \draw[load arrow] (-1.25,2.75) -- (-1.25,3.45) node[left,black] {$\vect{T}$};
+  % tension, just to the left of the string
+  \draw[load arrow] (-1.3,1.4) -- (-1.3,2.1) node[left,black] {$\vect{T}$};
   % center, reference line for y
   \fill (0,0) circle (1.5pt) node[left] {$O$};
-  \draw[construction] (0,0) -- (2.6,0);
-  \draw[thick] (2.1,0) -- (2.1,-1.05);
-  \draw[->,thick] (2.1,-0.6) -- (2.1,-1.1) node[below] {$y$};
-  % rotation angle
-  \draw[angle arc,->] (0.5,0.2) arc (20:-80:0.5);
-  \node[AngleInk] at (0.55,0.45) {$\theta$};
+  \draw[construction] (0,0) -- (2.85,0);
+  \draw[->,thick] (2.25,0) -- (2.25,-1.2) node[below] {$y$};
+  % rotation angle: label just above the dashed line, arrow turning clockwise
+  \draw[angle arc,->] (0:0.78) arc (0:-60:0.78);
+  \node[AngleInk] at (0.72,0.27) {$\theta$};
   % weight
-  \draw[load arrow] (0,-0.1) -- (0,-2.2) node[below right,black] {$\vect{F}_g$};
+  \draw[load arrow] (0,-0.2) -- (0,-1.95) node[below right,black] {$\vect{F}_g$};
 \end{tikzpicture}

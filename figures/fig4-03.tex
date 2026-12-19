@@ -29,8 +29,10 @@
     \node at (1.05,1.35) {$s$};
     \node at (1.05,-1.35) {$s$};
     \node at (0.75,0.2) {$x$};
-    \draw[angle arc] (0,-1.7) arc[start angle=90,end angle=58.7,radius=0.7];
-    \node at (0.25,-1.45) {$\theta$};
+    % theta: arc centred on the lower anchor (0,-2.4), radius 1.17 as in the book,
+    % from the vertical to the spring direction atan(2.4/1.46)=58.7 deg
+    \draw[angle arc] (0,-1.23) arc[start angle=90,end angle=58.7,radius=1.17];
+    \node at (0.37,-1.02) {$\theta$};
     \node at (0.70,-3.1) {\small (b) Extended position};
   \end{scope}
 \end{tikzpicture}

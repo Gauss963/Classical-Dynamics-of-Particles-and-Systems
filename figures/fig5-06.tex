@@ -1,29 +1,32 @@
-\begin{tikzpicture}[>=Latex]
+\begin{tikzpicture}[>=Latex,scale=1.1]
+  % Coordinates measured from the scan (in cm of the printed figure).
+  % Ring: ellipse with semi-axes 2.88 x 1.67; m lies on the x axis, dM and the end of a on the ring.
   \coordinate (O) at (0,0);
-  \draw (O) ellipse (3.6 and 1.65);
+  \draw (O) ellipse (2.88 and 1.67);
   % axes
-  \draw (O) -- (0,2.8) node[above] {$z$};
-  \draw (O) -- (4.3,0) node[right] {$y$};
-  \draw (O) -- (-2.1,-3.1) node[below left] {$x$};
-  % radius a
-  \draw (O) -- (3.35,0.95);
-  \node[above] at (2.2,0.62) {$a$};
-  % m and dM
-  \coordinate (m) at (-0.5,-0.72);
-  \coordinate (dM) at (1.95,-1.4);
+  \draw (O) -- (0,2.66) node[above] {$z$};
+  \draw (O) -- (3.78,0) node[right] {$y$};
+  \draw (O) -- (-2.11,-2.52) node[below left=-2pt] {$x$};
+  % radius a to the point at parameter t = 35.6 deg: (2.88 cos t, 1.67 sin t)
+  \draw (O) -- (2.342,0.972);
+  \node at (1.09,0.62) {$a$};
+  % m on the x axis, dM on the ring at parameter t = -55 deg
+  \coordinate (m) at ($(O)!0.2!(-2.11,-2.52)$);
+  \coordinate (dM) at (1.652,-1.368);
   \draw (m) -- (dM);
-  \node[below] at (0.75,-1.03) {$b$};
-  \draw[vector,line width=1.3pt] (O) -- (m);
+  \node at (0.31,-1.13) {$b$};
+  \draw[vector,line width=1.3pt] (O) -- ($(O)!0.86!(m)$);
   \fill (m) circle (2.4pt) node[left=2pt] {$m$};
-  \node at (-0.4,-0.05) {$\vect{r}'$};
+  \node at (-0.32,-0.1) {$\vect{r}'$};
   \draw[vector,line width=1.3pt] (O) -- (dM);
-  \node at (1.05,-0.45) {$\vect{r}$};
-  \draw[line width=1.6pt] ($(dM)+(-0.28,0.02)$) -- ($(dM)+(0.12,0.12)$);
-  \draw ($(dM)+(-0.3,-0.12)$) -- ++(0,0.25);
-  \draw ($(dM)+(0.14,0.0)$) -- ++(0,0.25);
-  \node[right] at ($(dM)+(0.25,0.14)$) {$(r,\phi)$};
-  \node[below] at ($(dM)+(-0.1,-0.08)$) {$dM$};
-  % angle phi
-  \draw[angle arc,->] ($(O)!0.42!(m)$) to[bend right=50] ($(O)!0.3!(dM)$);
-  \node at (0.05,-0.75) {$\phi$};
+  \node at (0.87,-0.53) {$\vect{r}$};
+  % mass element dM along the ring (tangent at t = -55 deg is (sin55*2.88, cos55*1.67) ~ (0.93,0.37))
+  \draw[line width=1.6pt] ($(dM)+(-0.20,-0.08)$) -- ($(dM)+(0.20,0.08)$);
+  \draw ($(dM)+(-0.20,-0.08)+(0.04,-0.11)$) -- ($(dM)+(-0.20,-0.08)+(-0.04,0.11)$);
+  \draw ($(dM)+(0.20,0.08)+(0.04,-0.11)$) -- ($(dM)+(0.20,0.08)+(-0.04,0.11)$);
+  \node[right] at ($(dM)+(0.24,0.03)$) {$(r,\phi)$};
+  \node[below] at ($(dM)+(0.0,-0.12)$) {$dM$};
+  % angle phi between r' and r
+  \draw[angle arc,->] (230.1:0.36) arc (230.1:320.4:0.36);
+  \node at (0.0,-0.535) {$\phi$};
 \end{tikzpicture}

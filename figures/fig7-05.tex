@@ -6,23 +6,29 @@
   % parabolic surface outline
   \draw plot[smooth,tension=0.6] coordinates {(-1.6,4.82) (-1.52,3.6) (-1.38,2.5) (-1.0,1.2) (-0.5,0.3) (0,0) (0.5,0.3) (1.0,1.2) (1.38,2.5) (1.52,3.6) (1.6,4.82)};
   \draw (0,2.5) ellipse[x radius=1.38,y radius=0.52];
-  % wire (dashed)
-  \draw[dashed] plot[smooth,tension=0.6] coordinates {(0,0) (0.45,1.0) (0.77,2.02) (0.93,3.2) (1.0,4.82)};
+  % wire (dashed), shape read off the scan (1 pt on the scan = 0.0423 units);
+  % it crosses the front of the ellipse at (0.89,2.10), which lies on the ellipse
+  % 2.5 - 0.52*sqrt(1-(0.89/1.38)^2) = 2.10
+  \draw[dashed] plot[smooth,tension=0.6] coordinates {(0,0) (0.34,0.42) (0.59,0.93) (0.80,1.69) (0.89,2.10) (0.96,3.3) (1.0,4.82)};
   % bead and radius R
   \coordinate (B) at (1.30,2.32);
   \draw[dashed] (0,2.5) -- (B);
-  \draw[dashed] (0,2.5) -- (0.77,2.02);
+  \draw[dashed] (0,2.5) -- (0.89,2.10);
   \fill (B) circle (1.8pt);
   \node at (0.55,2.68) {$R$};
-  \draw[dashed] (B) -- (1.30,-0.2);
+  % foot of B on the dashed ray from O towards (2.95,-0.47): y = -0.47*1.30/2.95
+  \draw[dashed] (B) -- (1.30,-0.207);
   \draw[dashed] (0,0) -- (2.95,-0.47);
   % r arrow
-  \draw[->,very thick] (0,1.03) -- (0.9,1.03);
-  \node[above] at (0.45,1.05) {$r$};
+  \draw[->,very thick] (0,1.03) -- (0.68,1.03);
+  \node[above] at (0.34,1.05) {$r$};
   % omega
   \draw[->] (0.12,4.08) arc[start angle=-60,end angle=240,x radius=0.24,y radius=0.13];
   \node[right] at (0.35,4.1) {$\omega$};
   % theta
-  \draw[->] (-0.42,-0.4) arc[start angle=223.6,end angle=351,x radius=0.6,y radius=0.45];
-  \node at (0.1,-0.85) {$\theta$};
+  % elliptic arc centred on O (radii 0.72, 0.55) from the oblique axis (polar
+  % angle 223.4 deg -> parameter 231.0) to the dashed ray (polar -9.05 deg ->
+  % parameter 348.2), tan(t) = (a/b) tan(phi)
+  \draw[->] (231.0:0.72 and 0.55) arc[start angle=231.0,end angle=348.2,x radius=0.72,y radius=0.55];
+  \node at (0.05,-0.85) {$\theta$};
 \end{tikzpicture}

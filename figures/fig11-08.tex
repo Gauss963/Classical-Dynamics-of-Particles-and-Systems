@@ -1,6 +1,8 @@
-\begin{tikzpicture}[>=Latex,scale=1,x={(1cm,0cm)},y={(0cm,1cm)},z={(-0.58cm,-0.264cm)}]
-  % coordinates (X_2, X_3, X_1); cube of side b with corner Q at the origin
-  \def\b{2.7}
+\begin{tikzpicture}[>=Latex,scale=1,x={(1cm,0cm)},y={(0cm,1cm)},z={(-0.588cm,-0.294cm)}]
+  % coordinates (X_2, X_3, X_1); cube of side b with corner Q at the origin.
+  % Oblique projection measured on the scan: the front face is shifted by
+  % (-0.588 b, -0.294 b) from the back face.
+  \def\b{2.2}
   \coordinate (Q) at (0,0,0);
   \coordinate (O) at (\b/2,\b/2,\b/2);
   % hidden edges of the cube (along the X_i-axes)
@@ -11,20 +13,22 @@
   \draw[thin] (0,0,\b) -- (\b,0,\b) -- (\b,\b,\b) -- (0,\b,\b) -- cycle;
   \draw[thin] (0,\b,\b) -- (0,\b,0) -- (\b,\b,0) -- (\b,\b,\b);
   \draw[thin] (\b,\b,0) -- (\b,0,0) -- (\b,0,\b);
-  % X_i-axes outside the cube
-  \draw[thin] (0,\b,0) -- (0,\b+0.75,0) node[above=1pt] {$X_3$};
-  \draw[thin] (\b,0,0) -- (\b+1.1,0,0) node[right=1pt] {$X_2$};
-  \draw[thin] (0,0,\b) -- (0,0,\b+0.85) node[left=1pt] {$X_1$};
-  % x_i-axes through the center of mass O
+  % X_i-axes outside the cube (lengths from the scan)
+  \draw[thin] (0,\b,0) -- (0,1.41*\b,0) node[above=1pt,xshift=-2.5pt] {$X_3$};
+  \draw[thin] (\b,0,0) -- (1.57*\b,0,0) node[right=1pt] {$X_2$};
+  \draw[thin] (0,0,\b) -- (0,0,1.84*\b) node[left=1pt] {$X_1$};
+  % x_i-axes through the center of mass O, parallel to the X_i-axes; the free
+  % ends are chosen to line up on the page with those of the X_i-axes, as in the book
   \draw[dashed,thin] (O) -- (\b/2,\b,\b/2);
-  \draw[thin] (\b/2,\b,\b/2) -- (\b/2,\b+0.75+\b/2*0.264,\b/2) node[above=1pt] {$x_3$};
+  \draw[thin] (\b/2,\b,\b/2) -- (\b/2,1.557*\b,\b/2) node[above=1pt,xshift=2.5pt] {$x_3$};
   \draw[dashed,thin] (O) -- (\b,\b/2,\b/2);
-  \draw[thin] (\b,\b/2,\b/2) -- (\b+1.1,\b/2,\b/2) node[right=1pt] {$x_2$};
-  \draw[dashed,thin] (O) -- (0,0.35*\b,\b);
-  \draw[thin] (0,0.35*\b,\b) -- (0,0.35*\b,\b+0.85) node[left=1pt] {$x_1$};
+  \draw[thin] (\b,\b/2,\b/2) -- (1.86*\b,\b/2,\b/2) node[right=1pt] {$x_2$};
+  % x1 is drawn dashed until it leaves the outline of the front face (z = 1.85 b), as in the book
+  \draw[dashed,thin] (O) -- (\b/2,\b/2,1.85*\b);
+  \draw[thin] (\b/2,\b/2,1.85*\b) -- (\b/2,\b/2,2.69*\b) node[left=1pt] {$x_1$};
   % vector a
-  \draw[vector,line width=1.4pt] (Q) -- (O) node[pos=0.55,right=2pt] {$\vect{a}$};
-  \node[below right=-1pt] at (Q) {$Q$};
+  \draw[vector,line width=1.4pt] (Q) -- (O) node[pos=0.55,below right=-1pt] {$\vect{a}$};
+  \node[below=1pt] at (Q) {$Q$};
   \node[above left=-2pt] at (O) {$O$};
   % side lengths
   \node[left=1pt] at (0,\b/2,\b) {$b$};

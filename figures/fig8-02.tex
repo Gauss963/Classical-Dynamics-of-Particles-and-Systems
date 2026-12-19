@@ -1,13 +1,18 @@
 \begin{tikzpicture}[>=Latex,scale=1.0]
+  % Measured from the scan: the orbit ellipse is centred on the force
+  % centre O (semi-axes 1.77 cm x 0.61 cm); the particle P sits ON the
+  % orbit at parameter t = -64.9 deg, and p is tangent to the orbit at P.
   \coordinate (O) at (0,0);
-  % orbit plane (ellipse seen in perspective)
-  \draw[thin] (-0.1,0.05) ellipse (1.75cm and 0.55cm);
-  \draw[->] (0.6,0.6) -- (0.25,0.62);
-  \draw[->] (-1.05,-0.47) -- (-0.7,-0.52);
+  \def\ea{1.77}\def\eb{0.61}
+  \draw[thin,postaction={decorate},decoration={markings,
+      mark=at position 0.183 with {\arrow{Latex[length=1.8mm]}},
+      mark=at position 0.692 with {\arrow{Latex[length=1.8mm]}}}]
+    (\ea,0) arc[start angle=0,end angle=360,x radius=\ea cm,y radius=\eb cm];
   % angular momentum
-  \draw[vector] (O) -- (0,3.1) node[pos=0.75,right=2pt] {$\vect{L}$};
-  % radius vector and momentum
-  \coordinate (P) at (0.75,-0.48);
+  \draw[vector] (O) -- (0,2.7) node[pos=0.6,right=2pt] {$\vect{L}$};
+  % radius vector to P = (a cos t, b sin t), t = -64.9 deg
+  \coordinate (P) at ({\ea*cos(-64.9)},{\eb*sin(-64.9)});
   \draw[vector] (O) -- (P) node[pos=0.45,above right=-1pt] {$\vect{r}$};
-  \draw[vector] (P) -- (3.1,-0.15) node[right] {$\vect{p}$};
+  % momentum along the tangent (-a sin t, b cos t), length 2.3 cm
+  \draw[vector] (P) -- ($(P)+({2.3*0.9873},{2.3*0.1590})$) node[right] {$\vect{p}$};
 \end{tikzpicture}

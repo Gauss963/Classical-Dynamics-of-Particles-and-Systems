@@ -1,10 +1,29 @@
 \begin{tikzpicture}[>=Latex,scale=1.0]
-  % open (precessing) orbit between r_min and r_max
+  % Open (precessing) orbit between r_min and r_max, modelled as a
+  % precessing near-Kepler orbit  r = p/(1 - e cos(k phi)),  phi = angle
+  % swept clockwise from the first apocentre (at theta_1 = 205 deg).
+  % From the scan: r_max = 69 pt = 2.43 cm, r_min = 9 pt = 0.32 cm,
+  % 9 apocentres spread clockwise from 205 deg to 0 deg, so the apsides
+  % advance by delta = 205/8 = 25.6 deg per revolution, k = 360/(360+delta).
+  % The orbit starts at r = 41 pt on the way out to the first apocentre
+  % (k phi = -37.3 deg) and stops at r = 38 pt after the last one
+  % (k phi = 8*360 + 41 deg), as in the book.  Arrows: one near the start,
+  % one at the end.
   \pgfmathsetmacro{\rmin}{0.32}
-  \pgfmathsetmacro{\rmax}{2.0}
-  \draw[construction] (0,0) circle (\rmax);
-  \draw[thin] (0,0) circle (\rmin);
-  \draw[thick,->,variable=\t,samples=900,smooth,domain=0:10.6*360]
-    plot ({(\rmin+\rmax)/2 + (\rmin-\rmax)/2*cos(0.82*\t)) * cos(\t + 250)},
-          {((\rmin+\rmax)/2 + (\rmin-\rmax)/2*cos(0.82*\t)) * sin(\t + 250)});
+  \pgfmathsetmacro{\rmax}{2.43}
+  \pgfmathsetmacro{\ecc}{(\rmax-\rmin)/(\rmax+\rmin)}
+  \pgfmathsetmacro{\pp}{\rmin*(1+\ecc)}
+  \pgfmathsetmacro{\kk}{360/(360+205/8)}
+  \draw[construction,color=black] (0,0) circle (\rmax);
+  \draw[thick] (0,0) circle (\rmin);
+  \draw[thick,-{Latex[length=2.4mm]},variable=\u,samples=1500,smooth,
+        domain=-37.3:2921]
+    plot ({\pp/(1-\ecc*cos(\u))*cos(205-\u/\kk)},
+          {\pp/(1-\ecc*cos(\u))*sin(205-\u/\kk)});
+  % direction arrow near the start (a decoration on the full path would
+  % overflow TeX dimensions, so the first piece is redrawn with a tip)
+  \draw[thick,-{Latex[length=2.4mm]},variable=\u,samples=20,smooth,
+        domain=-37.3:-22]
+    plot ({\pp/(1-\ecc*cos(\u))*cos(205-\u/\kk)},
+          {\pp/(1-\ecc*cos(\u))*sin(205-\u/\kk)});
 \end{tikzpicture}
