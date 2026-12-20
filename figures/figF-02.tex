@@ -1,16 +1,18 @@
 \begin{tikzpicture}[>={Latex[length=1.6mm]},scale=1.55,
-    x={(-0.72cm,-0.76cm)},y={(1cm,0cm)},z={(0cm,1cm)}]
-  % element: r in [R,R+dr], phi in [a,a+da], z in [Z,Z+dz]
-  \def\R{1.75}\def\dr{0.3}\def\a{58}\def\da{15}\def\Z{2.3}\def\dz{0.75}
+    x={(-0.49cm,-0.63cm)},y={(1cm,0cm)},z={(0cm,1cm)}]
+  % element: r in [R,R+dr], phi in [a,a+da], z in [Z,Z+dz]; proportions measured on the
+  % scan (x1 drawn steeper than in Fig. F-1; Z = 1.05 R, dz = 0.49 R, dr = 0.12 R, dphi = 11 deg)
+  \def\R{1.75}\def\dr{0.21}\def\a{59}\def\da{11}\def\Z{1.84}\def\dz{0.86}
   \pgfmathsetmacro{\Ro}{\R+\dr}\pgfmathsetmacro{\b}{\a+\da}\pgfmathsetmacro{\Zt}{\Z+\dz}
   \foreach \n/\r/\p in {1/\R/\a,2/\R/\b,3/\Ro/\b,4/\Ro/\a}{
     \coordinate (B\n) at ({\r*cos(\p)},{\r*sin(\p)},0);
     \coordinate (L\n) at ({\r*cos(\p)},{\r*sin(\p)},\Z);
     \coordinate (U\n) at ({\r*cos(\p)},{\r*sin(\p)},\Zt);}
   % axes
-  \draw (0,0,0) -- (2.1,0,0);
-  \draw (0,0,0) -- (0,3.9,0);
-  \draw (0,0,0) -- (0,0,4.2);
+  \draw (0,0,0) -- (1.9,0,0);
+  % the x2-axis is interrupted where it passes behind the dashed lines, as in the book
+  \draw (0,0,0) -- (0,1.0,0) (0,1.57,0) -- (0,2.8,0);
+  \draw (0,0,0) -- (0,0,2.98);
   % rays from the z axis
   \draw (0,0,\Zt) -- (U1); \draw (0,0,\Zt) -- (U2);
   \draw (0,0,\Z) -- (L1);  \draw (0,0,\Z) -- (L2);
@@ -26,22 +28,22 @@
   \draw (L4) -- (L3) -- (U3) -- (U4);
   \draw (U1) -- (U2) -- (U3);
   \draw[densely dashed] (L1) -- (L2) -- (L3); \draw[densely dashed] (L2) -- (U2);
-  % labels
-  \node[anchor=south] (rdp) at ($(U1)+(-0.25cm,0.55cm)$) {$r\,d\phi$};
-  \draw[->] (rdp.south) ++(0.05cm,0cm) -- ($(U1)!0.5!(U2)+(0cm,0.03cm)$);
-  \node[anchor=south west] (drl) at ($(U3)+(0.25cm,0.55cm)$) {$dr$};
-  \draw[->] (drl.south west) -- ($(U3)!0.5!(U4)+(0.04cm,0.04cm)$);
-  \draw[<-] ($(U3)!0.45!(L3)+(0.04cm,0cm)$) -- ++(0.45cm,0cm) node[right] {$dz$};
+  % labels: (0,Y,Z) is the point Y right, Z up on the page; positions measured on the scan
+  \node (rdp) at (0,0.95,2.74) {$r\,d\phi$};
+  \draw[->] (rdp.south east) -- ($(U1)!0.5!(U2)$);
+  \node (drl) at (0,1.95,2.66) {$dr$};
+  \draw[->] (drl.south west) -- ($(U3)!0.5!(U4)$);
+  \draw[<-] ($(U3)!0.5!(L3)+(0.06,0,0)$) ++(0,0.06,0) -- (0,1.95,1.68) node[right] {$dz$};
   \node[above=4pt] at ($(0,0,\Z)!0.35!(L1)$) {$r$};
   \node[right] at ($(B3)!0.45!(L3)$) {$z$};
-  \node[anchor=south west,align=right,font=\small] at ($(0,0,4.2)+(1.0cm,-0.25cm)$)
+  \node[anchor=north east,align=right,font=\small] at (0,3.3,3.6)
     {Cylindrical coordinates:\\$dv=r\,dr\,d\phi\,dz$};
-  \node[anchor=north,align=center,font=\small] at ($(0,3.5,0)+(0.05cm,-0.08cm)$)
+  \node[anchor=north east,align=center,font=\small] at (0,3.3,-0.1)
     {Plane polar\\coordinates:\\$da=r\,dr\,d\phi$};
-  \node[left] (rdpb) at ($(B1)+(-0.45cm,-0.15cm)$) {$r\,d\phi$};
-  \draw[->] (rdpb.east) -- ($(B1)!0.5!(B2)+(0cm,-0.03cm)$);
-  \node[below] (drb) at ($(B1)+(-0.08cm,-0.62cm)$) {$dr$};
+  \node (rdpb) at (0,0.5,-0.58) {$r\,d\phi$};
+  \draw[->] (rdpb.east) -- ($(B1)!0.5!(B2)$);
+  \node (drb) at (0,1.3,-1.12) {$dr$};
   \draw[->] (drb.north) -- ($(B1)!0.5!(B4)$);
-  \node (phl) at ($(0,0,0)+(-0.75cm,-0.42cm)$) {$\phi$};
-  \draw[->] ($(phl.north east)+(-0.05cm,-0.05cm)$) -- ({0.5*cos(28)},{0.5*sin(28)},0);
+  \node (phl) at (0,-0.3,-0.5) {$\phi$};
+  \draw[->] ($(phl.north east)+(-0.05cm,-0.05cm)$) -- ({0.55*cos(35)},{0.55*sin(35)},0);
 \end{tikzpicture}

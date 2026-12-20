@@ -1,26 +1,27 @@
-\begin{tikzpicture}[x=0.52cm,y=2.4cm,>=Latex]
+\begin{tikzpicture}[x=0.4155cm,y=1cm,>=Latex]
   % x = e^{-b t}(cos wt + (b/w) sin wt), xdot = -(1/w) e^{-b t} sin wt  (omega_0 = 1)
+  % As printed: five half-periods (t = 0 ... 5 pi), tick marks at multiples of pi
+  % (where xdot = 0: plateaus of E, zeros of dE/dt); 1 half-period = 37 pt on the
+  % scan (x = 0.4155 cm per unit); E(0) = 3.63 cm, first trough of dE/dt 2.05 cm deep;
+  % the dE/dt axis lies 0.7 cm below the E axis.
   \def\b{0.1}
   \def\w{0.99499}
   % --- upper panel: total energy E = (xdot^2 + x^2)/2 ---
-  \begin{scope}[yshift=1.3cm]
-    \draw[thin] (0,1.15) -- (0,0) -- (12.8,0);
-    \draw[thin] (12.8,0) -- (12.8,0.04);
-    \foreach \t in {3,6,9,12} \draw (\t,0) -- (\t,0.05);
-    \node[left] at (0,0) {$0$};
-    \node[left] at (0,0.55) {$E$};
-    \node at (11.6,-0.13) {$t\!\rightarrow$};
-    \draw[thick] plot[domain=0:12.6,samples=200]
-      (\x,{0.5*(exp(-2*\b*\x)*(cos(\w*\x r)+(\b/\w)*sin(\w*\x r))^2 + exp(-2*\b*\x)*(sin(\w*\x r)/\w)^2)*1.9});
-  \end{scope}
+  \draw[thin] (0,4.44) -- (0,0) -- ({5*pi},0);
+  \foreach \k in {1,...,5} \draw ({\k*pi},0) -- ({\k*pi},0.1);
+  \node[left] at (0,0) {$0$};
+  \node[left] at (0,1.98) {$E$};
+  \node at (14.2,-0.33) {$t\!\rightarrow$};
+  \draw[thick] plot[domain=0:{5*pi},samples=250]
+    (\x,{7.26*0.5*(exp(-2*\b*\x)*(cos(\w*\x r)+(\b/\w)*sin(\w*\x r))^2 + exp(-2*\b*\x)*(sin(\w*\x r)/\w)^2)});
   % --- lower panel: rate of energy loss dE/dt = -2 b xdot^2 ---
-  \begin{scope}[yshift=-0.3cm]
-    \draw[thin] (0,-0.8) -- (0,0) -- (12.8,0);
-    \draw[thin] (12.8,0) -- (12.8,-0.04);
-    \foreach \t in {3,6,9,12} \draw (\t,0) -- (\t,-0.05);
+  \begin{scope}[yshift=-0.7cm]
+    \draw[thin] (0,-2.47) -- (0,0) -- ({5*pi},0);
+    \foreach \k in {1,...,4} \draw ({\k*pi},0) -- ({\k*pi},0.08);
+    \draw[thin] ({5*pi},0.08) -- ({5*pi},-0.08);
     \node[left] at (0,0) {$0$};
-    \node[left] at (0,-0.4) {$\dfrac{dE}{dt}$};
-    \draw[thick] plot[domain=0:12.6,samples=240]
-      (\x,{-0.72*exp(-2*\b*\x)*(sin(\w*\x r))^2/(\w*\w)});
+    \node[left] at (0,-1.35) {$\dfrac{dE}{dt}$};
+    \draw[thick] plot[domain=0:{5*pi},samples=300]
+      (\x,{-2.83*exp(-2*\b*\x)*(sin(\w*\x r))^2/(\w*\w)});
   \end{scope}
 \end{tikzpicture}

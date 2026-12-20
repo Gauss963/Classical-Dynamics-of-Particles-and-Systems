@@ -1,9 +1,11 @@
 \begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
   % supports (walls)
-  \fill[Shade] (-0.18,-0.25) rectangle (0,1.35);
-  \fill[Shade] (5.4,-0.25) rectangle (5.58,1.35);
-  \draw (0,-0.25) -- (0,1.35);
-  \draw (5.4,-0.25) -- (5.4,1.35);
+  % (as in the book the walls run from just above the peak down past the
+  %  L dimension line, serving as its extension lines)
+  \fill[Shade] (-0.18,-0.55) rectangle (0,1.25);
+  \fill[Shade] (5.4,-0.55) rectangle (5.58,1.25);
+  \draw (0,-0.55) -- (0,1.25);
+  \draw (5.4,-0.55) -- (5.4,1.25);
   % plucked string
   \draw[line width=1.1pt] (0,0) -- (2.7,1.2) -- (5.4,0);
   % equilibrium line
@@ -17,6 +19,5 @@
   \draw (2.7,1.55) -- (2.7,1.85);
   \draw[<->] (0,1.7) -- (2.7,1.7) node[midway,fill=white,inner sep=2pt] {$L/2$};
   % L dimension
-  \draw (5.4,-0.15) -- (5.4,-0.55);
   \draw[<->] (0,-0.4) -- (5.4,-0.4) node[midway,fill=white,inner sep=2pt] {$L$};
 \end{tikzpicture}

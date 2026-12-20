@@ -1,4 +1,5 @@
-\begin{tikzpicture}[x=2.1cm,y=1.8cm]
+\begin{tikzpicture}[x=2.1cm,y=2.1cm]
+  % square outline and short coils (a little below mid-height), as measured from the scan
   \tikzset{ind/.style={thin,decorate,decoration={coil,aspect=0.7,segment length=2.6pt,amplitude=3.5pt}}}
   % top wire with capacitors C1, C2
   \draw[thin] (0,1.6) -- (0.35,1.6);
@@ -11,9 +12,9 @@
   \draw[thin] (0,0) -- (1.6,0);
   % three inductive branches
   \foreach \x/\lab in {0/L_1,0.8/L_{12},1.6/L_2}{
-    \draw[thin] (\x,1.6) -- (\x,1.1);
-    \draw[ind] (\x,1.1) -- (\x,0.5);
-    \draw[thin] (\x,0.5) -- (\x,0);
-    \node[left] at ({\x-0.1},0.8) {$\lab$};
+    \draw[thin] (\x,1.6) -- (\x,0.98);
+    \draw[ind] (\x,0.98) -- (\x,0.55);
+    \draw[thin] (\x,0.55) -- (\x,0);
+    \node[left] at ({\x-0.1},0.77) {$\lab$};
   }
 \end{tikzpicture}

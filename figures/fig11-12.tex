@@ -4,11 +4,12 @@
   \coordinate (P) at (1.06,-0.37);  % projection on x1-x2 plane
   \coordinate (A) at (-0.48,-0.37); % omega_1 component
   \coordinate (B) at (1.54,0);      % omega_2 component
-  % shaded plane containing x3 and omega
-  \fill[Shade] (0,0) -- (0,3.23) -- (W) -- (P) -- cycle;
+  % shaded plane containing x3 and omega: bounded by the x3-axis, the dashed line from
+  % the centre of the upper circle to the tip of omega, the dashed vertical and O--P
+  \fill[Shade] (0,0) -- (0,3.6) -- (W) -- (P) -- cycle;
   % axes
-  \draw[thin] (O) -- (0,5.3) node[above] {$x_3$};
-  \draw[thin] (O) -- (3.9,0) node[right] {$x_2$};
+  \draw[thin] (O) -- (0,4.95) node[above] {$x_3$};
+  \draw[thin] (O) -- (4.25,0) node[right] {$x_2$};
   \draw[thin] (O) -- (-1.7,-1.3) node[below left=-2pt] {$x_1$};
   % circles traced by omega
   \draw[thin] (0,3.6) ellipse (1.6 and 0.5);
@@ -26,6 +27,7 @@
   \node at (1.85,0.25) {$\omega_2$};
   \node[above left=-1pt] at (O) {$O$};
   % precession Omega
-  \draw[angle arc,->] (1.55,3.9) arc[start angle=110,end angle=-60,x radius=0.3,y radius=0.35];
+  % arrowhead at the upper end, as in the book
+  \draw[angle arc,->] ($(1.55,3.9)+(-60:0.3 and 0.35)-(110:0.3 and 0.35)$) arc[start angle=-60,end angle=110,x radius=0.3,y radius=0.35];
   \node at (2.25,3.6) {$\varOmega$};
 \end{tikzpicture}

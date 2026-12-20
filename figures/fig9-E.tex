@@ -1,8 +1,11 @@
-\begin{tikzpicture}[>=Latex,scale=1.0]
+\begin{tikzpicture}[>=Latex,x=0.0144cm,y=-0.0144cm,
+    rope/.style={line width=3.2pt,color=black!75,line cap=round,
+      postaction={draw=white,line width=2.2pt},
+      postaction={draw=black!75,line width=2.2pt,dash pattern=on 0.8pt off 1.1pt}}]
+  % coordinates are scan pixels (150 dpi) of the printed figure (y downward)
   % table top and leg
-  \filldraw[fill=Shade,draw=black] (-2.2,0) rectangle (0.6,0.12);
-  \filldraw[fill=Shade,draw=black] (0.28,0) rectangle (0.48,-1.3);
-  % rope on the table and hanging over the right edge
-  \draw[line width=1.6pt,draw=black!75,decorate,decoration={coil,aspect=0.4,segment length=2.5pt,amplitude=1.3pt}] (-0.95,0.18) -- (0.58,0.18);
-  \draw[line width=1.6pt,draw=black!75,decorate,decoration={coil,aspect=0.4,segment length=2.5pt,amplitude=1.3pt}] (0.66,0.15) -- (0.66,-0.55);
+  \filldraw[fill=Shade,draw=black] (387,396) rectangle (583,404);
+  \filldraw[fill=Shade,draw=black] (545,404) rectangle (558,503);
+  % rope lying on the table and hanging over its right edge
+  \draw[rope] (472,392.5) -- (581,392.5) arc[start angle=90,end angle=0,radius=4] -- (585,445);
 \end{tikzpicture}

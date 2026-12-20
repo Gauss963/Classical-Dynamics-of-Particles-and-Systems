@@ -1,19 +1,21 @@
-\begin{tikzpicture}[x=0.27cm,y=1.9cm,>=Latex]
+\begin{tikzpicture}[x=0.22cm,y=2.18cm,>=Latex]
   % axes: t in units of 1/omega_0, x in units of a/omega_0^2
-  \draw[thin] (0,0) -- (31,0) node[right] {$t$};
-  \draw[thin] (0,0) -- (0,2.25) node[above] {$x(t)$};
+  % scan proportions: period 2 pi = 39.2 pt (0.22 cm per unit), a/omega_0^2 = 2.18 cm;
+  % both curves end at t = 9.5 pi, where they meet the a/omega_0^2 line
+  \draw[thin] (0,0) -- (32,0) node[right] {$t$};
+  \draw[thin] (0,0) -- (0,2.43) node[above] {$x(t)$};
   \node[left] at (0,0) {$0$};
   \node[left] at (0,1) {$a/\omega_0^2$};
   \node[left] at (0,2) {$2a/\omega_0^2$};
-  \draw[thin,dashed] (0,1) -- (31,1);
+  \draw[thin,dashed] (0,1) -- (31.7,1);
   % beta = 0 (dashed)
-  \draw[thin,dashed,samples=400,domain=0:29.2] plot (\x,{1-cos(\x r)});
+  \draw[thin,dashed,samples=400,domain=0:{9.5*pi}] plot (\x,{1-cos(\x r)});
   % beta = 0.2 omega_0
-  \draw[line width=1pt,samples=400,domain=0:29.2]
+  \draw[line width=1pt,samples=400,domain=0:{9.5*pi}]
     plot (\x,{1-exp(-0.2*\x)*(cos(0.9798*\x r)+0.2/0.9798*sin(0.9798*\x r))});
   % labels
-  \node[above] at (4.4,2.15) {$\beta = 0.2\omega_0$};
-  \draw[thin,->] (4.0,2.15) -- (3.25,1.45);
-  \node[above] at (11.5,2.15) {$\beta = 0$};
-  \draw[thin,->] (11.2,2.15) -- (9.7,1.78);
+  \node at (5.0,2.14) {$\beta = 0.2\omega_0$};
+  \draw[thin,->] (5.58,2.04) -- (3.65,1.49);
+  \node at (13.0,2.13) {$\beta = 0$};
+  \draw[thin,->] (12.5,2.04) -- (10.2,1.71);
 \end{tikzpicture}

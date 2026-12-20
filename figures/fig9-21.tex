@@ -12,8 +12,9 @@
   % scattering center and angle
   \fill (0,0) circle (1.6pt);
   \node[below,align=center] at (0,-0.05) {Scattering\\center};
-  \draw[construction,color=black] (0,0) -- (1.45,1.95);
-  \draw[angle arc,->] (0.45,0) arc (0:53:0.45);
+  % dashed direction at theta = 51 deg runs between the two outgoing trajectories, as printed
+  \draw[construction,color=black] (0,0) -- (51:2.65);
+  \draw[angle arc,->] (0.45,0) arc (0:51:0.45);
   \node at (0.68,0.28) {$\theta$};
   % d theta
   \draw[->] (1.05,2.4) -- (1.45,2.1);

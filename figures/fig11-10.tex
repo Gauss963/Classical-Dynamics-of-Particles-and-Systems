@@ -1,11 +1,12 @@
 \begin{tikzpicture}[scale=1.1]
   \coordinate (O) at (0,0);
+  % end points measured on the scan (the book draws the axes schematically)
   % fixed (primed) axes
   \draw[thin] (O) -- (0,2.05) node[above] {$x_3'$};
-  \draw[thin] (O) -- (1.9,0) node[right=-1pt,yshift=-3pt] {$x_2'$};
-  \draw[thin] (O) -- (-1.0,-0.85) node[below left=-2pt] {$x_1'$};
+  \draw[thin] (O) -- (2.0,0) node[right=-1pt,yshift=-3pt] {$x_2'$};
+  \draw[thin] (O) -- (-1.16,-0.84) node[below left=-2pt] {$x_1'$};
   % body axes (dashed)
-  \draw[thin,dashed] (O) -- (1.1,1.95) node[above right=-2pt] {$x_1$};
-  \draw[thin,dashed] (O) -- (1.7,1.3) node[above right=-2pt] {$x_2$};
-  \draw[thin,dashed] (O) -- (-1.15,1.75) node[above left=-2pt] {$x_3$};
+  \draw[thin,dashed] (O) -- (1.16,2.0) node[above right=-2pt] {$x_1$};
+  \draw[thin,dashed] (O) -- (1.79,1.37) node[above right=-2pt] {$x_2$};
+  \draw[thin,dashed] (O) -- (-1.16,1.84) node[above left=-2pt] {$x_3$};
 \end{tikzpicture}

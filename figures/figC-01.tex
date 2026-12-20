@@ -5,13 +5,13 @@
   % right triangle
   \coordinate (O) at (0,0);
   \coordinate (Bp) at (5.2,0);
-  \coordinate (Ap) at (5.2,2.6);
+  \coordinate (Ap) at (5.2,2.76); % delta = 28 deg as on the scan
   \draw[profile] (O) -- (Ap) -- (Bp);
   % labels
-  \node[anchor=south east,inner sep=2pt] at (3.0,1.5) {$\mu = \sqrt{A^2 + B^2}$};
-  \node[left] at (5.2,1.0) {$A$};
+  \node[anchor=south east,inner sep=2pt] at (2.8,1.62) {$\mu = \sqrt{A^2 + B^2}$};
+  \node[right] at (5.2,1.2) {$A$};
   \node[below] at (2.6,0) {$B$};
   % angle delta
-  \draw[angle arc] (1.0,0) arc (0:26.57:1.0);
+  \draw[angle arc] (1.0,0) arc (0:27.96:1.0);
   \node at (1.25,0.28) {$\delta$};
 \end{tikzpicture}

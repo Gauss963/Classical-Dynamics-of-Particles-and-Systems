@@ -16,7 +16,10 @@
   \node[right,font=\small] at (0.68,0.3) {$\phi=\sin^{-1}\beta$};
   % angle at top
   \draw ($(T)+(0,-0.6)$) arc[start angle=270,end angle={180+\ph},radius=0.6];
-  \node[font=\scriptsize] at ($(Q)+(0.58,-0.1)$) {$\sin^{-1}\dfrac{1}{\gamma}$};
+  % label in the region between the arc and the vertical side, below the
+  % angle mark at T (as in the scan); it clears the arc, the hypotenuse
+  % (x = y/tan 42) and the angle arc
+  \node[font=\scriptsize,inner sep=0pt] at (3.56,2.6) {$\sin^{-1}\frac{1}{\gamma}$};
   % horizontal dimension: 1
   \draw (0,-0.1) -- (0,-0.55); \draw (4,-0.1) -- (4,-0.55);
   \draw[<->] (0,-0.4) -- node[fill=white,inner sep=2pt] {$1$} (4,-0.4);

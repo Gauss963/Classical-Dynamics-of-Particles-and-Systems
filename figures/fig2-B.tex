@@ -1,16 +1,19 @@
 \begin{tikzpicture}[scale=1.2]
   % inclined plane
   \draw (0,0) -- (3.35,0) -- (3.35,2.15) -- cycle;
-  \draw[angle arc] (0.45,0) arc[start angle=0,end angle=32.7,radius=0.45];
+  \draw[angle arc,->] (0.45,0) arc[start angle=0,end angle=32.7,radius=0.45];
   \node at (16:0.72) {$\theta$};
   % pulley at the top of the incline
   \coordinate (P) at (3.5,2.40);
   \draw (3.35,2.15) -- (P);
   \draw (P) circle (0.17);
   % block 2m on the incline
-  \begin{scope}[shift={(32.7:2.2)},rotate=32.7]
-    \draw (-0.42,0) rectangle (0.42,0.84);
-    \node at (0,0.42) {$2m$};
+  % (position and size measured on the scan: centre at 0.66 of the incline length;
+  %  the string leaves the block at height 0.3, parallel to the incline, and meets
+  %  the pulley tangentially at (3.408,2.543))
+  \begin{scope}[shift={(32.7:2.62)},rotate=32.7]
+    \draw (-0.42,0) rectangle (0.42,0.70);
+    \node at (0,0.35) {$2m$};
     \coordinate (q) at (0.42,0.3);
   \end{scope}
   \draw (q) -- (3.408,2.543);

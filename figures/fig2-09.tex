@@ -14,13 +14,13 @@
     % "Numerical" curve traced from the printed figure.  NOTE: the book's curve lies
     % above the ranges of its own Figure 2-8 (e.g. 2.15 vs 1.81 at k = 0.01, 1.54 vs 1.22
     % at k = 0.02); the printed drawing is followed here.
-    \addplot[thick,smooth,tension=0.6] coordinates {(0,3.17) (0.0037,2.62) (0.0098,2.16)
-      (0.0154,1.79) (0.02,1.54) (0.0251,1.31) (0.0324,1.05) (0.04,0.83) (0.0478,0.66)
-      (0.0557,0.53) (0.0662,0.42) (0.0735,0.38) (0.08,0.37)};
+    % smooth fit to the traced points (0,3.17) (0.01,2.16) (0.02,1.54) (0.04,0.83)
+    % (0.06,0.475) (0.08,0.37): R = 0.22 + 2.95 exp(-39 k)
+    \addplot[thick,domain=0:0.08,samples=80] {0.22+2.95*exp(-39*x)};
     % linear approximation R' = R(1 - 4kV/3g), zero at k = 0.01415
     \addplot[thick,dashed,domain=0:0.01415] {3.181*(1-x/0.01415)};
-    \node[anchor=west,inner sep=1pt] at (axis cs:0.0165,0.81) {Approximation};
-    \draw[thin] (axis cs:0.0127,0.75) -- (axis cs:0.0163,0.80);
+    \node[anchor=west,inner sep=1pt] at (axis cs:0.0152,0.70) {Approximation};
+    \draw[thin] (axis cs:0.0125,0.76) -- (axis cs:0.0150,0.71);
     \node[anchor=west,inner sep=1pt] at (axis cs:0.0503,0.82) {Numerical};
     \draw[thin] (axis cs:0.0464,0.73) -- (axis cs:0.0501,0.80);
   \end{axis}

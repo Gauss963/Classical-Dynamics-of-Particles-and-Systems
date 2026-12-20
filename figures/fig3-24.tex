@@ -1,9 +1,11 @@
-\begin{tikzpicture}[>=Latex,xscale=0.17,yscale=1.9]
+\begin{tikzpicture}[>=Latex,xscale=0.198,yscale=1]
   % x(t) = (b/omega_1) e^{-beta(t-t0)} sin omega_1 (t-t0), beta = 0.2 omega_0
+  % scan proportions: half-period pi/omega_1 = 18 pt (0.198 cm per unit),
+  % first maximum 38.6 pt (b/omega_1 = 1.84 cm); axis from -1.94 to 2.67 cm
   \pgfmathsetmacro{\wo}{0.9798}
-  \draw[thin] (0,-1.0) -- (0,1.75) node[above] {$x(t)$};
-  \draw[thin,->] (0,0) -- (34,0) node[right] {$t$};
-  \draw[thick,domain=0:32,samples=240,variable=\t]
-    plot ({\t},{1.45*exp(-0.2*\t)*sin(\wo*\t r)});
+  \draw[thin] (0,-1.94) -- (0,2.67) node[above] {$x(t)$};
+  \draw[thin] (0,0) -- (27,0) node[right] {$t$};
+  \draw[thick,domain=0:26.5,samples=240,variable=\t]
+    plot ({\t},{1.84*exp(-0.2*\t)*sin(\wo*\t r)});
   \node[below right] at (0,0) {$t_0$};
 \end{tikzpicture}

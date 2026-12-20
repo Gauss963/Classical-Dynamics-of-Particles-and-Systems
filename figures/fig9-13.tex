@@ -16,10 +16,13 @@
       \draw[vector] (B) -- ++(-\zs:\ltwo) node[below right] {$m_2$};
       % right-angle mark
       \draw ($(B)+(\ps:0.3)$) -- ($(B)+(\ps:0.3)+(-\zs:0.3)$) -- ($(B)+(-\zs:0.3)$);
-      \draw[->,angle arc,color=black] ($(B)+(0.65,0)$) arc (0:\ps:0.65);
-      \node at ($(B)+(\ps/2:0.9)$) {$\psi$};
-      \draw[->,angle arc,color=black] ($(B)+(0.5,0)$) arc (0:-\zs:0.5);
-      \node at ($(B)+(-\zs/2:0.8)$) {$\zeta$};
+      % arc radii as printed: the narrow angle gets the larger arc
+      \pgfmathsetmacro{\rpsi}{\ps<40 ? 1.0 : 0.65}
+      \pgfmathsetmacro{\rzeta}{\ps<40 ? 0.7 : 0.5}
+      \draw[->,angle arc,color=black] ($(B)+(\rpsi,0)$) arc (0:\ps:\rpsi);
+      \node at ($(B)+(\ps/2:\rpsi+0.25)$) {$\psi$};
+      \draw[->,angle arc,color=black] ($(B)+(\rzeta,0)$) arc (0:-\zs:\rzeta);
+      \node at ($(B)+(-\zs/2:\rzeta+0.27)$) {$\zeta$};
     \end{scope}
   }
 \end{tikzpicture}

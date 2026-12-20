@@ -1,51 +1,45 @@
-\begin{tikzpicture}[x=0.42cm,>=Latex]
-  % overdamped motion x = C1 e^{-a t} + C2 e^{-b t} (a = 0.13, b = 0.75),
-  % initial values of the phase paths I, II, III of Figure 3-11
-  \def\la{0.13}
-  \def\lb{0.75}
-  \tikzset{
-    posplot/.style args={#1/#2}{},
-  }
-  % #1 x0, #2 v0, #3 yshift, #4 y-scale position, #5 y-scale velocity
-  \foreach \xo/\vo/\ys/\sp/\sv/\pmin/\pmax/\vmin/\vmax/\lab/\sg [count=\k] in
-    {1.58/0.62/0/0.9/1.55/0/2.3/-0.6/0.75/I/>,
-     2.83/-0.40/-3.6/0.75/1.55/0/3.3/-1.3/0.35/II/<,
-     0.55/-1.96/-7.2/0.9/0.8/-1.8/1.0/-2.05/0.35/III/<}{
+\begin{tikzpicture}[>=Latex]
+  % Overdamped motion x = ca e^{-a t} + cb e^{-b t}, a = 0.17, b = 0.82 (the slopes
+  % of the asymptotic lines of Figure 3-11), shown for 0 <= t <= 9.
+  % Scales and positions measured on the scan: time axes 5.13 cm long
+  % (0.57 cm per unit), position 1.17 cm per unit (ticks every 0.5), velocity
+  % 1.405 cm per unit (ticks every 0.88 cm); the panels' zero lines lie at
+  % 0, -4.22 and -7.73 cm; velocity column 6.91 cm right of the position column.
+  % Initial values (x0, xdot0) read from the scan:  I (1.57, 0.62),
+  % II (2.55, -0.387), III (0.40, -1.92).
+  \def\la{0.17}
+  \def\lb{0.82}
+  \foreach \xo/\vo/\ys/\ptop/\pbot/\pks/\vtop/\vbot/\vks/\lab/\sg in
+    {1.57/0.62/0/3.10/0/{1,2,3,4,5}/1.89/-1.47/{2,1,-1}/I/>,
+     2.55/-0.387/-4.22/3.45/0/{1,2,3,4,5}/1.04/-2.52/{1,-1,-2}/II/<,
+     0.40/-1.92/-7.73/1.40/-1.78/{2,1,-1,-2}/0.48/-2.69/{-1,-2}/III/<}{
     \pgfmathsetmacro{\cb}{-(\vo+\la*\xo)/(\lb-\la)}
     \pgfmathsetmacro{\ca}{\xo-\cb}
     % ----- position -----
-    \begin{scope}[yshift=\ys cm,y=\sp cm]
-      \draw[thin] (0,\pmin) -- (0,\pmax);
-      \draw[thin] (0,0) -- (10,0);
-      \draw[thin] (10,0) -- (10,{0.25/\sp});
-      \draw[thin] (5,0) -- (5,{0.2/\sp});
-      \foreach \j in {-3,...,4} {
-        \pgfmathsetmacro{\yy}{\j*0.5/\sp}
-        \ifdim \yy pt>\pmin pt \ifdim \yy pt<\pmax pt \draw[thin] (0,\yy) -- (0.35,\yy); \fi\fi
-      }
-      \node[right] at (10,0) {$t$};
-      \draw[thick] plot[domain=0:10,samples=120] (\x,{\ca*exp(-\la*\x)+\cb*exp(-\lb*\x)});
+    \begin{scope}[yshift=\ys cm,x=0.57cm,y=1.17cm]
+      \draw[thin] (0,\pbot/1.17) -- (0,\ptop/1.17);
+      \draw[thin] (0,0) -- (9.1,0);
+      \draw[thin] (9,0) -- (9,0.16) (4.5,0) -- (4.5,0.16);
+      \foreach \j in \pks \draw[thin] (0,\j*0.5) -- (0.38,\j*0.5);
+      \node[right] at (9.2,0) {$t$};
+      \draw[thick] plot[domain=0:9,samples=120] (\x,{\ca*exp(-\la*\x)+\cb*exp(-\lb*\x)});
     \end{scope}
     % ----- velocity -----
-    \begin{scope}[xshift=6.0cm,yshift=\ys cm,y=\sv cm]
-      \draw[thin] (0,\vmin) -- (0,\vmax);
-      \draw[thin] (0,0) -- (10,0);
-      \draw[thin] (10,0) -- (10,{0.2/\sv});
-      \draw[thin] (5,0) -- (5,{0.2/\sv});
-      \foreach \j in {-4,...,3} {
-        \pgfmathsetmacro{\yy}{\j*0.5/\sv}
-        \ifdim \yy pt>\vmin pt \ifdim \yy pt<\vmax pt \ifnum\j=0\else \draw[thin] (0,\yy) -- (0.35,\yy);\fi \fi\fi
-      }
-      \node[left] at (-0.3,0) {$0$};
-      \draw[thick] plot[domain=0:10,samples=160] (\x,{-\la*\ca*exp(-\la*\x)-\lb*\cb*exp(-\lb*\x)});
-      \node[align=center,font=\small] at (5,{\vmax+0.55/\sv}) {Case \lab\\$\dot{x}_0 \sg 0$};
+    \begin{scope}[xshift=6.91cm,yshift=\ys cm,x=0.57cm,y=1.405cm]
+      \draw[thin] (0,\vbot/1.405) -- (0,\vtop/1.405);
+      \draw[thin] (0,0) -- (9.1,0);
+      \draw[thin] (9,0) -- (9,0.13) (4.5,0) -- (4.5,0.13);
+      \foreach \j in \vks \draw[thin] (0,\j*0.88/1.405) -- (0.38,\j*0.88/1.405);
+      \node[left] at (0,0) {$0$};
+      \draw[thick] plot[domain=0:9,samples=160] (\x,{-\la*\ca*exp(-\la*\x)-\lb*\cb*exp(-\lb*\x)});
+      \node[align=center,font=\small] at (4.33,0.95/1.405) {Case \lab\\[-1pt]$\dot{x}_0 \sg 0$};
     \end{scope}
   }
   % headings
-  \node[above] at (0,3.3) {$x$};
-  \node[above] at (3.2,3.3) {Position};
-  \node[above] at (6.0cm,2.15) {$\dot{x}$};
-  \node[above] at (6.0cm+4.2cm,2.6) {Velocity};
-  \node at (6.6,-7.5) {Time};
-  \node at (6.0cm+6.6*0.42cm,-7.5) {Time};
+  \node[above] at (0,3.10) {$x$};
+  \node at (2.22,3.45) {Position};
+  \node[above] at (6.91,1.89) {$\dot{x}$};
+  \node at (6.91+2.46,2.58) {Velocity};
+  \node at (4.13,-8.07) {Time};
+  \node at (6.91+3.95,-8.09) {Time};
 \end{tikzpicture}

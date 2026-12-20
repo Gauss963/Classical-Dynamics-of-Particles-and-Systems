@@ -1,7 +1,10 @@
-\begin{tikzpicture}[>={Latex[length=1.6mm]},scale=1.45,
-    x={(-0.72cm,-0.76cm)},y={(1cm,0cm)},z={(0cm,1cm)}]
-  % element: r in [R,Ro], theta in [a,b], phi in [pc,pd]
-  \def\R{3}\def\Ro{3.85}\def\a{36}\def\b{54}\def\pc{50}\def\pd{72}
+\begin{tikzpicture}[>={Latex[length=1.6mm]},scale=1,
+    x={(-0.211cm,-0.265cm)},y={(1cm,0cm)},z={(0cm,1cm)}]
+  % element: r in [R,Ro], theta in [a,b], phi in [pc,pd].
+  % Projection and angles fitted to the scan (x1 strongly foreshortened): the rays to the
+  % element make 48.5 and 61 deg with the z-axis on the page, the equatorial rays point at
+  % -28 and -20 deg; a point (0,Y,Z) lies Y cm right of and Z cm above the origin.
+  \def\R{8.32}\def\Ro{10.4}\def\a{60}\def\b{66}\def\pc{35.4}\def\pd{43.4}
   % corners
   \coordinate (I1) at ({(\R)*sin(\a)*cos(\pc)},{(\R)*sin(\a)*sin(\pc)},{(\R)*cos(\a)});
   \coordinate (I2) at ({(\R)*sin(\a)*cos(\pd)},{(\R)*sin(\a)*sin(\pd)},{(\R)*cos(\a)});
@@ -15,9 +18,9 @@
   \coordinate (E2) at ({(\R)*sin(90)*cos(\pd)},{(\R)*sin(90)*sin(\pd)},{(\R)*cos(90)});
   \coordinate (Z) at (0,0,{\R*cos(\a)});
   % axes
-  \draw (0,0,0) -- (2.4,0,0);
-  \draw (0,0,0) -- (0,4.6,0);
-  \draw (0,0,0) -- (0,0,4.9);
+  \draw (0,0,0) -- (6.8,0,0);
+  \draw (0,0,0) -- (0,5.68,0);
+  \draw (0,0,0) -- (0,0,5.64);
   % rays from the origin and from the z axis
   \draw (0,0,0) -- (I1);
   \draw (0,0,0) -- (I4);
@@ -45,30 +48,33 @@
   \draw[thick] plot[domain=\pc:\pd,samples=10] ({(\R)*sin(\a)*cos(\x)},{(\R)*sin(\a)*sin(\x)},{(\R)*cos(\a)}) -- (O2);
   \draw[thick] (O1) -- (I1) -- plot[domain=\a:\b,samples=10] ({(\R)*sin(\x)*cos(\pc)},{(\R)*sin(\x)*sin(\pc)},{(\R)*cos(\x)}) -- (O4);
   \draw[thick] plot[domain=\pc:\pd,samples=10] ({(\R)*sin(\b)*cos(\x)},{(\R)*sin(\b)*sin(\x)},{(\R)*cos(\b)}) -- (O3);
-  % angles
-  \draw[->] plot[domain=2:\a,samples=20] ({(0.8)*sin(\x)*cos(\pc)},{(0.8)*sin(\x)*sin(\pc)},{(0.8)*cos(\x)});
-  \node at ({(0.55)*sin(\a/2)*cos(\pc)},{(0.55)*sin(\a/2)*sin(\pc)},{(0.55)*cos(\a/2)}) {$\theta$};
-  \draw[<-] plot[domain=\a:\b,samples=10] ({(1.45)*sin(\x)*cos(\pc)},{(1.45)*sin(\x)*sin(\pc)},{(1.45)*cos(\x)});
-  \node at ({(1.6)*sin(\a-6)*cos(\pc)},{(1.6)*sin(\a-6)*sin(\pc)},{(1.6)*cos(\a-6)}) [left=2pt] {$d\theta$};
-  \draw[->] plot[domain=3:\pc-2,samples=30] ({(0.55)*sin(90)*cos(\x)},{(0.55)*sin(90)*sin(\x)},{(0.55)*cos(90)});
-  \node at ({(0.8)*sin(90)*cos(\pc/2)},{(0.8)*sin(90)*sin(\pc/2)},{(0.8)*cos(90)}) [below=1pt] {$\phi$};
-  \draw[<-] plot[domain=\pc:\pd,samples=10] ({(2.0)*sin(90)*cos(\x)},{(2.0)*sin(90)*sin(\x)},{(2.0)*cos(90)});
-  \node (dpb) at ($({(2.0)*sin(90)*cos((\pc+\pd)/2)},{(2.0)*sin(90)*sin((\pc+\pd)/2)},{(2.0)*cos(90)})+(0.1cm,-0.85cm)$) {$d\phi$};
-  \draw[->] (dpb.north) to[bend right=15] ($({(2.0)*sin(90)*cos((\pc+\pd)/2)},{(2.0)*sin(90)*sin((\pc+\pd)/2)},{(2.0)*cos(90)})+(0.02cm,-0.02cm)$);
-  \draw[<-] plot[domain=\pc:\pd,samples=10] ({1.55*sin(\a)*cos(\x)},{1.55*sin(\a)*sin(\x)},{\R*cos(\a)});
-  \node (dph) at ($(Z)+(1.5cm,1.0cm)$) {$d\phi$};
-  \draw[->] (dph.south) to[bend left=10] ({1.55*sin(\a)*cos((\pc+\pd)/2)},{1.55*sin(\a)*sin((\pc+\pd)/2)},{\R*cos(\a)});
-  % labels
-  \node[above] at ($(0,0,0)!0.62!(I1)$) {$r$};
-  \node (rst) at ($(Z)+(0.5cm,1.15cm)$) {$r\sin\theta$};
-  \draw[->] (rst.south) -- ($(Z)!0.45!(I1)$);
-  \node (drl) at ($(O2)+(0.45cm,0.7cm)$) {$dr$};
+  % angles: arcs drawn in the plane of the page (canvas x/y restored inside the scope)
+  \begin{scope}[x={(1cm,0cm)},y={(0cm,1cm)}]
+    \draw[->] (0,0.95) arc[start angle=90,end angle=41.5,radius=0.95];
+    \node at (0.49,1.02) {$\theta$};
+    \draw[->] (41.5:1.55) arc[start angle=41.5,end angle=29.3,radius=1.55];
+    \node (dth) at (0.81,1.62) {$d\theta$};
+    \draw[->] (dth.south) to[bend left=20] (35.4:1.58);
+    \draw[->] (231.5:0.74) arc[start angle=231.5,end angle=332,radius=0.74];
+    \node at (0.05,-1.08) {$\phi$};
+    \draw[->] (-28:2.0) arc[start angle=-28,end angle=-19.8,radius=2.0];
+    \node (dpb) at (1.73,-1.8) {$d\phi$};
+    \draw[->] (dpb.north) to[bend right=15] (-24:2.0);
+    \draw[->] ($(Z)+(-27.9:2.0)$) arc[start angle=-27.9,end angle=-19.9,radius=2.0];
+    \node (dph) at (2.57,3.77) {$d\phi$};
+    \draw[->] (dph.south west) to[bend left=10] ($(Z)+(-24:2.0)$);
+  \end{scope}
+  % labels (positions measured on the scan)
+  \node at (0,1.83,1.9) {$r$};
+  \node (rst) at (0,1.62,4.16) {$r\sin\theta$};
+  \draw[->] (rst.south) -- ($(Z)!0.38!(I1)$);
+  \node (drl) at (0,3.03,3.42) {$dr$};
   \draw[->] (drl.south) to[bend left=15] ($(I2)!0.5!(O2)$);
-  \node[right] at ($(O2)+(0.55cm,0.05cm)$) {$da=r^2\sin\theta\,d\theta\,d\phi$};
-  \node (rdt) at ($(I4)+(0.55cm,-0.3cm)$) {$r\,d\theta$};
-  \draw[->] (rdt.north) to[bend left=20] ($({(\R)*sin((\a+\b)/2)*cos(\pc)},{(\R)*sin((\a+\b)/2)*sin(\pc)},{(\R)*cos((\a+\b)/2)})+(-0.03cm,0)$);
-  \node[right] (rsd) at ($(O3)+(0.2cm,-0.35cm)$) {$r\sin\theta\,d\phi$};
-  \draw[->] (rsd.west) -- ($({(\R)*sin(\b)*cos((\pc+\pd)/2)},{(\R)*sin(\b)*sin((\pc+\pd)/2)},{(\R)*cos(\b)})+(0cm,-0.03cm)$);
-  \node[anchor=south,align=left,font=\small] at ($(0,0,4.9)+(2.6cm,-0.75cm)$)
+  \node[right] at (0,5.36,2.96) {$da=r^2\sin\theta\,d\theta\,d\phi$};
+  \node (rdt) at (0,2.89,0.85) {$r\,d\theta$};
+  \draw[->] (rdt.north) to[bend left=20] ($({(\R)*sin((\a+\b)/2)*cos(\pc)},{(\R)*sin((\a+\b)/2)*sin(\pc)},{(\R)*cos((\a+\b)/2)})$);
+  \node[right] (rsd) at (0,4.2,1.48) {$r\sin\theta\,d\phi$};
+  \draw[->] (rsd.west) -- ($({(\R)*sin(\b)*cos((\pc+\pd)/2)},{(\R)*sin(\b)*sin((\pc+\pd)/2)},{(\R)*cos(\b)})$);
+  \node[anchor=north west,align=left,font=\small] at (0,1.94,5.95)
     {Spherical coordinates:\\$dv=r^2\sin\theta\,dr\,d\theta\,d\phi$};
 \end{tikzpicture}

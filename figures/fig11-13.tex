@@ -6,23 +6,24 @@
       (0,0) -- ({#3*cos(#1+#2)},{#3*sin(#1+#2)}) -- ({#3*cos(#1-#2)},{#3*sin(#1-#2)}) -- cycle;
     \fill[#4,rotate around={#1-90:(C)}] (C) ellipse ({#3*sin(#2)} and {0.28*#3*sin(#2)});
   }
+  % directions and lengths measured on the scan: L along x3' (90 deg), omega at 61 deg,
+  % x3 at 41 deg; space cone (about L) half angle 29 deg, body cone (about x3) half angle 20 deg,
+  % so that both cones touch along omega
   % axes behind
   \draw[thin] (0,0) -- (139:2.4) node[above left=-2pt] {$x_2$};
   \draw[thin] (0,0) -- (3.0,0) node[right=1pt] {$x_2'$};
-  \draw[thin] (0,0) -- (205:1.9) node[below left=-2pt] {$x_1'$};
-  \draw[thin] (0,0) -- (20:1.4) node[right=-1pt] {$x_1$};
+  \draw[thin] (0,0) -- (210:1.9) node[below left=-2pt] {$x_1'$};
+  \draw[thin] (0,0) -- (11:1.57) node[right=-1pt] {$x_1$};
   % space cone (about L) and body cone (about x3)
-  \drawcone{90}{23}{3.0}{gray!25}{gray!75}
-  \drawcone{45}{22}{2.7}{gray!20}{gray!70}
+  \drawcone{90}{29}{3.1}{gray!25}{gray!75}
+  \drawcone{41}{20}{2.8}{gray!20}{gray!70}
   % vectors
-  \draw[thin] (0,0) -- (45:3.4) node[right=1pt] {$x_3$};
+  \draw[thin] (0,0) -- (41:3.3) node[right=1pt] {$x_3$};
   \draw[vector,line width=1.4pt] (0,0) -- (90:3.8) node[left=2pt,pos=0.97] {$\vect{L}$};
   \node[above right=-2pt] at (90:3.8) {$x_3'$};
-  \draw[vector,line width=1.4pt] (0,0) -- (67:3.8) node[above right=-1pt] {$\bvec{\omega}$};
+  \draw[vector,line width=1.4pt] (0,0) -- (61:3.85) node[above right=-1pt] {$\bvec{\omega}$};
   % labels
-  \node[align=center,font=\small] (sc) at (-2.1,2.9) {Space\\cone};
-  \draw[thin] (sc.south east) -- (-0.4,2.0);
-  \node[font=\small] (bc) at (2.75,1.15) {Body cone};
-  \draw[thin] (bc.west) -- (1.55,1.25);
-  \node at (1.6,-0.75) {$I_1\!>\!I_3$};
+  \node[align=center,font=\small] at (-2.09,2.52) {Space\\cone};
+  \node[font=\small] at (3.13,0.62) {Body cone};
+  \node at (2.66,-0.95) {$I_1\!>\!I_3$};
 \end{tikzpicture}

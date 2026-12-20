@@ -1,21 +1,22 @@
 \begin{tikzpicture}[>=Latex,scale=1.0]
-  % ceiling
-  \fill[pattern=dots,pattern color=gray] (-2.1,0) rectangle (2.1,0.3);
-  \draw[thick] (-2.1,0) -- (2.1,0);
-  \node[anchor=north east,font=\small] at (2.1,0) {$U = 0$};
+  % proportions from the scan: rod 3.66 at 20.6 deg from the vertical,
+  % ceiling extends 2.9 to the left and 3.15 to the right of the support
+  \fill[Shade] (-2.9,0) rectangle (3.15,0.3);
+  \draw[thick] (-2.9,0) -- (3.15,0);
+  \node[anchor=north east,font=\small] at (3.15,0) {$U = 0$};
   % vertical dashed axis
   \draw[dashed] (0,0) -- (0,-4.3);
-  % string and bob
-  \coordinate (m) at (0.9,-3.55);
+  % string and bob: m = 3.66 (sin 20.6, -cos 20.6)
+  \coordinate (m) at (1.288,-3.426);
   \draw (0,0) -- (m) node[pos=0.55,right] {$b$};
   \fill (m) circle[radius=0.14];
   \node[right] at ($(m)+(0.15,0)$) {$m$};
   % theta
-  \draw[->] (0,-1.15) arc[start angle=-90,end angle={-90+14.2},radius=1.15];
-  \node at (0.15,-1.45) {$\theta$};
-  % phi: rotation about the vertical axis
-  \draw[->] (0.15,-3.5) arc[start angle=60,end angle=-240,x radius=0.3,y radius=0.12];
-  \node at (0.55,-3.6) {$\phi$};
+  \draw[->] (0,-1.15) arc[start angle=-90,end angle={-90+20.6},radius=1.15];
+  \node at (0.2,-1.45) {$\theta$};
+  % phi: rotation about the vertical axis, at the level of the bob
+  \draw[->] (0.15,-3.38) arc[start angle=60,end angle=-240,x radius=0.3,y radius=0.12];
+  \node at (0.55,-3.48) {$\phi$};
   % g
-  \draw[->,very thick] (1.85,-1.85) -- (1.85,-2.6) node[midway,right] {$\vect{g}$};
+  \draw[->,very thick] (2.43,-1.89) -- (2.43,-2.73) node[midway,right] {$\vect{g}$};
 \end{tikzpicture}

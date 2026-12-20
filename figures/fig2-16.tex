@@ -1,18 +1,18 @@
 \begin{tikzpicture}[x=0.34cm,y=24cm]
-  % axes
-  \draw[thin] (-11,0) -- (11.3,0) node[right] {$x/d$};
+  % axes (x/d label well clear of the tick label 10, as in the book)
+  \draw[thin] (-10.6,0) -- (12.2,0) node[right] {$x/d$};
   \draw[thin] (0,-0.27) -- (0,0.085) node[above] {$U(x)/W$};
   % x ticks
   \foreach \t in {-10,-5,5,10} \draw[thin] (\t,0) -- (\t,0.012);
-  \foreach \t in {-5,5} \node[below=1pt,font=\small] at (\t,0) {$\t$};
-  \node[left=1pt,font=\small] at (-10.3,-0.006) {$-10$};
-  \node[right=1pt,font=\small] at (10.3,-0.006) {$10$};
-  \node[below left=1pt and 0pt,font=\small] at (0,0) {$0$};
+  \foreach \t in {-5,5} \node[below=1pt,font=\footnotesize] at (\t,0) {$\t$};
+  \node[left=1pt,font=\footnotesize] at (-10.3,-0.006) {$-10$};
+  \node[right=1pt,font=\footnotesize] at (10.3,-0.006) {$10$};
+  \node[below left=1pt and 0pt,font=\footnotesize] at (0,0) {$0$};
   % y ticks
   \foreach \u in {-0.10,-0.20,-0.25} \draw[thin] (0,\u) -- (0.6,\u);
-  \node[left,font=\small] at (0,-0.10) {$-0.10$};
-  \node[left,font=\small] at (-2.3,-0.20) {$-0.20$};
-  \node[below left=0pt and 0pt,font=\small] at (0,-0.25) {$-0.25$};
+  \node[left,font=\footnotesize] at (0,-0.10) {$-0.10$};
+  \node[left,font=\footnotesize] at (-2.4,-0.20) {$-0.20$};
+  \node[below left=0pt and 0pt,font=\footnotesize] at (0,-0.25) {$-0.25$};
   % U(x)/W = -(y^2+1)/(y^4+8), y = x/d
   \draw[line width=1.1pt,smooth,samples=401,domain=-10:10,variable=\y]
     plot (\y,{-(\y*\y+1)/(\y*\y*\y*\y+8)});

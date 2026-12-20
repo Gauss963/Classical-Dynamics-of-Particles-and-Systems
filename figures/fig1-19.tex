@@ -1,21 +1,28 @@
-\begin{tikzpicture}[scale=0.75]
-  % origin, centre of the circle of motion, and the two positions
+\begin{tikzpicture}[scale=1.0,font=\small]% 1 unit ~ 28.5 pt of the printed figure
+  % origin, centre of the circle of motion, and the two positions (on the ellipse,
+  % parameters -56.5 and -19.5 deg, measured on the scan)
   \coordinate (O) at (0,0);
   \coordinate (C) at (0,4.75);
-  \coordinate (P1) at ({2.25*cos(-70)},{4.75+1.08*sin(-70)});
-  \coordinate (P2) at ({2.25*cos(-14)},{4.75+1.08*sin(-14)});
+  \coordinate (P1) at ({2.25*cos(-56.5)},{4.75+1.27*sin(-56.5)});
+  \coordinate (P2) at ({2.25*cos(-19.5)},{4.75+1.27*sin(-19.5)});
   % circle (seen obliquely)
-  \draw[thin] (C) ellipse[x radius=2.25,y radius=1.08];
+  \draw[thin] (C) ellipse[x radius=2.25,y radius=1.27];
   % rotation axis with the vector delta theta
-  \draw[vector] (O) -- (0,8.1) node[above] {$\delta\bvec{\theta}$};
+  \draw[vector] (O) -- (0,7.35) node[above] {$\delta\bvec{\theta}$};
   % radii to the two positions
   \draw[thin] (C) -- (P1);
   \draw[thin] (C) -- (P2);
-  % small rotation angle
-  \draw[thin,-{Latex[length=1.4mm]}] ($(C)!0.62!(P1)$) to[bend right=20] ($(C)!0.5!(P2)$);
-  \node[font=\scriptsize] at (0.62,4.05) {$\delta\theta$};
+  % small rotation angle: arc of radius 0.6 about C from radius C-P1 to radius C-P2
+  \path let \p1=($(P1)-(C)$), \p2=($(P2)-(C)$) in
+    \pgfextra{\pgfmathsetmacro\aone{atan2(\y1,\x1)}\pgfmathsetmacro\atwo{atan2(\y2,\x2)}
+      \xdef\aone{\aone}\xdef\atwo{\atwo}};
+  \draw[thin,-{Latex[length=1.3mm]}] (C) ++(\aone:0.62) arc[start angle=\aone,end angle=\atwo,radius=0.62];
+  \node[font=\scriptsize] at ($(C)+(0.88,-0.4)$) {$\delta\theta$};
   % position vectors
-  \draw[vector] (O) -- (P1) node[pos=0.68,left=-1pt] {$\vect{r}$};
-  \draw[vector] (O) -- (P2) node[pos=0.5,right] {$\vect{r}+\delta\vect{r}$};
-  \draw[vector] (P1) -- (P2) node[pos=0.75,above left=-1pt,font=\small] {$\delta\vect{r}$};
+  \draw[vector] (O) -- (P1);
+  \draw[vector] (O) -- (P2);
+  \draw[vector] (P1) -- (P2);
+  \node at ($(C)+(1.33,-0.6)$) {$\delta\vect{r}$};
+  \node at (0.5,2.22) {$\vect{r}$};
+  \node at (1.62,2.22) {$\vect{r}+\delta\vect{r}$};
 \end{tikzpicture}

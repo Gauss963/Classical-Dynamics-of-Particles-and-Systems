@@ -1,24 +1,27 @@
-\begin{tikzpicture}[x=0.52cm,y=1.9cm,>=Latex]
+\begin{tikzpicture}[x=0.463cm,y=1.75cm,>=Latex]
   % x = A e^{-beta t} cos(omega_1 t), beta = 0.2 omega_0, omega_0 = 1
+  % scale from the scan: period of the undamped curve 82.5 pt (x = 0.463 cm per
+  % unit of omega_0 t), A = 50 pt (1.75 cm); undamped curve ends at t = 14.2,
+  % damped curve and envelopes at t = 15
   \def\b{0.2}
   \def\w{0.9798}
   % axes
-  \draw[thin] (0,-1.1) -- (0,1.1);
-  \draw[thin] (0,0) -- (13.4,0) node[right] {$t$};
+  \draw[thin] (0,-1.1) -- (0,1.12);
+  \draw[thin] (0,0) -- (15.4,0) node[right] {$t$};
   \node[rotate=90] at (-0.9,0) {Amplitude};
   % envelope (long dashes)
-  \draw[thick,dash pattern=on 6pt off 4pt] plot[domain=0:13,samples=80] (\x,{exp(-\b*\x)});
-  \draw[thick,dash pattern=on 6pt off 4pt] plot[domain=0:13,samples=80] (\x,{-exp(-\b*\x)});
+  \draw[thick,dash pattern=on 6pt off 4pt] plot[domain=0:15,samples=80] (\x,{exp(-\b*\x)});
+  \draw[thick,dash pattern=on 6pt off 4pt] plot[domain=0:15,samples=80] (\x,{-exp(-\b*\x)});
   % undamped motion beta = 0 (short dashes)
-  \draw[semithick,dash pattern=on 2.5pt off 2.5pt] plot[domain=0:13.2,samples=170] (\x,{cos(\x r)});
+  \draw[semithick,dash pattern=on 2.5pt off 2.5pt] plot[domain=0:14.2,samples=180] (\x,{cos(\x r)});
   % damped motion (solid)
-  \draw[thick] plot[domain=0:13,samples=200] (\x,{exp(-\b*\x)*cos(\w*\x r)});
-  % labels
-  \node at (2.8,0.78) {$Ae^{-\beta t}$};
-  \node[right] at (6.5,0.85) {$\beta = 0$};
-  \draw (6.55,0.85) -- (6.25,0.98);
-  \node[right] at (5.0,-0.85) {$\beta = 0.2\omega_0$};
-  \draw[->] (5.1,-0.8) -- (3.5,-0.55);
-  \node[right] at (7.3,-0.5) {$-Ae^{-\beta t}$};
-  \draw (7.4,-0.42) -- (7.0,-0.26);
+  \draw[thick] plot[domain=0:15,samples=220] (\x,{exp(-\b*\x)*cos(\w*\x r)});
+  % labels (as printed, no leader lines except for beta = 0.2 omega_0; that label
+  % sits below the first trough here, since at this font size it cannot fit in
+  % the narrow gap between the curves where the book prints it)
+  \node[font=\small] at (3.4,0.80) {$Ae^{-\beta t}$};
+  \node[right,font=\small] at (7.15,0.82) {$\beta = 0$};
+  \node[right,font=\small] at (4.9,-0.86) {$\beta = 0.2\omega_0$};
+  \draw[->] (5.1,-0.78) -- (3.55,-0.53);
+  \node[right,font=\small] at (5.0,-0.48) {$-Ae^{-\beta t}$};
 \end{tikzpicture}

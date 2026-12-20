@@ -1,23 +1,25 @@
-\begin{tikzpicture}[>=Latex,xscale=0.17,yscale=1.9]
+\begin{tikzpicture}[>=Latex,xscale=0.174,yscale=2.12]
+  % scan proportions: tau = 157.9 pt (0.174 cm per unit), step level 2.12 cm;
+  % x axis from -0.56 to 2.36 units; label positions measured on the scan
   % beta = 0.2 omega_0, omega_0 = 1, omega_1 = sqrt(0.96); tau = 5(2pi/omega_1) = 32.06
   \pgfmathsetmacro{\wo}{0.9798}
   \pgfmathsetmacro{\ta}{32.06}
   % axes
-  \draw[thin] (0,-0.62) -- (0,1.75) node[above] {$x(t)$};
+  \draw[thin] (0,-0.56) -- (0,2.36) node[above] {$x(t)$};
   \draw[thin] (0,0) -- (66,0) node[right] {$t$};
   % construction lines
   \draw[construction,black] (0,1) -- (\ta,1);
   \draw[construction,black] (\ta,1) -- (\ta,0);
-  \draw[<->,thin] (0,0.13) -- node[fill=white,inner sep=2pt] {$\tau$} (\ta,0.13);
+  \draw[<->,thin] (0,0.24) -- node[fill=white,inner sep=2pt] {$\tau$} (\ta,0.24);
   % response
   \draw[thick,domain=0:\ta,samples=260,variable=\t]
     plot ({\t},{1-exp(-0.2*\t)*(cos(\wo*\t r)+0.2/\wo*sin(\wo*\t r))});
-  \draw[thick,domain=\ta:64,samples=260,variable=\t]
+  \draw[thick,domain=\ta:60.7,samples=260,variable=\t]
     plot ({\t},{exp(-0.2*(\t-\ta))*(cos(\wo*(\t-\ta) r)+0.2/\wo*sin(\wo*(\t-\ta) r))
                -exp(-0.2*\t)*(cos(\wo*\t r)+0.2/\wo*sin(\wo*\t r))});
   % labels
   \node[below right] at (0,0) {$t_0$};
   \node[below] at (\ta,0) {$t_1$};
-  \node at (12,-0.38) {$\tau = 5\ (2\pi/\omega_1)$};
-  \node at (18,1.32) {$\beta = 0.2\omega_0$};
+  \node at (15.4,-0.36) {$\tau = 5\ (2\pi/\omega_1)$};
+  \node at (22.2,1.41) {$\beta = 0.2\omega_0$};
 \end{tikzpicture}

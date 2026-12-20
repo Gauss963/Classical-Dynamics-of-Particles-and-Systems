@@ -1,18 +1,22 @@
-\begin{tikzpicture}[>=Latex]
-  % Moon and its orbit
-  \draw[thin,dashed] (-4,1.2) -- (-4,-1.0);
-  \draw[thin,->] (-4,-1.0) -- (-4,-1.25);
-  \shade[ball color=Shade!60!black] (-4,0.25) circle (0.28);
-  \node[right] at (-3.6,-0.25) {Moon};
-  \node[align=center,font=\small] at (-4,-1.75) {Moon's\\[-2pt]orbit};
-  % Earth with exaggerated tidal distortion
-  \fill[Shade,rotate=35] (0.4,0) ellipse (2.25 and 1.6);
-  \shade[ball color=BodyBlue!35] (0.4,0) circle (1.45);
-  \draw[thin] (-1.8,0) -- (2.6,0);
-  \draw[thin] (0.4,-2.1) -- (0.4,2.1);
-  \node[below] at (0.4,-2.1) {Earth};
-  \draw[line width=1.3pt,->] (-0.35,-0.45) arc[start angle=220,end angle=320,radius=1.0];
-  \node[font=\small,align=center,fill=white,fill opacity=0.7,text opacity=1,inner sep=1pt] at (0.4,-0.35) {Earth's\\[-2pt]rotation};
-  \node[font=\small,align=center] (td) at (0.0,3.0) {Tidal distortion\\[-2pt](highly exaggerated)};
-  \draw[thin] (td.south east) ++(-0.3,0) -- (1.75,1.75);
+\begin{tikzpicture}[>=Latex,x=0.03cm,y=0.03cm]
+  % Coordinates in pt measured on the scan, origin at the crossing of Earth's axes
+  % (drawn at 1.06 x the printed size).
+  % Moon and its orbit (dashed, slightly curved, arrow downwards)
+  \draw[thin,dashed,->] (-200.5,46.7) to[bend right=8] (-204.4,-28.1);
+  \shade[ball color=Shade!60!black] (-205.5,9.8) circle (12);
+  \node at (-177.5,-4.1) {Moon};
+  \node[align=center,font=\small] at (-201,-42) {Moon's\\[-2pt]orbit};
+  % tidal bulge: ellipse 95.7 x 63 centred on Earth, major axis at 34.4 deg
+  \fill[Shade,rotate=34.4] (0,0) ellipse (95.7 and 63);
+  % Earth (sits a little below the axes' crossing in the book)
+  \shade[ball color=BodyBlue!35] (2,-6) circle (60);
+  \draw[thin] (-91.6,0) -- (91.1,0);
+  \draw[thin] (0,-78.9) -- (0,77.9);
+  \node[below] at (0,-78.9) {Earth};
+  % Earth's rotation: thick arc of radius 40 about the centre, from 214 to 316 deg
+  \draw[line width=1.3pt] (214:40) arc[start angle=214,end angle=316,radius=40];
+  \node[font=\small,align=center,fill=white,fill opacity=0.7,text opacity=1,inner sep=1pt]
+    at (1.2,-24.5) {Earth's\\[-2pt]rotation};
+  \node[font=\small,align=center] at (-9.2,99) {Tidal distortion\\[-2pt](highly exaggerated)};
+  \draw[thin] (28.7,90.7) -- (45.5,65.9);
 \end{tikzpicture}

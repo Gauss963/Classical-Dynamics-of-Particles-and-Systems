@@ -31,9 +31,10 @@
   \draw ($(M)+(-0.85,-0.3)$) .. controls ($(M)+(-0.55,-0.3)$) .. ($(M)+(-0.2,-0.22)$);
   \node[left] at ($(M)+(-0.82,-0.32)$) {$R_1$};
   % angles at M
-  \draw[angle arc,<->] ($(M)+(180:0.9)$) arc (180:110:0.9);
+  % beta arcs end with their arrowheads on the line of centres, as printed
+  \draw[angle arc,->] ($(M)+(180:0.9)$) arc (180:110:0.9);
   \node at ($(M)+(150:1.12)$) {$\beta$};
-  \draw[angle arc,<->] ($(M)+(110:0.9)$) arc (110:40:0.9);
+  \draw[angle arc,->] ($(M)+(40:0.9)$) arc (40:110:0.9);
   \node at ($(M)+(78:1.12)$) {$\beta$};
   \draw[angle arc,->] ($(M)+(0:1.2)$) arc (0:40:1.2);
   \node at ($(M)+(22:1.42)$) {$\psi$};
@@ -41,7 +42,7 @@
   \draw[angle arc,->] ($(M)+(-90:0.85)$) arc (-90:-70:0.85);
   \node at ($(M)+(-82:1.1)$) {$\alpha$};
   % angles at D
-  \draw[angle arc,<->] ($(D)+(110:0.75)$) arc (110:40:0.75);
+  \draw[angle arc,->] ($(D)+(40:0.75)$) arc (40:110:0.75);
   \node at ($(D)+(88:0.98)$) {$\beta$};
   \draw[angle arc,->] ($(D)+(0:0.95)$) arc (0:40:0.95);
   \node at ($(D)+(22:1.15)$) {$\psi$};

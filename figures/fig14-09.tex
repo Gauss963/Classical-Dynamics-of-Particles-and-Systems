@@ -28,8 +28,10 @@
   \begin{scope}[shift={(1.0,-4.4)},scale=1.35,every node/.style={transform shape=false}]
     \coordinate (O) at (0,0);
     \coordinate (C) at (1.0,0);
-    \coordinate (M1) at ($(C)+(60:1.7)$);
-    \coordinate (M2) at ($(C)+(240:1.0)$);
+    % lengths read off the scan, OC : CM1 : CM2 = 1 : 1.84 : 1.34; the line
+    % M1-M2 passes through C at 60 deg
+    \coordinate (M1) at ($(C)+(60:1.84)$);
+    \coordinate (M2) at ($(C)+(240:1.34)$);
     \draw[construction,color=black] (-1.4,0) -- (2.9,0);
     \draw[thin] (M1) -- (M2);
     \draw[vector] (O) -- (C);
@@ -42,24 +44,25 @@
     \node[above left] at ($(O)!0.55!(M1)$) {$\vect{v}_1$};
     \node[left] at ($(O)!0.6!(M2)+(-0.05,0.05)$) {$\vect{v}_2$};
     % V label with pointer
-    \node at (0.88,0.47) {$\vect{V}$};
-    \draw[->] (0.8,0.36) -- (0.66,0.05);
+    \node at (1.02,0.56) {$\vect{V}$};
+    \draw[->] (0.94,0.44) -- (0.74,0.05);
     % angles
-    \pgfmathsetmacro{\psiang}{atan2(1.7*sin(60),1+1.7*cos(60))}
-    \pgfmathsetmacro{\zetang}{atan2(-sin(60),1-cos(60))}
+    \pgfmathsetmacro{\psiang}{atan2(1.84*sin(60),1+1.84*cos(60))}
+    \pgfmathsetmacro{\zetang}{atan2(-1.34*sin(60),1-1.34*cos(60))}
     \draw[->,angle arc,color=black] (0.45,0) arc (0:\psiang:0.45);
     \node at (25:0.62) {$\psi$};
     \draw[->,angle arc,color=black] (0.4,0) arc (0:\zetang:0.4);
     \node at (-35:0.62) {$\zeta$};
     \draw[->,angle arc,color=black] ($(C)+(0.55,0)$) arc (0:60:0.55);
     \node at ($(C)+(30:0.8)$) {$\theta$};
-    \node[font=\small] at (0.8,-1.6) {(c) Final condition};
+    \node[font=\small] at (0.8,-1.95) {(c) Final condition};
   \end{scope}
   % ===================== (d) =====================
   \begin{scope}[shift={(8.0,-4.4)},scale=1.35]
     \coordinate (C) at (0,0);
-    \coordinate (M1) at (60:1.9);
-    \coordinate (M2) at (240:0.75);
+    % CM1 : CM2 = 1.17 as on the scan, CM1 equal to CM1 in (c)
+    \coordinate (M1) at (60:1.84);
+    \coordinate (M2) at (240:1.57);
     \draw[construction,color=black] (-2.2,0) -- (1.8,0);
     \draw[vector] (C) -- (M1);
     \draw[vector] (C) -- (M2);
@@ -69,6 +72,6 @@
     \node[left] at ($(C)!0.5!(M2)+(-0.05,0.05)$) {$\vect{v}'_2$};
     \draw[->,angle arc,color=black] (0.5,0) arc (0:60:0.5);
     \node at (30:0.75) {$\theta$};
-    \node[font=\small] at (0.3,-1.6) {(d) Final condition};
+    \node[font=\small] at (0.3,-1.95) {(d) Final condition};
   \end{scope}
 \end{tikzpicture}

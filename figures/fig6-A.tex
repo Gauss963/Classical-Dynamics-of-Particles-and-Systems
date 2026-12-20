@@ -1,16 +1,17 @@
 \begin{tikzpicture}[>=Latex,scale=1.25]
+  % Measured on the scan: theta_1 = 38.3 deg, theta_2 = 18.5 deg, both arcs of radius 0.76.
   % interface and normal
-  \draw (-1.53,0) -- (1.57,0) node[right] {$(n_2 > n_1)$};
-  \draw[dashed] (0,2.3) -- (0,-1.7);
-  \node at (1.17,0.24) {$n_1$};
-  \node at (1.17,-0.25) {$n_2$};
-  % incident ray
-  \draw[thick,postaction={decorate},decoration={markings,mark=at position 0.4 with {\arrow{Latex}}}] (-1.28,1.72) -- (0,0);
-  % refracted ray
-  \draw[thick,postaction={decorate},decoration={markings,mark=at position 0.75 with {\arrow{Latex}}}] (0,0) -- (0.67,-1.62);
+  \draw (-1.6,0) -- (1.59,0) node[right] {$(n_2 > n_1)$};
+  \draw[dashed] (0,2.0) -- (0,-2.04);
+  \node at (1.21,0.2) {$n_1$};
+  \node at (1.21,-0.22) {$n_2$};
+  % incident ray (length 2.15 at 38.3 deg from the normal)
+  \draw[thick,postaction={decorate},decoration={markings,mark=at position 0.37 with {\arrow{Latex}}}] (-1.333,1.687) -- (0,0);
+  % refracted ray (length 2.07 at 18.5 deg from the normal)
+  \draw[thick,postaction={decorate},decoration={markings,mark=at position 0.65 with {\arrow{Latex}}}] (0,0) -- (0.657,-1.963);
   % angles
-  \draw (0,0.85) arc[start angle=90,end angle=126.7,radius=0.85];
-  \node at (-0.2,0.55) {$\theta_1$};
-  \draw (0,-0.55) arc[start angle=270,end angle=292.5,radius=0.55];
-  \node at (0.16,-0.8) {$\theta_2$};
+  \draw (0,0.76) arc[start angle=90,end angle=128.3,radius=0.76];
+  \node at (-0.29,0.93) {$\theta_1$};
+  \draw (0,-0.76) arc[start angle=270,end angle=288.5,radius=0.76];
+  \node at (0.14,-1.08) {$\theta_2$};
 \end{tikzpicture}

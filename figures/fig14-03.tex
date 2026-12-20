@@ -15,7 +15,8 @@
     }
   \end{scope}
   \draw (0,0) rectangle (4.2,4.2);
-  % (right) the same array moving to the right with v = 0.9c
+  % (right) the same array moving to the right with v = 0.9c;
+  % the bars reach about 82% of the panel width, as in the scan
   \begin{scope}[xshift=5.6cm]
     \fill[black!12] (0,0) rectangle (4.2,4.2);
     \begin{scope}
@@ -23,10 +24,10 @@
       \foreach \j in {-3,...,3} {
         \pgfmathsetmacro{\yr}{2.1+0.5*\j}
         \pgfmathsetmacro{\yl}{2.1+0.6*\j+0.05*\j*abs(\j)}
-        \fill[black] (0,\yl-0.2) -- (3.1,\yr-0.09) -- (3.1,\yr+0.09) -- (0,\yl+0.2) -- cycle;
-        \foreach \k in {0,...,11} {
+        \fill[black] (0,\yl-0.2) -- (3.45,\yr-0.09) -- (3.45,\yr+0.09) -- (0,\yl+0.2) -- cycle;
+        \foreach \k in {0,...,12} {
           \pgfmathsetmacro{\xs}{0.12+0.27*\k}
-          \pgfmathsetmacro{\ys}{\yl+(\yr-\yl)*\xs/3.1}
+          \pgfmathsetmacro{\ys}{\yl+(\yr-\yl)*\xs/3.45}
           \fill[black!45] (\xs-0.05,\ys-0.06) rectangle (\xs+0.05,\ys+0.06);
         }
       }

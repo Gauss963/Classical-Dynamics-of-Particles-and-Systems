@@ -1,68 +1,74 @@
 \begin{tikzpicture}[>=Latex]
   % D = 1/sqrt((1-w^2)^2 + w^2/Q^2), delta = atan2(w/Q, 1-w^2)   (omega_0 = 1)
   % the curve labeled Q = 0 is drawn with Q = 1/2
+  % Scales measured on the scan: omega_0 = 3.0 cm in both panels; D: 0.303 cm per
+  % unit (ticks every 2, axis to 18); delta: 0.97 cm per radian; (b) is 6.1 cm
+  % right of (a) in the book, 6.45 cm here so that the omega of (a) clears the
+  % delta axis; label and arrow positions are scan measurements, except that the
+  % three lowest labels of (a) are spread a little so they do not overlap.
   % ---------- (a) ----------
-  \begin{scope}[x=3.0cm,y=0.3cm]
+  \begin{scope}[x=3.0cm,y=0.303cm]
     \begin{scope}
-      \clip (0,0) rectangle (1.95,15);
+      \clip (0,0) rectangle (1.95,18.7);
       \draw[thick] plot[domain=0:1.9,samples=200] (\x,{1/sqrt((1-\x*\x)^2+4*\x*\x)});
       \draw[thick,dashed] plot[domain=0:1.9,samples=200] (\x,{1/sqrt((1-\x*\x)^2+\x*\x)});
       \draw[thick] plot[domain=0:1.9,samples=300] (\x,{1/sqrt((1-\x*\x)^2+\x*\x/9)});
       \draw[thick,dashed] plot[domain=0:1.9,samples=400] (\x,{1/sqrt((1-\x*\x)^2+\x*\x/49)});
       \draw[thick] plot[domain=0:1.9,samples=600] (\x,{1/sqrt((1-\x*\x)^2+\x*\x/169)});
-      \draw[thick,dashed] plot[domain=0:0.965,samples=200] (\x,{1/abs(1-\x*\x)});
-      \draw[thick,dashed] plot[domain=1.035:1.9,samples=200] (\x,{1/abs(1-\x*\x)});
-      \draw[thin,dashed] (1,0) -- (1,15);
+      \draw[thick,dashed] plot[domain=0:0.972,samples=200] (\x,{1/abs(1-\x*\x)});
+      \draw[thick,dashed] plot[domain=1.027:1.9,samples=200] (\x,{1/abs(1-\x*\x)});
+      \draw[thin,dashed] (1,0) -- (1,18.7);
     \end{scope}
-    \draw[thin] (0,15) -- (0,0) -- (1.95,0) node[right] {$\omega$};
-    \node[above] at (0,15) {$D$};
-    \foreach \j in {1,...,14} \draw[thin] (0,\j) -- (0.04,\j);
-    \foreach \v in {0.25,0.5,0.75,1,1.25,1.5,1.75} \draw[thin] (\v,0) -- (\v,0.35);
+    \draw[thin] (0,18.1) -- (0,0) -- (1.92,0) node[right] {$\omega$};
+    \node[above] at (0,18.1) {$D$};
+    \foreach \j in {2,4,...,18} \draw[thin] (0,\j) -- (0.03,\j);
+    \foreach \v in {0.25,0.5,0.75,1,1.25,1.5,1.75} \draw[thin] (\v,0) -- (\v,0.45);
     \node[below] at (1,0) {$\omega_0$};
-    \node[right] at (1.25,11.8) {$Q = \infty$};
-    \draw[->] (1.25,11.8) -- (1.04,10.8);
-    \node[right] at (1.25,8.6) {$Q = 13$};
-    \draw[->] (1.25,8.6) -- (1.03,7.6);
-    \node[right] at (1.25,5.9) {$Q = 7$};
-    \draw[->] (1.25,5.9) -- (1.03,4.9);
-    \node[right] at (1.25,4.3) {$Q = 3$};
-    \draw[->] (1.27,4.1) -- (1.02,3.0);
-    \node[right] at (1.4,2.8) {$Q = 1$};
-    \draw[->] (1.42,2.6) -- (1.12,0.95);
-    \node[right] at (1.6,1.4) {$Q = 0$};
-    \draw[->] (1.62,1.2) -- (1.42,0.4);
-    \node at (1,-2.8) {(a)};
+    \node[right,inner sep=1pt] at (1.23,14.2) {$Q = \infty$};
+    \draw[->] (1.22,14.1) -- (1.035,13.3);
+    \node[right,inner sep=1pt] at (1.28,10.9) {$Q = 13$};
+    \draw[->] (1.27,10.8) -- (1.03,9.7);
+    \node[right,inner sep=1pt] at (1.26,7.6) {$Q = 7$};
+    \draw[->] (1.25,7.5) -- (1.02,6.4);
+    \node[right,inner sep=1pt] at (1.31,4.6) {$Q = 3$};
+    \draw[->] (1.30,4.4) -- (1.06,2.6);
+    \node[right,inner sep=1pt] at (1.37,3.25) {$Q = 1$};
+    \draw[->] (1.35,3.05) -- (1.08,1.0);
+    \node[right,inner sep=1pt] at (1.57,1.9) {$Q = 0$};
+    \draw[->] (1.55,1.75) -- (1.26,0.5);
+    \node at (1,-2.37) {(a)};
   \end{scope}
   % ---------- (b) ----------
-  \begin{scope}[xshift=7.6cm,x=3.0cm,y=0.95cm]
-    \draw[thin] (0,3.6) -- (0,0) -- (1.95,0) node[right] {$\omega$};
-    \node[above] at (0,3.6) {$\delta$};
-    \draw[thin] (0,pi) -- (-0.04,pi) node[left] {$\pi$};
-    \draw[thin] (0,pi/2) -- (-0.04,pi/2) node[left] {$\dfrac{\pi}{2}$};
-    \foreach \v in {0.25,0.5,0.75,1,1.25,1.5,1.75} \draw[thin] (\v,0) -- (\v,0.12);
+  \begin{scope}[xshift=6.45cm,x=3.0cm,y=0.97cm]
+    \draw[thin] (0,3.45) -- (0,0) -- (2.03,0) node[right] {$\omega$};
+    \node[above] at (0,3.45) {$\delta$};
+    \draw[thin] (0,pi) -- (0.04,pi);
+    \node[left] at (0,pi) {$\pi$};
+    \draw[thin] (0,pi/2) -- (0.04,pi/2);
+    \node[left] at (0,pi/2) {$\dfrac{\pi}{2}$};
+    \foreach \v in {1.25,1.5,1.75,2} \draw[thin] (\v,0) -- (\v,0.12);
     \node[below] at (1,0) {$\omega_0$};
-    \draw[thick] plot[domain=0:1.9,samples=200] (\x,{atan2(2*\x,1-\x*\x)*pi/180});
-    \draw[thick,dashed] plot[domain=0:1.9,samples=200] (\x,{atan2(\x,1-\x*\x)*pi/180});
-    \draw[thick] plot[domain=0:1.9,samples=300] (\x,{atan2(\x/3,1-\x*\x)*pi/180});
-    \draw[thick,dashed] plot[domain=0:1.9,samples=400] (\x,{atan2(\x/7,1-\x*\x)*pi/180});
-    \draw[thick] plot[domain=0:1.9,samples=600] (\x,{atan2(\x/13,1-\x*\x)*pi/180});
-    \draw[thick,dashed] (0,0.02) -- (1,0.02) -- (1,pi) -- (1.9,pi);
-    \draw[thin,dashed] (1,pi) -- (0.88,pi);
+    \draw[thick] plot[domain=0:2,samples=200] (\x,{atan2(2*\x,1-\x*\x)*pi/180});
+    \draw[thick,dashed] plot[domain=0:2,samples=200] (\x,{atan2(\x,1-\x*\x)*pi/180});
+    \draw[thick] plot[domain=0:2,samples=300] (\x,{atan2(\x/3,1-\x*\x)*pi/180});
+    \draw[thick,dashed] plot[domain=0:2,samples=400] (\x,{atan2(\x/7,1-\x*\x)*pi/180});
+    \draw[thick] plot[domain=0:2,samples=600] (\x,{atan2(\x/13,1-\x*\x)*pi/180});
+    \draw[thick,dashed] (0,0.02) -- (1,0.02) -- (1,pi) -- (2,pi);
     % labels
-    \node[left] at (0.65,2.85) {$Q = \infty$};
-    \draw[->] (0.66,2.85) -- (0.87,3.1);
-    \node[left] at (0.7,2.35) {$Q = 13$};
-    \draw[->] (0.71,2.35) -- (1.01,2.75);
-    \node[right] at (0.4,1.85) {$Q = 0$};
-    \draw[->] (0.6,1.72) -- (0.76,1.4);
-    \node[left] at (0.5,1.25) {$Q = 1$};
-    \draw[->] (0.5,1.2) -- (0.62,0.82);
-    \node[right] at (1.18,1.2) {$Q = 3$};
-    \draw[->] (1.2,1.12) -- (0.93,0.95);
-    \node[right] at (1.2,0.75) {$Q = 7$};
-    \draw[->] (1.22,0.68) -- (0.96,0.5);
-    \node[right] at (1.2,0.32) {$Q = \infty$};
-    \draw[->] (1.22,0.25) -- (0.97,0.06);
-    \node at (1,-0.9) {(b)};
+    \node[left,inner sep=1pt] at (0.84,2.84) {$Q = \infty$};
+    \draw[->] (0.87,2.86) -- (1.08,3.17);
+    \node[left,inner sep=1pt] at (0.86,2.36) {$Q = 13$};
+    \draw[->] (0.87,2.37) -- (1.07,2.70);
+    \node[left,inner sep=1pt] at (0.63,1.68) {$Q = 0$};
+    \draw[->] (0.66,1.66) -- (0.81,1.38);
+    \node[left,inner sep=1pt] at (0.42,1.27) {$Q = 1$};
+    \draw[->] (0.45,1.27) -- (0.68,0.92);
+    \node[right,inner sep=1pt] at (1.19,1.46) {$Q = 3$};
+    \draw[->] (1.17,1.42) -- (0.90,1.0);
+    \node[right,inner sep=1pt] at (1.16,0.89) {$Q = 7$};
+    \draw[->] (1.14,0.84) -- (0.86,0.46);
+    \node[right,inner sep=1pt] at (1.16,0.52) {$Q = \infty$};
+    \draw[->] (1.14,0.47) -- (0.90,0.03);
+    \node at (1,-0.7) {(b)};
   \end{scope}
 \end{tikzpicture}

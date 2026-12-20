@@ -2,7 +2,7 @@
   % (a) three-dimensional surface phi(x,y)
   \begin{axis}[name=surf3d,view={-35}{35},axis lines=none,width=11cm,height=10cm,
       xmin=0,xmax=1,ymin=0,ymax=1,zmin=0,zmax=0.85,
-      z buffer=sort,colormap={wb}{color=(white) color=(white)},clip=false]
+      z buffer=auto,colormap={wb}{color=(white) color=(white)},clip=false]
     \addplot3[surf,shader=faceted,faceted color=black,line width=0.15pt,mesh/rows=41]
       table[row sep=\\] {
 0.000 0.000 0.000 \\
@@ -1741,7 +1741,7 @@
     \node[fill=white,inner sep=0.4pt,font=\scriptsize] at (2.30,1.35) {0.3};
     \node[fill=white,inner sep=0.4pt,font=\scriptsize] at (3.60,1.39) {0.2};
     \coordinate (G0) at (1.462,4.092);
-    \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (G0) -- ++(0.606,-0.522);
+    \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (G0) -- ++(0.50,-0.43);% normal to the 0.1 contour at G0, stops short of the "0.7" label
     \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (G0) -- ++(0.783,0.909) node[above] {$d\vect{s}$};
     \end{scope}
     \node (gradlbl) at (0.65,3.95) {$\bm{\nabla}\phi$};

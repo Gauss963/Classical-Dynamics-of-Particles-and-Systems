@@ -1,7 +1,7 @@
 \begin{tikzpicture}[>=Latex,scale=1.0]
   % ===================== (a) V < v1' =====================
   \begin{scope}
-    \def\V{0.85}\def\r{1.7}\def\th{70}
+    \def\V{1.2}\def\r{1.7}\def\th{72}% V/v1' = 0.7 as printed
     \coordinate (O) at (0,0);
     \coordinate (C) at (\V,0);
     \coordinate (T) at ($(C)+(\th:\r)$);
@@ -14,7 +14,7 @@
     \node[right] at ($(C)!0.6!(T)+(0.02,0.1)$) {$\vect{v}'_1$};
     \pgfmathsetmacro{\psiang}{atan2(\r*sin(\th),\V+\r*cos(\th))}
     \draw[->,angle arc,color=black] (0.45,0) arc (0:\psiang:0.45);
-    \node at ($(O)+(0.5*\psiang:0.65)$) {$\psi$};
+    \node at ($(O)+(0.5*\psiang:0.7)$) {$\psi$};
     \draw[->,angle arc,color=black] ($(C)+(0.4,0)$) arc (0:\th:0.4);
     \node at ($(C)+(0.5*\th:0.62)$) {$\theta$};
     % angle theta - psi at the tip
@@ -44,7 +44,7 @@
     \draw[vector] (C) -- (Tf);
     \node[above] at ($(O)!0.6!(Tb)+(0,0.05)$) {$\vect{v}_{1,b}$};
     \node[above] at ($(Tb)!0.45!(Tf)+(0,0.05)$) {$\vect{v}_{1,f}$};
-    \node[below] at ($(C)!0.45!(Tb)+(0.05,-0.02)$) {$\vect{v}'_1$};
+    \node at (2.71,0.55) {$\vect{v}'_1$}; % above C->Tb, inside the triangle, as printed
     \node[right] at ($(C)!0.6!(Tf)+(0.05,-0.05)$) {$\vect{v}'_1$};
     \draw[->,angle arc,color=black] (1.6,0) arc (0:\psiang:1.6);
     \node[below] at (1.65,-0.02) {$\psi$};

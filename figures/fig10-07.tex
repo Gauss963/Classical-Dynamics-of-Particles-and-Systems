@@ -1,12 +1,14 @@
 \begin{tikzpicture}[>=Latex,scale=1.0]
+  % Proportions measured on the scan (1 px of the 150-dpi scan = 0.0184 cm).
+  % The deflected path leaves O tangent to v_r and carries its arrowhead at
+  % its far end, as printed.
   \coordinate (O) at (0,0);
-  \draw[thin] (O) -- (0,2.7);
+  \draw[thin] (O) -- (0,2.9);
   \draw[thin] (O) -- (4.0,0);
-  \draw[thin] (O) -- (-2.0,-1.75);
-  \draw[vector] (O) -- (0,2.05) node[right=1pt] {$\omega_z\vect{e}_z$};
-  \draw[vector] (O) -- (2.0,0) node[above=1pt] {$\vect{v}_r$};
-  \draw[vector] (O) -- (-1.5,-1.32) node[above left=0pt] {$-\omega_z\vect{e}_z\times\vect{v}_r$};
-  \draw[line width=.95pt] (O) .. controls (2.0,0) and (2.9,-0.7) .. (3.6,-1.9);
-  \draw[vector] (3.0,-0.95) -- (3.25,-1.27);
-  \node[right=4pt] at (3.15,-1.05) {Deflected path};
+  \draw[thin] (O) -- (-2.08,-1.62);
+  \draw[vector] (O) -- (0,2.6) node[right=1pt] {$\omega_z\vect{e}_z$};
+  \draw[vector] (O) -- (2.06,0) node[above=1pt] {$\vect{v}_r$};
+  \draw[vector] (O) -- (-1.44,-1.16) node[above left=0pt] {$-\omega_z\vect{e}_z\times\vect{v}_r$};
+  \draw[vector] (O) .. controls (2.0,0) and (3.25,-0.6) .. (4.0,-1.84);
+  \node[anchor=west] at (3.62,-1.0) {Deflected path};
 \end{tikzpicture}

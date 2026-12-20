@@ -1,8 +1,11 @@
-\begin{tikzpicture}[x=0.42cm,y=1cm,>=Latex]
-  \draw[thin] (-1,0) -- (11.5,0) node[right] {$t$};
-  \draw[thin] (0,-0.95) -- (0,1.2) node[above] {$F(t)$};
-  \draw[thin] (0,0.8) -- (0.2,0.8); \node[left] at (0,0.8) {$A/2$};
-  \draw[thin] (0,-0.8) -- (0.2,-0.8); \node[left] at (0,-0.8) {$-A/2$};
-  \draw[line width=1pt] (-0.75,-0.3) -- (2,0.8) -- (2,-0.8) -- (6,0.8) -- (6,-0.8) -- (10,0.8) -- (10,0);
-  \draw[|<->|] (2,-1.3) -- node[fill=white,inner sep=1pt] {$\tau$} (6,-1.3);
+\begin{tikzpicture}[x=0.3175cm,y=1cm,>=Latex]
+  % scan proportions: period tau = 4 units = 36 pt, A/2 = 0.65 cm; the sawtooth
+  % passes through the origin and jumps at t = tau/2, 3tau/2, 5tau/2; as printed,
+  % the last jump continues a little below the t axis.
+  \draw[thin] (-0.88,0) -- (11.66,0) node[right] {$t$};
+  \draw[thin] (0,-0.91) -- (0,0.95) node[above] {$F(t)$};
+  \draw[thin] (-0.4,0.65) -- (0.4,0.65); \node[left] at (-0.3,0.65) {$A/2$};
+  \draw[thin] (-0.4,-0.65) -- (0.4,-0.65); \node[left] at (-0.3,-0.65) {$-A/2$};
+  \draw[line width=1pt] (-0.8,-0.26) -- (2,0.65) -- (2,-0.65) -- (6,0.65) -- (6,-0.65) -- (10,0.65) -- (10,-0.24);
+  \draw[|<->|] (2,-1.11) -- node[fill=white,inner sep=1pt] {$\tau$} (6,-1.11);
 \end{tikzpicture}

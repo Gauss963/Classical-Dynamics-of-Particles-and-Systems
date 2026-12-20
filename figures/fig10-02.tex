@@ -1,22 +1,28 @@
 \begin{tikzpicture}[>=Latex,scale=1.0]
+  % Positions measured on the scan (1 pt there = 0.04375 cm here).
+  % All three rotation arrows turn counterclockwise on the page (right-hand
+  % rule): omega_3 turns e1 toward e2, omega_2 turns e3 toward e1, and
+  % omega_1 turns e2 toward e3.
   \coordinate (O) at (0,0);
-  \draw[thin] (O) -- (0,4.2) node[left=1pt] {$x_3$};
+  \draw[thin] (O) -- (0,3.37) node[left=1pt] {$x_3$};
   \draw[thin] (O) -- (3.5,0) node[right=1pt] {$x_2$};
-  \draw[thin] (O) -- (-2.6,-1.75) node[below left=-2pt] {$x_1$};
+  \draw[thin] (O) -- (-2.8,-1.58) node[below left=-2pt] {$x_1$};
   % unit vectors
-  \draw[vector] (O) -- (0,0.6) node[right=0pt] {$\vect{e}_3$};
-  \draw[vector] (O) -- (0.8,0) node[below left=1pt] {$\vect{e}_2$};
-  \draw[vector] (O) -- (-0.68,-0.46) node[above left=0pt] {$\vect{e}_1$};
-  % rotation arrows
-  % omega_3 about x_3
-  \draw[thin,->] (-0.26,3.07) arc[start angle=130,end angle=-200,x radius=0.34,y radius=0.17];
-  \node[right] at (0.25,2.95) {$\omega_3$};
-  % omega_2 about x_2
-  \draw[thin,->] (2.15,0.5) arc[start angle=110,end angle=-220,x radius=0.17,y radius=0.42];
-  \node[below] at (2.2,-0.4) {$\omega_2$};
-  % omega_1 about x_1
-  \begin{scope}[shift={(-1.65,-1.11)},rotate=34]
-    \draw[thin,->] (0.05,0.4) arc[start angle=100,end angle=-230,x radius=0.17,y radius=0.42];
+  \draw[vector] (O) -- (0,0.74) node[right=0pt] {$\vect{e}_3$};
+  \draw[vector] (O) -- (0.92,0) node[below left=1pt] {$\vect{e}_2$};
+  \draw[vector] (O) -- (-0.7,-0.39) node[above left=0pt] {$\vect{e}_1$};
+  % omega_3 about x_3 (gap at the upper right, tip pointing up-left)
+  \draw[thin,-{Latex[length=1.6mm]}] (0,2.23) ++(80:0.48 and 0.18)
+    arc[start angle=80,end angle=400,x radius=0.48,y radius=0.18];
+  \node[anchor=west] at (0.52,2.15) {$\omega_3$};
+  % omega_2 about x_2 (down the left side, tip at the lower right)
+  \draw[thin,-{Latex[length=1.6mm]}] (2.36,0) ++(95:0.18 and 0.44)
+    arc[start angle=95,end angle=330,x radius=0.18,y radius=0.44];
+  \node[below] at (2.36,-0.5) {$\omega_2$};
+  % omega_1 about x_1 (ring perpendicular to x_1, tip at the upper left)
+  \begin{scope}[shift={(-1.66,-0.94)},rotate=29.4]
+    \draw[thin,-{Latex[length=1.6mm]}] (-80:0.18 and 0.44)
+      arc[start angle=-80,end angle=150,x radius=0.18,y radius=0.44];
   \end{scope}
-  \node[right] at (-1.35,-1.45) {$\omega_1$};
+  \node[anchor=west] at (-1.42,-1.24) {$\omega_1$};
 \end{tikzpicture}

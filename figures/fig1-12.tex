@@ -17,6 +17,9 @@
   \node at (1222,478) {$A_2$};
   \node at (918,590) {$A_1$};
   % angle alpha from the x1-axis to A
-  \draw[-{Latex[length=1.6mm]}] (959,575) to[out=-20,in=-80,looseness=1.1] (1050,465);
-  \node at (1030,532) {$\alpha$};
+  % circular arc about O (radius 75 = 21 pt) from the x1-axis direction (113 deg in
+  % these y-down coordinates) to the direction of A (-35.5 deg); alpha sits between
+  % the dashed line O--P and the arc, as printed
+  \draw[-{Latex[length=1.6mm]}] (O) ++(113:75) arc[start angle=113,end angle=-35.5,radius=75];
+  \node at (1039,540) {$\alpha$};
 \end{tikzpicture}

@@ -1,41 +1,42 @@
 \begin{tikzpicture}[x=0.0115cm,y=-0.0115cm,>=Latex]
-  % (a) planes
-  \draw[thin] (465,128) rectangle (660,472);
-  \fill[Shade] (388,210) rectangle (585,555);
-  \draw[thin] (388,266) |- (585,210) -- (585,555) -- (505,555);
-  \draw[dashed,thin] (388,266) -- (388,555) -- (505,555);
-  \draw[dashed,thin] (465,210) -- (465,266);
-  \draw[dashed,thin] (465,472) -- (585,472);
-  \fill[gray!70] (465,266) rectangle (510,472);
-  \draw[thin] (312,266) rectangle (510,612);
+  % All positions measured on the scan (pt), mapped by X = 570+3.3(x-117.7), Y = 310+3.3(y-99.5).
+  % (a) the three section planes: back (A1), middle (A2, shaded), front (A3)
+  \fill[Shade] (375,210) rectangle (586,550);
+  \fill[gray!70] (457,269) rectangle (506,490);
+  % back plane: visible parts solid, parts behind the middle plane dashed
+  \draw[thin] (457,210) -- (457,150) -- (668,150) -- (668,490) -- (586,490);
+  \draw[dashed,thin] (457,210) -- (457,269);
+  \draw[dashed,thin] (457,490) -- (586,490);
+  % middle plane: parts behind the front plane dashed
+  \draw[thin] (375,269) -- (375,210) -- (586,210) -- (586,550) -- (506,550);
+  \draw[dashed,thin] (375,269) -- (375,550) -- (506,550);
+  % front plane
+  \draw[thin] (290,269) rectangle (506,608);
   % axes
-  \draw[thin] (570,310) -- (570,60) node[above,font=\small] {$y\left(=\dfrac{dx}{dt'}\right)$};
-  \draw[thin] (570,310) -- (775,310) node[right,font=\small] {$x\ (=\theta)$};
-  \draw[thin] (570,310) -- (200,575) node[below left,font=\small,inner sep=1pt] {$z\ (=\omega t')$};
+  \draw[thin] (570,310) -- (570,78) node[above,font=\small] {$y\left(=\dfrac{dx}{dt'}\right)$};
+  \draw[thin] (570,310) -- (792,310) node[right,font=\small] {$x\ (=\theta)$};
+  \draw[thin] (570,310) -- (209,597) node[below left,font=\small,inner sep=1pt] {$z\ (=\omega t')$};
   % phase path
-  \draw[line width=1.3pt] (275,380) .. controls (320,375) and (355,345) .. (368,295)
-     .. controls (380,250) and (355,240) .. (345,255) .. controls (325,280) and (370,320) .. (420,318)
-     .. controls (470,318) and (520,310) .. (535,280) .. controls (550,250) and (520,205) .. (500,225)
-     .. controls (485,240) and (500,255) .. (520,255) .. controls (570,252) and (615,215) .. (630,180)
-     .. controls (640,150) and (652,100) .. (655,60);
-  \fill (368,295) circle[radius=5] (490,240) circle[radius=5] (630,182) circle[radius=5];
-  \node[left,font=\small] at (362,302) {$A_3$};
-  \node[above left,font=\small,inner sep=1pt] at (490,240) {$A_2$};
-  \node[left,font=\small] at (624,180) {$A_1$};
-  \draw[->,thin] (695,90) node[right,align=left,font=\small] {Phase\\path} -- (660,98);
-  \node[align=center,font=\small] at (375,140) {Poincar\'e\\sections};
-  \draw[->,thin] (425,120) -- (463,128);
-  \draw[->,thin] (395,165) -- (420,205);
-  \draw[->,thin] (360,165) -- (322,262);
-  \draw[<->,thin] (590,425) -- (657,372);
-  \node[right,font=\small] at (625,418) {Interval};
-  \node[font=\small] at (450,655) {(a)};
+  \draw[line width=1.3pt] plot[smooth,tension=0.6] coordinates {(253,357) (289,362) (336,342) (376,317) (393,279) (381,253) (366,248) (347,254) (340,270) (348,296) (361,312) (383,323) (407,325) (462,321) (510,311) (533,271) (540,256) (548,232) (541,221) (527,218) (512,229) (511,241) (521,254) (540,257) (565,249) (604,223) (634,173) (648,106)};
+  \fill (348,296) circle[radius=5] (511,241) circle[radius=5] (634,173) circle[radius=5];
+  \node[font=\small] at (328,310) {$A_3$};
+  \node[font=\small] at (489,236) {$A_2$};
+  \node[font=\small] at (608,172) {$A_1$};
+  \draw[->,thin] (717,112) -- (657,120);
+  \node[right,align=left,font=\small,inner sep=1pt] at (717,128) {Phase\\path};
+  \node[align=center,font=\small] at (339,155) {Poincar\'e\\sections};
+  \draw[->,thin] (401,172) -- (455,176);
+  \draw[->,thin] (381,185) -- (402,208);
+  \draw[->,thin] (366,186) -- (312,267);
+  \draw[<->,thin] (589,437) -- (665,381);
+  \node[font=\small] at (675,430) {Interval};
+  \node[font=\small] at (512,665) {(a)};
   % (b)
-  \draw[thin] (875,530) -- (1170,530) node[right,font=\small] {$x$};
-  \draw[thin] (1000,390) node[above,font=\small] {$y$} -- (1000,635);
-  \fill (965,432) circle[radius=5] (1035,428) circle[radius=5] (1073,415) circle[radius=5];
-  \node[below,font=\small] at (965,440) {$A_3$};
-  \node[below,font=\small] at (1035,436) {$A_2$};
-  \node[below,font=\small] at (1075,423) {$A_1$};
-  \node[font=\small] at (1005,655) {(b)};
+  \draw[thin] (898,556) -- (1217,556) node[right,font=\small] {$x$};
+  \draw[thin] (1032,375) node[above,font=\small] {$y$} -- (1032,635);
+  \fill (994,446) circle[radius=5] (1070,442) circle[radius=5] (1109,429) circle[radius=5];
+  \node[font=\small] at (995,479) {$A_3$};
+  \node[font=\small] at (1070,475) {$A_2$};
+  \node[font=\small] at (1111,460) {$A_1$};
+  \node[font=\small] at (1032,665) {(b)};
 \end{tikzpicture}

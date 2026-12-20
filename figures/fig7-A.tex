@@ -1,25 +1,26 @@
 \begin{tikzpicture}[>=Latex,scale=1.6]
+  % positions measured on the scan (1 unit = 45.4 pt)
   % axes
-  \draw (0,0) -- (0,2.0) node[above] {$y$};
-  \draw (0,0) -- (3.85,0) node[right] {$x$};
+  \draw (0,0) -- (0,1.57) node[above] {$y$};
+  \draw (0,0) -- (3.09,0) node[right] {$x$};
   \node[below left] at (0,0) {$O$};
-  % wire AB
-  \draw[very thick] (-0.5,1.58) -- (3.8,-0.37);
-  \node[above left] at (-0.5,1.58) {$A$};
-  \node[below right] at (3.8,-0.37) {$B$};
-  % perpendicular h from O to C
-  \coordinate (C) at (0.508,1.123);
+  % wire AB, unit direction u = (0.9215,-0.3884)
+  \draw[very thick] (-0.40,1.23) -- (3.04,-0.22);
+  \node[above left] at (-0.40,1.23) {$A$};
+  \node[below right] at (3.04,-0.22) {$B$};
+  % C = foot of the perpendicular from O onto AB; h = |OC| = 0.978
+  \coordinate (C) at (0.378,0.902);
   \draw[dashed] (0,0) -- (C);
-  \node[above] at (0.56,1.18) {$C$};
-  \node at (0.47,0.74) {$h$};
-  % particle m at distance q from C
-  \coordinate (M) at ({0.508+0.74*0.911},{1.123-0.74*0.413});
+  \node[above] at (0.43,0.95) {$C$};
+  \node at (0.34,0.48) {$h$};
+  % particle m at distance q = 0.603 from C along the wire
+  \coordinate (M) at (0.934,0.668);
   \fill (M) circle (2.6pt);
-  \node at (0.93,1.17) {$q$};
-  \node at (1.3,1.08) {$m$};
-  \draw[very thick,->] (M) -- ++(0,-0.48);
-  \node[below] at ($(M)+(0,-0.48)$) {$mg$};
-  % angle theta
-  \draw[->] (0.42,0) arc[start angle=0,end angle=65.7,radius=0.42];
-  \node at (0.55,0.32) {$\theta$};
+  \node at (0.70,0.93) {$q$};
+  \node at (1.03,0.86) {$m$};
+  \draw[very thick,->] (M) -- ++(0,-0.37);
+  \node[below] at ($(M)+(0,-0.37)$) {$mg$};
+  % angle theta = atan2(0.902,0.378) = 67.3 deg
+  \draw[->] (0.29,0) arc[start angle=0,end angle=67.3,radius=0.29];
+  \node at (0.42,0.24) {$\theta$};
 \end{tikzpicture}

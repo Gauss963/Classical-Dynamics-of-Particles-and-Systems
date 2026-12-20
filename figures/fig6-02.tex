@@ -1,6 +1,7 @@
-\begin{tikzpicture}[>=Latex,x=1.45cm,y=1.05cm]
+\begin{tikzpicture}[>=Latex,x=1.45cm,y=0.78cm]
+  % vertical/horizontal scale ratio 0.54 as on the scan (y = x is the thin line)
   % axes
-  \draw (0,0) -- (0,7.3) node[above] {$y$};
+  \draw (0,0) -- (0,7.27) node[above] {$y$};
   \draw (0,0) -- (7.0,0) node[right] {$x$};
   \foreach \t in {1.5708,3.1416,4.7124,6.2832} \draw (\t,0) -- (\t,0.1);
   \node[below] at (0,0) {$0$};
@@ -13,7 +14,7 @@
   \draw[thick,domain=0:6.2832,samples=80] plot (\x,{\x+0.5*sin(\x r)});
   \draw[thick,domain=0:6.2832,samples=80] plot (\x,{\x+sin(\x r)});
   % label (as printed)
-  \node at (1.85,3.75) {$y(\alpha, x) = +\,\alpha\sin x$};
-  \draw[->] (1.6,3.5) to[bend right=10] (1.45,2.45);
-  \draw[->] (1.75,3.5) to[bend left=5] (1.72,2.25);
+  \node at (1.83,4.58) {$y(\alpha, x) = +\,\alpha\sin x$};
+  \draw[->] (1.78,4.3) to[bend right=12] (1.53,{1.53+sin(1.53 r)});
+  \draw[->] (1.8,4.3) to[bend left=6] (1.72,{1.72+0.5*sin(1.72 r)});
 \end{tikzpicture}

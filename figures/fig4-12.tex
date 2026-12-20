@@ -1,47 +1,50 @@
 \begin{tikzpicture}[>=Latex]
-  % (left) amplitude
+  % All coordinates measured on the scan (1 cm = 28.35 pt), origin at omega_0 on the axis.
+  % omega_1 = 1.19, omega_2 = 1.98 in both panels.
+  % ---------- (left) amplitude ----------
   \begin{scope}
-    \draw[axis] (-1.35,0) -- (3.0,0) node[right] {$\omega$};
-    \draw[axis] (0,0) -- (0,2.3) node[above] {$A(\omega)$};
+    \draw[axis] (-1.16,0) -- (2.62,0) node[right] {$\omega$};
+    \draw[axis] (0,0) -- (0,2.82) node[above] {$A(\omega)$};
     % backbone (dashed)
-    \draw[dashed,thin] (0,0) .. controls (0.2,0.9) and (1.2,1.45) .. (3.0,1.75);
-    % response curve
-    \draw[line width=1.3pt] (-1.25,0.25) .. controls (-0.3,0.95) and (1.1,1.85) .. (1.85,1.82)
-       .. controls (2.35,1.8) and (2.25,1.45) .. (1.85,1.0)
-       .. controls (1.4,0.55) and (1.15,0.25) .. (1.45,0.13)
-       .. controls (1.8,0.02) and (2.3,0.04) .. (2.75,0.05);
-    \draw[dashed,line width=0.8pt] (1.3,1.52) -- (1.3,0.42);
-    \draw[dashed,line width=0.8pt] (2.12,1.63) -- (2.12,0.06);
+    \draw[dashed,thin] plot[smooth] coordinates {(0,0) (0.23,0.65) (0.73,1.39) (1.41,1.81) (2.47,2.06)};
+    % response curve (upper branch, fold at omega_2, S back to omega_1, lower branch)
+    \draw[line width=1.3pt,name path=resp] plot[smooth,tension=0.6] coordinates {(-1.16,0.50) (-0.5,0.98) (0.1,1.40) (0.7,1.80) (1.2,2.04) (1.70,2.13) (1.98,1.95) (1.80,1.55) (1.38,1.15) (1.21,0.90) (1.21,0.66) (1.36,0.43) (1.75,0.29) (2.35,0.20)};
+    % jump lines: dashed verticals from branch to branch (end points from the curve itself)
+    \path[name path=v1] (1.19,-0.1) -- (1.19,2.5);
+    \path[name path=v2] (1.98,-0.1) -- (1.98,2.5);
+    \path[name intersections={of=resp and v1,sort by=v1}] coordinate (b1) at (intersection-1);
+    \path[name intersections={of=resp and v2,total=\n,sort by=v2}]
+      coordinate (a2) at (intersection-1) coordinate (b2) at (intersection-\n);
+    \draw[dashed,line width=0.8pt] (b1) -- (1.19,0.98); % down to the near-vertical left part of the S, as in the book
+    \draw[dashed,line width=0.8pt] (b2) -- (a2);
     % arrows
-    \draw[->,thin] (-0.8,0.8) -- (-0.15,1.25);
-    \draw[->,thin] (-0.35,0.88) -- (-1.0,0.42);
-    \draw[->,thin] (1.2,2.0) -- (1.75,2.07);
-    \draw[->,thin] (1.17,0.75) -- (1.17,1.2);
-    \draw[->,thin] (2.25,1.2) -- (2.25,0.75);
-    \draw[->,thin] (2.05,0.28) -- (1.5,0.38);
-    \draw[->,thin] (2.2,-0.08+0.2) -- (2.65,0.08);
-    \foreach \x/\l in {0/\omega_0,1.3/\omega_1,2.12/\omega_2}{
-      \draw[thin] (\x,0) -- (\x,0.12);
-      \node[below] at (\x,-0.05) {$\l$};}
+    \draw[->,thin] (-0.36,1.30) -- (0.62,1.92);
+    \draw[->,thin] (0.55,1.40) -- (-0.40,0.80);
+    \draw[->,thin] (0.95,2.20) -- (1.55,2.31);
+    \draw[->,thin] (1.07,0.93) -- (1.07,1.42);
+    \draw[->,thin] (2.12,1.65) -- (2.12,1.08);
+    \draw[->,thin] (2.22,0.07) -- (1.42,0.22);
+    \draw[->,thin] (2.08,0.34) -- (2.62,0.30);
+    \foreach \x/\l in {0/\omega_0,1.19/\omega_1,1.98/\omega_2}{
+      \draw[thin] (\x,0) -- (\x,0.08);
+      \node[below] at (\x,-0.03) {$\l$};}
   \end{scope}
-  % (right) phase
-  \begin{scope}[xshift=5.4cm]
-    \draw[axis] (-0.85,0) -- (2.9,0) node[right] {$\omega$};
-    \draw[axis] (0,0) -- (0,2.3) node[above] {$\phi(\omega)$};
-    \draw[line width=1.3pt] (-0.8,0.1) .. controls (0.0,0.18) and (0.6,0.25) .. (0.95,0.33)
-       .. controls (1.3,0.4) and (1.6,0.47) .. (1.75,0.52);
-    \draw[line width=1.3pt] (0.95,1.2) .. controls (1.3,1.27) and (1.5,1.32) .. (1.75,1.36)
-       .. controls (2.1,1.42) and (2.4,1.5) .. (2.65,1.55);
-    \draw[line width=1.3pt] (0.95,0.33) -- (0.95,1.2);
-    \draw[line width=1.3pt] (1.75,0.52) -- (1.75,1.36);
-    \draw[->,thin] (0.8,1.0) -- (0.8,0.55);
-    \draw[->,thin] (1.9,0.75) -- (1.9,1.2);
-    \draw[->,thin] (1.95,1.62) -- (1.1,1.4);
-    \draw[->,thin] (2.25,1.38) -- (2.65,1.45);
-    \draw[->,thin] (0.35,0.38) -- (-0.35,0.25);
-    \draw[->,thin] (0.65,0.15) -- (1.6,0.32);
-    \foreach \x/\l in {0/\omega_0,0.95/\omega_1,1.75/\omega_2}{
-      \draw[thin] (\x,0) -- (\x,0.12);
-      \node[below] at (\x,-0.05) {$\l$};}
+  % ---------- (right) phase ----------
+  \begin{scope}[xshift=4.15cm]
+    \draw[axis] (-0.40,0) -- (2.85,0) node[right] {$\omega$};
+    \draw[axis] (0,0) -- (0,2.82) node[above] {$\phi(\omega)$};
+    \draw[line width=1.3pt] plot[smooth] coordinates {(-0.40,0.11) (0.40,0.22) (1.19,0.43) (1.98,0.73)};
+    \draw[line width=1.3pt] plot[smooth] coordinates {(1.19,1.64) (1.98,1.90) (2.82,2.07)};
+    \draw[line width=1.3pt] (1.19,0.43) -- (1.19,1.64);
+    \draw[line width=1.3pt] (1.98,0.73) -- (1.98,1.90);
+    \draw[->,thin] (1.05,1.50) -- (1.05,0.83);
+    \draw[->,thin] (2.10,1.22) -- (2.10,1.62);
+    \draw[->,thin] (2.39,2.20) -- (1.42,1.92);
+    \draw[->,thin] (2.22,1.82) -- (2.72,1.92);
+    \draw[->,thin] (0.95,0.52) -- (0.27,0.36);
+    \draw[->,thin] (0.57,0.12) -- (1.70,0.42);
+    \foreach \x/\l in {0/\omega_0,1.19/\omega_1,1.98/\omega_2}{
+      \draw[thin] (\x,0) -- (\x,0.08);
+      \node[below] at (\x,-0.03) {$\l$};}
   \end{scope}
 \end{tikzpicture}

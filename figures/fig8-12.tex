@@ -1,37 +1,52 @@
-\begin{tikzpicture}[>=Latex,x=0.0145cm,y=-0.0145cm,font=\small]
+\begin{tikzpicture}[>=Latex,x=1.15pt,y=1.15pt,font=\small]
+  % Coordinates in pt measured on the scan; origin O = crossing point of the
+  % two asymptotes, B = (40,0) on the line of inertial motion of B.
+  % Asymptote directions u_out = (cos 58.9, sin 58.9) = (0.517,0.856) and
+  % u_in = (0.517,-0.856).  As printed, the path runs ALONG the asymptotes
+  % beyond Q_in = 62 u_in and Q_out = 62 u_out and is joined between them by
+  % a cubic whose control points k u_in, k u_out (k = 33.5) lie on the
+  % asymptotes (so it is tangent to them at Q_in, Q_out); k is chosen so the
+  % vertex lies at x = (2*32.1 + 6*0.517 k)/8 = 21, as in the book.
+  % The two thin lines through B are parallel to the asymptotes.
+  \coordinate (O) at (0,0);
+  \coordinate (B) at (40,0);
+  \coordinate (Qin) at (32.05,-53.07);
+  \coordinate (Qout) at (32.05,53.07);
   % direction of inertial motion of B
-  \draw[-{Latex[length=2.4mm]}] (465,362) -- (920,362);
-  % asymptotes of the hyperbolic path
-  \draw (493,284) -- (700,651);
-  \draw (520,392) -- (700,74);
+  \draw[-{Latex[length=2.4mm]}] (-23,0) -- (126,0);
+  % asymptotes (each ends where the path joins it)
+  \draw (-14.99,24.82) -- (Qin);   % d from -29 to 62 along u_in
+  \draw (-4.14,-6.85) -- (Qout);   % d from -8 to 62 along u_out
   % lines through B parallel to the asymptotes
-  \draw (645,385) -- (763,176);
-  \draw (650,348) -- (763,547);
-  % hyperbolic path (focus at B)
+  \draw ($(B)+(-2.59,-4.28)$) -- ($(B)+(36.19,59.92)$);
+  \draw ($(B)+(-2.59,4.28)$) -- ($(B)+(36.71,-60.78)$);
+  % path: straight in along u_in (from d = 115), curve, straight out (to d = 122)
   \draw[line width=1.1pt,-{Latex[length=2.6mm]},postaction={decorate},decoration={markings,
-      mark=at position 0.17 with {\arrow{Latex[length=2.4mm]}},
-      mark=at position 0.38 with {\arrow{Latex[length=2.4mm]}},
-      mark=at position 0.6 with {\arrow{Latex[length=2.4mm]}},
-      mark=at position 0.8 with {\arrow{Latex[length=2.4mm]}}}]
-    (726,677) -- plot[domain=-1.75:1.83,samples=70,variable=\t] ({537+59.6*cosh(\t)},{362-105.3*sinh(\t)});
-  \fill (658,362) circle (5.5);
-  \node[anchor=north west,inner sep=1pt] at (664,366) {$B$};
+      mark=at position 0.11 with {\arrow{Latex[length=2.4mm]}},
+      mark=at position 0.33 with {\arrow{Latex[length=2.4mm]}},
+      mark=at position 0.52 with {\arrow{Latex[length=2.4mm]}},
+      mark=at position 0.70 with {\arrow{Latex[length=2.4mm]}},
+      mark=at position 0.86 with {\arrow{Latex[length=2.4mm]}}}]
+    (59.46,-98.44) -- (Qin) .. controls (17.32,-28.68) and (17.32,28.68) .. (Qout) -- (63.07,104.43);
+  \fill (B) circle (2.3);
+  \node[anchor=north west,inner sep=1pt] at (42,-1) {$B$};
   % deflection angle
-  \draw[-{Latex[length=2mm]}] (537,362) ++(-119.5:62) arc[start angle=-119.5,end angle=-62,radius=62];
-  \node at (522,296) {$\delta$};
+  \draw[-{Latex[length=2mm]}] (121.1:20) arc[start angle=121.1,end angle=58.9,radius=20];
+  \node[anchor=south] at (0,20.5) {$\delta$};
   % labels
-  \node[anchor=west] at (712,140) {$v_f'$};
-  \node[anchor=west] at (707,598) {$v_i'$};
-  \node[align=center] at (830,418) {Direction of\\inertial motion\\of $B$};
-  % spacecraft (schematic)
-  \begin{scope}[shift={(769,754)},rotate=29.4]
-    \fill[black!85] (-95,-45) -- (-38,-50) -- (-38,40) -- (-95,30) -- cycle;
-    \fill[black!85] (38,-50) -- (95,-45) -- (95,30) -- (38,40) -- cycle;
-    \draw[fill=black!25] (-30,-55) rectangle (30,45);
-    \foreach \y in {-40,-25,...,35} \draw[black!60] (-30,\y) -- (30,\y);
-    \draw[fill=black!10] (0,58) ellipse (32 and 12);
-    \draw[thick] (0,-55) -- (0,-80);
-    \draw[fill=black!40] (0,-82) circle (6);
+  \node[anchor=west] at (55,84) {$v_f'$};
+  \node[anchor=west] at (54,-84) {$v_i'$};
+  \node[align=center] at (98,-19) {Direction of\\inertial motion\\of $B$};
+  % spacecraft (schematic), its antenna at the start of the path, its axis
+  % along u_in (rotated 31.1 deg)
+  \begin{scope}[shift={(69.64,-115.30)},rotate=31.1,scale=0.24]
+    \fill[black!85] (-95,45) -- (-38,50) -- (-38,-40) -- (-95,-30) -- cycle;
+    \fill[black!85] (38,50) -- (95,45) -- (95,-30) -- (38,-40) -- cycle;
+    \draw[fill=black!25] (-30,55) rectangle (30,-45);
+    \foreach \y in {-35,-20,...,40} \draw[black!60] (-30,\y) -- (30,\y);
+    \draw[fill=black!10] (0,-58) ellipse (32 and 12);
+    \draw[thick] (0,55) -- (0,74);
+    \draw[fill=black!40] (0,76) circle (6);
   \end{scope}
-  \node[anchor=west] at (848,700) {Spacecraft};
+  \node[anchor=west] at (95,-101) {Spacecraft};
 \end{tikzpicture}

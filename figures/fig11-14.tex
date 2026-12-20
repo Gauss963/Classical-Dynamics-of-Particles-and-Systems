@@ -6,25 +6,27 @@
     \fill[#4,rotate around={#1-90:(C)}] (C) ellipse ({#3*sin(#2)} and {0.28*#3*sin(#2)});
   }
   % ---------------- (a) prolate ----------------
+  % angles measured on the scan: (a) x3 at 40 deg, omega at 64 deg (theta = 50, alpha = 24);
+  % space cone about L with half angle 26, body cone about x3 with half angle 24 (touching along omega)
   \begin{scope}
-    \drawcone{90}{35}{2.1}{gray!15}{gray!60}
-    \drawcone{35}{20}{2.2}{gray!10}{gray!65}
+    \drawcone{90}{26}{2.15}{gray!15}{gray!60}
+    \drawcone{40}{24}{2.0}{gray!10}{gray!65}
     % rod along x3
-    \begin{scope}[rotate=35]
-      \draw[fill=white] (-1.9,-0.11) rectangle (0.75,0.11);
-      \draw (0.75,0) ellipse (0.05 and 0.11);
-      \draw (-1.9,0) ellipse (0.05 and 0.11);
-      \foreach \s in {-1.5,-1.1,-0.7,-0.3,0.25} \draw (\s,-0.11) arc[start angle=-90,end angle=90,x radius=0.05,y radius=0.11];
+    \begin{scope}[rotate=40]
+      \draw[fill=white] (-0.78,-0.11) rectangle (0.78,0.11);
+      \draw (0.78,0) ellipse (0.05 and 0.11);
+      \draw (-0.78,0) ellipse (0.05 and 0.11);
+      \foreach \s in {-0.5,-0.15,0.45} \draw (\s,-0.11) arc[start angle=-90,end angle=90,x radius=0.05,y radius=0.11];
     \end{scope}
-    \draw[->,thin] (0,0) -- (35:2.85) node[above right=-2pt] {$x_3$};
+    \draw[->,thin] (0,0) -- (40:2.85) node[above right=-2pt] {$x_3$};
     \draw[vector,line width=1.4pt] (0,0) -- (0,2.65) node[right=1pt,pos=0.92] {$\vect{L}$};
     \node[above] at (0,2.65) {$x_3'$};
-    \draw[vector,line width=1.4pt] (0,0) -- (55:2.6) node[right=1pt,pos=0.95] {$\bvec{\omega}$};
-    \draw[angle arc,->] (35:1.15) arc[start angle=35,end angle=90,radius=1.15];
-    \node at (65:1.4) {$\theta$};
-    \draw[angle arc,->] (35:0.75) arc[start angle=35,end angle=55,radius=0.75];
-    \node at (45:0.95) {$\alpha$};
-    \draw[line width=1.6pt,-{Latex[length=1.8mm]}] (35:1.75)++(-0.05,-0.25) -- ++(215:0.35);
+    \draw[vector,line width=1.4pt] (0,0) -- (64:2.6) node[right=1pt,pos=0.95] {$\bvec{\omega}$};
+    \draw[angle arc,->] (40:1.05) arc[start angle=40,end angle=90,radius=1.05];
+    \node at (77:1.3) {$\theta$};
+    \draw[angle arc,->] (40:0.7) arc[start angle=40,end angle=64,radius=0.7];
+    \node at (54:0.98) {$\alpha$};
+    \draw[line width=1.6pt,-{Latex[length=1.8mm]}] (40:1.75)++(-0.02,-0.27) -- ++(220:0.35);
     \node[align=center,font=\small] (sc) at (-1.4,0.75) {Space\\fixed\\cone};
     \draw[thin] (-0.95,1.15) -- (-0.75,1.45);
     \node[align=center,font=\small] (bc) at (2.2,-0.05) {Body\\cone};
@@ -34,27 +36,29 @@
   \end{scope}
   % ---------------- (b) oblate ----------------
   \begin{scope}[xshift=5.6cm]
+    % (b) x3 at 57 deg, omega at 117 deg (theta = 33, alpha = 60); space cone half angle 27,
+    % body cone half angle 60
     % disk perpendicular to x3, at the apex
-    \begin{scope}[rotate=61]
+    \begin{scope}[rotate=57]
       \fill[white,draw=black] (-0.14,-0.62) -- (-0.30,-0.62) arc[start angle=-90,end angle=90,x radius=0.16,y radius=0.62] -- (-0.14,0.62);
       \foreach \t in {-70,-50,-30,-10,10,30,50,70} \draw ({-0.14+0.16*cos(\t)-0.16},{0.62*sin(\t)}) -- ({-0.30+0.16*cos(\t)},{0.62*sin(\t)});
       \draw[fill=white] (-0.14,0) ellipse (0.16 and 0.62);
     \end{scope}
-    \drawcone{61}{57}{2.0}{gray!10}{gray!70}
-    \drawcone{90}{28}{2.2}{gray!20}{gray!50}
-    \path ({2.2*cos(28)*cos(90)},{2.2*cos(28)*sin(90)}) coordinate (C2);
-    \draw[construction,black] (C2) ellipse ({2.2*sin(28)} and {0.28*2.2*sin(28)});
-    \draw[->,thin] (0,0) -- (61:2.85) node[above right=-2pt] {$x_3$};
+    \drawcone{57}{60}{2.0}{gray!10}{gray!70}
+    \drawcone{90}{27}{2.2}{gray!20}{gray!50}
+    \path ({2.2*cos(27)*cos(90)},{2.2*cos(27)*sin(90)}) coordinate (C2);
+    \draw[construction,black] (C2) ellipse ({2.2*sin(27)} and {0.28*2.2*sin(27)});
+    \draw[->,thin] (0,0) -- (57:2.85) node[above right=-2pt] {$x_3$};
     \draw[vector,line width=1.4pt] (0,0) -- (0,2.65) node[right=1pt,pos=0.92] {$\vect{L}$};
     \node[above] at (0,2.65) {$x_3'$};
-    \draw[vector,line width=1.4pt] (0,0) -- (118:2.95) node[left=1pt,pos=0.85] {$\bvec{\omega}$};
-    \draw[angle arc,->] (61:1.4) arc[start angle=61,end angle=90,radius=1.4];
-    \node at (76:1.6) {$\theta$};
-    \draw[angle arc,->] (61:0.6) arc[start angle=61,end angle=118,radius=0.6];
-    \node at (90:0.8) {$\alpha$};
-    \draw[line width=1.6pt,-{Latex[length=1.8mm]}] (61:1.55)++(0.35,-0.15) -- ++(61:0.35);
-    \node at ($(61:1.55)+(0.85,0.3)$) {$\bvec{\omega}_3$};
-    \node at ($(61:1.55)+(0.6,-0.15)$) {$\bvec{\Omega}$};
+    \draw[vector,line width=1.4pt] (0,0) -- (117:2.95) node[left=1pt,pos=0.85] {$\bvec{\omega}$};
+    \draw[angle arc,->] (57:1.4) arc[start angle=57,end angle=90,radius=1.4];
+    \node at (73.5:1.6) {$\theta$};
+    \draw[angle arc,->] (57:0.6) arc[start angle=57,end angle=117,radius=0.6];
+    \node at (79:0.85) {$\alpha$};
+    \draw[line width=1.6pt,-{Latex[length=1.8mm]}] (57:1.55)++(0.35,-0.15) -- ++(57:0.35);
+    \node at ($(57:1.55)+(0.85,0.3)$) {$\bvec{\omega}_3$};
+    \node at ($(57:1.55)+(0.6,-0.15)$) {$\bvec{\Omega}$};
     \node[align=center,font=\small] at (-1.5,0.75) {Space\\fixed\\cone};
     \draw[thin] (-1.05,1.15) -- (-0.75,1.35);
     \node[font=\small] at (2.6,-0.35) {Body cone};

@@ -1,19 +1,22 @@
-\begin{tikzpicture}[x=1.15cm,y=1.15cm,>=Latex]
+\begin{tikzpicture}[x=1.265cm,y=1.265cm,>=Latex]
   % overdamped: x = C1 e^{-a t} + C2 e^{-b t}, a = beta - omega_2, b = beta + omega_2
-  \def\la{0.13}
-  \def\lb{0.75}
+  % Measured on the scan (1 unit = 36 pt): the asymptotic lines have slopes
+  % -0.17 (slow, beta - omega_2) and -0.82 (fast, beta + omega_2); the initial
+  % points (dots) and line/label positions below are scan measurements.
+  \def\la{0.17}
+  \def\lb{0.82}
   % axes
-  \draw[thin] (-3.3,0) -- (3.05,0) node[right] {$x$};
-  \draw[thin] (0,-2.45) -- (0,2.4) node[above] {$\dot{x}$};
-  % asymptotic lines
-  \draw[thin,dashed] (-2.65,{2.65*0.7}) -- (2.65,{-2.65*0.7});
-  \draw[thin,dashed] (-3.05,{3.05*\la}) -- (2.95,{-2.95*\la});
-  \node[left] (Lb) at (-2.6,2.25) {\small$\dot{x} = -(\beta+\omega_2)\,x$};
-  \draw[->] (-2.62,2.2) -- (-2.36,{2.36*0.7+0.08});
-  \node[left] (La) at (-3.0,0.6) {\small$\dot{x} = -(\beta-\omega_2)\,x$};
-  \draw[->] (-3.02,0.55) -- (-2.8,{2.8*\la+0.04});
-  % phase paths
-  \foreach \xo/\vo in {-0.47/1.94, -2.37/1.32, -0.97/1.32, 1.58/0.62, 2.83/-0.40, 2.41/-1.33, 2.10/-2.23, 0.55/-1.96, -2.07/-1.08}{
+  \draw[thin] (-3.04,0) -- (3.02,0) node[right] {$x$};
+  \draw[thin] (0,-2.4) -- (0,2.4) node[above] {$\dot{x}$};
+  % asymptotic lines xdot = -b x and xdot = -a x
+  \draw[thin,dashed] (-2.77,{2.77*\lb}) -- (2.57,{-2.57*\lb});
+  \draw[thin,dashed] (-2.74,{2.74*\la}) -- (2.97,{-2.97*\la});
+  \node[left,font=\small] at (-2.95,2.34) {$\dot{x} = -(\beta+\omega_2)\,x$};
+  \draw[->] (-2.97,2.31) -- (-2.73,{2.73*\lb+0.02});
+  \node[left,font=\small] at (-3.04,0.62) {$\dot{x} = -(\beta-\omega_2)\,x$};
+  \draw[->] (-3.02,0.58) -- (-2.66,{2.66*\la+0.02});
+  % phase paths from the initial points (x0, xdot0)
+  \foreach \xo/\vo in {-0.50/1.94, -2.37/1.32, -0.97/1.32, 1.57/0.62, 2.80/-0.37, 2.41/-1.32, 2.13/-2.23, 0.55/-1.95, -2.07/-1.08}{
     \pgfmathsetmacro{\cb}{-(\vo+\la*\xo)/(\lb-\la)}
     \pgfmathsetmacro{\ca}{\xo-\cb}
     \draw[thick] plot[domain=0:40,samples=300]
@@ -21,9 +24,9 @@
     \fill (\xo,\vo) circle (1.6pt);
   }
   % labels
-  \node[align=left,font=\small,right] at (0.12,1.95) {Dots represent\\initial values};
-  \draw[->] (0.15,2.17) -- (-0.4,1.98);
-  \node[above] at (1.58,0.68) {I};
-  \node[right] at (2.88,-0.40) {II};
-  \node[below right] at (0.5,-2.0) {III};
+  \node[align=left,font=\small,right,inner sep=1pt] at (0.21,2.02) {Dots represent\\initial values};
+  \draw[->] (0.20,2.15) -- (-0.44,1.97);
+  \node[above] at (1.57,0.66) {I};
+  \node[right] at (2.85,-0.37) {II};
+  \node[below right] at (0.52,-1.98) {III};
 \end{tikzpicture}

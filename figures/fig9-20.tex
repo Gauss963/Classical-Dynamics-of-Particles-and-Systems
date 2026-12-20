@@ -1,30 +1,33 @@
-\begin{tikzpicture}[>=Latex,x=0.0125cm,y=-0.0125cm,
+\begin{tikzpicture}[>=Latex,x=0.015cm,y=-0.015cm,
     mid arrow/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Latex[length=2.2mm]}}}}]
-  % reference lines
-  \draw[thin] (484,213) -- (895,213);
-  \draw[thin] (465,265) -- (895,265);
-  \draw[<->,thin] (593,213) -- (593,265);
-  \node[right] at (593,239) {$b$};
-  % incoming
-  \draw[line width=.95pt,mid arrow=0.5] (368,213) -- (484,213);
-  % trajectory of m1
-  \draw[line width=.95pt,mid arrow=0.6] (484,213) .. controls (640,205) and (760,150) .. (840,77);
-  \draw[vector] (840,77) -- (862,55);
-  % trajectory of m2
-  \draw[line width=.95pt] (710,265) .. controls (760,275) and (795,330) .. (810,395);
-  \draw[vector] (810,395) -- (830,417);
-  % construction lines
-  \draw[construction,black] (710,265) -- (890,5);
-  \draw[thin] (840,77) -- (810,395);
-  \fill (484,213) circle (7);
-  \fill (710,265) circle (7);
-  \fill (840,77) circle (7);
-  \fill (810,395) circle (7);
-  \node[above] at (484,206) {$m_1$};
-  \node[below] at (710,272) {$m_2$};
-  % angles
-  \draw[angle arc,->] (786,213) arc (0:-55.3:40);
-  \node at (800,196) {$\psi$};
-  \draw[angle arc,->] (857,213) arc (0:-84.5:30);
-  \node at (872,196) {$\theta$};
+  % coordinates are scan pixels (150 dpi) of the printed figure (y downward;
+  % an arc to a negative angle therefore turns visually counterclockwise)
+  % reference lines: line of incidence (y=1050) and line through m2 (y=1088)
+  \draw[thin] (380,1050) -- (671,1050);
+  \draw[thin] (349,1088) -- (525,1088);
+  \draw[thin] (560,1088) -- (671,1088);
+  % impact parameter b
+  \draw[<->,thin] (446,1050) -- (446,1088);
+  \node[right] at (447,1070) {$b$};
+  % incoming m1
+  \draw[line width=.95pt,mid arrow=0.5] (275,1048) -- (363,1048);
+  % trajectory of m1 to its final position (630,969)
+  \draw[line width=.95pt,mid arrow=0.55] plot[smooth,tension=0.6] coordinates {(363,1048) (450,1040) (500,1030) (550,1015) (600,991) (630,969)};
+  \draw[vector] (630,969) -- (648,953);
+  % trajectory of m2 to its final position (607,1125)
+  \draw[line width=.95pt] plot[smooth,tension=0.6] coordinates {(533,1086) (562,1091) (588,1105) (607,1125)};
+  \draw[vector] (607,1125) -- (626,1146);
+  % dashed line from m2 (as printed, it passes just beside the final m1)
+  \draw[construction,black] (533,1086) -- (656,950);
+  % line joining the final positions
+  \draw[thin] (630,969) -- (607,1125);
+  \foreach \p in {(363,1048),(533,1086),(630,969),(607,1125)} \fill \p circle (5.5);
+  \node[above] at (368,1040) {$m_1$};
+  \node[below] at (533,1093) {$m_2$};
+  % psi: dashed line meets y=1050 at x=565.5, slope 135/122 -> 47.9 deg
+  \draw[angle arc,->] (587.5,1050) arc[start angle=0,end angle=-47.9,radius=22];
+  \node at (603,1035) {$\psi$};
+  % theta: joining line meets y=1050 at x=618, direction (12,-81) -> 81.6 deg
+  \draw[angle arc,->] (637,1050) arc[start angle=0,end angle=-81.6,radius=19];
+  \node at (650,1036) {$\theta$};
 \end{tikzpicture}

@@ -1,23 +1,25 @@
 \begin{tikzpicture}[>=Latex]
-  % circular path (open at the top)
-  \draw[thin] (125:2.4) arc[start angle=125,end angle=415,radius=2.4];
+  % Geometry measured on the scan (r = 61.5 pt -> 2.4 cm):
+  % circle open at the top between 34 deg and 146 deg; bob at -60 deg (theta = 30 deg);
+  % initial (highest) position at -147 deg (theta_0 < 0).
+  \draw[thin] (146:2.4) arc[start angle=146,end angle=394,radius=2.4];
   % vertical through the support
   \draw[thin,dash pattern=on 8pt off 4pt] (0,1.4) -- (0,-3.3);
   \draw[thin] (-0.3,0) -- (0.3,0);
   % U = 0 level
   \draw[thin] (-3.6,-2.4) -- (0,-2.4);
-  \node[above] at (-2.75,-2.4) {$U = 0$};
+  \node[above] at (-2.8,-2.4) {$U = 0$};
   % rod and bob
-  \draw[thin] (0,0) -- (-53.5:2.4);
-  \fill (-53.5:2.4) circle (0.14);
-  \node at ($(-53.5:2.4)+(0.45,-0.25)$) {$m$};
-  \node at (0.95,-0.65) {$l$};
+  \draw[thin] (0,0) -- (-60:2.4);
+  \fill (-60:2.4) circle (0.14);
+  \node at ($(-60:2.4)+(0.38,-0.17)$) {$m$};
+  \node at (0.72,-0.63) {$l$};
   % initial (highest) position
   \draw[thin,dashed] (0,0) -- (-147:2.25);
   \draw[thin,dashed] (-147:2.4) circle (0.14);
-  % angles
-  \draw[angle arc,->] (-90:1.75) arc[start angle=-90,end angle=-53.5,radius=1.75];
-  \node at (0.22,-1.55) {$\theta$};
-  \draw[angle arc,->] (-90:1.05) arc[start angle=-90,end angle=-147,radius=1.05];
-  \node at (-0.32,-1.12) {$\theta_0$};
+  % angles: the labels interrupt the arcs, as in the book
+  \draw[angle arc,->] (-90:1.72) arc[start angle=-90,end angle=-60,radius=1.72];
+  \node[fill=white,inner sep=1pt] at (-75:1.72) {$\theta$};
+  \draw[angle arc,->] (-90:1.29) arc[start angle=-90,end angle=-147,radius=1.29];
+  \node[fill=white,inner sep=1pt] at (-118.5:1.29) {$\theta_0$};
 \end{tikzpicture}

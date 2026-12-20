@@ -1,16 +1,20 @@
 \begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
-  \node[above] at (0.95,1.95) {$L$};
-  \draw (0,1.6) -- (0.35,1.6);
-  \draw[decorate,decoration={coil,aspect=0.6,segment length=2mm,amplitude=1.6mm,pre length=0pt,post length=0pt}] (0.35,1.6) -- (1.6,1.6);
-  \node[above] at (2.6,1.95) {$R$};
-  \draw[decorate,decoration={zigzag,segment length=2mm,amplitude=1.4mm,pre length=1.5mm,post length=1.5mm}] (1.6,1.6) -- (3.6,1.6);
-  \draw (3.6,1.6) -- (3.9,1.6) -- (3.9,0.95);
-  \draw (3.9,0.65) circle (0.3);
-  \draw (3.75,0.65) .. controls (3.82,0.8) and (3.86,0.8) .. (3.9,0.65) .. controls (3.94,0.5) and (3.98,0.5) .. (4.05,0.65);
-  \node[right] at (4.2,1.05) {$E_0\sin\omega t$};
-  \draw (3.9,0.35) -- (3.9,0) -- (2.05,0);
-  \draw[thick] (2.05,-0.22) -- (2.05,0.22);
-  \draw[thick] (1.85,-0.22) -- (1.85,0.22);
-  \node[below] at (1.95,-0.25) {$C$};
-  \draw (1.85,0) -- (0,0) -- (0,1.6);
+  % proportions measured on the scan: circuit 3.33 cm x 1.06 cm; inductor from
+  % 0.28 to 1.38 cm, resistor 1.69 to 3.03 cm, capacitor plates at 1.59/1.69 cm,
+  % source (radius 0.23 cm) on the right side, 0.55 cm above the bottom wire
+  \node at (0.87,1.37) {$L$};
+  \draw (0,1.06) -- (0.28,1.06);
+  \draw[decorate,decoration={coil,aspect=0.6,segment length=1.57mm,amplitude=1.0mm,pre length=0pt,post length=0pt}] (0.28,1.06) -- (1.38,1.06);
+  \draw (1.38,1.06) -- (1.55,1.06);
+  \node at (2.37,1.37) {$R$};
+  \draw[decorate,decoration={zigzag,segment length=1.9mm,amplitude=1.2mm,pre length=1.4mm,post length=1.4mm}] (1.55,1.06) -- (3.17,1.06);
+  \draw (3.17,1.06) -- (3.33,1.06) -- (3.33,0.78);
+  \draw (3.33,0.55) circle (0.23);
+  \draw (3.22,0.55) .. controls (3.27,0.66) and (3.30,0.66) .. (3.33,0.55) .. controls (3.36,0.44) and (3.39,0.44) .. (3.44,0.55);
+  \node[right,inner sep=1pt] at (3.50,0.86) {$E_0\sin\omega t$};
+  \draw (3.33,0.32) -- (3.33,0) -- (1.69,0);
+  \draw[thick] (1.59,-0.12) -- (1.59,0.12);
+  \draw[thick] (1.69,-0.12) -- (1.69,0.12);
+  \node at (1.63,-0.30) {$C$};
+  \draw (1.59,0) -- (0,0) -- (0,1.06);
 \end{tikzpicture}

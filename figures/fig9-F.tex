@@ -25,14 +25,14 @@
   \draw[thick] ($(M1)+(30:0.12)$) circle (0.12);
   \node[right] at ($(M1)+(0.3,0.05)$) {$t>0$};
   % angle theta
-  \draw[->] ($(P0)+(1.2,0)$) arc[start angle=0,end angle=30,radius=1.2];
-  \node at ($(P0)+(1.38,0.27)$) {$\theta$};
+  \draw[->] ($(P0)+(1.0,0)$) arc[start angle=0,end angle=30,radius=1.0];
+  \node at ($(P0)+(1.2,0.25)$) {$\theta$};
   % omega_0 and omega arrows
   \draw[->] (3.0,-1.0) .. controls (3.35,-0.85) and (3.35,-0.45) .. (3.05,-0.25);
   \node at (3.45,-1.05) {$\omega_0$};
   \draw[->] ($(P1)+(30:3.15)+(120:-0.45)$) .. controls +(0.35,0.12) and +(0.25,-0.1) .. ($(P1)+(30:3.0)+(120:0.35)$);
   \node at ($(P1)+(30:3.25)+(120:-0.55)+(0.2,0)$) {$\omega$};
   % motion arrow
-  \draw[->] (4.65,0.2) -- (4.45,1.15);
+  \draw[->] (4.65,0.2) to[bend right=12] (4.45,1.15);
   \node at (4.7,-0.05) {Motion};
 \end{tikzpicture}

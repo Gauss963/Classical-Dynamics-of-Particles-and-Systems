@@ -1,17 +1,24 @@
-\begin{tikzpicture}[scale=0.9]
+\begin{tikzpicture}[x=1pt,y=1pt]
+  % Coordinates in pt measured on the printed figure (origin at B).
+  % P and Q lie on the path; each ds is tangent to the path there.
+  \coordinate (P) at (44.2,36.5);
+  \coordinate (Q) at (143.5,100.2);
   % path from B to C
-  \draw[thin] plot[smooth,tension=0.6] coordinates
-    {(0.17,0.08) (1.1,0.6) (1.83,1.5) (2.42,2.5) (3.17,2.92) (4.33,3.17) (5.33,3.67) (5.75,4.33) (5.83,5.67)};
-  \node[below left=-2pt] at (0.17,0.08) {$B$};
-  \node[above] at (5.83,5.67) {$C$};
+  \draw[thin] plot[smooth,tension=0.65] coordinates
+    {(0,0) (13.7,4.8) (27.5,13.5) (P) (54.5,55.3) (66.5,69.7) (78.5,75.7)
+     (100.2,79.3) (117.1,82.9) (131.5,90.1) (Q) (149.5,106.9) (154.3,117.8) (157.5,139.4) (157.9,149.2)};
+  \node[left=1pt] at (0,0) {$B$};
+  \node[above] at (157.9,149.2) {$C$};
   % point P
-  \coordinate (P) at (1.83,1.5);
-  \draw[vector] (P) -- (1.62,2.78) node[left] {$\vect{A}$};
-  \draw[vector] (P) -- (2.2,2.14) node[right] {$d\vect{s}$};
-  \node[below right=-2pt] at (P) {$P$};
+  \draw[vector] (P) -- ++(-7.2,37.5);
+  \node at (30.5,76.9) {$\vect{A}$};
+  \draw[vector] (P) -- ++(62.5:26.6);
+  \node at (63,54.8) {$d\vect{s}$};
+  \node at (49.3,31.5) {$P$};
   % point Q
-  \coordinate (Q) at (5.33,3.67);
-  \draw[vector] (Q) -- (3.92,4.18) node[left] {$\vect{A}$};
-  \draw[vector] (Q) -- (5.92,4.52) node[right] {$d\vect{s}$};
-  \node[below right=-1pt] at (Q) {$Q$};
+  \draw[vector] (Q) -- ++(-36,11.1);
+  \node at (100.7,110.1) {$\vect{A}$};
+  \draw[vector] (Q) -- ++(44:25.8);
+  \node at (167.5,123.8) {$d\vect{s}$};
+  \node at (148.8,93) {$Q$};
 \end{tikzpicture}

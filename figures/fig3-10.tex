@@ -1,48 +1,53 @@
 \begin{tikzpicture}[>=Latex]
   % beta = 0.2, omega_0 = 1, omega_1 = 0.9798, A = 1, delta = pi/2
+  % Proportions measured on the scan: the phase-plane boxes are 4.55 cm wide and
+  % 4.06 cm tall (x unit 2.27 cm, y unit 2.03 cm), centres 6.36 cm apart; the
+  % zero line of (c) lies 5.8 cm below the centre of (a), its t = 0 is 0.31 cm right
+  % of that centre; (c) has 0.274 cm per second and 1.59 cm per unit.
   \def\b{0.2}
   \def\w{0.9798}
   % ---------- (a) w versus u ----------
-  \begin{scope}[x=1.45cm,y=1.45cm]
+  \begin{scope}[x=2.27cm,y=2.03cm]
     \draw[step=0.5,thin] (-1,-1) grid (1,1);
-    \draw[thin] (0,1) -- (0,1.2) node[above] {$w$};
-    \draw[thin] (1,0) -- (1.2,0) node[right] {$u$};
+    \draw[thin] (0,1) -- (0,1.15) node[above] {$w$};
+    \draw[thin] (1,0) -- (1.15,0) node[right] {$u$};
     \foreach \v in {-0.5,0,0.5,1} \node[below] at (\v,-1) {\small$\v$};
     \foreach \v in {-1,-0.5,0,0.5,1} \node[left] at (-1,\v) {\small$\v$};
     \draw[thick] plot[domain=0:30,samples=500]
       ({\w*exp(-\b*\x)*sin(\w*\x r)},{\w*exp(-\b*\x)*cos(\w*\x r)});
-    \node at (0,-1.55) {(a)};
+    \node at (0,-1.36) {(a)};
   \end{scope}
   % ---------- (b) xdot versus x ----------
-  \begin{scope}[xshift=4.6cm,x=1.45cm,y=1.45cm]
+  \begin{scope}[xshift=6.36cm,x=2.27cm,y=2.03cm]
     \draw[step=0.5,thin] (-1,-1) grid (1,1);
-    \draw[thin] (0,1) -- (0,1.2) node[above] {$\dot{x}(\mathrm{m/s})$};
-    \draw[thin] (1,0) -- (1.2,0) node[right] {$x(\mathrm{m})$};
+    \draw[thin] (0,1) -- (0,1.15) node[above] {$\dot{x}(\mathrm{m/s})$};
+    \draw[thin] (1,0) -- (1.15,0) node[right] {$x(\mathrm{m})$};
     \foreach \v in {-0.5,0,0.5,1} \node[below] at (\v,-1) {\small$\v$};
     \foreach \v in {-1,-0.5,0,0.5,1} \node[left] at (-1,\v) {\small$\v$};
     \draw[thick] plot[domain=0:30,samples=500]
       ({exp(-\b*\x)*sin(\w*\x r)},{exp(-\b*\x)*(\w*cos(\w*\x r)-\b*sin(\w*\x r))});
-    \node at (0,-1.55) {(b)};
+    \node at (0,-1.36) {(b)};
   \end{scope}
   % ---------- (c) x and xdot versus t ----------
-  \begin{scope}[xshift=1.3cm,yshift=-5.6cm,x=0.27cm,y=1.35cm]
-    \draw[thin] (0,1.1) -- (0,-1) -- (25,-1) -- (25,1.1);
+  \begin{scope}[xshift=0.31cm,yshift=-5.8cm,x=0.274cm,y=1.59cm]
+    \draw[thin] (0,1.22) -- (0,-1) -- (25.8,-1) node[right] {$t$};
+    \draw[thin] (25,-1) -- (25,1.09);
     \draw[thin] (0,0) -- (25,0);
     \foreach \v in {5,10,15,20} \draw (\v,-1) -- (\v,-0.93);
     \foreach \v in {0,5,10,15,20,25} \node[below] at (\v,-1) {\small$\v$};
     \node[left] at (0,1) {\small$1$};
     \node[left] at (0,0) {\small$0$};
     \node[left] at (0,-1) {\small$-1$};
-    \node[above] at (0,1.1) {$x,\dot{x}$};
-    \node[right] at (25.3,-0.85) {$t$};
-    \node at (12.5,-1.55) {Time (s)};
-    \node[rotate=90,align=center,font=\small] at (-3.6,0) {Position (m)\\Speed (m/s)};
+    \node[above] at (0,1.22) {$x,\dot{x}$};
+    \node at (12.8,-1.41) {Time (s)};
+    \node[rotate=90,align=center,font=\small] at (-3.0,0) {Position (m)\\Speed (m/s)};
     \draw[thick] plot[domain=0:25,samples=300] (\x,{exp(-\b*\x)*sin(\w*\x r)});
     \draw[semithick,dashed] plot[domain=0:25,samples=300] (\x,{exp(-\b*\x)*(\w*cos(\w*\x r)-\b*sin(\w*\x r))});
-    \node[right] at (3.4,0.95) {Position $x$};
-    \draw (3.6,0.88) -- (2.3,0.72);
-    \node[right] at (8.6,0.55) {Speed $\dot{x}$};
-    \draw (9.0,0.47) -- (7.6,0.28);
-    \node at (12.5,-2.05) {(c)};
+    % leader tips on the curves: x(1.62) = 0.72, xdot(6.2) = 0.29
+    \node[right] at (3.1,1.05) {Position $x$};
+    \draw (3.2,0.95) -- (1.62,0.74);
+    \node[right] at (7.55,0.60) {Speed $\dot{x}$};
+    \draw (7.65,0.50) -- (6.2,0.31);
+    \node at (12.8,-1.73) {(c)};
   \end{scope}
 \end{tikzpicture}

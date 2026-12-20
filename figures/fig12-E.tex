@@ -1,24 +1,26 @@
 \begin{tikzpicture}[x=1.8cm,y=1.8cm]
-  % ceiling
-  \fill[pattern=north east lines,pattern color=Guide] (-0.45,0) rectangle (0.75,0.15);
-  \draw[thin] (-0.45,0) -- (0.75,0);
+  % Measured from the scan (1 unit = 51 scan pt): L1 = 1.276, theta1 = 17.9 deg;
+  % L2 = 0.937, theta2 = 37.4 deg.  A = L1(sin th1,-cos th1), B = A + L2(sin th2,-cos th2).
+  % ceiling (stippled in the book)
+  \fill[Shade] (-0.65,0) rectangle (0.67,0.15);
+  \draw[thin] (-0.65,0) -- (0.67,0);
   % upper pendulum
   \coordinate (O) at (0,0);
-  \coordinate (A) at (0.4,-1.25);
-  \draw[construction,black] (0,0) -- (0,-1.0);
-  \draw[thick] (O) -- ($(O)!0.95!(A)$);
-  \draw[thin,{Latex[length=1.4mm]}-{Latex[length=1.4mm]}] (0,-0.82) arc (-90:-72.3:0.82);
-  \node at (0.13,-1.0) {$\theta_1$};
-  \node at (0.38,-0.5) {$L_1$};
-  \draw[thin,fill=white] (A) circle (0.08);
-  \node[right] at (0.5,-1.15) {$m_1$};
+  \coordinate (A) at (0.392,-1.214);
+  \draw[construction,black] (0,0) -- (0,-0.96);
+  \draw[thick] (O) -- (A);   % the bob circles (filled white) are drawn on top
+  \draw[thin,{Latex[length=1.4mm]}-{Latex[length=1.4mm]}] (0,-0.8) arc[start angle=-90,end angle=-72.1,radius=0.8];
+  \node at (0.16,-0.95) {$\theta_1$};
+  \node at (0.36,-0.49) {$L_1$};
   % lower pendulum
-  \coordinate (B) at ($(A)+(0.85,-0.8)$);
-  \draw[construction,black] ($(A)+(0,-0.08)$) -- ($(A)+(0,-1.0)$);
-  \draw[thick] ($(A)!0.07!(B)$) -- ($(A)!0.93!(B)$);
-  \draw[thin,{Latex[length=1.4mm]}-{Latex[length=1.4mm]}] ($(A)+(0,-0.62)$) arc (-90:-43.3:0.62);
-  \node at ($(A)+(0.18,-0.85)$) {$\theta_2$};
-  \node at ($(A)+(0.62,-0.22)$) {$L_2$};
-  \draw[thin,fill=white] (B) circle (0.08);
+  \coordinate (B) at ($(A)+(0.569,-0.744)$);
+  \draw[construction,black] ($(A)+(0,-0.1)$) -- ($(A)+(0,-0.98)$);
+  \draw[thick] (A) -- (B);
+  \draw[thin,{Latex[length=1.4mm]}-{Latex[length=1.4mm]}] ($(A)+(0,-0.63)$) arc[start angle=-90,end angle=-52.6,radius=0.63];
+  \node at ($(A)+(0.25,-0.8)$) {$\theta_2$};
+  \node at ($(A)+(0.46,-0.3)$) {$L_2$};
+  \draw[thin,fill=white] (A) circle (0.1);
+  \draw[thin,fill=white] (B) circle (0.1);
+  \node[right] at ($(A)+(0.1,0.04)$) {$m_1$};
   \node[right] at ($(B)+(0.1,0)$) {$m_2$};
 \end{tikzpicture}

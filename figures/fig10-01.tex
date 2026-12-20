@@ -1,16 +1,16 @@
 \begin{tikzpicture}[>=Latex,scale=1.0]
-  % fixed axes x_i'
+  % fixed axes x_i' (all positions measured on the scan, 1 pt there = 0.0513 cm)
   \coordinate (O) at (0,0);
-  \draw[thin] (O) -- (0,4.6) node[above left=0pt] {$x_3'$};
-  \draw[thin] (O) -- (6.4,0) node[right=1pt] {$x_2'$};
-  \draw[thin] (O) -- (-1.5,-1.05) node[below left=-2pt] {$x_1'$};
+  \draw[thin] (O) -- (0,4.67) node[above left=0pt] {$x_3'$};
+  \draw[thin] (O) -- (6.16,0) node[right=1pt] {$x_2'$};
+  \draw[thin] (O) -- (-1.69,-1.13) node[below left=-2pt] {$x_1'$};
   % rotating axes x_i, origin at Q
-  \coordinate (Q) at (3.85,1.45);
-  \draw[thin] (Q) -- ($(Q)+(-0.55,2.55)$) node[above=0pt] {$x_3$};
+  \coordinate (Q) at (3.85,1.49);
+  \draw[thin] (Q) -- ($(Q)+(-0.46,2.41)$) node[above=0pt] {$x_3$};
   \draw[thin] (Q) -- ($(Q)+(2.5,0.5)$) node[right=1pt] {$x_2$};
   \draw[thin] (Q) -- ($(Q)+(-1.1,-2.3)$) node[right=1pt] {$x_1$};
   % point P and vectors
-  \coordinate (P) at (4.15,3.65);
+  \coordinate (P) at (4.05,3.85);
   \draw[vector] (O) -- (Q) node[pos=0.55,below=2pt] {$\vect{R}$};
   \draw[vector] (O) -- (P) node[pos=0.5,above left=0pt] {$\vect{r}'$};
   \draw[vector] (Q) -- (P) node[pos=0.55,right=1pt] {$\vect{r}$};

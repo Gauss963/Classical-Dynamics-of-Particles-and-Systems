@@ -1,4 +1,4 @@
-\begin{tikzpicture}[scale=1.2]
+\begin{tikzpicture}[scale=0.86]% 1 unit = 24.4 pt (printed size)
   \coordinate (O) at (0,0);
   \coordinate (A) at (2.85,-0.90);
   \coordinate (B) at (2.85,0.89);
@@ -7,13 +7,15 @@
   % parallelogram
   \draw[construction,color=black] (B) -- (D) -- (A);
   % right-angle marks
-  \draw[thin] (0,0.57) -- (0.63,0.77) -- (0.63,0.20);
-  \draw[thin] (0,0.37) -- (0.75,0.14) -- (0.75,-0.23);
+  % both marks start at the same point of C (as printed); each corner = C-point + a
+  % short piece along B (resp. A): B/|B|*0.66 = (0.63,0.20), A/|A|*0.79 = (0.75,-0.24)
+  \draw[thin] (0,0.59) -- (0.63,0.79) -- (0.63,0.20);
+  \draw[thin] (0,0.59) -- (0.75,0.35) -- (0.75,-0.24);
   % vectors
   \draw[vector] (O) -- (C) node[left] {$\vect{C}$};
   \draw[vector] (O) -- (B) node[above] {$\vect{B}$};
   \draw[vector] (O) -- (A) node[below] {$\vect{A}$};
   % angle theta
-  \draw[angle arc,-{Latex[length=1.3mm]}] ($(O)!1.28cm!(A)$) arc[start angle={atan2(-0.90,2.85)}, end angle={atan2(0.89,2.85)}, radius=1.28cm];
-  \node[AngleInk] at (1.45,0) {$\theta$};
+  \draw[angle arc,-{Latex[length=1.3mm]}] ($(O)!1.06cm!(A)$) arc[start angle={atan2(-0.90,2.85)}, end angle={atan2(0.89,2.85)}, radius=1.06cm];
+  \node[AngleInk] at (1.53,-0.05) {$\theta$};
 \end{tikzpicture}

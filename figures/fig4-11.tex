@@ -31,4 +31,7 @@
   \node[below,font=\small] at (-3.0,-4.8) {Stable equilibrium};
   \draw[thin] (3.65,-4.8) -- (pi+0.03,-0.1);
   \node[below,font=\small] at (3.65,-4.8) {Unstable equilibrium};
+  % the clipped phase paths extend beyond the clip box; keep only the visible part in the bounding box
+  \pgfresetboundingbox
+  \path[use as bounding box] (-6.0,-5.35) rectangle (6.45,5.45);
 \end{tikzpicture}

@@ -1,23 +1,23 @@
 \begin{tikzpicture}[>=Latex]
   % theta = alpha (1 + g t) e^{-g t}, thetadot = -alpha g^2 t e^{-g t}; alpha = 0.01, g = sqrt(g/l) = 10
-  % scale: 0.01 rad -> 2.6 cm, 0.01 rad/s -> 0.5 cm
-  \draw[thin] (-1.0,0) -- (4.7,0) node[right] {$\theta(\mathrm{rad})$};
-  \draw[thin] (0,-2.65) -- (0,2.75);
-  \node[above] at (0,3.15) {$\dot{\theta}$};
-  \node[left] at (0,2.9) {(rad/s)};
+  % scale (measured on the scan): 0.01 rad -> 2.1 cm, 0.01 rad/s -> 0.5 cm
+  \draw[thin] (-1.02,0) -- (3.77,0) node[right] {$\theta(\mathrm{rad})$};
+  \draw[thin] (0,-2.79) -- (0,2.96);
+  \node[above] at (0,2.96) {$\dot{\theta}$};
+  \node[left] at (0,2.92) {(rad/s)};
   \foreach \j in {-5,...,5} \draw[thin] (0,{0.5*\j}) -- (0.12,{0.5*\j});
   \node[left] at (-0.05,2.5) {$0.05$};
   \node[left] at (-0.05,-2.5) {$-0.05$};
   \node[below left] at (0,0) {$0$};
-  \draw[thin] (1.3,0) -- (1.3,0.12);
-  \draw[thin] (2.6,0) -- (2.6,0.12);
-  \node[below] at (1.3,0) {$0.005$};
-  \node[below right] at (2.55,0) {$0.01$};
+  \draw[thin] (1.05,0) -- (1.05,0.12);
+  \draw[thin] (2.1,0) -- (2.1,0.12);
+  \node[below] at (1.05,0) {$0.005$};
+  \node[below right] at (2.08,0) {$0.01$};
   \draw[thick,
     decoration={markings,
-      mark=at position 0.12 with {\arrow{Latex[length=2mm]}},
-      mark=at position 0.45 with {\arrow{Latex[length=2mm]}},
-      mark=at position 0.78 with {\arrow{Latex[length=2mm]}}},
+      mark=at position 0.206 with {\arrow{Latex[length=2mm]}},
+      mark=at position 0.474 with {\arrow{Latex[length=2mm]}},
+      mark=at position 0.823 with {\arrow{Latex[length=2mm]}}},
     postaction={decorate}]
-    plot[domain=0:0.5,samples=200] ({260*0.01*(1+10*\x)*exp(-10*\x)},{50*(-0.01*100*\x*exp(-10*\x))});
+    plot[domain=0:0.5,samples=200] ({210*0.01*(1+10*\x)*exp(-10*\x)},{50*(-0.01*100*\x*exp(-10*\x))});
 \end{tikzpicture}

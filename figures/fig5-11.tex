@@ -5,20 +5,21 @@
     \draw[thin] (0,0) circle (1.5);
     \node[font=\small,align=center] at (0.15,0.25) {Polar\\[-2pt]axis};
     \node[font=\small] at (0,-0.75) {Earth};
-    % tidal forces F = (2 cos t, -sin t) at the surface
-    \foreach \t in {0,45,135,180,225,315}{
+    % tidal forces F = k (2 cos t, -sin t) at every 30 deg of the surface, as in the book
+    % (k = 0.28: |F_a| = 0.37 R, |F_c| = 0.19 R, measured on the scan)
+    \foreach \t in {0,30,60,120,150,180,210,240,300,330}{
       \fill (\t:1.5) circle (0.05);
-      \draw[vector] (\t:1.5) -- ++({0.42*2*cos(\t)},{-0.42*sin(\t)});
+      \draw[vector] (\t:1.5) -- ++({0.28*2*cos(\t)},{-0.28*sin(\t)});
     }
     \fill (0,1.5) circle (0.05) (0,-1.5) circle (0.05);
-    \draw[vector] (0,1.95) -- (0,1.53);
-    \draw[vector] (0,-1.95) -- (0,-1.53);
-    \node[right] at (2.35,0.18) {$a$};
-    \node[left] at (-2.35,0.18) {$b$};
-    \node[above] at (0,1.95) {$c$};
-    \node[below] at (0,-1.95) {$d$};
-    \node[align=center,font=\small] (tf) at (-1.9,1.75) {Tidal\\[-2pt]force};
-    \draw[thin] (tf.east) -- ++(0.2,0) -- ($(135:1.5)+(-0.3,-0.12)$);
+    \draw[vector] (0,1.82) -- (0,1.53);
+    \draw[vector] (0,-1.82) -- (0,-1.53);
+    \node at (1.72,0.2) {$a$};
+    \node at (-1.72,0.2) {$b$};
+    \node[above] at (0,1.82) {$c$};
+    \node[below] at (0,-1.82) {$d$};
+    \node[align=center,font=\small] (tf) at (-1.95,1.4) {Tidal\\[-2pt]force};
+    \draw[thin] (tf.east) -- ++(0.15,0) -- ($(150:1.5)+(-0.24,0.1)$);
     \node[align=center,font=\small] at (-4,0) {\Large$\Leftarrow$\\To\\[-2pt]Moon};
     \node at (0,-2.75) {(a)};
   \end{scope}

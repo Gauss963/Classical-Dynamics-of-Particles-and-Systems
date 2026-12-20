@@ -1,22 +1,23 @@
 \begin{tikzpicture}[>=Latex,scale=1.1]
+  % Coordinates in cm measured on the scan (origin at the axes' crossing), drawn at 1.1 x.
   % axes
-  \draw (-0.3,0) -- (3.8,0) node[right] {$x$};
-  \draw (0,-0.4) -- (0,5.66) node[above] {$y$};
+  \draw (-0.43,0) -- (4.56,0) node[right] {$x$};
+  \draw (0,-0.44) -- (0,3.76) node[above] {$y$};
   % paths
-  \coordinate (P1) at (0.59,3.96);
-  \coordinate (P2) at (2.92,5.19);
-  \draw[thick] plot[smooth,tension=0.7] coordinates {(P1) (1.17,4.66) (1.82,4.92) (P2)};
-  \draw[thick] plot[smooth,tension=0.7] coordinates {(P1) (1.17,4.21) (1.97,4.41) (2.47,4.68) (P2)};
+  \coordinate (P1) at (0.73,1.81);
+  \coordinate (P2) at (3.66,3.34);
+  \draw[thick] plot[smooth,tension=0.7] coordinates {(P1) (1.08,2.3) (1.55,2.72) (2.31,3.01) (P2)};
+  \draw[thick] plot[smooth,tension=0.7] coordinates {(P1) (1.27,2.06) (2.31,2.39) (2.87,2.58) (3.35,2.96) (P2)};
   \fill (P1) circle (2.2pt) (P2) circle (2.2pt);
-  \node[below] at (0.75,3.85) {$(x_1, y_1)$};
-  \node[right] at (2.98,5.2) {$(x_2, y_2)$};
+  \node at (0.67,1.5) {$(x_1, y_1)$};
+  \node[right] at (3.72,3.43) {$(x_2, y_2)$};
   % delta y
-  \draw[->] (1.82,5.3) -- (1.82,4.97);
-  \draw[->] (1.82,4.05) -- (1.82,4.37);
-  \node at (1.79,4.66) {$\delta y$};
+  \draw[->] (2.29,3.3) -- (2.29,3.04);
+  \draw[->] (2.29,2.08) -- (2.29,2.35);
+  \node at (2.24,2.69) {$\delta y$};
   % labels
-  \node[font=\small] at (0.9,5.18) {Varied path};
-  \draw[->] (0.9,4.95) -- (1.45,4.72);
-  \node[font=\small,right] at (2.95,4.25) {Actual path};
-  \draw[->] (2.95,4.32) -- (2.27,4.58);
+  \node[font=\small] at (0.94,3.24) {Varied path};
+  \draw[->] (1.08,3.0) -- (1.58,2.7);
+  \node[font=\small,right] at (3.28,2.17) {Actual path};
+  \draw[->] (3.3,2.24) -- (2.8,2.55);
 \end{tikzpicture}

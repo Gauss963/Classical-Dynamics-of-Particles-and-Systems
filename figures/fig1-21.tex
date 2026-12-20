@@ -4,17 +4,22 @@
   \coordinate (T) at (1.94,5.65);
   \coordinate (R) at (6.94,3.63);
   \coordinate (B) at (4.88,0.06);
+  % edges drawn through points measured on the scan (cm, origin at the left corner level)
+  \def\edges{plot[smooth,tension=0.6] coordinates {(L) (0.76,4.66) (1.35,5.30) (T)}
+    -- plot[smooth,tension=0.6] coordinates {(T) (3.04,5.56) (4.31,5.14) (5.32,4.67) (R)}
+    -- plot[smooth,tension=0.6] coordinates {(R) (6.08,2.90) (5.41,1.71) (5.07,0.87) (B)}
+    -- plot[smooth,tension=0.6] coordinates {(B) (4.31,0.77) (3.04,2.05) (1.94,2.81) (0.76,3.36) (L)}}
   \path[shading=axis,top color=gray!45,bottom color=gray!45,middle color=white,shading angle=55]
-    (L) to[bend left=8] (T) to[bend left=6] (R) to[bend left=12] (B) to[bend left=10] (L) -- cycle;
-  \draw[thin] (L) to[bend left=8] (T) to[bend left=6] (R) to[bend left=12] (B) to[bend left=10] (L);
+    \edges -- cycle;
+  \draw[thin] \edges -- cycle;
   % element of area da
   \filldraw[thin,fill=white] (2.94,3.69) to[bend left=8] (3.16,4.15) to[bend left=8] (4.13,3.85)
     to[bend left=8] (3.75,3.31) to[bend right=8] cycle;
   \coordinate (Q) at (3.4,3.94);
   \draw[line width=1.2pt,-{Latex[length=2.2mm]}] (Q) -- (3.2,4.56);
   \draw[line width=1.2pt,-{Latex[length=2.2mm]}] (Q) -- (5.6,4.84);
-  \node[font=\small] at (3.38,4.92) {$d\vect{a}=\vect{n}\,da$};
+  \node[font=\small] at (3.17,4.95) {$d\vect{a}=\vect{n}\,da$};
   \node at (5.92,4.82) {$\vect{A}$};
-  \node[font=\small] at (4.0,3.12) {$da$};
+  \node[font=\small] at (3.95,3.22) {$da$};
   \node at (4.69,0.75) {$S$};
 \end{tikzpicture}

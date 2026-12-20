@@ -3,22 +3,23 @@
   \coordinate (O) at (0,0);
   \coordinate (P1) at ({\a*cos(-124)},{\b*sin(-124)});
   \coordinate (Q1) at ({\a*cos(-108)},{\b*sin(-108)});
-  \coordinate (P2) at ({\a*cos(-58)},{\b*sin(-58)});
-  \coordinate (Q2) at ({\a*cos(-36)},{\b*sin(-36)});
-  \fill[Shade] ($(O)!0.55!(P1)$) -- (P1) arc[start angle=-124,end angle=-108,x radius=\a,y radius=\b]
-     -- ($(O)!0.55!(Q1)$) -- cycle;
-  \fill[Shade] ($(O)!0.5!(P2)$) -- (P2) arc[start angle=-58,end angle=-36,x radius=\a,y radius=\b]
-     -- ($(O)!0.5!(Q2)$) -- cycle;
+  \coordinate (P2) at ({\a*cos(-54)},{\b*sin(-54)});
+  \coordinate (Q2) at ({\a*cos(-34)},{\b*sin(-34)});
+  % shaded strips start at the theta arrows (66% of the radius, as printed)
+  \fill[Shade] ($(O)!0.66!(P1)$) -- (P1) arc[start angle=-124,end angle=-108,x radius=\a,y radius=\b]
+     -- ($(O)!0.66!(Q1)$) -- cycle;
+  \fill[Shade] ($(O)!0.65!(P2)$) -- (P2) arc[start angle=-54,end angle=-34,x radius=\a,y radius=\b]
+     -- ($(O)!0.67!(Q2)$) -- cycle;
   \draw (O) ellipse[x radius=\a,y radius=\b];
   \draw (O) -- (0,405) node[above]{$x_3 = x'_3$};
-  \draw[-{Latex[length=1.6mm]}] (0,312) ++({55*cos(100)},{28*sin(100)})
-     arc[start angle=100,end angle=440,x radius=55,y radius=28];
+  \draw[-{Latex[length=1.6mm]}] (0,320) ++({56*cos(70)},{34*sin(70)})
+     arc[start angle=70,end angle=420,x radius=56,y radius=34];
   \draw (O) -- (P1) node[below left=-1pt]{$x_1$};
   \draw[dashed] (O) -- (Q1) node[below=1pt]{$x'_1$};
   \draw (O) -- (P2) node[below right=-1pt]{$x_2$};
   \draw[dashed] (O) -- (Q2) node[below right=-1pt]{$x'_2$};
-  \draw[-{Latex[length=1.6mm]}] ($(O)!0.66!(P1)$) to[bend right=12] ($(O)!0.62!(Q1)$);
-  \node at ($(O)!0.72!(P1)+(5,22)$) {$\theta$};
-  \draw[-{Latex[length=1.6mm]}] ($(O)!0.6!(P2)$) to[bend left=12] ($(O)!0.62!(Q2)$);
-  \node at ($(O)!0.6!(P2)+(-30,-22)$) {$\theta$};
+  \draw[-{Latex[length=1.6mm]}] ($(O)!0.66!(P1)$) to[bend right=8] ($(O)!0.66!(Q1)$);
+  \node at (-122,-54) {$\theta$};
+  \draw[-{Latex[length=1.6mm]}] ($(O)!0.65!(P2)$) to[bend left=8] ($(O)!0.67!(Q2)$);
+  \node at (87,-84) {$\theta$};
 \end{tikzpicture}

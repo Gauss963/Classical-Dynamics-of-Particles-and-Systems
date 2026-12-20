@@ -7,16 +7,21 @@
   \draw (0,-0.47) -- (0,0.33) node[above left=1pt and -6pt] {$V(r)$};
   \draw (0,0) -- (4.3,0) node[right] {$r$};
   % potential curves V(r) = l^2/(2 mu r^2) - (k/r) e^{-r/a}
+  % (the clipped plots start far above the frame; keep them out of the
+  % bounding box so the picture is not padded at the top)
+  \begin{pgfinterruptboundingbox}
   \begin{scope}
     \clip (0.02,-0.47) rectangle (4.3,0.31);
-    \foreach \c/\s in {1.93/0.09,1.82/0.40,1.75/0.61,1.50/0.92,1.00/1.62,0.59/3.40}{
-      \draw[profile,line width=.8pt] plot[domain=0.2:4.2,samples=300,smooth]
+    % each curve starts where V = 0.31 (top of the frame), r0 found numerically
+    \foreach \c/\s/\ro in {1.93/0.09/0.4545,1.82/0.40/0.4844,1.75/0.61/0.5093,1.50/0.92/0.4934,1.00/1.62/0.4010,0.59/3.40/0.4044}{
+      \draw[profile,line width=.8pt] plot[domain=\ro:4.2,samples=300,smooth]
         (\x,{V(\x,\c*\Vo,\s)});
     }
   \end{scope}
-  % curve labels
-  \foreach \n/\c/\s/\rr in {1/1.93/0.09/1.62,2/1.82/0.40/1.47,3/1.75/0.61/1.27,
-                            4/1.50/0.92/0.93,5/1.00/1.62/1.12,6/0.59/3.40/0.80}{
+  \end{pgfinterruptboundingbox}
+  % curve labels (at the radii where the book places them)
+  \foreach \n/\c/\s/\rr in {1/1.93/0.09/1.62,2/1.82/0.40/1.56,3/1.75/0.61/1.30,
+                            4/1.50/0.92/1.06,5/1.00/1.62/1.17,6/0.59/3.40/0.93}{
     \node[lbl] at (\rr,{V(\rr,\c*\Vo,\s)}) {$\n$};
   }
   % table of parameters

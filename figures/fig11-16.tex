@@ -1,27 +1,28 @@
-\begin{tikzpicture}[>=Latex,xscale=6/pi,yscale=7.5/33.4]
-  % effective potential V(theta) = (1-1.9cos)^2/sin^2 + 1.6 cos (+ offset), schematic
-  \draw[thin] (0,0) rectangle (pi,33.4);
-  \foreach \y in {6.7,13.4,20,26.7} \draw[thin] (0,\y) -- (0.06,\y);
-  \draw[thin] (0.4*pi,0) -- (0.4*pi,0.5);
-  \begin{scope}
-    \clip (0,0) rectangle (pi,33.4);
-    \draw[line width=1.1pt,domain=0.162:2.66,samples=200,smooth]
-      plot (\x,{(1-1.9*cos(\x r))^2/(sin(\x r))^2+1.6*cos(\x r)+3.66});
-  \end{scope}
+\begin{tikzpicture}[>=Latex,xscale=5.1/pi,yscale=7.45]
+  % box 5.1 x 7.45 cm as on the scan; V is plotted in units of the box height.
+  % Schematic effective potential fitted to the scan:
+  %   V(t) = 0.17427 (0.52 - cos t)^2 / sin^1.5 t + 0.075 cos t + 0.08146,
+  % minimum V = 0.113 at theta0 = 0.4 pi; the level E1' = 0.56 meets the curve at
+  % theta1 = 0.0647 pi and theta2 = 0.7727 pi; the curve is drawn up to V = 0.96.
+  \draw[thin] (0,0) rectangle (pi,1);
+  \foreach \y in {1,...,5} \draw[thin] (0,\y/6) -- (0.06,\y/6);
+  \draw[thin] (0.5*pi,0) -- (0.5*pi,0.012);
+  \draw[line width=1.1pt,domain=0.13268:2.61688,samples=200,smooth]
+    plot (\x,{0.17427*(0.52-cos(\x r))^2/(sin(\x r))^1.5+0.075*cos(\x r)+0.08146});
   % energy levels
-  \draw[thin] (0.08*pi,16.50) -- (0.775*pi,16.50) node[right=1pt] {$E_1'$};
-  \draw[thin] (0.40*pi,4.34) -- (0.775*pi,4.34) node[right=1pt] {$E_2'$};
-  \draw[construction,black] (0.08*pi,16.50) -- (0.08*pi,0);
-  \draw[construction,black] (0.40*pi,4.34) -- (0.40*pi,0);
-  \draw[construction,black] (0.775*pi,16.50) -- (0.775*pi,0);
+  \draw[thin] (0.0647*pi,0.56) -- (0.7727*pi,0.56) node[right=1pt] {$E_1'$};
+  \draw[thin] (0.40*pi,0.113) -- (0.7727*pi,0.113) node[right=1pt] {$E_2'$};
+  \draw[construction,black] (0.0647*pi,0.56) -- (0.0647*pi,0);
+  \draw[construction,black] (0.40*pi,0.113) -- (0.40*pi,0);
+  \draw[construction,black] (0.7727*pi,0.56) -- (0.7727*pi,0);
   % labels
-  \node[below] at (0,0) {$0$};
-  \node[below] at (0.08*pi,0) {$\theta_1$};
+  \node[below,xshift=-2.5pt] at (0,0) {$0$};
+  \node[below,xshift=1.5pt] at (0.0647*pi,0) {$\theta_1$};
   \node[below] at (0.40*pi,0) {$\theta_0$};
-  \node[below] at (0.775*pi,0) {$\theta_2$};
+  \node[below] at (0.7727*pi,0) {$\theta_2$};
   \node[below] at (pi,0) {$\pi$};
-  \draw[->] (0.66*pi,-3.6) -- (0.76*pi,-3.6);
-  \node[left=-1pt] at (0.66*pi,-3.6) {$\theta$};
-  \draw[->] (-0.22,15) -- (-0.22,19);
-  \node[below] at (-0.22,15) {$V(\theta)$};
+  \draw[->] (0.735*pi,-0.105) -- (0.83*pi,-0.105);
+  \node[left=-1pt] at (0.735*pi,-0.105) {$\theta$};
+  \draw[->] (-0.2,0.52) -- (-0.2,0.6);
+  \node[anchor=north east,inner sep=1pt] at (-0.03,0.515) {$V(\theta)$};
 \end{tikzpicture}

@@ -1,4 +1,4 @@
-\begin{tikzpicture}[scale=1.0,
+\begin{tikzpicture}[scale=1.0,font=\small,
     thickvec/.style={line width=1.3pt,-{Latex[length=2.2mm]}},
     thinvec/.style={thin,-{Latex[length=1.8mm]}}]
   \coordinate (O) at (0,0);
@@ -18,18 +18,18 @@
   \draw[thinvec] (O) -- (P1);
   \draw[thinvec] (O) -- (P2);
   \draw[construction,color=black] (1.59,5.8) -- (P1);
-  % unit vectors e_r
-  \draw[thickvec] (O) -- (1.20,1.77);
-  \draw[thickvec] (O) -- (0.54,2.02);
-  \draw[thickvec] (1.20,1.77) -- (0.57,2.02);
-  % unit vectors e_theta
-  \draw[thickvec] (O) -- (-1.83,1.13);
-  \draw[thickvec] (O) -- (-2.08,0.50);
-  \draw[thickvec] (-1.83,1.13) -- (-2.08,0.53);
+  % unit vectors (all of length 2.091, as e_r^(2)): e_r along r_1 resp. r_2,
+  % e_theta = e_r rotated by +90 deg.  r_1/|r_1| = (0.5589,0.8292), r_2/|r_2| = (0.2614,0.9653)
+  \draw[thickvec] (O) -- (1.169,1.734);
+  \draw[thickvec] (O) -- (0.547,2.018);
+  \draw[thickvec] (1.169,1.734) -- (0.567,2.01);
+  \draw[thickvec] (O) -- (-1.734,1.169);
+  \draw[thickvec] (O) -- (-2.018,0.547);
+  \draw[thickvec] (-1.734,1.169) -- (-2.01,0.567);
   % angles
   \draw[angle arc,-{Latex[length=1.3mm]}] (1.08,0) arc[start angle=0,end angle={atan2(5.0,3.37)},radius=1.08];
-  \draw[angle arc] ({0.9*cos(atan2(1.77,1.20))},{0.9*sin(atan2(1.77,1.20))}) arc[start angle={atan2(1.77,1.20)},end angle={atan2(2.02,0.54)},radius=0.9];
-  \draw[angle arc] ({1.05*cos(atan2(1.13,-1.83))},{1.05*sin(atan2(1.13,-1.83))}) arc[start angle={atan2(1.13,-1.83)},end angle={atan2(0.50,-2.08)},radius=1.05];
+  \draw[angle arc] ({0.9*cos(atan2(1.734,1.169))},{0.9*sin(atan2(1.734,1.169))}) arc[start angle={atan2(1.734,1.169)},end angle={atan2(2.018,0.547)},radius=0.9];
+  \draw[angle arc] ({1.05*cos(atan2(1.169,-1.734))},{1.05*sin(atan2(1.169,-1.734))}) arc[start angle={atan2(1.169,-1.734)},end angle={atan2(0.547,-2.018)},radius=1.05];
   % labels
   \node at (1.02,8.2) {$s(t)$};
   \node at (2.2,7.3) {$P^{(2)}$};
@@ -39,13 +39,13 @@
   \node at (3.75,5.25) {$P^{(1)}$};
   \node at (0.82,4.82) {$\vect{r}_2(t)$};
   \node at (2.4,2.72) {$\vect{r}_1(t)$};
-  \node at (0.30,2.30) {$\vect{e}_r^{(2)}$};
-  \node at (1.15,2.32) {$d\vect{e}_r$};
-  \node at (1.55,1.6) {$\vect{e}_r^{(1)}$};
-  \node at (0.57,1.30) {$d\theta$};
+  \node at (0.3,2.3) {$\vect{e}_r^{(2)}$};
+  \node at (1.12,2.2) {$d\vect{e}_r$};
+  \node at (1.52,1.5) {$\vect{e}_r^{(1)}$};
+  \node at (0.69,1.45) {$d\theta$};
   \node at (1.25,0.45) {$\theta$};
-  \node at (-1.38,1.48) {$\vect{e}_\theta^{(1)}$};
+  \node at (-1.44,1.42) {$\vect{e}_\theta^{(1)}$};
   \node at (-2.45,0.92) {$d\vect{e}_\theta$};
-  \node at (-1.28,0.55) {$d\theta$};
-  \node at (-1.53,-0.08) {$\vect{e}_\theta^{(2)}$};
+  \node at (-1.38,0.62) {$d\theta$};
+  \node at (-1.61,-0.1) {$\vect{e}_\theta^{(2)}$};
 \end{tikzpicture}

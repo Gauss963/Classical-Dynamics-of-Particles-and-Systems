@@ -1,11 +1,12 @@
-\begin{tikzpicture}[x=2.2cm,y=1.9cm]
+\begin{tikzpicture}[x=2.2cm,y=2.2cm]
+  % outline height/width = 0.69 and coil length = 0.37 of a mesh, as measured from the scan
   \tikzset{ind/.style={thin,decorate,decoration={coil,aspect=0.7,segment length=2.6pt,amplitude=3.5pt}}}
   % top wire with inductors L1, L2
-  \draw[thin] (0,1.55) -- (0.3,1.55);
-  \draw[ind] (0.3,1.55) -- (0.82,1.55);
-  \draw[thin] (0.82,1.55) -- (1.42,1.55);
-  \draw[ind] (1.42,1.55) -- (1.94,1.55);
-  \draw[thin] (1.94,1.55) -- (2.25,1.55);
+  \draw[thin] (0,1.55) -- (0.35,1.55);
+  \draw[ind] (0.35,1.55) -- (0.77,1.55);
+  \draw[thin] (0.77,1.55) -- (1.48,1.55);
+  \draw[ind] (1.48,1.55) -- (1.9,1.55);
+  \draw[thin] (1.9,1.55) -- (2.25,1.55);
   \node[above] at (0.56,1.68) {$L_1$};
   \node[above] at (1.68,1.68) {$L_2$};
   % bottom wire

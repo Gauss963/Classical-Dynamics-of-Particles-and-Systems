@@ -1,31 +1,40 @@
-\begin{tikzpicture}[>=Latex,x=0.0125cm,y=-0.0125cm,font=\small]
-  % planetary orbits (seen obliquely)
-  \draw (725,213) ellipse (28 and 11);
-  \draw (722,213) ellipse (100 and 30);
-  \draw (715,213) ellipse (175 and 49);
-  \draw (712,215) ellipse (332 and 82);
-  \draw (712,213) ellipse (494 and 109);
-  \draw[rotate around={-14:(712,205)}] (712,205) ellipse (505 and 84);
-  % path of Voyager 2
-  \draw[line width=1.6pt] plot[smooth,tension=0.7] coordinates
-    {(745,205) (700,199) (648,198) (600,207) (566,228) (560,250) (575,275) (610,290)};
-  \draw[line width=1.6pt,-{Latex[length=3mm]}] (610,290) -- (718,322) -- (858,348);
+\begin{tikzpicture}[>=Latex,x=1.08pt,y=-1.08pt,font=\small]
+  % All coordinates in pt digitised from the scan (y downward).
+  % Planetary orbits seen obliquely: five ellipses about a common centre
+  % (x = 172.5) and the inclined orbit, least-squares fitted to 18 points
+  % of the scan: centre (171.9,57.5), semi-axes 157.9 x 36.7, tilted 13.3 deg down to the right
+  % (rotations act on the canvas, where y points up, hence -13.3).
+  \draw (172.5,63.7) ellipse (9.2 and 4.2);
+  \draw (172.5,64.3) ellipse (32.6 and 11.3);
+  \draw (172.4,64.0) ellipse (55.4 and 14.7);
+  \draw (172.2,63.8) ellipse (110.8 and 24.5);
+  \draw (172.7,62.0) ellipse (163.5 and 35.4);
+  \draw[rotate around={-13.3:(171.9,57.5)}] (171.9,57.5) ellipse (157.9 and 36.7);
   % planets
-  \fill (648,198) circle (7.5);
-  \fill (745,205) circle (4.5);
-  \fill (560,237) circle (7);
-  \draw[thick,rotate around={-25:(560,237)}] (560,237) ellipse (16 and 5);
-  \draw[fill=white] (610,290) circle (9); \fill (610,290) circle (3);
-  \fill (718,322) circle (7);
-  % labels
-  \node[align=center,fill=white,inner sep=1pt] at (566,78) {Jupiter\\1979};
-  \draw[-{Latex[length=2mm]}] (596,100) -- (640,188);
-  \node[align=center,fill=white,inner sep=1pt] at (498,195) {Saturn\\1981};
-  \draw[-{Latex[length=2mm]}] (538,200) -- (554,229);
-  \node[align=center,fill=white,inner sep=1pt] at (922,190) {Earth\\1977};
-  \draw[-{Latex[length=2mm]}] (880,180) -- (752,204);
-  \node[align=center,fill=white,inner sep=1pt] at (535,352) {Uranus\\1986};
-  \draw[-{Latex[length=2mm]}] (565,322) -- (601,294);
-  \node[align=center,fill=white,inner sep=1pt] at (713,365) {Neptune\\1989};
-  \node[fill=white,inner sep=1pt] at (850,372) {\emph{Voyager 2}};
+  \coordinate (E) at (179.8,60.9);   % Earth 1977
+  \coordinate (J) at (148.2,58.5);   % Jupiter 1979
+  \coordinate (S) at (120.1,70.5);   % Saturn 1981
+  \coordinate (U) at (137.4,88.2);   % Uranus 1986
+  \coordinate (N) at (171.4,98.1);   % Neptune 1989
+  % path of Voyager 2
+  \draw[line width=1.6pt] plot[smooth,tension=0.6] coordinates
+    {(E) (161.6,57.8) (J) (133.3,60.2) (123.7,63.8) (S) (120.1,78.2) (126.1,85.4) (U)};
+  \draw[line width=1.6pt,-{Latex[length=3mm]}] (U) -- (N) -- (215.8,106.5);
+  \fill (J) circle (2.6);
+  \fill (E) circle (1.5);
+  \fill (S) circle (2.5);
+  \draw[thick,rotate around={-25:(S)}] (S) ellipse (5.5 and 1.8);
+  \draw[fill=white] (U) circle (3.2); \fill (U) circle (1.1);
+  \fill (N) circle (2.5);
+  % labels and leaders
+  \node[align=center,fill=white,inner sep=1pt] at (114.9,20.2) {Jupiter\\1979};
+  \draw[-{Latex[length=2mm]}] (128,20.6) -- (146.5,55.6);
+  \node[align=center,fill=white,inner sep=1pt] at (97.6,45.1) {Saturn\\1981};
+  \draw[-{Latex[length=2mm]}] (111.8,43) -- (118.3,67.6);
+  \node[align=center,fill=white,inner sep=1pt] at (241,45.2) {Earth\\1977};
+  \draw[-{Latex[length=2mm]}] (229,42.6) -- (182.2,60.6);
+  \node[align=center,fill=white,inner sep=1pt] at (111.1,107.6) {Uranus\\1986};
+  \draw[-{Latex[length=2mm]}] (111.8,99.3) -- (134,90);
+  \node[align=center,inner sep=1pt] at (168.3,109.9) {Neptune\\1989};
+  \node[inner sep=1pt] at (214.9,113.4) {\emph{Voyager 2}};
 \end{tikzpicture}

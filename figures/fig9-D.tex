@@ -1,16 +1,19 @@
-\begin{tikzpicture}[>=Latex,scale=1.0]
-  % table top with a hole
-  \filldraw[fill=Shade,draw=black] (-3.1,0) rectangle (-1.62,0.12);
-  \filldraw[fill=Shade,draw=black] (-1.5,0) rectangle (3.1,0.12);
+\begin{tikzpicture}[>=Latex,x=0.0144cm,y=-0.0144cm,
+    rope/.style={line width=3.2pt,color=black!75,line cap=round,
+      postaction={draw=white,line width=2.2pt},
+      postaction={draw=black!75,line width=2.2pt,dash pattern=on 0.8pt off 1.1pt}}]
+  % coordinates are scan pixels (150 dpi) of the printed figure (y downward)
+  % table top with a hole between x=409 and x=425
+  \filldraw[fill=Shade,draw=black] (342,512) rectangle (409,519);
+  \filldraw[fill=Shade,draw=black] (425,512) rectangle (654,519);
   % legs
-  \filldraw[fill=Shade,draw=black] (-2.8,0) rectangle (-2.65,-1.6);
-  \filldraw[fill=Shade,draw=black] (2.65,0) rectangle (2.8,-1.6);
-  % coiled rope on the table
-  \foreach \y in {0.18,0.26,0.34}
-    \draw[line width=1.6pt,draw=black!75,decorate,decoration={coil,aspect=0.4,segment length=2.5pt,amplitude=1.3pt}] (-2.2,\y) -- (-0.75,\y);
-  % hanging part through the hole
-  \draw[line width=1.6pt,draw=black!75,decorate,decoration={coil,aspect=0.4,segment length=2.5pt,amplitude=1.3pt}] (-1.56,0.18) -- (-1.56,-0.95);
-  % x arrow
-  \draw[->] (0.3,0) -- (0.3,-0.95);
-  \node[right] at (0.3,-0.45) {$x$};
+  \filldraw[fill=Shade,draw=black] (362,519) rectangle (375,677);
+  \filldraw[fill=Shade,draw=black] (623,519) rectangle (636,677);
+  % rope piled on the table around the hole, and the end hanging through the hole
+  \draw[rope] (417,509) -- (417,607);
+  \draw[rope] (385,507.5) -- (452,507.5);
+  \draw[rope] (387,500.5) -- (453,500.5);
+  % fallen distance x
+  \draw[->] (497,519) -- (497,610);
+  \node[right] at (499,567) {$x$};
 \end{tikzpicture}

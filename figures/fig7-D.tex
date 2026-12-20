@@ -8,13 +8,14 @@
   \draw (1.68,0.46) rectangle (1.98,2.90);
   % double pendulum
   \fill (1.83,2.68) circle (1.5pt);
-  \draw[thick] (1.83,2.68) -- (2.16,1.90) -- (2.32,1.05);
+  % both rods have length b = 0.847; lower rod direction (0.203,-0.979) from the scan
+  \draw[thick] (1.83,2.68) -- (2.16,1.90) -- (2.332,1.071);
   \fill (2.16,1.90) circle (0.1);
-  \fill (2.32,1.05) circle (0.1);
+  \fill (2.332,1.071) circle (0.1);
   \node at (2.12,2.35) {$b$};
   \node[right] at (2.24,1.90) {$m$};
   \node at (2.38,1.48) {$b$};
-  \node[right] at (2.40,1.05) {$m$};
+  \node[right] at (2.41,1.071) {$m$};
   % velocity of cart
   \draw[thick,->] (3.05,0.28) -- (3.4,0.28) node[right] {$v_0$};
 \end{tikzpicture}

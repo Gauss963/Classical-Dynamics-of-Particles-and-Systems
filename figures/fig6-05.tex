@@ -1,29 +1,31 @@
 \begin{tikzpicture}[>=Latex,scale=1.6]
+  % Proportions measured on the scan (x axis = 3.25): rings at heights 0.5 (x1), 1.05 and
+  % 1.25 (the strip dA) and 2.04 (x2); profile through the ring ends.
   % axes
-  \draw (0,0) -- (0,3.0) node[above] {$y$};
+  \draw (0,0) -- (0,2.86) node[above] {$y$};
   \draw (0,0) -- (3.25,0) node[right] {$x$};
-  \draw (0,0) -- (-1.75,-1.45);
-  % strip dA
-  \fill[Shade] (0.82,1.12) arc[start angle=0,end angle=-180,x radius=0.82,y radius=0.25]
-     -- (-0.78,0.97) arc[start angle=180,end angle=360,x radius=0.78,y radius=0.24] -- cycle;
+  \draw (0,0) -- (-1.55,-1.25);
+  % strip dA (front half between the two rings)
+  \fill[Shade] (0.82,1.25) arc[start angle=0,end angle=-180,x radius=0.82,y radius=0.24]
+     -- (-0.76,1.05) arc[start angle=180,end angle=360,x radius=0.76,y radius=0.22] -- cycle;
   % surface of revolution (profile curves)
-  \draw (1.14,1.7) .. controls (1.1,1.35) and (0.85,1.2) .. (0.75,0.95) .. controls (0.65,0.75) and (0.57,0.65) .. (0.55,0.5);
-  \draw (-1.14,1.7) .. controls (-1.1,1.35) and (-0.85,1.2) .. (-0.75,0.95) .. controls (-0.65,0.75) and (-0.57,0.65) .. (-0.55,0.5);
-  % ellipses
-  \draw (0,1.7) ellipse[x radius=1.14,y radius=0.33];
-  \draw (0,1.12) ellipse[x radius=0.85,y radius=0.25];
-  \draw (0,0.97) ellipse[x radius=0.78,y radius=0.24];
-  \draw (0,0.5) ellipse[x radius=0.55,y radius=0.2];
+  \draw plot[smooth,tension=0.6] coordinates {(1.12,2.04) (1.0,1.65) (0.82,1.25) (0.76,1.05) (0.61,0.75) (0.53,0.5)};
+  \draw plot[smooth,tension=0.6] coordinates {(-1.12,2.04) (-1.0,1.65) (-0.82,1.25) (-0.76,1.05) (-0.61,0.75) (-0.53,0.5)};
+  % rings
+  \draw (0,2.04) ellipse[x radius=1.12,y radius=0.29];
+  \draw (0,1.25) ellipse[x radius=0.82,y radius=0.24];
+  \draw (0,1.05) ellipse[x radius=0.76,y radius=0.22];
+  \draw (0,0.5) ellipse[x radius=0.53,y radius=0.18];
   % points
-  \fill (1.14,1.7) circle (1.6pt) node[right] {$(x_2, y_2)$};
-  \fill (0.55,0.5) circle (1.6pt) node[right] {$(x_1, y_1)$};
-  % ds marker
-  \draw (0.85,1.12) -- (1.2,1.3);
-  \draw (0.78,0.97) -- (1.13,1.15);
-  \draw[->] (1.38,1.52) -- (1.07,1.24);
-  \draw[->] (0.93,0.85) -- (1.0,1.06);
-  \node[right] at (1.05,0.9) {$ds = (dx^2 + dy^2)^{1/2}$};
+  \fill (1.12,2.04) circle (1.6pt) node[right] {$(x_2, y_2)$};
+  \fill (0.53,0.5) circle (1.6pt) node[right] {$(x_1, y_1)$};
+  % ds marker: extension lines from the two rings, arrows pointing at them
+  \draw (0.82,1.25) -- (1.16,1.45);
+  \draw (0.76,1.05) -- (1.1,1.25);
+  \draw[->] (1.36,1.74) -- (1.12,1.43);
+  \draw[->] (0.98,0.88) -- (1.05,1.18);
+  \node[right] at (1.12,1.07) {$ds = (dx^2 + dy^2)^{1/2}$};
   % dA
-  \node[left] at (-1.15,0.75) {$dA$};
-  \draw[->] (-1.15,0.75) -- (-0.8,1.02);
+  \node[left] at (-1.08,0.92) {$dA$};
+  \draw[->] (-1.08,0.92) -- (-0.79,1.1);
 \end{tikzpicture}

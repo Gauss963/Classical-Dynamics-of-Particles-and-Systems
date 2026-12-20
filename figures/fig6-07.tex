@@ -1,27 +1,29 @@
 \begin{tikzpicture}[>=Latex,scale=1.25]
+  % Proportions from the scan: legs 4.3 x 2.4 (alpha = 29.2 deg), disk radius 0.53,
+  % contact point at 0.45 of the incline, y-arrow at 2.54 R, dashed lines 3.07 R long.
   % inclined plane (right triangle)
   \coordinate (A) at (0,0);
   \coordinate (B) at (4.3,0);
-  \coordinate (C) at (0,2.7);
-  \draw[thick] (C) -- (A) -- (B) -- cycle;
+  \coordinate (C) at (0,2.4);
+  \draw (C) -- (A) -- (B) -- cycle;
   % unit normal to incline
-  \pgfmathsetmacro{\al}{atan2(2.7,4.3)}
+  \pgfmathsetmacro{\al}{atan2(2.4,4.3)}
   \coordinate (n) at ({sin(\al)},{cos(\al)});
   % contact point and disk
   \coordinate (P) at ($(C)!0.45!(B)$);
-  \coordinate (O) at ($(P)+0.6*(n)$);
-  \draw (O) circle (0.6);
+  \coordinate (O) at ($(P)+0.53*(n)$);
+  \draw (O) circle (0.53);
   % dashed perpendiculars
-  \draw[dashed] (P) -- ($(P)+1.7*(n)$);
-  \draw[dashed] (C) -- ($(C)+1.7*(n)$);
+  \draw[dashed] (P) -- ($(P)+1.63*(n)$);
+  \draw[dashed] (C) -- ($(C)+1.63*(n)$);
   % distance y
-  \draw[<->] ($(C)+1.38*(n)$) -- node[fill=white,inner sep=1pt] {$y$} ($(P)+1.38*(n)$);
+  \draw[<->] ($(C)+1.35*(n)$) -- node[fill=white,inner sep=1pt] {$y$} ($(P)+1.35*(n)$);
   % radius R
-  \draw[->] (O) -- ++(188:0.58);
-  \node at ($(O)+(-0.33,0.17)$) {$R$};
+  \draw[->] (O) -- ++(185:0.51);
+  \node at ($(O)+(-0.27,0.15)$) {$R$};
   % angle theta
-  \draw[->] ($(O)+(50:0.3)$) arc[start angle=50,end angle=-146,radius=0.3];
-  \node at ($(O)+(0.42,0)$) {$\theta$};
+  \draw[->] ($(O)+(52:0.24)$) arc[start angle=52,end angle=-154,radius=0.24];
+  \node at ($(O)+(0.41,-0.02)$) {$\theta$};
   % angle alpha
   \draw[->] ($(B)+(-0.75,0)$) arc[start angle=180,end angle={180-\al},radius=0.75];
   \node at ($(B)+(-0.95,0.2)$) {$\alpha$};

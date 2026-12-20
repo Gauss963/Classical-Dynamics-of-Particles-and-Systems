@@ -1,34 +1,37 @@
 \begin{tikzpicture}[>=Latex,scale=0.9]
+  % directions and lengths measured on the scan (1 unit = 22 pt there):
+  % x3 at 128 deg, x2 at 57 deg, x1 at -34 deg, x1' at 213 deg, line of nodes at -53 deg
   \coordinate (O) at (0,0);
   % fixed axes (dashed)
-  \draw[construction,black] (O) -- (0,4.7) node[above] {$x_3'$};
-  \draw[construction,black] (O) -- (3.2,0) node[right] {$x_2'$};
-  \draw[construction,black] (O) -- (-2.76,-1.8) node[below left=-2pt] {$x_1'$};
-  \draw[construction,black] (O) -- (1.14,-2.0) node[below=2pt] {Line of nodes};
-  % the top (local frame: y along x3)
-  \begin{scope}[rotate=39]
+  \draw[construction,black] (O) -- (3.6,0) node[right] {$x_2'$};
+  \draw[construction,black] (O) -- (213:3.45) node[below left=-2pt] {$x_1'$};
+  \draw[construction,black] (O) -- (-53:2.85) node[below=2pt] {Line of nodes};
+  % the top (local frame: y along x3); CM at h = 2.55, rim at 3.4
+  \begin{scope}[rotate=38]
     \shade[left color=white,right color=gray!45,draw=black,thin]
-      (0,0) .. controls (0.6,0.6) and (1.35,1.4) .. (1.15,2.2)
-            .. controls (1.0,2.75) and (0.5,2.8) .. (0.75,3.35)
-      -- (-0.75,3.35)
-            .. controls (-0.5,2.8) and (-1.0,2.75) .. (-1.15,2.2)
-            .. controls (-1.35,1.4) and (-0.6,0.6) .. (0,0);
-    \draw[thin,fill=white] (0,3.35) ellipse (0.75 and 0.3);
-    \coordinate (CM) at (0,2.5);
-    \node at (0.3,1.3) {$h$};
+      (0,0) .. controls (0.9,0.6) and (1.55,1.5) .. (1.5,2.3)
+            .. controls (1.45,2.85) and (0.85,2.8) .. (1.0,3.4)
+      -- (-1.0,3.4)
+            .. controls (-0.85,2.8) and (-1.45,2.85) .. (-1.5,2.3)
+            .. controls (-1.55,1.5) and (-0.9,0.6) .. (0,0);
+    \draw[thin,fill=white] (0,3.4) ellipse (1.0 and 0.36);
+    \coordinate (CM) at (0,2.55);
+    \node at (0.35,1.45) {$h$};
   \end{scope}
+  % x3' passes in front of the top in the book
+  \draw[construction,black] (O) -- (0,4.7) node[above] {$x_3'$};
   % body axes
-  \draw[thin] (O) -- (129:5.5) node[above left=-2pt] {$x_3$};
-  \draw[thin] (O) -- (61:3.0) node[above right=-2pt] {$x_2$};
-  \draw[thin] (O) -- (-29:2.6) node[below right=-2pt] {$x_1$};
+  \draw[thin] (O) -- (128:5.5) node[above left=-2pt] {$x_3$};
+  \draw[thin] (O) -- (57:2.9) node[above right=-2pt] {$x_2$};
+  \draw[thin] (O) -- (-34:2.9) node[below right=-2pt] {$x_1$};
   % weight
   \fill (CM) circle (1.8pt);
-  \draw[vector] (CM) -- ++(0,-1.2) node[pos=0.4,left=1pt] {$Mg$};
+  \draw[vector] (CM) -- ++(0,-1.45) node[pos=0.4,left=1pt] {$Mg$};
   % angles
-  \draw[angle arc,->] (90:4.3) arc[start angle=90,end angle=129,radius=4.3];
-  \node[fill=white,inner sep=1pt] at (108:4.35) {$\theta$};
-  \draw[angle arc,->] (213:1.4) arc[start angle=213,end angle=300,radius=1.4];
-  \node at (250:1.75) {$\phi$};
-  \draw[angle arc,->] (300:1.1) arc[start angle=300,end angle=331,radius=1.1];
-  \node at (318:1.45) {$\psi$};
+  \draw[angle arc,->] (90:4.4) arc[start angle=90,end angle=128,radius=4.4];
+  \node[fill=white,inner sep=1pt] at (108:4.45) {$\theta$};
+  \draw[angle arc,->] (213:1.15) arc[start angle=213,end angle=307,radius=1.15];
+  \node at (262:1.5) {$\phi$};
+  \draw[angle arc,->] (-53:1.4) arc[start angle=-53,end angle=-34,radius=1.4];
+  \node at (-43:1.8) {$\psi$};
 \end{tikzpicture}

@@ -1,30 +1,35 @@
 \begin{tikzpicture}[>=Latex]
   % pendulum of length l moving through oil (Example 3.3)
-  \fill[Shade] (-2.4,0) rectangle (3.6,-4.95);
-  \foreach \i in {0,...,19} \draw[thin] ({-2.4+0.3*\i},0) arc[start angle=180,end angle=360,radius=0.15];
+  % All positions measured on the scan (origin: liquid surface above the pivot).
+  % String: pivot (0,-0.42) to bob centre (0.99,-2.94), 21.5 deg from the vertical;
+  % unit vector along the string u = (0.365,-0.93), normal p = (0.93,0.365).
+  \fill[Shade] (-2.015,0) rectangle (3.11,-4.29);
+  % liquid surface: shallow scallops 0.41 cm wide, cusps at x = 0.035 + 0.41 k
+  \foreach \i in {0,...,11} \draw[thin] ({-2.015+0.41*\i},0) arc[start angle=180,end angle=360,x radius=0.205,y radius=0.13];
+  \draw[thin] (2.905,0) arc[start angle=180,end angle=270,x radius=0.205,y radius=0.13];
   % vertical through the pivot
-  \draw[thin,dashed] (0,0) -- (0,-4.7);
+  \draw[thin,dashed] (0,0) -- (0,-3.95);
   % string and bob
-  \coordinate (O) at (0,-0.4);
-  \coordinate (B) at (1.17,-3.4);
+  \coordinate (O) at (0,-0.42);
+  \coordinate (B) at (0.99,-2.94);
   \fill (O) circle (1.5pt);
-  \draw[semithick] (O) -- ($(B)!0.48cm!(O)$);
-  \draw[semithick,fill=white] (B) circle (0.48);
-  \node at (0.6,-1.0) {$\ell$};
+  \draw[semithick] (O) -- ($(B)!0.405cm!(O)$);
+  \draw[semithick,fill=white] (B) circle (0.405);
+  \node at (0.46,-0.74) {$\ell$};
   % angle theta
-  \draw[thin,->] (0,-1.5) arc[start angle=-90,end angle=-69,radius=1.1];
-  \node at (0.3,-1.8) {$\theta$};
-  % tension
-  \draw[thick,->] (1.07,-2.85) -- (0.86,-2.27);
-  \node at (1.15,-2.15) {$T$};
-  % resistive force
-  \draw[thick,->] (1.62,-3.23) -- (2.35,-2.97);
-  \node[right] at (2.3,-3.05) {$2m\sqrt{gb}\,\dot{\theta}$}; % as printed in the book
+  \draw[thin,->] (0,-1.40) arc[start angle=-90,end angle=-68.5,radius=0.98];
+  \node at (0.20,-1.63) {$\theta$};
+  % tension (parallel to the string, just to its right)
+  \draw[thick,->] (0.95,-2.39) -- (0.75,-1.84);
+  \node at (1.06,-2.02) {$T$};
+  % resistive force, along p from the rim of the bob
+  \draw[thick,->] (1.367,-2.792) -- (1.925,-2.573);
+  \node[right,inner sep=1pt] at (1.86,-2.80) {$2m\sqrt{gb}\,\dot{\theta}$}; % as printed in the book
   % weight and its component
-  \draw[thick,->] (1.13,-3.88) -- (1.13,-4.7);
-  \node[left] at (1.1,-4.05) {$mg$};
-  \draw[thin,dashed,->] (1.15,-3.9) -- (1.42,-4.5);
-  \draw[thin,->] (1.42,-4.5) -- (1.2,-4.66);
-  \draw[thin] (1.45,-4.6) -- (1.62,-4.75);
-  \node[right] at (1.55,-4.78) {$mg\sin\theta$};
+  \draw[thick,->] (0.95,-3.36) -- (0.95,-4.12);
+  \node[left,inner sep=1pt] at (0.93,-3.53) {$mg$};
+  \draw[thin,dashed,->] (1.07,-3.45) -- (1.25,-3.83);
+  \draw[thin,->] (1.25,-3.88) -- (1.02,-4.04);
+  \draw[thin] (1.42,-4.06) -- (1.27,-3.95);
+  \node[right,inner sep=1pt] at (1.40,-4.09) {$mg\sin\theta$};
 \end{tikzpicture}
