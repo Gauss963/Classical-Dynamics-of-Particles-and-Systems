@@ -1096,7 +1096,7 @@ Package microtype Info: Character `029' is missing
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <14.4> on input line 167.
  [4] (figures/fig1-04) [5] [6]
-(figures/fig1-05)
+(figures/fig1-05) [7]
 LaTeX Font Info:    Trying to load font information for T1+lmss on input line 2
 72.
  (t1lmss.fd
@@ -1106,9 +1106,9 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmss' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- [7] [8] [9] [10] (figures/fig1-06) [11]
-(figures/fig1-07) (figures/fig1-08) [12] (figures/fig1-09) [13]
-(figures/fig1-10) (figures/fig1-11) [14] [15] [16]
+ [8] [9] [10] [11] (figures/fig1-06)
+(figures/fig1-07) (figures/fig1-08) [12] [13] (figures/fig1-09) [14]
+(figures/fig1-10) (figures/fig1-11) [15] [16]
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 23.88004pt, for example:
@@ -1117,17 +1117,17 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-9.88004pt}.
 
-[17] (figures/fig1-12) [18] (figures/fig1-13) [19] [20] [21] (figures/fig1-14)
-[22] [23] [24] (figures/fig1-15) [25] [26] (figures/fig1-16) [27] [28]
+[17] [18] (figures/fig1-12) [19] (figures/fig1-13) [20] [21] (figures/fig1-14)
+[22] [23] [24] [25] (figures/fig1-15) [26] (figures/fig1-16) [27] [28]
 (figures/fig1-17) [29] (figures/fig1-18) [30] (figures/fig1-19) [31] [32]
-(figures/fig1-20) [33] [34] (figures/fig1-21) [35] (figures/fig1-22) [36]
-(figures/fig1-23) (figures/fig1-24) [37] [38] [39] [40]) (chapter2 [41]
+[33] (figures/fig1-20) [34] [35] (figures/fig1-21) [36] (figures/fig1-22)
+(figures/fig1-23) [37] (figures/fig1-24) [38] [39] [40]) (chapter2 [41]
 Chapter 2.
 [42
 
-] [43] [44] [45] (figures/fig2-01) [46] (figures/fig2-02) [47] [48] [49]
+] [43] [44] [45] (figures/fig2-01) [46] [47] (figures/fig2-02) [48] [49]
 [50] (figures/fig2-03
-Package pgfplots info on input line 49: Using 'lua backend=false' for axis: xmo
+Package pgfplots info on input line 46: Using 'lua backend=false' for axis: xmo
 de=log unsupported (yet).
 ) [51] [52] (figures/fig2-04) [53] (figures/fig2-05)
 (figures/fig2-06) [54] [55] (figures/fig2-07) [56] [57] (figures/fig2-08)
@@ -1148,10 +1148,10 @@ Chapter 3.
 ] [85] [86] (figures/fig3-01) [87] [88] (figures/fig3-02) (figures/fig3-03)
 (figures/fig3-04) [89] [90] (figures/fig3-05) [91] (figures/fig3-06) [92]
 (figures/fig3-07) [93] (figures/fig3-08) (figures/fig3-09) (figures/fig3-10)
-[94] [95] [96] (figures/fig3-11) [97] (figures/fig3-12) (figures/fig3-13)
-(figures/fig3-14) [98] [99] [100] (figures/fig3-15) [101] (figures/fig3-16)
-[102] [103] [104] (figures/fig3-17) [105] (figures/fig3-18) [106] [107]
-[108] (figures/fig3-19) (figures/fig3-20)
+[94] [95] [96] (figures/fig3-11) [97] (figures/fig3-12) [98] (figures/fig3-13)
+(figures/fig3-14) [99] [100] (figures/fig3-15) [101] (figures/fig3-16) [102]
+[103] [104] (figures/fig3-17) [105] [106] (figures/fig3-18) [107] [108]
+(figures/fig3-19) (figures/fig3-20)
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 24.43004pt, for example:
@@ -1178,8 +1178,17 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 
 (fancyhdr)                \addtolength{\topmargin}{-10.43004pt}.
 
-[113] [114] (figures/fig3-26) [115] (figures/fig3-A) [116] [117]
-(figures/fig3-B) [118] [119] (figures/fig3-C)) (chapter4 [120] [121]
+[113] [114]
+
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 24.43004pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.43004pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-10.43004pt}.
+
+[115] (figures/fig3-26) [116] (figures/fig3-A) [117] [118] (figures/fig3-B)
+[119] [120] (figures/fig3-C)) (chapter4 [121]
 Chapter 4.
 [122
 
@@ -1198,8 +1207,8 @@ Chapter 5.
 ] (figures/fig5-02) [154] [155] [156] (figures/fig5-03)
 [157] (figures/fig5-04) [158] (figures/fig5-05) [159] [160] (figures/fig5-06)
 (figures/fig5-07) [161] [162] (figures/fig5-08) [163] [164] (figures/fig5-09)
-[165] (figures/fig5-10) [166] (figures/fig5-11) [167] [168] [169]
-(figures/fig5-12) (figures/fig5-13) [170] [171]) (chapter6 [172]
+[165] (figures/fig5-10) [166] [167] (figures/fig5-11) [168] (figures/fig5-12)
+[169] (figures/fig5-13) [170] [171]) (chapter6 [172]
 Chapter 6.
 [173
 
@@ -1245,8 +1254,8 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-9.88004pt}.
 
 [227] (figures/fig7-11) [228] (figures/fig7-12) [229] [230] [231] [232]
-[233] (figures/fig7-A) (figures/fig7-B) [234] [235] [236] (figures/fig7-C)
-[237] (figures/fig7-D)) (chapter8 [238]
+[233] (figures/fig7-A) (figures/fig7-B) [234] [235] (figures/fig7-C) [236]
+(figures/fig7-D) [237]) (chapter8 [238]
 Chapter 8.
 (figures/fig8-01) [239
 
@@ -1263,15 +1272,15 @@ Chapter 9.
 
 ] (figures/fig9-02) [274] (figures/fig9-03) [275]
 [276] [277] (figures/fig9-04) [278] (figures/fig9-05) [279] (figures/fig9-06)
-[280] [281] (figures/fig9-07) [282] [283] [284] (figures/fig9-08) [285]
-(figures/fig9-09) [286] [287] [288] (figures/fig9-10) (figures/fig9-11)
+[280] (figures/fig9-07) [281] [282] [283] [284] (figures/fig9-08) [285]
+(figures/fig9-09) [286] [287] (figures/fig9-10) (figures/fig9-11) [288]
 [289] [290] (figures/fig9-12) (figures/fig9-13) [291] (figures/fig9-14)
 [292] [293] (figures/fig9-15) [294] [295] (figures/fig9-16) [296] [297]
 (figures/fig9-17) [298] (figures/fig9-18) [299] [300] (figures/fig9-19)
-(figures/fig9-20) [301] [302] (figures/fig9-21) (figures/fig9-22) [303]
+(figures/fig9-20) [301] (figures/fig9-21) [302] (figures/fig9-22) [303]
 [304] [305] (figures/fig9-23) [306] [307] (figures/fig9-24) [308] [309]
 (figures/fig9-25) [310] [311] [312] (figures/fig9-A) (figures/fig9-B)
-(figures/fig9-C) [313] [314] (figures/fig9-D) (figures/fig9-E) [315]
+(figures/fig9-C) [313] [314] (figures/fig9-D) [315] (figures/fig9-E)
 (figures/fig9-F) [316] (figures/fig9-G) [317] (figures/fig9-H) [318] [319]
 [320]) (chapter10 [321]
 Chapter 10.
@@ -1384,4 +1393,4 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: ACBDC5B53CB835A6F0CE291A7EBE3FCB;35739.
  )
-Output written on main.xdv (561 pages, 9906056 bytes).
+Output written on main.xdv (561 pages, 9971868 bytes).

@@ -1,33 +1,36 @@
 \begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+  % all positions measured on the scan (origin: ground level below the wheel axle)
   % ground and wall
-  \fill[pattern=north east lines,pattern color=Guide] (-0.6,-0.18) rectangle (6.4,0);
-  \draw[thin] (-0.6,0) -- (6.2,0);
-  \fill[pattern=north east lines,pattern color=Guide] (6.2,0) rectangle (6.4,1.55);
-  \draw[thin] (6.2,0) -- (6.2,1.55);
+  \fill[pattern=north east lines,pattern color=Guide] (-0.51,-0.18) rectangle (4.86,0);
+  \draw[thin] (-0.51,0) -- (4.66,0);
+  \fill[pattern=north east lines,pattern color=Guide] (4.66,0) rectangle (4.86,1.16);
+  \draw[thin] (4.66,0) -- (4.66,1.16);
   % driving wheel on a stand
-  \draw[thin] (-0.35,0) -- (0.35,0);
-  \fill (-0.12,0) rectangle (0.12,0.08);
-  \draw[thick] (0,0.08) -- (0,0.62);
-  \draw[thick] (0,0.62) circle (0.32);
-  \fill (0,0.62) circle (1.2pt);
-  \fill (0.26,0.8) circle (1.5pt);
-  \draw[->,thin] (-0.3,1.15) arc (150:60:0.38);
-  \node at (0,1.68) {$\omega$};
+  \fill (-0.13,0) rectangle (0.15,0.08);
+  \draw[thick] (0,0.08) -- (0,0.47);
+  \draw[thick] (0,0.47) circle (0.28);
+  \fill (0,0.47) circle (1.2pt);
+  \fill (0.11,0.64) circle (1.5pt);
+  \draw[->,thin] (-0.19,0.80) to[bend left=40] (0.19,0.78);
+  \node at (-0.02,1.08) {$\omega$};
   % second mass m2 (slab)
-  \fill[Shade] (1.7,0) rectangle (4.55,0.28);
-  \draw[thin] (1.7,0) rectangle (4.55,0.28);
-  \node[left] at (1.7,0.2) {$m_2$};
-  \node[right] at (4.5,0.17) {$b_2$};
+  \fill[Shade] (1.35,0) rectangle (3.20,0.24);
+  \draw[thin] (1.35,0) rectangle (3.20,0.24);
+  \node[left,inner sep=1pt] at (1.35,0.14) {$m_2$};
+  \node[right,inner sep=1pt] at (3.22,0.17) {$b_2$};
   % block m1
-  \draw[thin,fill=white] (2.5,0.28) rectangle (3.9,0.78);
-  \node at (3.2,0.53) {$m_1$};
-  % connecting rod
-  \draw[thick] (0.26,0.8) -- (2.5,0.6);
+  \draw[thin,fill=white] (1.68,0.24) rectangle (2.86,0.68);
+  \node at (2.27,0.46) {$m_1$};
+  % crank and connecting rod (joint at (0.85,0.45), then horizontal to m1)
+  \draw[thick] (0.11,0.64) -- (0.85,0.45) -- (1.68,0.45);
+  \fill (0.85,0.45) circle (1.3pt);
+  \fill (1.68,0.45) circle (1.3pt);
   % spring to the wall
-  \draw[thin] (3.9,0.53) -- (4.25,0.53);
-  \draw[thin,decorate,decoration={coil,aspect=0.6,segment length=2.4pt,amplitude=3pt}] (4.25,0.53) -- (5.75,0.53);
-  \draw[thin] (5.75,0.53) -- (6.2,0.53);
-  \draw[thin] (3.95,0.3) -- (4.3,0.75);
-  \node at (4.15,1.0) {$b_1$};
-  \node at (5.0,1.0) {$k$};
+  \draw[thin] (2.86,0.45) -- (3.22,0.45);
+  \draw[thin,decorate,decoration={coil,aspect=0.6,segment length=1.77mm,amplitude=1.13mm}] (3.22,0.45) -- (4.28,0.45);
+  \draw[thin] (4.28,0.45) -- (4.66,0.45);
+  % b1: friction between m1 and m2
+  \draw[->,thin] (3.03,0.76) -- (2.87,0.26);
+  \node at (3.11,0.91) {$b_1$};
+  \node at (3.81,0.87) {$k$};
 \end{tikzpicture}

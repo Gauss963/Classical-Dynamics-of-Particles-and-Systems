@@ -1,13 +1,19 @@
 \begin{tikzpicture}[>=Latex,scale=1.0]
+  % Measured on the scan (1 pt there = 0.0351 cm here).  The point Q is on
+  % the same radius as R (45 deg), 1.81 R from the centre; g0 points to the
+  % centre, the centrifugal term is horizontal (away from the axis), and
+  % g = g0 + (-omega x (omega x R)) is drawn as their exact vector sum
+  % (the book's sketch tilts g very slightly further left).
   \coordinate (C) at (0,0);
   \draw[thin] (C) circle (1.3);
-  \draw[construction,black] (0,-1.6) -- (0,1.6);
-  \draw[construction,black] (-1.6,0) -- (1.6,0);
-  \draw[vector] (0,1.65) -- (0,2.25) node[left=2pt] {$\bvec{\omega}$};
-  \draw[vector] (C) -- (45:1.3) node[pos=0.55,below right=-1pt] {$\vect{R}$};
-  \coordinate (Q) at (45:2.15);
-  \draw[vector] (Q) -- ($(Q)+(-0.5,-0.5)$);
-  \node[above left=0pt] at ($(Q)+(-0.2,-0.15)$) {$\vect{g}_0$};
-  \draw[vector] (Q) -- ($(Q)+(0.6,0)$) node[right=2pt] {$-\bvec{\omega}\times(\bvec{\omega}\times\vect{R})$};
-  \draw[vector] ($(Q)+(0.02,-0.06)$) -- ($(Q)+(-0.12,-0.6)$) node[right=2pt] {$\vect{g}$};
+  \draw[construction,black] (0,-1.6) -- (0,1.37);
+  \draw[construction,black] (-1.37,0) -- (1.37,0);
+  \draw[vector] (0,1.37) -- (0,2.07) node[left=2pt] {$\bvec{\omega}$};
+  \draw[vector] (C) -- (45:1.3) node[pos=0.6,below right=-1pt] {$\vect{R}$};
+  \coordinate (Q) at (45:2.35);
+  \draw[vector] (Q) -- ($(Q)+(-0.56,-0.56)$);
+  \node[anchor=east,inner sep=1pt] at ($(Q)+(-0.3,-0.16)$) {$\vect{g}_0$};
+  \draw[vector] (Q) -- ($(Q)+(0.56,0)$);
+  \node[anchor=south west,inner sep=1pt] at ($(Q)+(0.5,0.1)$) {$-\bvec{\omega}\times(\bvec{\omega}\times\vect{R})$};
+  \draw[vector] (Q) -- ($(Q)+(0,-0.56)$) node[right=1pt] {$\vect{g}$};
 \end{tikzpicture}

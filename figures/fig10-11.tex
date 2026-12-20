@@ -1,23 +1,28 @@
 \begin{tikzpicture}[>=Latex,scale=1.0]
+  % Measured on the scan (1 pt there = 0.0562 cm here).  The x axis points
+  % along (-43,-52) pt; the dashed lines from the bob B run parallel to the
+  % y and x axes and end ON the x and y axes respectively.
   \coordinate (O) at (0,0);
   % axes
-  \draw[thin] (O) -- (0,3.4) node[above] {$z$};
+  \draw[thin] (O) -- (0,3.54) node[above] {$z$};
   \draw[thin] (O) -- (5.9,0) node[right] {$y$};
-  \draw[thin] (O) -- (-2.55,-2.05) node[below left=-2pt] {$x$};
+  \draw[thin] (O) -- (-2.42,-2.92) node[below left=-2pt] {$x$};
   % bob and string
-  \coordinate (B) at (2.45,-1.5);
-  \draw[thin] (B) -- (1.8,3.9);
-  \node at (1.95,0.65) {$l$};
-  \draw[thin,->] (2.4,2.85) -- (2.4,3.55);
-  \node[right,align=left,font=\small] at (2.45,3.55) {Suspension point\\at great height};
-  % projections
-  \draw[construction,color=black] (B) -- (-1.86,-1.5);
-  \draw[construction,color=black] (B) -- (4.31,0);
+  \coordinate (B) at (2.53,-2.08);
+  \draw[thin] (B) -- (1.69,3.77);
+  \node at (2.36,0.56) {$l$};
+  \draw[thin,->] (2.36,1.97) -- (2.36,2.92);
+  \node[anchor=west,align=left,font=\small] at (2.55,2.88) {Suspension point\\at great height};
+  % projections onto the x and y axes
+  \draw[construction,color=black] (B) -- (-1.72,-2.08);
+  \draw[construction,color=black] (B) -- (4.25,0);
   % force components
-  \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (B) -- ++(0,0.5) node[above left=-1pt] {$\vect{T}$};
-  \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (B) -- ++(0,-0.55) node[below=1pt] {$m\vect{g}$};
-  \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (B) -- ++(0.4,0.32) node[above right=-3pt,font=\small] {$T_x = -T\cdot\dfrac{x}{l}$};
-  \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (B) -- ++(-0.55,0);
-  \node[font=\small] at (1.2,-2.0) {$T_y = -T\cdot\dfrac{y}{l}$};
+  \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (B) -- ++(0,0.56);
+  \node[anchor=east,inner sep=1pt] at (2.42,-1.42) {$\vect{T}$};
+  \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (B) -- ++(0,-0.84) node[below right=-1pt] {$m\vect{g}$};
+  \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (B) -- ++(0.38,0.46);
+  \node[anchor=west,font=\small] at (3.0,-1.75) {$T_x = -T\cdot\dfrac{x}{l}$};
+  \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (B) -- ++(-0.67,0);
+  \node[font=\small] at (0.98,-2.62) {$T_y = -T\cdot\dfrac{y}{l}$};
   \fill (B) circle (2.2pt);
 \end{tikzpicture}

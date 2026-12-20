@@ -1,17 +1,23 @@
-\begin{tikzpicture}[>=Latex,x=0.25cm,y=1.35cm]
-  % x(t) in units of (F_0/m)/[(gamma-beta)^2 + omega_1^2], omega_0 = 1
-  \foreach \b/\g/\lb/\lg/\yo in {0.1/0.3/0.1/0.3/0, 0.2/0.2/0.2/0.2/-1.85, 0.3/0.1/0.3/0.1/-3.7}{
-    \begin{scope}[yshift=\yo*1.35cm]
+\begin{tikzpicture}[>=Latex,x=0.148cm,y=2.18cm]
+  % x(t) = e^{-gamma t} - e^{-beta t}(cos w1 t - (gamma-beta)/w1 sin w1 t), omega_0 = 1,
+  % in units of (F_0/m)/[(gamma-beta)^2 + omega_1^2] (the level marked by the arrow).
+  % Scan proportions: 4.19 pt per unit of omega_0 t (0.148 cm), the marked level
+  % 2.18 cm above the axis, ticks every 3.05 units, panels 3.42 cm apart.
+  % As drawn in the book each curve is scaled so that its first maximum lies just
+  % below the marked level (0.98); the formula itself gives first maxima of
+  % 1.20, 1.10, 1.11, so the factors \s = 0.98/max are applied here.
+  \foreach \b/\g/\s/\yo in {0.1/0.3/0.818/0, 0.2/0.2/0.893/-3.42, 0.3/0.1/0.884/-6.84}{
+    \begin{scope}[yshift=\yo cm]
       \pgfmathsetmacro{\w}{sqrt(1-\b*\b)}
-      \draw[thin] (0,0) -- (0,1.22) node[above] {$x(t)$};
-      \draw[thin] (0,0) -- (21,0) node[right] {$t$};
-      \foreach \k in {1,...,8} \draw[thin] (2.5*\k,0) -- (2.5*\k,0.07);
-      \foreach \k in {0.25,0.5,0.75,1} \draw[thin] (0,\k) -- (0.4,\k);
-      \draw[thick,domain=0:20.5,samples=220,variable=\t]
-        plot ({\t},{exp(-\g*\t)-exp(-\b*\t)*(cos(\w*\t r)-(\g-\b)/\w*sin(\w*\t r))});
-      \node[anchor=west,align=left] at (9.5,0.85) {$\beta = \lb\omega_0$\\ $\gamma = \lg\omega_0$};
-      \draw[->,thin] (-2.6,1) -- (-0.1,1);
-      \node[anchor=east] at (-2.7,1) {$\dfrac{F_0/m}{(\gamma-\beta)^2+\omega_1^2}$};
+      \draw[thin] (0,0) -- (0,1.105) node[above] {$x(t)$};
+      \draw[thin] (0,0) -- (27.1,0) node[right] {$t$};
+      \foreach \k in {1,...,8} \draw[thin] (3.05*\k,0) -- (3.05*\k,0.05);
+      \foreach \k in {0.25,0.5,0.75,1} \draw[thin] (0,\k) -- (1.1,\k);
+      \draw[thick,domain=0:27.1,samples=260,variable=\t]
+        plot ({\t},{\s*(exp(-\g*\t)-exp(-\b*\t)*(cos(\w*\t r)-(\g-\b)/\w*sin(\w*\t r)))});
+      \node[anchor=west,align=left,inner sep=1pt] at (12.9,0.735) {$\beta = \b\omega_0$\\ $\gamma = \g\omega_0$};
+      \draw[->,thin] (-12.7,1) -- (-0.7,1);
+      \node[anchor=east,inner sep=1pt] at (-13.3,1) {$\dfrac{F_0/m}{(\gamma-\beta)^2+\omega_1^2}$};
     \end{scope}
   }
 \end{tikzpicture}

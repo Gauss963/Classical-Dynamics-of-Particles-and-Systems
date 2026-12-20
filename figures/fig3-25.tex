@@ -1,30 +1,32 @@
-\begin{tikzpicture}[>=Latex,x=0.95cm,y=4.2cm]
-  % smooth forcing function F(t)/m and its representation by impulses
-  \def\f(#1){0.40+0.75*exp(-((#1)-5.0)^2/2.6)-0.22*exp(-((#1)-1.0)^2/3)}
-  % bars (width 0.6)
-  \foreach \i in {0,...,12}{
-    \pgfmathsetmacro{\xa}{1.4+0.6*\i}
-    \pgfmathsetmacro{\xm}{\xa+0.3}
-    \pgfmathsetmacro{\h}{\f(\xm)}
-    \ifnum\i=7
-      \fill[Shade] (\xa,0) rectangle ({\xa+0.6},\h);
+\begin{tikzpicture}[>=Latex,x=1cm,y=1cm]
+  % smooth forcing function F(t)/m and its representation by impulses.
+  % The curve is a least-squares fit (in cm) to points measured on the scan:
+  %   f(t) = 2.581 + 3.416 exp(-(t-4.206)^2/s) - 1.42 exp(-(t-1.161)^2/2.434),
+  %   s = 7.071 for t < 4.206 (rising side), 2.323 beyond (falling side).
+  % As printed: 15 bars 0.4656 cm wide, the first starting 1.065 cm from the
+  % axis, each as tall as the curve at its left edge; the 10th bar is shaded.
+  \def\f(#1){2.581+3.416*exp(-((#1)-4.206)^2/((#1)<4.206 ? 7.071 : 2.323))-1.42*exp(-((#1)-1.161)^2/2.434)}
+  \foreach \i in {0,...,14}{
+    \pgfmathsetmacro{\xa}{1.065+0.4656*\i}
+    \pgfmathsetmacro{\h}{\f(\xa)}
+    \ifnum\i=9
+      \fill[Shade] (\xa,0) rectangle ({\xa+0.4656},\h);
     \fi
-    \draw[thin] (\xa,0) rectangle ({\xa+0.6},\h);
+    \draw[thin] (\xa,0) rectangle ({\xa+0.4656},\h);
   }
   % axes
-  \draw[thin] (0,0) -- (0,1.12);
-  \node[above] at (0,1.12) {$\dfrac{F(t)}{m}$};
-  \draw[thin] (0,0) -- (11.4,0) node[right] {$t$};
+  \draw[thin] (0,0) -- (0,6.56);
+  \node[above] at (0,6.56) {$\dfrac{F(t)}{m}$};
+  \draw[thin] (0,0) -- (10.16,0) node[right] {$t$};
   % curve
-  \draw[thick,domain=0.9:10.8,samples=150,variable=\t] plot ({\t},{\f(\t)});
+  \draw[thick,domain=0.72:9.46,samples=200,variable=\t] plot ({\t},{\f(\t)});
   % labels
-  \node (F) at (2.0,0.84) {$F(t)/m$};
-  \draw[->,thin] (F.south east) -- (3.45,0.62);
-  \node (Fn) at (8.6,0.95) {$F_n(t)/m$};
-  \draw[->,thin] (Fn.south west) -- (6.15,0.72);
-  \pgfmathsetmacro{\tn}{1.4+0.6*7}
-  \draw[->,thin] (\tn-0.25,-0.17) -- (\tn,-0.02);
-  \draw[->,thin] (\tn+0.85,-0.17) -- (\tn+0.6,-0.02);
-  \node[below] at (\tn-0.3,-0.17) {$t_n$};
-  \node[below] at (\tn+0.9,-0.17) {$t_{n+1}$};
+  \node at (1.57,5.40) {$F(t)/m$};
+  \draw[->,thin] (1.72,5.16) -- (2.56,4.57);
+  \node[right,inner sep=1pt] at (6.25,5.61) {$F_n(t)/m$};
+  \draw[->,thin] (6.22,5.52) -- (5.53,4.83);
+  \draw[->,thin] (4.91,-0.53) -- (5.25,-0.03);
+  \draw[->,thin] (6.05,-0.53) -- (5.73,-0.03);
+  \node at (4.78,-0.75) {$t_n$};
+  \node at (6.25,-0.75) {$t_{n+1}$};
 \end{tikzpicture}

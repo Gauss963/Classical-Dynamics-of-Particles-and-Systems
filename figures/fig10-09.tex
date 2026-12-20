@@ -1,17 +1,19 @@
 \begin{tikzpicture}[>=Latex,scale=1.2]
   \def\R{2}
-  \def\st{0.225}  % sin of viewing tilt
-  \def\ct{0.974}  % cos of viewing tilt
-  \def\lat{40}    % latitude of O
-  \def\lon{26}    % longitude of meridian through O
+  % tilt, latitude and longitude fitted to the scan: the latitude circle
+  % through O has radius 0.71 R at height 0.67 R, O sits at (0.31,0.56) R
+  \def\st{0.185}  % sin of viewing tilt
+  \def\ct{0.983}  % cos of viewing tilt
+  \def\lat{44}    % latitude of O
+  \def\lon{25.5}  % longitude of meridian through O
   \coordinate (C) at (0,0);
   % sphere
   \shade[ball color=gray!18] (C) circle (\R);
   % polar axis
-  \draw[thin] (0,-3.1) -- (0,{-\R*\ct});
+  \draw[thin] (0,-2.85) -- (0,{-\R*\ct});
   \draw[thin,dashed] (0,{-\R*\ct}) -- (0,{\R*\ct});
   \draw[thin] (0,{\R*\ct}) -- (0,3.2);
-  \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (0,{\R*\ct}) -- (0,2.65) node[right=1pt] {$\omega$};
+  \draw[line width=1.3pt,-{Latex[length=2.2mm]}] (0,{\R*\ct}) -- (0,3.05) node[right=1pt] {$\omega$};
   \node[left=1pt] at (0,{\R*\ct-0.05}) {$N$};
   \node[left=1pt] at (0,{-\R*\ct-0.25}) {$S$};
   % equator
@@ -34,10 +36,12 @@
   \draw[angle arc] ($(C)!0.42cm!(Eq)$) to[bend right=25] ($(C)!0.42cm!(O)$);
   \node at ($(C)+(0.5,0.12)$) {$\lambda$};
   % unit vectors at O
-  \draw[vector] (O) -- ($(C)!2.3!(O)$) node[left=1pt] {$\vect{e}_z$};
+  \draw[vector] (O) -- ($(C)!1.95!(O)$) node[left=1pt] {$\vect{e}_z$};
   \draw[vector] (O) -- ($(O)+(1.2,0.1)$) node[right=0pt] {$\vect{e}_y$};
   \draw[vector] (O) -- ($(O)+(0.17,-1.15)$) node[right=0pt] {$\vect{e}_x$};
-  \draw[vector] ($(O)+(1.5,1.45)$) -- ++(-0.32,-0.45) node[pos=0,right=1pt] {$\vect{g}$};
+  % g is antiparallel to e_z (along the plumb line)
+  \draw[vector] ($(O)+(1.2,1.1)$) -- ($(O)+(1.2,1.1)+(C)!0.49cm!(O)-(O)$);
+  \node[right=1pt] at ($(O)+(1.2,1.1)$) {$\vect{g}$};
   \fill (O) circle (1.3pt);
   \node[left=2pt] at (O) {$O$};
 \end{tikzpicture}

@@ -1,8 +1,9 @@
 \begin{tikzpicture}[>=Latex,scale=1.0]
   \def\R{0.62}
-  % counterclockwise flow around the low (four arcs with gaps)
-  \foreach \a in {0,90,180,270}{
-    \draw[->,thin] ({\R*cos(\a+12)},{\R*sin(\a+12)}) arc[start angle=\a+12,end angle=\a+78,radius=\R];
+  % counterclockwise flow around the low: eight short arcs with gaps, each
+  % with its own arrowhead, as printed
+  \foreach \a in {0,45,...,315}{
+    \draw[->,thin] ({\R*cos(\a+6)},{\R*sin(\a+6)}) arc[start angle=\a+6,end angle=\a+39,radius=\R];
   }
   \node at (0,0) {\small Low};
   % incoming winds, each deflected to the right
